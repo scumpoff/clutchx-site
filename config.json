@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : false tant que Polar est en bac à sable (noindex + robots.txt fermé) ; passer à true au lancement.",
+  "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : true (site référencé) ; false remettrait noindex et un robots.txt fermé.",
   "base_url": "https://unlag.fr/",
   "indexable": true,
   "contact_email": "support@unlag.fr",
