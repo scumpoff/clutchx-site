@@ -69,7 +69,7 @@ def main() -> int:
             if u.scheme in ("http", "https", "mailto") or lien.startswith("data:"):
                 continue
             if lien.startswith("/"):
-                # sur github.io les chemins absolus commencent par /unlag-site/ ; avec un domaine perso (CNAME), à la racine
+                # sur github.io les chemins absolus commencent par /clutchx-site/ ; avec un domaine perso (CNAME), à la racine
                 chemin = urlparse("https://x" + lien).path
                 if not (DIST / "CNAME").exists():
                     chemin = "/" + (chemin.split("/", 2)[2] if chemin.count("/") >= 2 else "")

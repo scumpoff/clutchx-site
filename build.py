@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Générateur du site Unlag (aucune dépendance, Python 3.9+).
+"""Générateur du site ClutchX (aucune dépendance, Python 3.9+).
 
     python3 build.py            -> écrit le site complet dans dist/
 
@@ -106,13 +106,13 @@ PIED = {
 
 TEXTES = {
     "fr": {"skip": "Aller au contenu", "menu": "Menu", "buy": "Acheter", "lang_other": "English",
-           "lang_code_other": "EN", "lang_label": "Read this page in English", "home": "Accueil Unlag",
-           "nav_label": "Navigation principale", "foot_note": "Unlag est un logiciel indépendant, sans lien avec Microsoft ni avec un éditeur de jeu ou d’anti-triche. Windows est une marque de Microsoft Corporation.",
+           "lang_code_other": "EN", "lang_label": "Read this page in English", "home": "Accueil ClutchX",
+           "nav_label": "Navigation principale", "foot_note": "ClutchX est un logiciel indépendant, sans lien avec Microsoft ni avec un éditeur de jeu ou d’anti-triche. Windows est une marque de Microsoft Corporation.",
            "foot_privacy": "Ce site ne dépose aucun cookie et ne contient aucun traceur ni outil de mesure d’audience.",
            "todo": "À compléter", "home_short": "Accueil", "crumbs": "Fil d’Ariane"},
     "en": {"skip": "Skip to content", "menu": "Menu", "buy": "Buy", "lang_other": "Français",
-           "lang_code_other": "FR", "lang_label": "Lire cette page en français", "home": "Unlag home",
-           "nav_label": "Main navigation", "foot_note": "Unlag is independent software, not affiliated with Microsoft or with any game or anti-cheat publisher. Windows is a trademark of Microsoft Corporation.",
+           "lang_code_other": "FR", "lang_label": "Lire cette page en français", "home": "ClutchX home",
+           "nav_label": "Main navigation", "foot_note": "ClutchX is independent software, not affiliated with Microsoft or with any game or anti-cheat publisher. Windows is a trademark of Microsoft Corporation.",
            "foot_privacy": "This site sets no cookies and contains no trackers or audience measurement.",
            "todo": "To be completed", "home_short": "Home", "crumbs": "Breadcrumb"},
 }
@@ -169,7 +169,7 @@ def journal(lang: str, versions: list, cfg: dict) -> str:
         if v.get("obligatoire"):
             quand += " · mise à jour importante" if lang == "fr" else " · important update"
         puces = "".join(f"<li>{html.escape(n)}</li>" for n in notes)
-        lignes.append(f'<li id="v{html.escape(v["version"])}"><h2 class="h3">Unlag {html.escape(v["version"])}</h2>'
+        lignes.append(f'<li id="v{html.escape(v["version"])}"><h2 class="h3">ClutchX {html.escape(v["version"])}</h2>'
                       f'<p class="small">{quand}</p><div class="rel-body"><ul>{puces}</ul></div></li>')
     lignes.append("</ol>")
     return "\n".join(lignes)
@@ -339,7 +339,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
     lien_alt = (r if autre == "fr" else r + "en/") + alt
     fr_url, en_url = (url, url_alt) if lang == "fr" else (url_alt, url)
     titre = meta["title"]
-    titre_complet = titre if nom == "index.html" else f"{titre} · Unlag"
+    titre_complet = titre if nom == "index.html" else f"{titre} · ClutchX"
     desc = meta["description"]
     actif = meta.get("nav", "")
     nav = "".join(
@@ -351,7 +351,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
     ldjson = ""
     if meta.get("schema") == "app":
         donnees = {
-            "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Unlag",
+            "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClutchX",
             "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication",
             "url": url, "image": base + "assets/img/og-" + lang + ".jpg", "description": desc, "inLanguage": ["fr", "en"],
             "offers": {"@type": "Offer", "price": cfg["price_amount"], "priceCurrency": "EUR", "url": cfg["purchase_url"]},
@@ -364,9 +364,9 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
     if nom == "index.html" and r in ("", "../"):
         racine = base + ("" if lang == "fr" else "en/")
         site = {"@context": "https://schema.org", "@graph": [
-            {"@type": "Organization", "@id": base + "#org", "name": "Unlag", "url": base,
+            {"@type": "Organization", "@id": base + "#org", "name": "ClutchX", "url": base,
              "logo": base + "assets/img/logo-512.png", "sameAs": [cfg["discord_url"]]},
-            {"@type": "WebSite", "@id": racine + "#site", "name": "Unlag", "url": racine,
+            {"@type": "WebSite", "@id": racine + "#site", "name": "ClutchX", "url": racine,
              "inLanguage": lang, "publisher": {"@id": base + "#org"}}]}
         ldjson += '<script type="application/ld+json">' + json.dumps(site, ensure_ascii=False) + "</script>"
     rub = RUBRIQUES.get(meta.get("crumb", ""), {}).get(lang)
@@ -383,8 +383,8 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
                "image": base + "assets/img/og-" + lang + ".jpg",
                "datePublished": meta.get("published", meta.get("updated", date.today().isoformat())),
                "dateModified": meta.get("updated", date.today().isoformat()),
-               "author": {"@type": "Organization", "name": "Unlag", "url": base},
-               "publisher": {"@type": "Organization", "name": "Unlag", "logo": {"@type": "ImageObject", "url": base + "assets/img/logo-512.png"}}}
+               "author": {"@type": "Organization", "name": "ClutchX", "url": base},
+               "publisher": {"@type": "Organization", "name": "ClutchX", "logo": {"@type": "ImageObject", "url": base + "assets/img/logo-512.png"}}}
         ldjson += '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>"
     if meta.get("schema") == "faq":
         # FAQPage tirée des <details> visibles de la page : question = <summary>, réponse = le reste, sans balises
@@ -418,7 +418,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
 {noindex}{verif}<link rel="canonical" href="{url}">
 {html_alt}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Unlag">
+<meta property="og:site_name" content="ClutchX">
 <meta property="og:title" content="{html.escape(titre_complet, quote=True)}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{url}">
@@ -439,7 +439,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
 <a class="skip" href="#contenu">{t["skip"]}</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="{ici}index.html" aria-label="{t['home']}"><img src="{r}assets/img/logo.svg" alt="" width="34" height="34"><span>Unlag</span></a>
+    <a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav">{icone("menu")}<span>{t["menu"]}</span></button>
     <nav id="nav" class="nav" aria-label="{t['nav_label']}">
       <ul>{nav}</ul>
@@ -454,12 +454,12 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><a class="brand" href="{ici}index.html" aria-label="{t['home']}"><img src="{r}assets/img/logo.svg" alt="" width="30" height="30"><span>Unlag</span></a>
+      <div class="foot-brand"><a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
       <p>{t["foot_privacy"]}</p></div>
       {pied}
     </div>
     <p class="foot-note">{t["foot_note"]}</p>
-    <p class="foot-note">© {date.today().year} Unlag · <a href="{lien_alt}" hreflang="{autre}" lang="{autre}">{t["lang_other"]}</a></p>
+    <p class="foot-note">© {date.today().year} ClutchX · <a href="{lien_alt}" hreflang="{autre}" lang="{autre}">{t["lang_other"]}</a></p>
   </div>
 </footer>
 </body>

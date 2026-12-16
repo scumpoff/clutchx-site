@@ -1,6 +1,6 @@
-# Site d’Unlag
+# Site de ClutchX
 
-Site de présentation et de vente d’Unlag, optimiseur Windows pour le jeu.
+Site de présentation et de vente de ClutchX, optimiseur Windows pour le jeu.
 Statique, sans framework : `python3 build.py` génère `dist/` à partir de `src/` (pages FR et EN),
 `static/` (CSS, JS, images) et `config.json` (adresses et identité de l’éditeur).
 GitHub Actions publie `dist/` sur GitHub Pages à chaque envoi sur `main`.

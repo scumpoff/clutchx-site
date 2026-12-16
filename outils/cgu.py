@@ -15,12 +15,12 @@ GARDER = {"BIOS", "UEFI", "PC", "CGU", "RGPD", "GDPR", "FPS", "&"}
 
 PAGES = {
     "Fr": ("fr/cgu.html", "terms.html", "Conditions générales d’utilisation",
-           "Conditions générales d’utilisation du logiciel Unlag : licence liée à un PC, utilisation, risques, paiement, données.",
+           "Conditions générales d’utilisation du logiciel ClutchX : licence liée à un PC, utilisation, risques, paiement, données.",
            "Ce texte est celui que vous acceptez dans l’app au premier lancement. "
            "L’identité de l’éditeur figure dans les <a href=\"mentions-legales.html\">mentions légales</a>.",
            "Texte identique à celui affiché dans l’app (version de décembre 2026)."),
     "En": ("en/terms.html", "cgu.html", "Terms of Use",
-           "Terms of Use of the Unlag software: license bound to one PC, use, risks, payment, data.",
+           "Terms of Use of the ClutchX software: license bound to one PC, use, risks, payment, data.",
            "This is the text you accept in the app on first launch. The publisher’s identity is given in the "
            "<a href=\"legal-notice.html\">legal notice</a>. In case of discrepancy, the French version prevails.",
            "Same text as shown in the app (December 2026 version)."),

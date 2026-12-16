@@ -1,4 +1,4 @@
-/* Unlag · comportements du site. Aucun cookie, aucun stockage, aucun traceur.
+/* ClutchX · comportements du site. Aucun cookie, aucun stockage, aucun traceur.
    Le site reste entièrement lisible sans JavaScript. */
 (function () {
   'use strict';

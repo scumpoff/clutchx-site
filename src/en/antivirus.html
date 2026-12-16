@@ -1,13 +1,13 @@
 <!--
-title: Antivirus: allow Unlag without turning off protection
-description: Your antivirus blocks Unlag? Add an exception limited to its folder (Defender, Avast, Norton, Kaspersky, Bitdefender, ESET) and report the false positive.
+title: Antivirus: allow ClutchX without turning off protection
+description: Your antivirus blocks ClutchX? Add an exception limited to its folder (Defender, Avast, Norton, Kaspersky, Bitdefender, ESET) and report the false positive.
 nav: support
 alt: antivirus.html
 -->
 <section class="page-hero">
   <div class="wrap">
     <h1 class="page-h">Antivirus guide</h1>
-    <p class="lead">Your antivirus blocked or quarantined Unlag? Here is how to allow <strong>only Unlag’s folder</strong>, step by step, and tell the antivirus vendor so they fix their mistake.</p>
+    <p class="lead">Your antivirus blocked or quarantined ClutchX? Here is how to allow <strong>only ClutchX’s folder</strong>, step by step, and tell the antivirus vendor so they fix their mistake.</p>
   </div>
 </section>
 
@@ -15,8 +15,8 @@ alt: antivirus.html
   <div class="wrap grid g2">
     <div class="card">
       <span class="tl">{{icon:alert}}</span>
-      <h2 class="h3">Why Unlag is sometimes flagged</h2>
-      <p class="muted">To tune Windows, Unlag changes the registry, services, power settings and sometimes the BIOS. Some antivirus products treat these actions as “suspicious” by principle, especially for recent software few people have installed yet. This is called a <strong>false positive</strong>: it isn’t proof of danger.</p>
+      <h2 class="h3">Why ClutchX is sometimes flagged</h2>
+      <p class="muted">To tune Windows, ClutchX changes the registry, services, power settings and sometimes the BIOS. Some antivirus products treat these actions as “suspicious” by principle, especially for recent software few people have installed yet. This is called a <strong>false positive</strong>: it isn’t proof of danger.</p>
       <p class="muted">Each time a vendor receives a report, they re-analyze the file. That’s the real fix, for you and for the next users.</p>
     </div>
     <div class="card">
@@ -24,8 +24,8 @@ alt: antivirus.html
       <h2 class="h3">Three rules before you start</h2>
       <ul class="ticks">
         <li><strong>Never turn off your antivirus</strong>, not even for a moment. This guide doesn’t need it.</li>
-        <li>Only allow Unlag’s folder, never a whole drive or your Downloads folder.</li>
-        <li>Only do it for an Unlag downloaded from our <a href="download.html">official page</a>.</li>
+        <li>Only allow ClutchX’s folder, never a whole drive or your Downloads folder.</li>
+        <li>Only do it for a ClutchX downloaded from our <a href="download.html">official page</a>.</li>
       </ul>
     </div>
   </div>
@@ -34,8 +34,8 @@ alt: antivirus.html
 <section class="sec tight" aria-labelledby="t-dossier">
   <div class="narrow">
     <h2 class="h2 bar" id="t-dossier">The folder to allow</h2>
-    <p class="muted">Unlag always installs here. This is the path you’ll give your antivirus:</p>
-    <div class="copy"><code>C:\Program Files\Unlag</code><button type="button" data-copy="C:\Program Files\Unlag">{{icon:copy}}<span>Copy the path</span></button></div>
+    <p class="muted">ClutchX always installs here. This is the path you’ll give your antivirus:</p>
+    <div class="copy"><code>C:\Program Files\ClutchX</code><button type="button" data-copy="C:\Program Files\ClutchX">{{icon:copy}}<span>Copy the path</span></button></div>
     <p class="small">The labels below come from each vendor’s official documentation (checked in December 2026). They may vary slightly with your version. The diagrams are simplified: they show where to click, not the exact look of the software.</p>
   </div>
 </section>
@@ -67,7 +67,7 @@ alt: antivirus.html
           <li>Click <span class="ui">Virus &amp; threat protection</span>.</li>
           <li>Under “Virus &amp; threat protection settings”, click <span class="ui">Manage settings</span>.</li>
           <li>Scroll to “Exclusions” and click <span class="ui">Add or remove exclusions</span>, then accept the permission prompt.</li>
-          <li>Click <span class="ui">Add an exclusion</span>, choose <span class="ui">Folder</span>, select <code>C:\Program Files\Unlag</code> and confirm.</li>
+          <li>Click <span class="ui">Add an exclusion</span>, choose <span class="ui">Folder</span>, select <code>C:\Program Files\ClutchX</code> and confirm.</li>
         </ol>
         <p class="muted"><strong>Report the false positive:</strong> <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener">Microsoft submission form</a> (pick the home customer profile, send the file and choose “Incorrectly detected as malware/malicious”).</p>
       </div>
@@ -75,7 +75,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>Windows Security</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Home</span><span class="on">Virus &amp; threat protection</span><span>Firewall</span><span>App control</span></div>
-          <div class="mock-main"><b>Exclusions</b><div class="mock-row">Add or remove exclusions</div><div class="mock-btn">+ Add an exclusion</div><div class="mock-row hl">Folder</div><div class="mock-field">C:\Program Files\Unlag</div></div>
+          <div class="mock-main"><b>Exclusions</b><div class="mock-row">Add or remove exclusions</div><div class="mock-btn">+ Add an exclusion</div><div class="mock-row hl">Folder</div><div class="mock-field">C:\Program Files\ClutchX</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -92,7 +92,7 @@ alt: antivirus.html
           <li>Open Avast, click <span class="ui">☰ Menu</span> at the top right, then <span class="ui">Settings</span>.</li>
           <li>Go to <span class="ui">General</span> › <span class="ui">Exceptions</span>, then click <span class="ui">Add exception</span>.</li>
           <li>Click <span class="ui">Next</span>, then confirm <span class="ui">I understand risks</span>.</li>
-          <li>On the <span class="ui">File/Folder</span> tab, click the folder icon, select <code>C:\Program Files\Unlag</code> and click <span class="ui">OK</span>.</li>
+          <li>On the <span class="ui">File/Folder</span> tab, click the folder icon, select <code>C:\Program Files\ClutchX</code> and click <span class="ui">OK</span>.</li>
           <li>Click <span class="ui">Add</span>.</li>
         </ol>
         <p class="small">Avast One: the setting is under <span class="ui">Account › Settings › Exceptions</span>, then the same steps.</p>
@@ -102,7 +102,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>Avast · Settings</span></div>
         <div class="mock-body">
           <div class="mock-side"><span class="on">General</span><span>Protection</span><span>Privacy</span><span>Performance</span></div>
-          <div class="mock-main"><b>Exceptions</b><div class="mock-btn">Add exception</div><div class="mock-row hl">File/Folder</div><div class="mock-field">C:\Program Files\Unlag</div><div class="mock-row">Add</div></div>
+          <div class="mock-main"><b>Exceptions</b><div class="mock-btn">Add exception</div><div class="mock-row hl">File/Folder</div><div class="mock-field">C:\Program Files\ClutchX</div><div class="mock-row">Add</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -119,7 +119,7 @@ alt: antivirus.html
           <li>Open AVG, click <span class="ui">☰ Menu</span>, then <span class="ui">Settings</span>.</li>
           <li>Go to <span class="ui">General</span> › <span class="ui">Exceptions</span> and click <span class="ui">Add exception</span>.</li>
           <li>Click <span class="ui">Next</span>, then <span class="ui">I understand risks</span>.</li>
-          <li>On the <span class="ui">File/Folder</span> tab, click the folder icon, choose <code>C:\Program Files\Unlag</code>, then <span class="ui">OK</span>.</li>
+          <li>On the <span class="ui">File/Folder</span> tab, click the folder icon, choose <code>C:\Program Files\ClutchX</code>, then <span class="ui">OK</span>.</li>
           <li>Click <span class="ui">Add</span>.</li>
         </ol>
         <p class="muted"><strong>Report the false positive:</strong> <a href="https://www.avg.com/en-ww/report-false-positive" rel="noopener">AVG false positive form</a>.</p>
@@ -128,7 +128,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>AVG · Settings</span></div>
         <div class="mock-body">
           <div class="mock-side"><span class="on">General</span><span>Basic protection</span><span>Privacy</span></div>
-          <div class="mock-main"><b>Exceptions</b><div class="mock-btn">Add exception</div><div class="mock-row hl">File/Folder</div><div class="mock-field">C:\Program Files\Unlag</div><div class="mock-row">Add</div></div>
+          <div class="mock-main"><b>Exceptions</b><div class="mock-btn">Add exception</div><div class="mock-row hl">File/Folder</div><div class="mock-field">C:\Program Files\ClutchX</div><div class="mock-row">Add</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -145,7 +145,7 @@ alt: antivirus.html
           <li>Open Norton and click <span class="ui">Security</span> in the left pane.</li>
           <li>On the <span class="ui">Scans</span> tile, click <span class="ui">Open</span>.</li>
           <li>Go to the <span class="ui">Exclusions</span> tab and click <span class="ui">Add</span> (or “Add Exclusion”).</li>
-          <li>Click the browse icon, select <code>C:\Program Files\Unlag</code>, then <span class="ui">OK</span>.</li>
+          <li>Click the browse icon, select <code>C:\Program Files\ClutchX</code>, then <span class="ui">OK</span>.</li>
           <li>Click <span class="ui">Add</span>.</li>
         </ol>
         <p class="small">On an older Norton version: <span class="ui">Settings › Antivirus › Scans and Risks › Exclusions / Low Risks</span>.</p>
@@ -155,7 +155,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>Norton</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Home</span><span class="on">Security</span><span>Privacy</span></div>
-          <div class="mock-main"><b>Scans</b><div class="mock-row hl">Exclusions</div><div class="mock-btn">Add</div><div class="mock-field">C:\Program Files\Unlag</div></div>
+          <div class="mock-main"><b>Scans</b><div class="mock-row hl">Exclusions</div><div class="mock-btn">Add</div><div class="mock-field">C:\Program Files\ClutchX</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -172,7 +172,7 @@ alt: antivirus.html
           <li>Open Kaspersky and click the <span class="ui">Settings</span> button at the bottom of the window.</li>
           <li>Go to <span class="ui">Security settings</span> › <span class="ui">Exclusions and actions on object detection</span>.</li>
           <li>Click <span class="ui">Manage exclusions</span>, then <span class="ui">Add</span>.</li>
-          <li>Click <span class="ui">Browse</span>, choose <code>C:\Program Files\Unlag</code> and click <span class="ui">Select</span> (or paste the path into “File or folder”).</li>
+          <li>Click <span class="ui">Browse</span>, choose <code>C:\Program Files\ClutchX</code> and click <span class="ui">Select</span> (or paste the path into “File or folder”).</li>
           <li>Leave the status on <span class="ui">Active</span> and click <span class="ui">Add</span>.</li>
         </ol>
         <p class="muted"><strong>Report the false positive:</strong> scan the file on <a href="https://opentip.kaspersky.com/" rel="noopener">Kaspersky OpenTIP</a> and request a re-analysis (“Submit to reanalyze”).</p>
@@ -181,7 +181,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>Kaspersky · Settings</span></div>
         <div class="mock-body">
           <div class="mock-side"><span class="on">Security settings</span><span>Performance</span><span>Privacy</span></div>
-          <div class="mock-main"><b>Exclusions and actions</b><div class="mock-row hl">Manage exclusions</div><div class="mock-btn">Add</div><div class="mock-field">C:\Program Files\Unlag</div></div>
+          <div class="mock-main"><b>Exclusions and actions</b><div class="mock-row hl">Manage exclusions</div><div class="mock-btn">Add</div><div class="mock-field">C:\Program Files\ClutchX</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -198,8 +198,8 @@ alt: antivirus.html
           <li>Open Bitdefender and click <span class="ui">Protection</span> in the left menu.</li>
           <li>In the <span class="ui">Antivirus</span> pane, click <span class="ui">Open</span>, then the <span class="ui">Settings</span> tab.</li>
           <li>Click <span class="ui">Manage Exceptions</span>, then <span class="ui">+ Add an Exception</span>.</li>
-          <li>Paste the path <code>C:\Program Files\Unlag</code> (or pick the folder with the magnifier icon) and confirm.</li>
-          <li>Turn on the <span class="ui">Antivirus</span> switch (and, if Unlag is also blocked while running, <span class="ui">Advanced Threat Defense</span>), then click <span class="ui">Save</span>.</li>
+          <li>Paste the path <code>C:\Program Files\ClutchX</code> (or pick the folder with the magnifier icon) and confirm.</li>
+          <li>Turn on the <span class="ui">Antivirus</span> switch (and, if ClutchX is also blocked while running, <span class="ui">Advanced Threat Defense</span>), then click <span class="ui">Save</span>.</li>
         </ol>
         <p class="muted"><strong>Report the false positive:</strong> <a href="https://www.bitdefender.com/submit" rel="noopener">Bitdefender submission page</a>, “False Positive” category.</p>
       </div>
@@ -207,7 +207,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>Bitdefender · Antivirus</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Dashboard</span><span class="on">Protection</span><span>Privacy</span></div>
-          <div class="mock-main"><b>Manage Exceptions</b><div class="mock-btn">+ Add an Exception</div><div class="mock-field">C:\Program Files\Unlag</div><div class="mock-row hl">Antivirus: on</div><div class="mock-row">Save</div></div>
+          <div class="mock-main"><b>Manage Exceptions</b><div class="mock-btn">+ Add an Exception</div><div class="mock-field">C:\Program Files\ClutchX</div><div class="mock-row hl">Antivirus: on</div><div class="mock-row">Save</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -224,7 +224,7 @@ alt: antivirus.html
           <li>Open ESET and press <span class="ui">F5</span> to open Advanced setup.</li>
           <li>Go to <span class="ui">Scans</span>, then click <span class="ui">Edit</span> next to <span class="ui">Performance Exclusions</span>.</li>
           <li>Click <span class="ui">Add</span>, then <span class="ui">…</span> next to “Path”.</li>
-          <li>Choose the folder <code>C:\Program Files\Unlag</code> (if a mask is required, type <code>C:\Program Files\Unlag\*</code>).</li>
+          <li>Choose the folder <code>C:\Program Files\ClutchX</code> (if a mask is required, type <code>C:\Program Files\ClutchX\*</code>).</li>
           <li>Click <span class="ui">OK</span> three times to close the windows.</li>
         </ol>
         <p class="muted"><strong>Report the false positive:</strong> in ESET, open <span class="ui">Tools › Submit sample for analysis</span> and pick the “False positive file” reason. Full instructions: <a href="https://support.eset.com/en/kb141" rel="noopener">ESET help article</a>.</p>
@@ -233,7 +233,7 @@ alt: antivirus.html
         <div class="mock-bar"><i></i><span>ESET · Advanced setup</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Protections</span><span class="on">Scans</span><span>Updates</span><span>Tools</span></div>
-          <div class="mock-main"><b>Performance Exclusions</b><div class="mock-row hl">Edit</div><div class="mock-btn">Add</div><div class="mock-field">C:\Program Files\Unlag\*</div></div>
+          <div class="mock-main"><b>Performance Exclusions</b><div class="mock-row hl">Edit</div><div class="mock-btn">Add</div><div class="mock-field">C:\Program Files\ClutchX\*</div></div>
         </div>
         <figcaption class="mock-cap">Simplified diagram</figcaption>
       </figure>
@@ -242,16 +242,16 @@ alt: antivirus.html
 
   <section class="av" id="quarantine" aria-labelledby="a8">
     <div class="narrow prose">
-      <h2 id="a8">The installer or Unlag is already quarantined</h2>
-      <p>If your antivirus deleted <code>Unlag-Setup.msi</code> on download or <code>Unlag.exe</code> after installation:</p>
+      <h2 id="a8">The installer or ClutchX is already quarantined</h2>
+      <p>If your antivirus deleted <code>ClutchX-Setup.msi</code> on download or <code>ClutchX.exe</code> after installation:</p>
       <ol>
         <li>First add the folder exception as explained above.</li>
         <li>If the installer was blocked, don’t restore it: <a href="download.html">download it again</a> from the official page, then reinstall.</li>
-        <li>If it’s <code>Unlag.exe</code>, restore it from your antivirus quarantine (Windows Security: <span class="ui">Virus &amp; threat protection › Protection history</span>) or reinstall Unlag over it.</li>
+        <li>If it’s <code>ClutchX.exe</code>, restore it from your antivirus quarantine (Windows Security: <span class="ui">Virus &amp; threat protection › Protection history</span>) or reinstall ClutchX over it.</li>
         <li>Report the false positive to the vendor with your antivirus’s link above.</li>
       </ol>
       <h2>Removing the exception later</h2>
-      <p>If you uninstall Unlag, remove the exception too: same path in your antivirus, then delete the <code>C:\Program Files\Unlag</code> entry.</p>
+      <p>If you uninstall ClutchX, remove the exception too: same path in your antivirus, then delete the <code>C:\Program Files\ClutchX</code> entry.</p>
       <div class="callout"><strong>Still blocked?</strong><p>Go to <a href="support.html">support</a> with your antivirus name and the exact threat name shown. We’ll report it on our side too.</p></div>
     </div>
   </section>

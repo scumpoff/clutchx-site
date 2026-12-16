@@ -1,4 +1,4 @@
-// Administration d'Unlag (unlag.fr/admin) : application d'une page, sans dépendance.
+// Administration de ClutchX (clutchx.fr/admin) : application d'une page, sans dépendance.
 // Licences et clients, publication des versions, annonces, contenu du site, dépôt et services.
 // Connexion par l'API REST de Supabase Auth (mot de passe puis code TOTP), session gardée dans
 // sessionStorage (effacée à la fermeture de l'onglet). Toutes les données passent par la fonction
@@ -6,12 +6,12 @@
 // Le jeton GitHub reste côté serveur : le navigateur ne parle qu'à Supabase.
 "use strict";
 (() => {
-  const CFG = window.UNLAG_CONSOLE;
+  const CFG = window.CLUTCHX_CONSOLE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
-  const CLE_SESSION = "unlag-admin-session";
+  const CLE_SESSION = "clutchx-admin-session";
 
   // ── Libellés ──────────────────────────────────────────────────────────────
   const RESULTATS = {
@@ -27,7 +27,7 @@
     abandonner: "Publication abandonnée", retirer: "Retrait de version", fusionner: "Demande fusionnée",
     annonce: "Annonce", contenu_ecrire: "Contenu du site modifié",
   };
-  const SERVICES = { licence: "Serveur de licences", site: "Site Unlag", achat: "Lien d'achat Polar", release: "Dernière version publiée", bot: "Bot Discord" };
+  const SERVICES = { licence: "Serveur de licences", site: "Site ClutchX", achat: "Lien d'achat Polar", release: "Dernière version publiée", bot: "Bot Discord" };
   const TACHES = { surveillance: "Surveillance du service", sync: "Synchronisation Polar", controle: "Contrôle des ventes", relances: "Relances par e-mail", rapport: "Rapport hebdomadaire" };
   const STATUTS = {
     "active": "ok", "révoquée": "al", "remboursée": "am", "sans clé": "al", "refusée par Polar": "am",
@@ -196,7 +196,7 @@
       }
       // Inscriptions abandonnées : on les retire avant d'en créer une nouvelle.
       for (const f of totp) await auth(`factors/${f.id}`, { methode: "DELETE", jeton }).catch(() => {});
-      const e = await auth("factors", { jeton, corps: { factor_type: "totp", friendly_name: `Console Unlag ${new Date().toISOString().slice(0, 16)}`, issuer: "Unlag" } });
+      const e = await auth("factors", { jeton, corps: { factor_type: "totp", friendly_name: `Console ClutchX ${new Date().toISOString().slice(0, 16)}`, issuer: "ClutchX" } });
       facteurEnCours = e.id;
       $("#i-qr").src = e.totp.qr_code;
       $("#i-secret").textContent = e.totp.secret;
@@ -382,7 +382,7 @@
       ${entete("Licences", "Cherche par e-mail, clé de licence, commande Polar ou empreinte de clé.")}
       <form class="recherche" id="f-recherche" role="search">
         <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="q" autocomplete="off" spellcheck="false" placeholder="jean@exemple.fr, UNLAG-…, identifiant de commande, empreinte" aria-label="Recherche">
+        <input id="q" autocomplete="off" spellcheck="false" placeholder="jean@exemple.fr, CLUTCHX-…, identifiant de commande, empreinte" aria-label="Recherche">
         <button class="btn pri pt" type="submit">Chercher</button>
       </form>
       <section class="c" id="resultats" hidden></section>
@@ -687,7 +687,7 @@
   const relancerPlusTard = (ms = 5000) => { const gen = generation; setTimeout(() => { if (toujours(gen)) route(); }, ms); };
 
   // Suivi en direct d'une exécution GitHub Actions : étapes relues toutes les 5 secondes.
-  async function suivre(zone, id, depot = "unlag") {
+  async function suivre(zone, id, depot = "clutchx") {
     const gen = generation;
     const tour = async () => {
       if (!toujours(gen) || !zone.isConnected) return;
@@ -721,7 +721,7 @@
     for (const l of $$("[data-run]", ct)) {
       const ouvrir = () => {
         for (const y of $$("[data-run]", ct)) y.classList.toggle("sel", y === l);
-        suivre(zone, Number(l.dataset.run), l.dataset.depot || "unlag");
+        suivre(zone, Number(l.dataset.run), l.dataset.depot || "clutchx");
         zone.scrollIntoView({ behavior: "smooth", block: "start" });
       };
       l.addEventListener("click", ouvrir);
@@ -1008,7 +1008,7 @@
         const extrait = [...e.retirees.slice(0, 12).map((l) => `<span class="moins">- ${esc(l)}</span>`), ...e.ajoutees.slice(0, 12).map((l) => `<span class="plus">+ ${esc(l)}</span>`)].join("\n");
         ouvrirModale({
           titre: `Enregistrer ${nom(chemin)}`,
-          texte: "Commit sur le dépôt Unlag, puis recopie sur le site public : en ligne en 1 à 2 minutes. Réversible par une nouvelle modification.",
+          texte: "Commit sur le dépôt ClutchX, puis recopie sur le site public : en ligne en 1 à 2 minutes. Réversible par une nouvelle modification.",
           extra: `<div class="diff">${extrait}${e.retirees.length > 12 || e.ajoutees.length > 12 ? `\n<span class="mut3">…</span>` : ""}</div>`,
           libelle: "Enregistrer et republier",
         }, async () => {
@@ -1039,12 +1039,12 @@
         <span class="mut3">${esc(x.titre)} · ${esc(x.branche)} · ${esc(x.evenement)} · ${esc(fmtDate(x.debut))}</span></div>${chipRun(x.statut, x.conclusion)}</div>`).join("")}</div>`
       : `<p class="vide">Aucune exécution.</p>`;
     ct.innerHTML = `
-      ${entete("Dépôt et CI", "scumpoff/unlag : demandes de fusion, intégration continue et derniers commits sur main.", `<button class="btn sec pt" type="button" id="d-actualiser">Actualiser</button>`)}
+      ${entete("Dépôt et CI", "scumpoff/clutchx : demandes de fusion, intégration continue et derniers commits sur main.", `<button class="btn sec pt" type="button" id="d-actualiser">Actualiser</button>`)}
       ${(d.erreurs || []).map((e) => `<p class="msg">${esc(e)}</p>`).join("")}
       <section class="c col gap"><h2 class="h2">Demandes de fusion ouvertes</h2>${prs}
         <p class="mut3">Fusionner n'est possible que si la demande vise main, sans conflit, et que sa CI est terminée sans échec.</p></section>
       <div class="g2">
-        <section class="c col gap"><h2 class="h2">Dernières exécutions</h2>${tableRuns(d.executions, "unlag")}</section>
+        <section class="c col gap"><h2 class="h2">Dernières exécutions</h2>${tableRuns(d.executions, "clutchx")}</section>
         <section class="c col gap"><h2 class="h2">Derniers commits sur main</h2><div class="liste">${d.commits.map((c) => `
           <div class="ligne"><div class="col"><b>${esc(c.message)}</b><span class="mut3">${esc(c.sha)} · ${esc(c.auteur)} · ${esc(fmtDate(c.date))}</span></div>${lienGithub(c.url, "Voir")}</div>`).join("") || `<p class="vide">Aucun commit.</p>`}</div>
           <h2 class="h2">Mise en ligne du site</h2>${tableRuns(d.site, "site")}</section>
@@ -1080,7 +1080,7 @@
       ${entete("État des services", "Surveillance horaire du SAV, signe de vie du bot, tâches planifiées.", `<button class="btn sec pt" type="button" id="s-actualiser">Actualiser</button>`)}
       <div class="g2e">
         <section class="c col gap"><h2 class="h2">Pour les clients</h2><div class="liste">
-          ${ligneCheck("site", "Site unlag.fr")}
+          ${ligneCheck("site", "Site clutchx.fr")}
           ${ligneCheck("achat", `Achat Polar (${d.polar.mode})`)}
           ${ligneCheck("licence", "Serveur de licences")}
           ${ligneCheck("release", "Dernière version publiée")}

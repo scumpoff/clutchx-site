@@ -74,14 +74,14 @@ updated: 2026-12-16
       <p>Retourne dans le BIOS et remets le profil mémoire sur <span class="ui">Auto</span>, <span class="ui">Disabled</span> ou <span class="ui">JEDEC</span>, ou charge les réglages par défaut (<span class="ui">Load Optimized Defaults</span>). Si le PC ne démarre plus du tout, la plupart des cartes mères reviennent d’elles-mêmes aux réglages sûrs après plusieurs échecs. Sinon, un « Clear CMOS » remet le BIOS à zéro : la méthode est décrite dans le <a href="reparation.html">guide de réparation</a> et le manuel de ta carte mère.</p>
     </div>
 
-    <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
+    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <div>
-      <p>Unlag aide de deux façons, sans rien changer à ton insu :</p>
+      <p>ClutchX aide de deux façons, sans rien changer à ton insu :</p>
       <ul>
         <li><strong>Détection</strong> : la page <span class="ui">Diagnostic</span> › <span class="ui">Ma configuration</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart dépasse 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
-        <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), Unlag peut écrire ce réglage lui-même, après une sauvegarde du BIOS, uniquement avec les droits administrateur et si le démarrage sécurisé est désactivé ; un <span class="ui">mode essai</span> montre ce qui serait changé sans rien écrire. Sur les autres cartes, la page affiche les étapes à suivre à la main.</li>
+        <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX peut écrire ce réglage lui-même, après une sauvegarde du BIOS, uniquement avec les droits administrateur et si le démarrage sécurisé est désactivé ; un <span class="ui">mode essai</span> montre ce qui serait changé sans rien écrire. Sur les autres cartes, la page affiche les étapes à suivre à la main.</li>
       </ul>
-      <p>Ce réglage n’est pas dans les packs de tweaks Windows, et Unlag ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage ; la page BIOS permet de restaurer une sauvegarde si besoin.</p>
+      <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage ; la page BIOS permet de restaurer une sauvegarde si besoin.</p>
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>

@@ -1,5 +1,5 @@
-# Publie le site sur GitHub Pages à chaque envoi sur main (dépôt public scumpoff/unlag-site), avec la
-# dernière version d'Unlag dans /telechargement/ (lancé aussi par la publication, workflow_dispatch).
+# Publie le site sur GitHub Pages à chaque envoi sur main (dépôt public scumpoff/clutchx-site), avec la
+# dernière version de ClutchX dans /telechargement/ (lancé aussi par la publication, workflow_dispatch).
 # Actions épinglées par SHA (version en commentaire).
 name: Site
 
@@ -26,7 +26,7 @@ jobs:
         run: python3 build.py
       - name: Vérifier les liens et les pages
         run: python3 outils/verifier.py
-      # Dernière version d'Unlag servie par le site (installeur, manifeste des apps, infos) : copiée du
+      # Dernière version de ClutchX servie par le site (installeur, manifeste des apps, infos) : copiée du
       # stockage privé et contrôlée (version, SHA-256, adresse) ; un écart arrête la mise en ligne.
       - name: Recopier la dernière version (stockage privé)
         env:

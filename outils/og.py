@@ -19,11 +19,12 @@ TEXTES = {
 
 
 def image(lang: str) -> None:
-    """Style « Premium sobre » : noir profond, une seule lueur rouge discrète sous la capture, aucun décor."""
+    """Style « Premium sobre » : noir profond, une lueur grise discrète sous la capture, aucun décor.
+    Le seul rouge est le X du logotype."""
     w, h = 1200, 630
     fond = Image.new("RGB", (w, h), (5, 5, 5))
     lueur = Image.new("RGB", (w, h), (0, 0, 0))
-    ImageDraw.Draw(lueur).ellipse((600, 380, 1300, 760), fill=(90, 6, 20))
+    ImageDraw.Draw(lueur).ellipse((600, 380, 1300, 760), fill=(36, 36, 36))
     fond = Image.blend(fond, lueur.filter(ImageFilter.GaussianBlur(120)), 0.5)
     d = ImageDraw.Draw(fond)
 
@@ -36,12 +37,13 @@ def image(lang: str) -> None:
     md.polygon([(0, 456), (0, 466), (10, 466)], fill=0)
     fond.paste(cadre, (552, 122), masque)
 
-    logo = Image.open(IMG / "logo-512.png").resize((60, 60))
-    fond.paste(logo, (70, 74), logo)
+    # Logotype « Clutch » + X rouge (design/logo-clutchx/generer.py)
+    logo = Image.open(IMG / "logotype.png")
+    logo = logo.resize((round(logo.width * 52 / logo.height), 52))
+    fond.paste(logo, (64, 78), logo)
 
     t1, t2, t3, t4 = TEXTES[lang]
     gros = ImageFont.truetype(BOLD, 64)
-    d.text((146, 85), "Unlag", font=ImageFont.truetype(BOLD, 34), fill=(246, 246, 241))
     d.text((70, 212), t1, font=gros, fill=(246, 246, 241))
     d.text((70, 286), t2, font=gros, fill=(246, 246, 241))
     d.text((70, 372), t3, font=ImageFont.truetype(BOLD, 34), fill=(138, 138, 132))

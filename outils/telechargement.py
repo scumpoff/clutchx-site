@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Recopie la dernière version d'Unlag dans le site, au moment de sa mise en ligne.
+"""Recopie la dernière version de ClutchX dans le site, au moment de sa mise en ligne.
 
     python3 outils/telechargement.py            (après build.py, dans le workflow pages.yml)
 
 La publication range chaque version dans un stockage privé (config.json › stockage_versions, des
 releases GitHub). Le site en sert la dernière publiée, sous dist/telechargement/ :
 
-    Unlag-Setup.msi            l'installeur signé (bouton de la page Télécharger)
-    <version>/Unlag-Setup.msi  le même fichier, à l'adresse désignée par le manifeste (cache sans risque)
-    unlag-version.json         le manifeste lu par les apps installées (AppConfig.DistBaseUrl)
+    ClutchX-Setup.msi            l'installeur signé (bouton de la page Télécharger)
+    <version>/ClutchX-Setup.msi  le même fichier, à l'adresse désignée par le manifeste (cache sans risque)
+    clutchx-version.json         le manifeste lu par les apps installées (AppConfig.DistBaseUrl)
     infos.json            version, date, taille et notes, pour la page Télécharger et le bot Discord
-    Unlag-Reparation.exe  le kit de réparation, s'il est dans la release (bouton de la page du kit)
+    ClutchX-Reparation.exe  le kit de réparation, s'il est dans la release (bouton de la page du kit)
 
 Avant de servir quoi que ce soit, le manifeste est contrôlé : même version que la release, SHA-256
 du MSI téléchargé, adresse officielle. En cas d'écart, le script échoue et le site n'est pas remis
@@ -32,12 +32,12 @@ import tempfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-MSI, MANIFESTE, INFOS = "Unlag-Setup.msi", "unlag-version.json", "infos.json"
-KIT = "Unlag-Reparation.exe"   # kit de réparation, facultatif (lien repair_url de config.json)
+MSI, MANIFESTE, INFOS = "ClutchX-Setup.msi", "clutchx-version.json", "infos.json"
+KIT = "ClutchX-Reparation.exe"   # kit de réparation, facultatif (lien repair_url de config.json)
 # Adresses officielles du MSI acceptées par l'app (AppConfig.OfficialDownloadPrefixes).
 PREFIXES_OFFICIELS = (
-    "https://unlag.fr/telechargement/",
-    "https://www.unlag.fr/telechargement/",
+    "https://clutchx.fr/telechargement/",
+    "https://www.clutchx.fr/telechargement/",
 )
 
 
@@ -56,7 +56,7 @@ def controler(manifeste: dict, version: str, sha_msi: str, base_url: str) -> lis
         erreurs.append(f"version du manifeste {manifeste.get('version')!r} ≠ release {version}")
     if str(manifeste.get("sha256", "")).lower() != sha_msi.lower():
         erreurs.append("SHA-256 du manifeste différent de celui du MSI")
-    # Le manifeste désigne le MSI de SA version : <site>/telechargement/<version>/Unlag-Setup.msi.
+    # Le manifeste désigne le MSI de SA version : <site>/telechargement/<version>/ClutchX-Setup.msi.
     url = str(manifeste.get("url", ""))
     attendue = base_url.rstrip("/") + f"/telechargement/{version}/" + MSI
     if url != attendue and not any(url == p + f"{version}/" + MSI for p in PREFIXES_OFFICIELS):
@@ -133,7 +133,7 @@ def main() -> int:
             print(f"::warning::{tag} sans {KIT} : le bouton du kit de réparation mènera à une page absente")
         (sortie / INFOS).write_text(json.dumps(infos(manifeste, release, msi.stat().st_size, sha),
                                                ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"telechargement/ : Unlag {manifeste['version']} ({(sortie / MSI).stat().st_size / 1048576:.1f} Mo), "
+    print(f"telechargement/ : ClutchX {manifeste['version']} ({(sortie / MSI).stat().st_size / 1048576:.1f} Mo), "
           f"SHA-256 {sha[:12]}…, manifeste conforme")
     return 0
 
