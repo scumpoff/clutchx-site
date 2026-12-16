@@ -27,11 +27,11 @@ a:hover{color:#fff;text-decoration-color:var(--red)}
 p a,li a,td a,dd a{color:#fff}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 main:focus{outline:none}
-h1,h2,h3,h4{margin:0;line-height:1.12;font-weight:800;letter-spacing:-.035em}
+h1,h2,h3,h4{overflow-wrap:break-word;margin:0;line-height:1.12;font-weight:800;letter-spacing:-.035em}
 p{margin:0 0 1em}
 ul,ol{margin:0 0 1em;padding-left:1.2em}
 strong{color:#fff;font-weight:650}
-code,kbd{font-family:Consolas,'SF Mono',Menlo,monospace;font-size:.92em;background:var(--s3);padding:.1em .4em;color:#fff}
+code,kbd{overflow-wrap:anywhere;font-family:Consolas,'SF Mono',Menlo,monospace;font-size:.92em;background:var(--s3);padding:.1em .4em;color:#fff}
 mark.todo{background:rgba(242,179,61,.16);color:var(--warn);padding:.1em .35em;font-weight:600;outline:1px dashed rgba(242,179,61,.6)}
 .i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
