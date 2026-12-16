@@ -36,8 +36,8 @@ schema: app
       <p class="lead">L’analyse, le choix d’un pack, la vérification et l’historique : le parcours complet, tel qu’il s’affiche dans l’app.</p>
     </div>
     <div class="showroom" data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
-      <img src="assets/img/app-analyse.jpg" width="1440" height="900" alt="Écran d’analyse d’Unlag : score du PC et points à corriger." loading="lazy">
-      <video preload="none" playsinline poster="assets/img/app-analyse.jpg" aria-label="Vidéo de présentation d’Unlag"></video>
+      <img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 1240px) 100vw, 1200px" width="1440" height="900" alt="Écran d’analyse d’Unlag : score du PC et points à corriger." loading="lazy">
+      <video preload="none" playsinline data-poster="assets/img/app-analyse.jpg" aria-label="Vidéo de présentation d’Unlag"></video>
       <p class="soon">{{icon:play}} Vidéo de présentation bientôt en ligne</p>
     </div>
   </div>
@@ -65,7 +65,7 @@ schema: app
     </div>
     <div class="grid g5">
       <a class="card hov" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl red">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
-      <a class="card hov" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">Plus de 200 tweaks, carte graphique, souris, audio, écran.</p></a>
+      <a class="card hov" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">258 tweaks, carte graphique, souris, audio, écran.</p></a>
       <a class="card hov" href="fonctionnalites.html#reseau"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
       <a class="card hov" href="fonctionnalites.html#systeme"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
       <a class="card hov" href="fonctionnalites.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Lecture et écriture quand ta carte le permet, sinon guide.</p></a>

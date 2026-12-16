@@ -197,6 +197,9 @@
       fetch(src, { method: 'HEAD' }).then(function (r) {
         if (!r.ok) throw new Error('absente');
         if (vertical && src === bloc.getAttribute('data-src-vertical')) bloc.classList.add('vertical');
+        // même choix que le srcset de la capture : 720 px sur petit écran, sinon 1440 px
+        var affiche = video.getAttribute('data-poster');
+        if (affiche) video.poster = Math.min(window.innerWidth, 1200) * (window.devicePixelRatio || 1) <= 720 ? affiche.replace(/\.jpg$/, '-720.jpg') : affiche;
         video.setAttribute('src', src);
         video.setAttribute('controls', '');
         if (soon) soon.hidden = true;

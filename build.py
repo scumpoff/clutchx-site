@@ -290,6 +290,17 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
                "author": {"@type": "Organization", "name": "Unlag", "url": base},
                "publisher": {"@type": "Organization", "name": "Unlag", "logo": {"@type": "ImageObject", "url": base + "assets/img/logo-512.png"}}}
         ldjson += '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>"
+    if meta.get("schema") == "faq":
+        # FAQPage tirée des <details> visibles de la page : question = <summary>, réponse = le reste, sans balises
+        questions = []
+        for q, rep in re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", corps, re.S):
+            texte = lambda x: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
+            if texte(q) and texte(rep) and "{{" not in q + rep:
+                questions.append({"@type": "Question", "name": texte(q),
+                                  "acceptedAnswer": {"@type": "Answer", "text": texte(rep)}})
+        if questions:
+            faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": questions}
+            ldjson += '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False) + "</script>"
     verif = ""
     if cfg.get("google_site_verification"):
         verif += f'<meta name="google-site-verification" content="{html.escape(cfg["google_site_verification"], quote=True)}">\n'
