@@ -13,13 +13,13 @@ alt: antivirus.html
 
 <section class="sec tight">
   <div class="wrap grid g2">
-    <div class="card rv">
+    <div class="card">
       <span class="tl">{{icon:alert}}</span>
       <h2 class="h3">Pourquoi Unlag est parfois signalé</h2>
       <p class="muted">Pour régler Windows, Unlag modifie le registre, des services, l’alimentation et parfois le BIOS. Certains antivirus jugent ces actions « suspectes » par principe, surtout pour un logiciel récent que peu de gens ont encore installé. On appelle ça un <strong>faux positif</strong> : ce n’est pas la preuve d’un danger.</p>
       <p class="muted">Chaque fois qu’un éditeur reçoit un signalement, il réanalyse le fichier. C’est la vraie solution, pour toi et pour les suivants.</p>
     </div>
-    <div class="card rv">
+    <div class="card">
       <span class="tl red">{{icon:shield}}</span>
       <h2 class="h3">Trois règles avant de commencer</h2>
       <ul class="ticks">
@@ -32,7 +32,7 @@ alt: antivirus.html
 </section>
 
 <section class="sec tight" aria-labelledby="t-dossier">
-  <div class="narrow rv">
+  <div class="narrow">
     <h2 class="h2 bar" id="t-dossier">Le dossier à autoriser</h2>
     <p class="muted">Unlag s’installe toujours ici. C’est ce chemin que tu indiqueras à ton antivirus :</p>
     <div class="copy"><code>C:\Program Files\Unlag</code><button type="button" data-copy="C:\Program Files\Unlag">{{icon:copy}}<span>Copier le chemin</span></button></div>
@@ -42,7 +42,7 @@ alt: antivirus.html
 
 <section class="sec tight" aria-label="Choisis ton antivirus">
   <div class="wrap">
-    <ul class="av-nav rv">
+    <ul class="av-nav">
       <li><a href="#defender">{{icon:windows}} Windows Defender</a></li>
       <li><a href="#avast">{{icon:shield}} Avast</a></li>
       <li><a href="#avg">{{icon:shield}} AVG</a></li>
@@ -58,7 +58,7 @@ alt: antivirus.html
 <div class="wrap">
   <section class="av" id="defender" aria-labelledby="a1">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a1">Windows Defender (Sécurité Windows)</h2>
         <p class="muted">L’antivirus intégré à Windows 10 et 11. Si tu n’as installé aucun autre antivirus, c’est lui.</p>
         <ul class="path" aria-label="Chemin"><li>Sécurité Windows</li><li>Protection contre les virus et menaces</li><li>Gérer les paramètres</li><li>Exclusions</li><li>Dossier</li></ul>
@@ -71,7 +71,7 @@ alt: antivirus.html
         </ol>
         <p class="muted"><strong>Signaler le faux positif :</strong> <a href="https://www.microsoft.com/en-us/wdsi/filesubmission" rel="noopener">formulaire de soumission de Microsoft</a> (choisis le profil particulier, envoie le fichier et indique « Incorrectly detected as malware/malicious »).</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>Sécurité Windows</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Accueil</span><span class="on">Protection contre les virus et menaces</span><span>Pare-feu</span><span>Contrôle des applications</span></div>
@@ -84,7 +84,7 @@ alt: antivirus.html
 
   <section class="av" id="avast" aria-labelledby="a2">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a2">Avast</h2>
         <p class="muted">Avast Free Antivirus et Avast Premium Security.</p>
         <ul class="path" aria-label="Chemin"><li>☰ Menu</li><li>Paramètres</li><li>Général</li><li>Exceptions</li><li>Ajouter une exception</li></ul>
@@ -98,7 +98,7 @@ alt: antivirus.html
         <p class="small">Avast One : le réglage se trouve dans <span class="ui">Compte › Paramètres › Exceptions</span>, puis les mêmes étapes.</p>
         <p class="muted"><strong>Signaler le faux positif :</strong> <a href="https://www.avast.com/submit-a-sample" rel="noopener">page de soumission d’Avast</a>, rubrique « False positive ».</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>Avast · Paramètres</span></div>
         <div class="mock-body">
           <div class="mock-side"><span class="on">Général</span><span>Protection</span><span>Confidentialité</span><span>Performances</span></div>
@@ -111,7 +111,7 @@ alt: antivirus.html
 
   <section class="av" id="avg" aria-labelledby="a3">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a3">AVG</h2>
         <p class="muted">AVG AntiVirus Free et AVG Internet Security.</p>
         <ul class="path" aria-label="Chemin"><li>☰ Menu</li><li>Paramètres</li><li>Général</li><li>Exceptions</li><li>Ajouter une exception</li></ul>
@@ -124,7 +124,7 @@ alt: antivirus.html
         </ol>
         <p class="muted"><strong>Signaler le faux positif :</strong> <a href="https://www.avg.com/en-ww/report-false-positive" rel="noopener">formulaire de faux positif d’AVG</a>.</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>AVG · Paramètres</span></div>
         <div class="mock-body">
           <div class="mock-side"><span class="on">Général</span><span>Protection de base</span><span>Confidentialité</span></div>
@@ -137,7 +137,7 @@ alt: antivirus.html
 
   <section class="av" id="norton" aria-labelledby="a4">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a4">Norton</h2>
         <p class="muted">Norton 360 et Norton AntiVirus Plus.</p>
         <ul class="path" aria-label="Chemin"><li>Sécurité</li><li>Analyses</li><li>Exclusions</li><li>Ajouter</li></ul>
@@ -151,7 +151,7 @@ alt: antivirus.html
         <p class="small">Sur une ancienne version de Norton : <span class="ui">Paramètres › Antivirus › Analyses et risques › Exclusions / Faibles risques</span>.</p>
         <p class="muted"><strong>Signaler le faux positif :</strong> <a href="https://submissions.norton.com/" rel="noopener">page de soumission de Norton</a>, rubrique « False positive ».</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>Norton</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Accueil</span><span class="on">Sécurité</span><span>Confidentialité</span></div>
@@ -164,7 +164,7 @@ alt: antivirus.html
 
   <section class="av" id="kaspersky" aria-labelledby="a5">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a5">Kaspersky</h2>
         <p class="muted">Kaspersky Standard, Plus et Premium.</p>
         <ul class="path" aria-label="Chemin"><li>Paramètres</li><li>Paramètres de sécurité</li><li>Exclusions et actions sur la détection d’objets</li><li>Configurer les exclusions</li><li>Ajouter</li></ul>
@@ -177,7 +177,7 @@ alt: antivirus.html
         </ol>
         <p class="muted"><strong>Signaler le faux positif :</strong> analyse le fichier sur <a href="https://opentip.kaspersky.com/" rel="noopener">Kaspersky OpenTIP</a> puis demande une réanalyse (« Submit to reanalyze »).</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>Kaspersky · Paramètres</span></div>
         <div class="mock-body">
           <div class="mock-side"><span class="on">Paramètres de sécurité</span><span>Performances</span><span>Confidentialité</span></div>
@@ -190,7 +190,7 @@ alt: antivirus.html
 
   <section class="av" id="bitdefender" aria-labelledby="a6">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a6">Bitdefender</h2>
         <p class="muted">Bitdefender Total Security, Internet Security, Antivirus Plus et Antivirus Free.</p>
         <ul class="path" aria-label="Chemin"><li>Protection</li><li>Antivirus : Ouvrir</li><li>Paramètres</li><li>Gérer les exceptions</li><li>Ajouter une exception</li></ul>
@@ -203,7 +203,7 @@ alt: antivirus.html
         </ol>
         <p class="muted"><strong>Signaler le faux positif :</strong> <a href="https://www.bitdefender.com/submit" rel="noopener">page de soumission de Bitdefender</a>, catégorie « False Positive ».</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>Bitdefender · Antivirus</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Tableau de bord</span><span class="on">Protection</span><span>Confidentialité</span></div>
@@ -216,7 +216,7 @@ alt: antivirus.html
 
   <section class="av" id="eset" aria-labelledby="a7">
     <div class="av-in">
-      <div class="rv">
+      <div>
         <h2 id="a7">ESET</h2>
         <p class="muted">ESET Home Security (Essential, Premium, Ultimate) et ESET NOD32 Antivirus.</p>
         <ul class="path" aria-label="Chemin"><li>F5 : Configuration avancée</li><li>Analyses</li><li>Exclusions de performances</li><li>Modifier</li><li>Ajouter</li></ul>
@@ -229,7 +229,7 @@ alt: antivirus.html
         </ol>
         <p class="muted"><strong>Signaler le faux positif :</strong> dans ESET, ouvre <span class="ui">Outils</span>, choisis la soumission d’un échantillon pour analyse, raison « faux positif ». Mode d’emploi complet : <a href="https://support.eset.com/fr/kb141" rel="noopener">article d’aide ESET</a>.</p>
       </div>
-      <figure class="mock rv" aria-hidden="true">
+      <figure class="mock" aria-hidden="true">
         <div class="mock-bar"><i></i><span>ESET · Configuration avancée</span></div>
         <div class="mock-body">
           <div class="mock-side"><span>Protections</span><span class="on">Analyses</span><span>Mises à jour</span><span>Outils</span></div>
@@ -241,7 +241,7 @@ alt: antivirus.html
   </section>
 
   <section class="av" id="quarantaine" aria-labelledby="a8">
-    <div class="narrow prose rv">
+    <div class="narrow prose">
       <h2 id="a8">L’installeur ou Unlag est déjà en quarantaine</h2>
       <p>Si ton antivirus a supprimé <code>Unlag-Setup.msi</code> au téléchargement ou <code>Unlag.exe</code> après l’installation :</p>
       <ol>

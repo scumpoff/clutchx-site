@@ -19,10 +19,10 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>Une latence DPC élevée se traduit par des coupures audio, des clics dans le casque et des petites saccades, même avec beaucoup de FPS.</li><li>LatencyMon (gratuit pour un usage personnel) mesure ces délais et indique le pilote qui prend le plus de temps. Laisse-le tourner au moins dix minutes pendant ton usage normal.</li><li>Un pic isolé ou un verdict rouge sans aucun symptôme ne justifie pas de tout casser. On corrige seulement quand le problème s’entend ou se voit.</li><li>La correction dépend du pilote : mise à jour propre, économie d’énergie coupée, câble Ethernet à la place du Wi-Fi, logiciel RGB fermé.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>Une latence DPC élevée se traduit par des coupures audio, des clics dans le casque et des petites saccades, même avec beaucoup de FPS.</li><li>LatencyMon (gratuit pour un usage personnel) mesure ces délais et indique le pilote qui prend le plus de temps. Laisse-le tourner au moins dix minutes pendant ton usage normal.</li><li>Un pic isolé ou un verdict rouge sans aucun symptôme ne justifie pas de tout casser. On corrige seulement quand le problème s’entend ou se voit.</li><li>La correction dépend du pilote : mise à jour propre, économie d’énergie coupée, câble Ethernet à la place du Wi-Fi, logiciel RGB fermé.</li></ul></div>
 
     <h2 class="rv" id="definition">C’est quoi, la latence DPC (et les ISR) ?</h2>
-    <div class="rv">
+    <div>
       <p>Quand un périphérique a besoin du processeur (la carte réseau reçoit un paquet, la carte son réclame la suite du son, la souris envoie un mouvement), il déclenche une <strong>interruption</strong>. Windows lance alors immédiatement une petite routine du pilote, l’<strong>ISR</strong> (<em>Interrupt Service Routine</em>). Elle doit être très courte, parce qu’elle passe devant tout le reste.</p>
       <p>Le travail plus long est repoussé dans un <strong>DPC</strong> (<em>Deferred Procedure Call</em>, appel de procédure différé). Microsoft l’explique dans sa documentation pour développeurs de pilotes : comme l’ISR doit finir le plus vite possible, le pilote place la suite du traitement dans un DPC, exécuté juste après, à une priorité un peu plus basse (<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-dpc-objects" rel="noopener">introduction aux DPC</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-interrupt-service-routines" rel="noopener">introduction aux ISR</a>).</p>
       <p>Le point important pour toi : un DPC passe encore <strong>devant tous les programmes</strong>, jeu compris. Si un pilote mal écrit ou mal réglé garde le processeur trop longtemps dans ses DPC, le jeu et le moteur audio attendent. Le son arrive en retard au tampon de la carte son (d’où le craquement) et une image sort en retard (d’où la saccade).</p>
@@ -30,7 +30,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="symptomes">Quels symptômes doivent te faire penser aux DPC ?</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li>Des <strong>craquements, clics ou coupures dans le son</strong>, surtout sous charge ou en vocal.</li>
         <li>Des <strong>micro-saccades</strong> régulières alors que le compteur de FPS reste haut et que la carte graphique n’est pas au maximum.</li>
@@ -41,7 +41,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="latencymon">Comment utiliser LatencyMon sous Windows 11 ?</h2>
-    <div class="rv">
+    <div>
       <p><a href="https://www.resplendence.com/latencymon" rel="noopener">LatencyMon</a> est édité par Resplendence. Il a été conçu à l’origine pour vérifier qu’un PC tient l’audio en temps réel (musique, enregistrement), mais il sert tout autant aux joueurs. Il mesure les temps d’exécution des ISR et des DPC, les défauts de page « durs » (quand Windows doit relire des données sur le disque) et le retard avec lequel un programme est réveillé après une interruption.</p>
       <ol>
         <li>Télécharge LatencyMon uniquement depuis le site de Resplendence, puis installe-le.</li>
@@ -54,7 +54,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="onglets">Quels onglets et quelles colonnes regarder ?</h2>
-    <div class="rv">
+    <div>
       <h3>Main : le verdict</h3>
       <p>L’onglet <span class="ui">Main</span> affiche une phrase de conclusion, en vert si le PC semble apte à l’audio en temps réel, en rouge sinon, et les valeurs maximales relevées. C’est un résumé, pas un diagnostic : il ne dit pas si ça se voit en jeu.</p>
       <h3>Stats : le rapport détaillé</h3>
@@ -65,7 +65,7 @@ updated: 2026-12-16
       <p>L’onglet <span class="ui">Processes</span> montre les programmes qui ont provoqué des défauts de page durs. Si ton jeu ou ton logiciel audio en accumule beaucoup, le problème vient plutôt de la mémoire (RAM pleine, disque lent) que d’un pilote.</p>
     </div>
 
-    <div class="tbl rv"><table><thead><tr><th>Pilote souvent en tête</th><th>Ce que c’est</th><th>Piste</th></tr></thead><tbody>
+    <div class="tbl"><table><thead><tr><th>Pilote souvent en tête</th><th>Ce que c’est</th><th>Piste</th></tr></thead><tbody>
       <tr><td><code>ndis.sys</code>, <code>tcpip.sys</code></td><td>Pile réseau de Windows</td><td>Regarde quel pilote de carte réseau est installé : c’est souvent lui qui charge la pile.</td></tr>
       <tr><td>Pilote Wi-Fi (<code>Netwtw…</code> chez Intel, <code>rtwlan…</code> chez Realtek, etc.)</td><td>Carte Wi-Fi</td><td>Pilote du fabricant de la puce, économie d’énergie coupée, ou câble Ethernet.</td></tr>
       <tr><td>Pilote Ethernet (<code>rt640x64.sys</code>, <code>e1d…</code>, Killer…)</td><td>Carte réseau filaire</td><td>Pilote à jour, modération des interruptions et économies d’énergie à tester.</td></tr>
@@ -77,7 +77,7 @@ updated: 2026-12-16
     </tbody></table></div>
 
     <h2 class="rv" id="limites">LatencyMon se trompe-t-il parfois ?</h2>
-    <div class="rv">
+    <div>
       <p>Oui, ou plutôt : il dit vrai sur ce qu’il mesure, mais ce qu’il mesure n’est pas toujours un problème pour toi.</p>
       <ul>
         <li><strong>Le verdict rouge est fréquent sous Windows 10 et 11</strong>, y compris sur des PC qui tournent très bien. Le seuil vise l’audio professionnel en temps réel, beaucoup plus exigeant qu’un jeu. Sans craquement ni saccade, un verdict rouge seul ne demande aucune action.</li>
@@ -88,10 +88,10 @@ updated: 2026-12-16
       <p>Resplendence indique de viser des durées d’exécution sous la centaine de microsecondes environ, tout en précisant que ce n’est pas toujours atteignable. Prends-le comme un repère, pas comme une note à atteindre à tout prix.</p>
     </div>
 
-    <div class="callout warn rv"><strong>Ne désactive pas un pilote au hasard</strong><p>Désactiver dans le Gestionnaire de périphériques un pilote que tu ne connais pas (ACPI, stockage, contrôleur USB) peut couper ton clavier, ta souris ou empêcher Windows de démarrer. Commence toujours par les corrections réversibles ci-dessous, une à la fois, avec une nouvelle mesure après chacune.</p></div>
+    <div class="callout warn"><strong>Ne désactive pas un pilote au hasard</strong><p>Désactiver dans le Gestionnaire de périphériques un pilote que tu ne connais pas (ACPI, stockage, contrôleur USB) peut couper ton clavier, ta souris ou empêcher Windows de démarrer. Commence toujours par les corrections réversibles ci-dessous, une à la fois, avec une nouvelle mesure après chacune.</p></div>
 
     <h2 class="rv" id="corriger">Que faire selon le pilote fautif ?</h2>
-    <div class="rv">
+    <div>
       <h3>Réseau et Wi-Fi</h3>
       <ol>
         <li>Installe le pilote du <strong>fabricant de la puce</strong> (Intel, Realtek, MediaTek, Qualcomm…) plutôt que celui fourni par Windows Update, souvent plus ancien.</li>
@@ -116,12 +116,12 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Avant toute modification d’un pilote, crée un point de restauration (menu Démarrer › <span class="ui">Créer un point de restauration</span>). Dans le Gestionnaire de périphériques, l’onglet <span class="ui">Pilote</span> d’un périphérique propose <span class="ui">Restaurer le pilote</span> pour revenir à la version précédente. Note sur papier chaque option avancée que tu changes, avec sa valeur d’origine. Si quelque chose ne va plus, le <a href="reparation.html">guide de réparation</a> détaille toutes les façons de revenir en arrière.</p>
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>La page <span class="ui">Latence DPC</span> de la section Diagnostic mesure en direct, chaque seconde, la part du temps processeur passée en DPC et en interruptions, ainsi que le nombre de DPC mis en file. Elle s’appuie sur les compteurs de performance de Windows, sans installer de pilote. Le verdict (excellent, bon, élevé, critique) est calculé sur une fenêtre d’une vingtaine de secondes : un seul pic ne fait pas basculer la note. Le bloc <span class="ui">Avant / après</span> enregistre une mesure avec <span class="ui">Mesurer avant</span>, puis une seconde avec <span class="ui">Mesurer après</span> une fois le changement fait, pour voir l’écart sur ta machine.</p>
       <p>La carte <span class="ui">Latence système</span> de l’Accueil affiche ce même indicateur : le temps processeur pris par les pilotes.</p>
       <p>Ce que la page ne fait pas : elle ne mesure pas, comme LatencyMon, la durée de chaque routine en microsecondes, et elle n’attribue pas un pic à un pilote avec certitude. Elle liste les pilotes <strong>présents et actifs sur ton PC</strong> qui sont connus pour causer souvent des pics (réseau, Wi-Fi, audio, carte graphique, stockage, USB, logiciels RGB, gestion d’énergie du processeur), avec la correction à essayer pour chacun. Pour désigner le coupable exact, LatencyMon ou Windows Performance Analyzer restent les bons outils.</p>
@@ -129,7 +129,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>LatencyMon affiche un verdict rouge, mon PC a-t-il un problème ?</summary><div class="ans"><p>Pas forcément. Le verdict vise l’audio en temps réel, très exigeant. Si tu n’entends aucun craquement et ne vois aucune saccade, il n’y a rien à corriger. Regarde plutôt quel pilote revient en tête sur plusieurs mesures.</p></div></details>
       <details><summary>Combien de temps faut-il laisser tourner LatencyMon ?</summary><div class="ans"><p>Au moins 10 à 15 minutes, pendant ton usage normal ou pendant le jeu qui pose problème. Certains pilotes ne se réveillent que de temps en temps : une mesure courte les rate.</p></div></details>
       <details><summary>Désactiver le Wi-Fi ou la carte son règle-t-il le problème ?</summary><div class="ans"><p>Le faire le temps d’une mesure est un bon test pour confirmer un suspect. Le laisser désactivé n’est une solution que si tu n’en as pas besoin. Sinon, cherche un meilleur pilote ou coupe ses économies d’énergie.</p></div></details>
@@ -137,7 +137,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="saccades-windows-11.html">Saccades sous Windows 11 : les causes et les corrections</a></li>
       <li><a href="frametime-1-low.html">FPS 1 % low et frametime : mesurer la fluidité</a></li>
       <li><a href="input-lag.html">Réduire l’input lag sur PC</a></li>

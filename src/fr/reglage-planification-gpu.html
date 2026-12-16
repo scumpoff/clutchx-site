@@ -19,17 +19,17 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>HAGS confie une partie de l’ordonnancement des tâches graphiques à la carte graphique au lieu du processeur.</li><li>Microsoft annonçait une transition transparente, sans changement notable attendu pour l’utilisateur.</li><li>NVIDIA exige HAGS pour la génération d’images DLSS (Frame Generation).</li><li>Hors de ce cas, l’effet sur les FPS est souvent dans la marge de mesure. Si tu constates des saccades après l’avoir activé, essaie de le couper et compare.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>HAGS confie une partie de l’ordonnancement des tâches graphiques à la carte graphique au lieu du processeur.</li><li>Microsoft annonçait une transition transparente, sans changement notable attendu pour l’utilisateur.</li><li>NVIDIA exige HAGS pour la génération d’images DLSS (Frame Generation).</li><li>Hors de ce cas, l’effet sur les FPS est souvent dans la marge de mesure. Si tu constates des saccades après l’avoir activé, essaie de le couper et compare.</li></ul></div>
 
     <h2 class="rv" id="definition">C’est quoi, la planification GPU à accélération matérielle ?</h2>
-    <div class="rv">
+    <div>
       <p>Quand plusieurs programmes utilisent la carte graphique (le jeu, le navigateur, Discord, le bureau Windows), quelqu’un doit décider qui passe quand. Historiquement, c’est un fil d’exécution du processeur, à haute priorité, qui faisait ce travail.</p>
       <p>Avec la <strong>planification GPU à accélération matérielle</strong> (<em>Hardware-Accelerated GPU Scheduling</em>, HAGS), arrivée avec Windows 10 version 2004, l’essentiel de ce travail passe à un processeur de planification dédié, intégré à la carte graphique. Windows garde la main sur les priorités, mais les décisions fréquentes (découpage du temps, changements de contexte) se font directement sur la carte. C’est ce qu’explique l’équipe DirectX de Microsoft dans son <a href="https://devblogs.microsoft.com/directx/hardware-accelerated-gpu-scheduling/" rel="noopener">article de présentation</a>.</p>
       <p>Il faut une carte graphique et un pilote compatibles (pilote WDDM 2.7 ou plus récent) : sans eux, l’option n’apparaît même pas dans les Paramètres.</p>
     </div>
 
     <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div class="rv">
+    <div>
       <p>Microsoft a présenté HAGS comme un changement de fond, pas comme un accélérateur : selon son article, les utilisateurs ne devraient pas remarquer de changement significatif, et aucune régression de performance n’était attendue. C’est cohérent avec ce qu’on observe en pratique : sur la majorité des PC, activer ou couper HAGS déplace les FPS moyens de très peu.</p>
       <p>Les cas où ça compte vraiment :</p>
       <ul>
@@ -41,7 +41,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="risques">Les risques</h2>
-    <div class="rv">
+    <div>
       <p>HAGS est un réglage officiel de Windows, réversible en deux clics. Les risques sont limités :</p>
       <ul>
         <li><strong>Comportement variable selon le pilote</strong> : une version de pilote peut se comporter moins bien qu’une autre avec HAGS. Si un problème apparaît juste après une mise à jour du pilote graphique, c’est un suspect à tester.</li>
@@ -51,7 +51,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="activer">Comment activer ou désactiver HAGS</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Écran</span>.</li>
         <li>Descends jusqu’à <span class="ui">Graphiques</span>, puis clique sur <span class="ui">Modifier les paramètres graphiques par défaut</span>.</li>
@@ -63,19 +63,19 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Reprends le même chemin, remets l’interrupteur dans sa position d’origine et redémarre. Si tu ne te souviens plus de l’état de départ, repère-toi à ton usage : si tu utilises la génération d’images DLSS, laisse-le activé.</p>
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag propose le réglage <strong>« Planification GPU accélérée par le matériel »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>. Il <strong>active</strong> HAGS en passant <code>HwSchMode</code> à 2. Dans l’app, il est classé <strong>Impact fort</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et il fait partie des trois packs : <strong>Latence</strong>, <strong>Stabilité</strong> et <strong>Performance</strong>. Comme tout réglage expert, il demande une confirmation avant d’être appliqué.</p>
       <p>Soyons clairs sur l’étiquette : « Impact fort » est le classement interne de l’app, pas une promesse de gain. Sur beaucoup de PC, l’effet de HAGS se mesure à peine ; il devient indispensable surtout pour la génération d’images DLSS.</p>
       <p>Unlag ne propose pas de <em>désactiver</em> HAGS en tant que réglage séparé. Si tu l’as activé avec Unlag et que tu veux revenir à l’état précédent, <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur d’origine, puis un redémarrage applique le changement. Tu peux aussi décocher ce réglage dans l’aperçu d’un pack avant de l’appliquer.</p>
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>HAGS on or off pour les jeux compétitifs ?</summary><div class="ans"><p>Il n’existe pas de réponse universelle. Garde-le activé par défaut, et coupe-le seulement si tu constates des saccades que tu peux reproduire, puis compare avec une mesure.</p></div></details>
       <details><summary>Pourquoi l’option DLSS Frame Generation est-elle grisée ?</summary><div class="ans"><p>Vérifie trois choses : une carte compatible, un pilote récent et HAGS activé, suivi d’un redémarrage. NVIDIA liste HAGS parmi les prérequis de la génération d’images.</p></div></details>
       <details><summary>HAGS marche-t-il avec les cartes AMD et Intel ?</summary><div class="ans"><p>Oui sur les modèles et pilotes compatibles. Si l’interrupteur n’apparaît pas dans les Paramètres, ta carte ou ton pilote ne le gère pas.</p></div></details>
@@ -83,7 +83,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="reglage-mode-msi.html">Mode MSI pour carte graphique</a></li>
       <li><a href="input-lag.html">Réduire l’input lag</a></li>
       <li><a href="saccades-windows-11.html">Saccades sous Windows 11</a></li>

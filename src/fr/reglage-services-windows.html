@@ -19,10 +19,10 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>La plupart des services Windows dorment en attendant qu’on les appelle. Les arrêter ne change presque rien aux FPS.</li><li>Les candidats raisonnables : télémétrie, fax, cartes hors connexion, mode démo, rapports d’erreurs, registre à distance, à condition de ne pas utiliser la fonction.</li><li>À ne jamais couper sans raison précise : Windows Update, pare-feu, antivirus, audio, réseau, Plug and Play, Wi-Fi ou Bluetooth si tu t’en sers.</li><li>Préfère <span class="ui">Manuel</span> à <span class="ui">Désactivé</span> quand tu doutes : le service ne démarre plus tout seul, mais reste disponible si une application en a besoin.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>La plupart des services Windows dorment en attendant qu’on les appelle. Les arrêter ne change presque rien aux FPS.</li><li>Les candidats raisonnables : télémétrie, fax, cartes hors connexion, mode démo, rapports d’erreurs, registre à distance, à condition de ne pas utiliser la fonction.</li><li>À ne jamais couper sans raison précise : Windows Update, pare-feu, antivirus, audio, réseau, Plug and Play, Wi-Fi ou Bluetooth si tu t’en sers.</li><li>Préfère <span class="ui">Manuel</span> à <span class="ui">Désactivé</span> quand tu doutes : le service ne démarre plus tout seul, mais reste disponible si une application en a besoin.</li></ul></div>
 
     <h2 class="rv" id="definition">C’est quoi, un service Windows ?</h2>
-    <div class="rv">
+    <div>
       <p>Un service est un programme sans fenêtre qui tourne en arrière-plan : il gère l’impression, les mises à jour, le son, le réseau, la recherche de fichiers, l’antivirus… Chaque service a un <strong>type de démarrage</strong> :</p>
       <div class="tbl"><table><thead><tr><th>Type</th><th>Ce qu’il fait</th></tr></thead><tbody>
         <tr><td>Automatique</td><td>Démarre avec Windows.</td></tr>
@@ -34,7 +34,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div class="rv">
+    <div>
       <p>Un service au repos occupe un peu de mémoire et presque pas de processeur. Sur un PC avec 16 Go de mémoire ou plus, en arrêter une dizaine ne libère pas de quoi changer ce que tu vois en jeu. Les cas où le gain est concret :</p>
       <ul>
         <li><strong>un service qui travaille vraiment pendant le jeu</strong>, par exemple l’indexation de la recherche Windows qui parcourt un gros disque, ou une synchronisation ;</li>
@@ -45,7 +45,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="liste">Lesquels sont sans risque, lesquels ne pas toucher</h2>
-    <div class="rv">
+    <div>
       <p>Microsoft publie, pour Windows Server avec l’expérience bureau, une liste de services classés « peut être désactivé » ou « ne pas désactiver » (<a href="https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server" rel="noopener">recommandations de Microsoft sur les services système</a>). Elle vise les serveurs, pas les PC de jeu, mais elle donne une idée de la prudence nécessaire. Notre classement pour un PC de jeu à la maison :</p>
       <div class="tbl"><table><thead><tr><th>Catégorie</th><th>Exemples</th><th>Condition</th></tr></thead><tbody>
         <tr><td>Sans risque</td><td>Télémétrie (DiagTrack), Fax, Gestionnaire de cartes téléchargées, Mode démonstration magasin, Registre à distance, Service Windows Insider, Rapports d’erreurs Windows</td><td>Tu n’utilises pas la fonction</td></tr>
@@ -55,10 +55,10 @@ updated: 2026-12-16
       </tbody></table></div>
     </div>
 
-    <div class="callout warn rv"><strong>Attention</strong><p>Désactiver Windows Update bloque les correctifs de sécurité. Couper l’Optimisation de la distribution peut bloquer les téléchargements de Windows Update et du Microsoft Store, donc aussi des jeux Game Pass. Désactiver le pare-feu ou l’antivirus sans solution de remplacement laisse ton PC exposé. Aucune de ces options ne fait gagner de FPS.</p></div>
+    <div class="callout warn"><strong>Attention</strong><p>Désactiver Windows Update bloque les correctifs de sécurité. Couper l’Optimisation de la distribution peut bloquer les téléchargements de Windows Update et du Microsoft Store, donc aussi des jeux Game Pass. Désactiver le pare-feu ou l’antivirus sans solution de remplacement laisse ton PC exposé. Aucune de ces options ne fait gagner de FPS.</p></div>
 
     <h2 class="rv" id="risques">Les risques</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>Fonction cassée plus tard</strong> : imprimante qui ne répond plus, manette non détectée, Windows Hello qui ne marche plus, recherche vide. Le lien avec le service coupé n’est pas évident.</li>
         <li><strong>Dépendances</strong> : certains services en appellent d’autres. En couper un peut en bloquer plusieurs.</li>
@@ -67,7 +67,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="activer">Comment modifier un service</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li>Touche Windows + R, tape <code>services.msc</code>, Entrée.</li>
         <li>Double-clique sur le service. Note son <span class="ui">Type de démarrage</span> actuel avant de toucher à quoi que ce soit.</li>
@@ -77,12 +77,12 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Remets le type de démarrage que tu avais noté et clique sur <span class="ui">Démarrer</span>. Si tu ne l’as pas noté, la page de Microsoft citée plus haut donne le type par défaut de nombreux services. En cas de gros souci (Windows Update ou réseau cassé), un point de restauration créé avant les changements remet les services comme avant : voir le <a href="reparation.html">guide de réparation</a>.</p>
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag a une page dédiée : <span class="ui">Système</span> › <span class="ui">Services</span>. Les services y sont classés en trois groupes : <strong>Sans risque</strong>, <strong>Modéré</strong> (« utiles selon ton usage ») et <strong>Sensible</strong> (sécurité et connexion). Seuls les services présents sur ton PC s’affichent, chacun avec une phrase qui explique à quoi il sert.</p>
       <ul>
         <li>Un bouton propose de désactiver d’un coup les services <strong>sans risque</strong> encore actifs au démarrage ; tu peux décocher ceux que tu veux garder.</li>
@@ -93,7 +93,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Désactiver des services augmente-t-il les FPS ?</summary><div class="ans"><p>Presque jamais de façon visible. L’effet se limite à un peu de mémoire et d’activité en arrière-plan en moins. C’est utile sur un PC avec peu de mémoire, beaucoup moins sur un PC récent.</p></div></details>
       <details><summary>Faut-il désactiver SysMain (SuperFetch) sur un SSD ?</summary><div class="ans"><p>Ce n’est pas obligatoire. SysMain précharge des applications en mémoire. Sur un SSD rapide l’intérêt est moindre, mais le couper n’apporte rien de garanti en jeu. Teste si ton disque travaille beaucoup au démarrage.</p></div></details>
       <details><summary>Manuel ou Désactivé, que choisir ?</summary><div class="ans"><p>Manuel quand tu doutes : le service ne démarre plus de lui-même mais reste disponible. Désactivé seulement pour un service dont tu es sûr de ne jamais avoir besoin.</p></div></details>
@@ -101,7 +101,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer sans casser Windows</a></li>
       <li><a href="reglage-game-bar.html">Xbox Game Bar et Game DVR</a></li>
       <li><a href="fps-qui-chutent.html">FPS qui chutent</a></li>

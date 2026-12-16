@@ -19,10 +19,10 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>Par défaut, Windows choisit seul sa source de temps, en général le compteur du processeur (TSC). Le HPET n’est pas « forcé ».</li><li><code>bcdedit /set useplatformclock true</code> force le HPET comme compteur de performance. C’est ce réglage-là qui peut nuire, et il n’est pas actif par défaut.</li><li>Microsoft indique que <code>useplatformclock</code>, <code>disabledynamictick</code> et <code>useplatformtick</code> ne devraient servir qu’au débogage.</li><li>Désactiver le HPET dans le BIOS ou le Gestionnaire de périphériques est un mythe tenace, avec plus de risques que de bénéfices.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>Par défaut, Windows choisit seul sa source de temps, en général le compteur du processeur (TSC). Le HPET n’est pas « forcé ».</li><li><code>bcdedit /set useplatformclock true</code> force le HPET comme compteur de performance. C’est ce réglage-là qui peut nuire, et il n’est pas actif par défaut.</li><li>Microsoft indique que <code>useplatformclock</code>, <code>disabledynamictick</code> et <code>useplatformtick</code> ne devraient servir qu’au débogage.</li><li>Désactiver le HPET dans le BIOS ou le Gestionnaire de périphériques est un mythe tenace, avec plus de risques que de bénéfices.</li></ul></div>
 
     <h2 class="rv" id="definition">C’est quoi, le HPET ?</h2>
-    <div class="rv">
+    <div>
       <p>Le <strong>HPET</strong> (<em>High Precision Event Timer</em>) est une horloge matérielle présente sur la carte mère. Windows a besoin d’horloges pour deux choses distinctes :</p>
       <ul>
         <li><strong>mesurer le temps</strong> avec précision (le compteur de performance que les jeux interrogent pour calculer la durée d’une image) ;</li>
@@ -33,7 +33,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="commandes">Les trois commandes bcdedit dont tout le monde parle</h2>
-    <div class="rv">
+    <div>
       <p>La documentation officielle de <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--set" rel="noopener">BCDEdit /set</a> décrit ces options ainsi :</p>
       <div class="tbl"><table><thead><tr><th>Option</th><th>Ce qu’elle fait selon Microsoft</th><th>Mention de Microsoft</th></tr></thead><tbody>
         <tr><td><code>useplatformclock</code></td><td>Force l’horloge de plateforme comme compteur de performance du système</td><td>À utiliser seulement pour le débogage</td></tr>
@@ -44,17 +44,17 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div class="rv">
+    <div>
       <p><strong>Mythe n° 1 : « désactiver le HPET » augmente les FPS.</strong> Sur un Windows installé normalement, le HPET n’est pas forcé. La commande <code>bcdedit /deletevalue useplatformclock</code>, qu’on lit partout, ne fait donc rien si la valeur n’a jamais été définie. Elle n’est utile que si un logiciel ou un ancien guide l’avait passée à <code>true</code>. Dans ce cas, revenir au réglage par défaut peut effectivement améliorer la fluidité, puisque chaque lecture d’horloge redevient rapide.</p>
       <p><strong>Mythe n° 2 : il faut couper le HPET dans le BIOS ou le Gestionnaire de périphériques.</strong> Windows sait déjà s’en passer pour mesurer le temps. Le retirer à la source ne t’apporte rien de documenté et peut gêner des pilotes ou logiciels qui s’en servent. Nous ne le recommandons pas.</p>
       <p><strong>Mythe n° 3 : <code>disabledynamictick yes</code> réduit l’input lag.</strong> Le tick dynamique permet au processeur de dormir plus longtemps quand rien ne se passe. Le désactiver force des réveils réguliers : la consommation augmente, surtout sur portable. Un effet sur la régularité est parfois rapporté par des joueurs, mais il n’est pas documenté par Microsoft et reste très dépendant du matériel. Même chose pour <code>useplatformtick</code>.</p>
       <p>En résumé : les effets positifs annoncés sont surtout anecdotiques, rarement mesurés proprement, et souvent dans la marge d’erreur. Si tu veux tester, fais-le une option à la fois, avec un redémarrage et la <a href="methode.html">méthode de mesure</a>, en regardant le <a href="frametime-1-low.html">frametime</a>.</p>
     </div>
 
-    <div class="callout warn rv"><strong>À ne pas faire</strong><p>Forcer <code>useplatformclock true</code> « pour plus de précision » : c’est justement le réglage qui rend chaque lecture d’horloge plus coûteuse. Et n’empile pas cinq commandes bcdedit trouvées sur un forum : en cas de souci, tu ne sauras pas laquelle est en cause.</p></div>
+    <div class="callout warn"><strong>À ne pas faire</strong><p>Forcer <code>useplatformclock true</code> « pour plus de précision » : c’est justement le réglage qui rend chaque lecture d’horloge plus coûteuse. Et n’empile pas cinq commandes bcdedit trouvées sur un forum : en cas de souci, tu ne sauras pas laquelle est en cause.</p></div>
 
     <h2 class="rv" id="risques">Les risques</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>Démarrage</strong> : ce sont des options de démarrage. Une erreur de frappe sur une autre option du même outil peut empêcher Windows de démarrer.</li>
         <li><strong>BitLocker</strong> : modifier la configuration de démarrage peut déclencher une demande de clé de récupération BitLocker au démarrage suivant. Vérifie que tu as ta clé avant.</li>
@@ -64,7 +64,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="activer">Comment vérifier et modifier ces réglages</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li>Ouvre un <span class="ui">Terminal (administrateur)</span> : clic droit sur le bouton Démarrer.</li>
         <li>Tape <code>bcdedit /enum {current}</code> et regarde si les lignes <code>useplatformclock</code>, <code>disabledynamictick</code> ou <code>useplatformtick</code> apparaissent. Si elles sont absentes, Windows est sur ses réglages par défaut.</li>
@@ -75,7 +75,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Pour revenir aux réglages par défaut de Windows, supprime les valeurs plutôt que de les inverser, dans un terminal administrateur :</p>
       <ul>
         <li><code>bcdedit /deletevalue useplatformclock</code></li>
@@ -86,7 +86,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag regroupe ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
       <ul>
         <li><strong>Pas de réglage « Désactiver le HPET »</strong> : il ne changeait rien sur un PC qui ne forçait pas déjà le HPET, c’est-à-dire presque tous. Unlag l’a retiré. S’il avait été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
@@ -96,7 +96,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Faut-il désactiver le HPET dans le BIOS ?</summary><div class="ans"><p>Non. Windows n’utilise pas le HPET comme compteur principal sauf si on le force. Le couper dans le BIOS n’a pas de bénéfice documenté et peut gêner certains logiciels.</p></div></details>
       <details><summary>Comment savoir si le HPET est forcé chez moi ?</summary><div class="ans"><p>Lance <code>bcdedit /enum {current}</code> dans un terminal administrateur. Si la ligne <code>useplatformclock</code> vaut <code>Yes</code>, il est forcé. Si elle n’apparaît pas, il ne l’est pas.</p></div></details>
       <details><summary>Le HPET a-t-il un lien avec le timer resolution ?</summary><div class="ans"><p>Ils touchent tous deux aux horloges, mais ce sont deux réglages différents. Le timer resolution règle la fréquence de réveil demandée par les programmes : voir <a href="reglage-timer-resolution.html">notre page dédiée</a>.</p></div></details>
@@ -104,7 +104,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="reglage-timer-resolution.html">Timer resolution sous Windows 10 et 11</a></li>
       <li><a href="latence-dpc.html">Latence DPC : trouver le pilote qui fait saccader</a></li>
       <li><a href="input-lag.html">Réduire l’input lag</a></li>

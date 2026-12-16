@@ -19,10 +19,10 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>Sans profil activé, la mémoire tourne à une vitesse standard JEDEC, souvent nettement inférieure à celle annoncée sur l’emballage.</li><li>XMP (Intel) et EXPO (AMD) sont des profils enregistrés dans la barrette. Les activer revient à un overclocking de la mémoire, validé par son fabricant.</li><li>L’effet se voit surtout dans les jeux limités par le processeur, sur les <a href="frametime-1-low.html">1 % low</a> plus que sur la moyenne. Dans un jeu limité par la carte graphique, l’écart est faible.</li><li>La stabilité n’est pas garantie sur toutes les cartes mères et tous les processeurs. Teste après activation, et reviens au profil par défaut en cas d’erreurs.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>Sans profil activé, la mémoire tourne à une vitesse standard JEDEC, souvent nettement inférieure à celle annoncée sur l’emballage.</li><li>XMP (Intel) et EXPO (AMD) sont des profils enregistrés dans la barrette. Les activer revient à un overclocking de la mémoire, validé par son fabricant.</li><li>L’effet se voit surtout dans les jeux limités par le processeur, sur les <a href="frametime-1-low.html">1 % low</a> plus que sur la moyenne. Dans un jeu limité par la carte graphique, l’écart est faible.</li><li>La stabilité n’est pas garantie sur toutes les cartes mères et tous les processeurs. Teste après activation, et reviens au profil par défaut en cas d’erreurs.</li></ul></div>
 
     <h2 class="rv" id="definition">C’est quoi, XMP et EXPO ?</h2>
-    <div class="rv">
+    <div>
       <p>Chaque barrette de mémoire contient une petite puce (le SPD) qui décrit ses réglages. Elle stocke au minimum des profils standard définis par l’organisme JEDEC, que toutes les cartes mères savent lire. Ces profils sont volontairement prudents : ils doivent fonctionner partout.</p>
       <p>Les kits vendus pour le jeu ajoutent un ou plusieurs profils plus rapides :</p>
       <ul>
@@ -34,7 +34,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div class="rv">
+    <div>
       <p>Une mémoire plus rapide et des timings plus serrés réduisent le temps que le processeur passe à attendre ses données. L’effet dépend donc de qui limite tes FPS :</p>
       <ul>
         <li><strong>Jeu limité par le processeur</strong> (jeux compétitifs à très haute fréquence d’images, simulations, grands jeux en monde ouvert, basse résolution) : c’est là que l’écart est le plus visible, surtout sur les 1 % low et la régularité du frametime.</li>
@@ -45,7 +45,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="risques">Les risques : stabilité et garantie</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>Instabilité</strong> : le profil a été testé par le fabricant de la mémoire, pas forcément avec ta carte mère et ton processeur. Le contrôleur mémoire du processeur doit suivre. Symptômes possibles : plantages de jeux, écrans bleus, erreurs de fichiers, redémarrages.</li>
         <li><strong>Premier démarrage long</strong> : surtout en DDR5, la carte mère « entraîne » la mémoire au premier démarrage après le changement. L’écran peut rester noir une ou plusieurs minutes. Ne coupe pas le PC trop vite.</li>
@@ -54,10 +54,10 @@ updated: 2026-12-16
       </ul>
     </div>
 
-    <div class="callout warn rv"><strong>Vérifie la stabilité</strong><p>Après activation, utilise le PC normalement et lance quelques sessions de jeu longues. Au moindre plantage inhabituel ou fichier corrompu, reviens au réglage par défaut avant de chercher ailleurs. Une mémoire instable peut abîmer des données sans prévenir.</p></div>
+    <div class="callout warn"><strong>Vérifie la stabilité</strong><p>Après activation, utilise le PC normalement et lance quelques sessions de jeu longues. Au moindre plantage inhabituel ou fichier corrompu, reviens au réglage par défaut avant de chercher ailleurs. Une mémoire instable peut abîmer des données sans prévenir.</p></div>
 
     <h2 class="rv" id="activer">Comment activer XMP ou EXPO</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li>Vérifie d’abord la vitesse actuelle : <span class="ui">Gestionnaire des tâches</span> › <span class="ui">Performance</span> › <span class="ui">Mémoire</span>, ligne <span class="ui">Vitesse</span>. Compare avec la vitesse indiquée sur la barrette ou sa fiche produit.</li>
         <li>Redémarre et entre dans le BIOS (touche <kbd>Suppr</kbd>, <kbd>F2</kbd> ou <kbd>F10</kbd> selon la marque). Depuis Windows, tu peux aussi passer par <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Récupération</span> › <span class="ui">Démarrage avancé</span> › <span class="ui">Dépannage</span> › <span class="ui">Options avancées</span> › <span class="ui">Paramètres du microprogramme UEFI</span>.</li>
@@ -70,12 +70,12 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Retourne dans le BIOS et remets le profil mémoire sur <span class="ui">Auto</span>, <span class="ui">Disabled</span> ou <span class="ui">JEDEC</span>, ou charge les réglages par défaut (<span class="ui">Load Optimized Defaults</span>). Si le PC ne démarre plus du tout, la plupart des cartes mères reviennent d’elles-mêmes aux réglages sûrs après plusieurs échecs. Sinon, un « Clear CMOS » remet le BIOS à zéro : la méthode est décrite dans le <a href="reparation.html">guide de réparation</a> et le manuel de ta carte mère.</p>
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag aide de deux façons, sans rien changer à ton insu :</p>
       <ul>
         <li><strong>Détection</strong> : la page <span class="ui">Diagnostic</span> › <span class="ui">Ma configuration</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart dépasse 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
@@ -85,7 +85,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Pourquoi ma RAM 6000 affiche 4800 MT/s ?</summary><div class="ans"><p>Parce que le profil XMP ou EXPO n’est pas activé : la carte mère applique le profil standard JEDEC. Active le profil dans le BIOS pour atteindre la vitesse annoncée.</p></div></details>
       <details><summary>XMP sur un processeur AMD, ça marche ?</summary><div class="ans"><p>Souvent oui, via un réglage nommé DOCP, EOCP ou A-XMP selon la carte mère. Sur AM5, privilégie un kit EXPO ou vérifie la liste de compatibilité d’AMD ou du fabricant de la carte mère.</p></div></details>
       <details><summary>Activer XMP peut-il abîmer ma mémoire ?</summary><div class="ans"><p>Le profil reste dans les limites testées par le fabricant de la mémoire. Le risque principal est l’instabilité, pas la casse. Intel rappelle toutefois que cela peut affecter la garantie du processeur.</p></div></details>
@@ -94,7 +94,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="augmenter-fps.html">Augmenter ses FPS : ce qui marche vraiment</a></li>
       <li><a href="frametime-1-low.html">Frametime et 1 % low</a></li>
       <li><a href="fps-qui-chutent.html">FPS qui chutent</a></li>

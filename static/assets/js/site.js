@@ -44,17 +44,6 @@
       aMontrer.forEach(function (el) { el.classList.add('in'); });
     }
 
-    // ── Reflet qui suit la souris sur les cartes ──
-    if (!reduit) {
-      document.querySelectorAll('.card.hov').forEach(function (c) {
-        c.addEventListener('pointermove', function (e) {
-          var r = c.getBoundingClientRect();
-          c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-    }
-
     // ── Interface vivante : réglages activés un par un, puis tout annulé ──
     var demo = document.querySelector('.demo');
     if (demo) {
@@ -130,18 +119,6 @@
         }
         document.addEventListener('visibilitychange', lancer);
 
-        // La fenêtre se redresse quand on fait défiler la page
-        var scene = demo.closest('.stage');
-        var enCours = false;
-        var incliner = function () {
-          enCours = false;
-          var r = scene.getBoundingClientRect();
-          var p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * 0.9)));
-          demo.style.setProperty('--tilt', (10 - 10 * p).toFixed(2) + 'deg');
-          demo.style.setProperty('--sc', (0.96 + 0.04 * p).toFixed(3));
-        };
-        window.addEventListener('scroll', function () { if (!enCours) { enCours = true; requestAnimationFrame(incliner); } }, { passive: true });
-        incliner();
       }
     }
 

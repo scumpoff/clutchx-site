@@ -7,7 +7,7 @@ schema: app
 -->
 <section class="hero">
   <div class="wrap hero-c">
-    <div class="rv">
+    <div>
       <span class="kicker">{{icon:windows}} Windows 10 et 11</span>
       <h1 class="h1">Ton PC,<br>sans le lag.</h1>
       <p class="lead">Unlag analyse ton PC, te montre ce qui freine tes jeux et applique les réglages que tu choisis. Chaque changement est sauvegardé avant d’être fait, et tu peux l’annuler en un clic.</p>
@@ -35,7 +35,7 @@ schema: app
       <h2 class="h2 bar" id="t-video">Unlag en une minute</h2>
       <p class="lead">L’analyse, le choix d’un pack, la vérification et l’historique : le parcours complet, tel qu’il s’affiche dans l’app.</p>
     </div>
-    <div class="showroom rv" data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
+    <div class="showroom" data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
       <img src="assets/img/app-analyse.jpg" width="1440" height="900" alt="Écran d’analyse d’Unlag : score du PC et points à corriger." loading="lazy">
       <video preload="none" playsinline poster="assets/img/app-analyse.jpg" aria-label="Vidéo de présentation d’Unlag"></video>
       <p class="soon">{{icon:play}} Vidéo de présentation bientôt en ligne</p>
@@ -49,7 +49,7 @@ schema: app
       <h2 class="h2 bar" id="t-how">Comment ça marche</h2>
       <p class="lead">Rien ne change sur ton PC sans une action de ta part.</p>
     </div>
-    <ol class="steps rv">
+    <ol class="steps">
       <li class="on"><span class="lab">Étape 1</span><h3>Analyse</h3><p>Unlag lit ton matériel et tes réglages Windows, puis calcule un score sur 100 à partir de mesures réelles. Il te dit ce qu’il a trouvé et pourquoi.</p></li>
       <li class="on"><span class="lab">Étape 2</span><h3>Tu choisis</h3><p>Un pack (Latence, Stabilité ou Performance) ou des tweaks un par un, avec une phrase claire sous chacun. Avant d’appliquer, Unlag crée un point de restauration.</p></li>
       <li class="on"><span class="lab">Étape 3</span><h3>Tu vérifies</h3><p>La latence système, les températures et la charge sont mesurées en direct. Si un réglage ne te plaît pas, l’Historique le remet comme avant.</p></li>
@@ -64,57 +64,47 @@ schema: app
       <p class="lead">Tout ce qu’on règle d’habitude à la main dans dix menus Windows différents, regroupé et expliqué.</p>
     </div>
     <div class="grid g5">
-      <a class="card hov rv" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl red">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">Plus de 200 tweaks, carte graphique, souris, audio, écran.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#reseau"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#systeme"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Lecture et écriture quand ta carte le permet, sinon guide.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#nettoyage"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Nettoyage</h3><p class="muted">Fichiers inutiles, démarrage, apps Microsoft, désinstalleur.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#reparation"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Réparation</h3><p class="muted">Son, micro, Internet, fichiers système, périphériques.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#diagnostic"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostic</h3><p class="muted">Surveillance, latence DPC, stress test, configuration.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Exporte ta sélection, importe-la sur un autre PC.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#historique"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">Historique</h3><p class="muted">Chaque action datée, annulable, exportable.</p></a>
+      <a class="card hov" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl red">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
+      <a class="card hov" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">Plus de 200 tweaks, carte graphique, souris, audio, écran.</p></a>
+      <a class="card hov" href="fonctionnalites.html#reseau"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
+      <a class="card hov" href="fonctionnalites.html#systeme"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
+      <a class="card hov" href="fonctionnalites.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Lecture et écriture quand ta carte le permet, sinon guide.</p></a>
+      <a class="card hov" href="fonctionnalites.html#nettoyage"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Nettoyage</h3><p class="muted">Fichiers inutiles, démarrage, apps Microsoft, désinstalleur.</p></a>
+      <a class="card hov" href="fonctionnalites.html#reparation"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Réparation</h3><p class="muted">Son, micro, Internet, fichiers système, périphériques.</p></a>
+      <a class="card hov" href="fonctionnalites.html#diagnostic"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostic</h3><p class="muted">Surveillance, latence DPC, stress test, configuration.</p></a>
+      <a class="card hov" href="fonctionnalites.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Exporte ta sélection, importe-la sur un autre PC.</p></a>
+      <a class="card hov" href="fonctionnalites.html#historique"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">Historique</h3><p class="muted">Chaque action datée, annulable, exportable.</p></a>
     </div>
   </div>
 </section>
 
 <section class="sec" aria-labelledby="t-honest">
   <div class="wrap">
+    <div class="sec-h rv">
+      <h2 class="h2 bar" id="t-honest">Sûr, et sans promesse en l’air</h2>
+      <p class="lead">Ce qu’on peut te montrer, ce sont des mesures avant et après sur ton propre PC : latence système, températures, score.</p>
+    </div>
     <div class="grid g2">
-      <div class="card rv">
-        <span class="tl red">{{icon:shield}}</span>
-        <h2 class="h3" id="t-honest">Ce qu’Unlag fait pour ta sécurité</h2>
-        <ul class="ticks">
-          <li>Chaque tweak lit et garde l’état exact de ton PC avant de le changer, et sait le remettre.</li>
-          <li>Un point de restauration Windows est créé avant les changements importants.</li>
-          <li>Les services sensibles demandent une confirmation explicite.</li>
-          <li>Tout est écrit dans l’Historique : date, résultat, bouton Annuler.</li>
-          <li>Rien n’est appliqué tant que tu n’as pas cliqué.</li>
-        </ul>
-      </div>
-      <div class="card rv">
-        <span class="tl">{{icon:eye}}</span>
-        <h2 class="h3">Ce qu’Unlag ne te promettra jamais</h2>
-        <ul class="ticks no">
-          <li>Un nombre de FPS gagnés : ça dépend de ton matériel, de tes jeux et de leurs réglages.</li>
-          <li>Un PC « deux fois plus rapide » : aucun logiciel sérieux ne peut le garantir.</li>
-          <li>Des chiffres inventés : quand une mesure manque, l’app l’affiche comme non disponible.</li>
-        </ul>
-        <p class="muted">Ce qu’on peut te montrer, ce sont des mesures avant et après sur ton propre PC : latence système, températures, score.</p>
-      </div>
+      <ul class="ticks">
+        <li>Chaque tweak garde l’état exact de ton PC avant de le changer, et sait le remettre.</li>
+        <li>Un point de restauration Windows est créé avant les changements importants.</li>
+        <li>Rien n’est appliqué sans ton clic, et tout s’annule depuis l’Historique.</li>
+      </ul>
+      <ul class="ticks no">
+        <li>Aucun nombre de FPS promis : ça dépend de ton matériel et de tes jeux.</li>
+        <li>Aucun chiffre inventé : une mesure qui manque s’affiche comme non disponible.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-{{inc:comparatif}}
-
 <section class="sec" aria-labelledby="t-price">
   <div class="wrap">
-    <div class="band rv">
+    <div class="band">
       <div class="grid g2">
         <div>
           <h2 class="h2" id="t-price">{{price_fr}}, une fois.</h2>
-          <p>Pas d’abonnement, pas de version limitée. Une licence pour ton PC, à vie, avec toutes les mises à jour.</p>
+          <p>Pas d’abonnement, pas de version limitée. Une licence pour ton PC, à vie, avec toutes les mises à jour. <a href="prix.html#t-cmp">Comparer avec les abonnements et les scripts gratuits</a>.</p>
           <ul class="ticks">
             <li>Réinstalle Windows autant que tu veux : la licence reste</li>
             <li>Mises à jour à vie, installées depuis l’app</li>
@@ -130,27 +120,29 @@ schema: app
   </div>
 </section>
 
-<section class="sec tight" aria-labelledby="t-guides">
+<section class="sec tight" aria-labelledby="t-faq">
   <div class="wrap">
     <div class="sec-h rv">
-      <h2 class="h2 bar" id="t-guides">Comprendre avant de régler</h2>
-      <p class="lead">Des guides gratuits, sans promesse de FPS : d’où viennent les chutes de FPS, les saccades et le lag, et ce que vaut chaque réglage Windows.</p>
+      <h2 class="h2 bar" id="t-faq">Comprendre avant d’acheter</h2>
+      <p class="lead">Des guides gratuits, sans promesse de FPS, et les questions qu’on nous pose le plus.</p>
     </div>
-    <div class="grid g3">
-      <a class="card hov rv" href="optimiser-pc-gamer.html"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:gauge}}</span><h3 class="h3">Optimiser son PC gamer</h3><p class="muted">Le guide complet, dans l’ordre de ce qui compte.</p></a>
-      <a class="card hov rv" href="fps-qui-chutent.html"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Pourquoi mes FPS chutent</h3><p class="muted">Trouver la vraie cause d’un drop de FPS.</p></a>
-      <a class="card hov rv" href="ping-eleve.html"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Ping élevé ou instable</h3><p class="muted">PC, Wi-Fi, box ou serveur : d’où vient le lag.</p></a>
+    <div class="grid g2">
+      <div>
+        <h3 class="h3">Guides</h3>
+        <ul class="ticks">
+          <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer</a> : le guide complet, dans l’ordre de ce qui compte.</li>
+          <li><a href="fps-qui-chutent.html">Pourquoi mes FPS chutent</a> : trouver la vraie cause d’un drop.</li>
+          <li><a href="ping-eleve.html">Ping élevé ou instable</a> : PC, Wi-Fi, box ou serveur.</li>
+        </ul>
+        <p><a class="btn sec" href="guides.html">Tous les guides {{icon:arrow}}</a></p>
+      </div>
+      <div class="faq">
+        <h3 class="h3">Questions fréquentes</h3>
+        <details><summary>Est-ce que ça va augmenter mes FPS ?</summary><div class="ans"><p>Peut-être, peut-être pas : ça dépend de ton PC. Unlag agit surtout sur la réactivité (latence système, planification, réseau, tâches de fond), et l’app te montre les mesures avant et après.</p></div></details>
+        <details><summary>Et si un réglage pose problème ?</summary><div class="ans"><p>Tu l’annules depuis l’Historique, ou tu retires tout d’un coup. Un point de restauration Windows existe en dernier recours. Voir le <a href="reparation.html">guide de réparation</a>.</p></div></details>
+        <details><summary>Mon antivirus bloque Unlag, c’est normal ?</summary><div class="ans"><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier d’Unlag.</p></div></details>
+        <p><a class="btn sec" href="faq.html">Toutes les questions {{icon:arrow}}</a></p>
+      </div>
     </div>
-    <p class="rv after-grid"><a class="btn sec" href="guides.html">Tous les guides {{icon:arrow}}</a></p>
-  </div>
-</section>
-
-<section class="sec tight" aria-labelledby="t-faq">
-  <div class="narrow faq">
-    <div class="sec-h rv"><h2 class="h2 bar" id="t-faq">Questions fréquentes</h2></div>
-    <details class="rv"><summary>Est-ce que ça va augmenter mes FPS ?</summary><div class="ans"><p>Peut-être, peut-être pas : ça dépend de ton PC. Unlag agit surtout sur la réactivité (latence système, planification, réseau, tâches en arrière-plan). On ne donne pas de chiffre qu’on n’a pas mesuré sur ta machine. L’app te montre les mesures avant et après.</p></div></details>
-    <details class="rv"><summary>Et si un réglage pose problème ?</summary><div class="ans"><p>Tu l’annules depuis l’Historique, ou tu retires tout d’un coup. Unlag a gardé l’état d’origine de chaque réglage, et un point de restauration Windows existe en dernier recours. Voir le <a href="reparation.html">guide de réparation</a>.</p></div></details>
-    <details class="rv"><summary>Mon antivirus bloque Unlag, c’est normal ?</summary><div class="ans"><p>Ça arrive : un logiciel qui modifie des réglages système ressemble parfois, pour un antivirus, à quelque chose de suspect. C’est un faux positif. Le <a href="antivirus.html">guide antivirus</a> explique comment ajouter une exception limitée au dossier d’Unlag et signaler l’erreur à l’éditeur.</p></div></details>
-    <p class="rv"><a class="btn sec" href="faq.html">Toutes les questions {{icon:arrow}}</a></p>
   </div>
 </section>

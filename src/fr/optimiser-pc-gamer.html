@@ -19,7 +19,7 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul>
+    <div class="callout"><strong>En bref</strong><ul>
       <li>Commence par ce qui coûte zéro risque : pilote graphique à jour, écran réglé à sa vraie fréquence, réglages graphiques adaptés, limite de FPS.</li>
       <li>Ensuite seulement, les réglages Windows : mode d’alimentation, mode jeu, enregistrement en arrière-plan, applications au démarrage, overlays.</li>
       <li>Le matériel compte souvent plus que Windows : profil XMP/EXPO de la RAM, deux barrettes plutôt qu’une, températures et poussière.</li>
@@ -27,7 +27,7 @@ updated: 2026-12-16
     </ul></div>
 
     <h2 class="rv" id="par-ou-commencer">Par où commencer pour optimiser son PC gamer ?</h2>
-    <div class="rv">
+    <div>
       <p>Avant de toucher à quoi que ce soit, note ce que tu ressens et, si possible, mesure-le. « Mon PC gamer rame » peut vouloir dire trois choses très différentes :</p>
       <ul>
         <li><strong>Pas assez d’images par seconde</strong> : le jeu tourne à 40 FPS là où tu en attends 100. C’est une question de puissance et de réglages graphiques. Voir aussi <a href="augmenter-fps.html">comment augmenter ses FPS</a>.</li>
@@ -39,7 +39,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="verifications">Les vérifications de base que tout le monde oublie</h2>
-    <div class="rv">
+    <div>
       <p>Ces trois points ne prennent que deux minutes, et ce sont souvent eux qui expliquent un PC neuf « décevant ».</p>
       <ol>
         <li><strong>L’écran est-il branché sur la carte graphique ?</strong> Sur un PC fixe, le câble doit aller dans les sorties de la carte graphique (en bas, à l’horizontale), pas dans celles de la carte mère. Sinon le jeu tourne sur la puce graphique du processeur, ou passe par elle.</li>
@@ -49,7 +49,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="pilotes">1. Un pilote graphique propre et à jour</h2>
-    <div class="rv">
+    <div>
       <p>Le pilote graphique est le logiciel qui fait parler Windows et le jeu avec ta carte. Les nouvelles versions corrigent des bugs et apportent souvent des optimisations pour les jeux récents. C’est le réglage le plus rentable de la liste, et il ne présente aucun risque.</p>
       <ul>
         <li>Télécharge-le toujours depuis le site du fabricant : <a href="https://www.nvidia.com/fr-fr/drivers/" rel="noopener">pilotes NVIDIA</a>, <a href="https://www.amd.com/fr/support/download/drivers.html" rel="noopener">pilotes AMD</a>, ou le site d’Intel pour les cartes Arc. Pas depuis un « updater de pilotes » tiers.</li>
@@ -60,7 +60,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="reglages-jeu">2. Les réglages graphiques et la limite de FPS</h2>
-    <div class="rv">
+    <div>
       <p>Aucun réglage de Windows ne pèse autant que les options du jeu lui-même. Quelques réglages coûtent très cher pour un gain visuel faible : les ombres en qualité maximale, le ray tracing, l’occlusion ambiante poussée, les reflets, les nuages volumétriques. Baisse-les d’un cran et regarde la différence à l’écran : souvent, tu ne la vois pas, mais tes FPS si.</p>
       <p>Les techniques de mise à l’échelle (DLSS chez NVIDIA, FSR chez AMD, XeSS chez Intel) calculent l’image dans une définition plus basse puis l’agrandissent intelligemment. En mode « Qualité », c’est souvent le meilleur compromis. On détaille tout ça dans <a href="augmenter-fps.html">le guide pour augmenter ses FPS</a>.</p>
       <p><strong>La limite de FPS est le réglage le plus sous-estimé.</strong> Laisser le jeu tourner sans limite fait travailler la carte graphique à fond en permanence : plus de chaleur, plus de bruit, et des images qui arrivent de façon moins régulière. Une limite stable, que ton PC tient presque tout le temps, donne une sensation plus fluide qu’une moyenne plus haute mais irrégulière.</p>
@@ -71,7 +71,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="alimentation">3. Le mode d’alimentation de Windows</h2>
-    <div class="rv">
+    <div>
       <p>En mode économie, Windows laisse le processeur descendre plus bas en fréquence et remonter moins vite. Sur un PC fixe, le mode équilibré fonctionne déjà bien avec les processeurs récents ; sur un portable, la différence peut être nette.</p>
       <ol>
         <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation</span> (<span class="ui">Alimentation et batterie</span> sur un portable).</li>
@@ -81,13 +81,13 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="mode-jeu">4. Le mode jeu de Windows</h2>
-    <div class="rv">
+    <div>
       <p>Le mode jeu demande à Windows de donner la priorité au jeu au premier plan et d’éviter d’installer des pilotes ou d’afficher des notifications de redémarrage pendant que tu joues. Il est activé par défaut sur Windows 11. Vérifie dans <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Mode Jeu</span>.</p>
       <p>Sur un PC récent qui fait peu de choses en arrière-plan, l’effet est faible. Il devient utile quand beaucoup de programmes tournent en même temps. Il y a eu par le passé des cas de saccades liées au mode jeu, corrigés depuis : si tu as un doute, teste avec et sans. Détails dans <a href="reglage-mode-jeu.html">notre fiche sur le mode jeu</a>.</p>
     </div>
 
     <h2 class="rv" id="game-bar">5. Game Bar et enregistrement en arrière-plan</h2>
-    <div class="rv">
+    <div>
       <p>La Game Bar en elle-même ne coûte presque rien tant qu’elle est fermée. Ce qui coûte, c’est <strong>l’enregistrement en arrière-plan</strong> : Windows filme en continu les dernières minutes de jeu pour que tu puisses les sauvegarder après coup. Ça mobilise l’encodeur vidéo de la carte graphique et un peu de disque.</p>
       <ol>
         <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Captures</span>.</li>
@@ -97,7 +97,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="demarrage">6. Les applications au démarrage</h2>
-    <div class="rv">
+    <div>
       <p>Chaque application qui se lance avec Windows occupe un peu de mémoire et de processeur, et certaines se réveillent régulièrement pour vérifier des mises à jour. Ça ne fait pas toujours perdre des FPS, mais ça peut causer des accrocs au mauvais moment, surtout avec 16 Go de RAM ou moins.</p>
       <ol>
         <li>Ouvre le gestionnaire des tâches (<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Échap</kbd>), onglet <span class="ui">Applications de démarrage</span>. Ou <span class="ui">Paramètres</span> › <span class="ui">Applications</span> › <span class="ui">Démarrage</span>.</li>
@@ -108,20 +108,20 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="overlays">7. Les overlays et logiciels qui se superposent au jeu</h2>
-    <div class="rv">
+    <div>
       <p>Discord, Steam, le logiciel du pilote graphique, la Game Bar, un compteur de FPS, un logiciel de capture : chacun peut dessiner par-dessus le jeu. Un overlay seul est rarement un problème. Quatre en même temps, c’est une source classique de saccades, de plantages et de conflits avec certains anti-triche.</p>
       <p>Garde l’overlay dont tu as besoin (par exemple celui de Discord pour voir qui parle) et coupe les autres dans leurs paramètres respectifs. Même chose pour les logiciels d’éclairage RGB, souvent cités parmi les causes de micro-saccades.</p>
     </div>
 
     <h2 class="rv" id="ram">8. La RAM : profil XMP ou EXPO et dual channel</h2>
-    <div class="rv">
+    <div>
       <p>Une barrette vendue « 6000 MT/s » tourne souvent bien plus lentement tant que tu n’as pas activé son profil dans le BIOS. Le profil s’appelle <a href="https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html" rel="noopener">XMP</a> chez Intel, <a href="https://www.amd.com/en/products/processors/technologies/expo.html" rel="noopener">EXPO</a> chez AMD (parfois DOCP sur les cartes ASUS). Dans les jeux où le processeur est le facteur limitant, l’écart se voit surtout sur les 1 % low.</p>
       <p>Autre point qui compte plus qu’on ne le croit : <strong>deux barrettes valent mieux qu’une</strong>. Avec une seule barrette, la mémoire fonctionne en « simple canal » et sa bande passante est réduite. C’est fréquent sur les PC portables d’entrée de gamme et les PC préassemblés bon marché.</p>
       <div class="callout warn"><strong>Attention</strong><p>Le XMP/EXPO est une forme d’overclocking validée par le fabricant de la RAM, mais pas garantie sur toutes les combinaisons de carte mère et de processeur. Si le PC devient instable après l’activation, mets à jour le BIOS ou choisis un profil moins rapide. Voir <a href="reglage-xmp-expo.html">notre fiche XMP/EXPO</a> et le <a href="reparation.html">guide de réparation</a> en cas de souci.</p></div>
     </div>
 
     <h2 class="rv" id="temperatures">9. Températures et poussière</h2>
-    <div class="rv">
+    <div>
       <p>Un processeur ou une carte graphique trop chaud baisse sa fréquence pour se protéger. On appelle ça le bridage thermique (« throttling »). Résultat : des FPS corrects au début, qui chutent après quelques minutes de jeu.</p>
       <ul>
         <li>Surveille les températures pendant une vraie partie, pas au bureau. Les processeurs récents se brident à l’approche de leur limite, souvent autour de 95 à 100 °C selon le modèle.</li>
@@ -132,25 +132,25 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="stockage">10. Le stockage</h2>
-    <div class="rv">
+    <div>
       <p>Installe tes jeux sur un SSD, idéalement NVMe. Sur un disque dur classique, les jeux récents chargent lentement et peuvent saccader quand ils doivent lire de nouvelles zones ou textures en cours de partie.</p>
       <p>Garde aussi une marge d’espace libre sur le disque système et sur celui des jeux : un SSD presque plein écrit plus lentement, et Windows a besoin de place pour son fichier d’échange et ses mises à jour. La défragmentation est inutile sur un SSD ; Windows s’occupe seul de l’entretien (commande TRIM).</p>
     </div>
 
     <h2 class="rv" id="isolation-noyau">11. L’isolation du noyau : un vrai compromis</h2>
-    <div class="rv">
+    <div>
       <p>L’isolation du noyau, et en particulier <strong>l’intégrité de la mémoire</strong> (HVCI), utilise la virtualisation pour empêcher un logiciel malveillant de modifier le cœur de Windows. Elle est activée par défaut sur beaucoup de PC récents sous Windows 11. Elle a un coût en performances, plus marqué sur les processeurs anciens, comme le reconnaît <a href="https://learn.microsoft.com/fr-fr/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity" rel="noopener">la documentation de Microsoft</a>.</p>
       <p>On la trouve dans <span class="ui">Sécurité Windows</span> › <span class="ui">Sécurité de l’appareil</span> › <span class="ui">Isolation du noyau</span>.</p>
       <div class="callout warn"><strong>Ce n’est pas un réglage anodin</strong><p>La désactiver retire une vraie protection contre les attaques visant les pilotes. Certains anti-triche récents exigent aussi des fonctions de sécurité actives. Ne le fais qu’en connaissant le compromis, sur un PC dont tu maîtrises les logiciels installés, et réactive-la si tu as un doute. Toute l’explication dans <a href="reglage-isolation-noyau.html">notre fiche sur l’isolation du noyau</a>.</p></div>
     </div>
 
     <h2 class="rv" id="reseau">12. Le réseau</h2>
-    <div class="rv">
+    <div>
       <p>Le réseau ne change pas tes FPS, mais il change tout en ligne. Les deux gestes qui comptent vraiment : jouer en câble Ethernet plutôt qu’en Wi-Fi, et éviter que quelqu’un sature la connexion pendant ta partie (téléchargement, streaming en 4K, sauvegarde en ligne). Le reste, y compris le choix du DNS, est secondaire. Tout est détaillé dans <a href="ping-eleve.html">notre guide du ping élevé</a>.</p>
     </div>
 
     <h2 class="rv" id="checklist">La checklist pour optimiser Windows 11 pour le jeu</h2>
-    <div class="rv">
+    <div>
       <ul class="ticks">
         <li>Écran branché sur la carte graphique, à sa vraie fréquence.</li>
         <li>Pilote graphique récent, téléchargé chez le fabricant.</li>
@@ -166,7 +166,7 @@ updated: 2026-12-16
       </ul>
     </div>
 
-    <div class="tbl rv"><table>
+    <div class="tbl"><table>
       <thead><tr><th>Réglage</th><th>Effet typique</th><th>Risque</th></tr></thead>
       <tbody>
         <tr><td>Écran à la bonne fréquence, bon branchement</td><td>Fort quand c’était mal réglé</td><td>Aucun</td></tr>
@@ -182,7 +182,7 @@ updated: 2026-12-16
     </table></div>
 
     <h2 class="rv" id="inutile">Ce qui ne sert à rien (ou presque)</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>Les nettoyeurs de registre.</strong> Un registre « encombré » ne ralentit pas tes jeux. Microsoft indique d’ailleurs ne pas prendre en charge ces outils (article de support KB 2563254), car ils peuvent casser des choses sans rien apporter.</li>
         <li><strong>Les « RAM cleaners ».</strong> Windows utilise la mémoire libre comme cache, c’est voulu. Vider la RAM de force oblige ensuite le système à tout recharger depuis le disque : au mieux inutile, au pire des accrocs en plus.</li>
@@ -193,12 +193,12 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Avant de toucher aux réglages avancés, crée un point de restauration : menu Démarrer, tape <span class="ui">Créer un point de restauration</span>, puis <span class="ui">Créer…</span>. Note aussi chaque changement que tu fais, avec sa valeur d’origine. Pour un réglage du BIOS, l’option <span class="ui">Load Optimized Defaults</span> remet tout par défaut. Le <a href="reparation.html">guide de réparation</a> détaille toutes les solutions, y compris quand le PC ne démarre plus.</p>
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag regroupe une bonne partie de ce guide dans une seule application :</p>
       <ul>
         <li>L’<strong>Accueil</strong> affiche un score, la latence système (le temps processeur pris par les pilotes) et la température du processeur, et propose trois packs : Latence, Stabilité et Performance. Un seul pack est actif à la fois, avec un point de restauration avant chaque changement.</li>
@@ -211,7 +211,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Faut-il réinstaller Windows pour optimiser son PC gamer ?</summary><div class="ans"><p>Rarement. Une réinstallation propre aide quand Windows a accumulé des années de logiciels et de pilotes en conflit. Dans la plupart des cas, les étapes de ce guide donnent le même résultat sans tout perdre.</p></div></details>
       <details><summary>Windows 10 ou Windows 11, lequel est le meilleur pour jouer ?</summary><div class="ans"><p>Les écarts en jeu sont faibles et dépendent du matériel. Le support standard de Windows 10 a pris fin en octobre 2025 : rester à jour en sécurité compte plus que quelques images par seconde.</p></div></details>
       <details><summary>Les logiciels d’optimisation sont-ils dangereux ?</summary><div class="ans"><p>Ça dépend de ce qu’ils changent et de leur capacité à revenir en arrière. Un bon outil explique chaque réglage, sauvegarde l’état d’origine et permet d’annuler. Fuis ceux qui promettent des gains chiffrés ou cachent ce qu’ils modifient.</p></div></details>
@@ -220,7 +220,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="augmenter-fps.html">Augmenter ses FPS sur PC : ce qui marche vraiment</a></li>
       <li><a href="fps-qui-chutent.html">Pourquoi mes FPS chutent : causes et solutions</a></li>
       <li><a href="saccades-windows-11.html">Jeu qui saccade sous Windows 11 : diagnostiquer avant de toucher</a></li>

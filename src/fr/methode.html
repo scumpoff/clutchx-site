@@ -18,10 +18,10 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>Chaque réglage porte deux étiquettes : son impact (fort, moyen, léger) et son risque (faible, moyen, élevé).</li><li>L’état exact de ton PC est sauvegardé avant chaque changement, et tout s’annule depuis l’Historique.</li><li>On ne promet aucun gain de FPS chiffré : ça dépend trop de ta machine. On te donne de quoi mesurer toi-même.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>Chaque réglage porte deux étiquettes : son impact (fort, moyen, léger) et son risque (faible, moyen, élevé).</li><li>L’état exact de ton PC est sauvegardé avant chaque changement, et tout s’annule depuis l’Historique.</li><li>On ne promet aucun gain de FPS chiffré : ça dépend trop de ta machine. On te donne de quoi mesurer toi-même.</li></ul></div>
 
     <h2 class="rv" id="choix">Comment on choisit un réglage</h2>
-    <div class="rv">
+    <div>
       <p>Un réglage entre dans Unlag s’il a une raison technique documentée d’agir sur la latence, la stabilité ou les performances en jeu. Avant d’y entrer, on vérifie trois choses :</p>
       <ul>
         <li><strong>ce qu’il écrit vraiment</strong> : quelle valeur, à quel endroit du système ;</li>
@@ -32,7 +32,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="etiquettes">Ce que veulent dire les étiquettes</h2>
-    <div class="tbl rv"><table><thead><tr><th>Étiquette</th><th>Ce qu’elle signifie</th></tr></thead><tbody>
+    <div class="tbl"><table><thead><tr><th>Étiquette</th><th>Ce qu’elle signifie</th></tr></thead><tbody>
       <tr><td><strong>Impact fort</strong></td><td>Un effet qui peut se mesurer en jeu : latence d’entrée, régularité du frametime, processeur ou carte graphique qui ne redescendent plus en fréquence au mauvais moment.</td></tr>
       <tr><td><strong>Impact moyen</strong></td><td>Un effet situationnel : il dépend de ta mémoire, de ton disque, de ton réseau ou de ta version de Windows.</td></tr>
       <tr><td><strong>Impact léger</strong></td><td>Réactivité ressentie, nettoyage ou confidentialité. Pas de gain de FPS à attendre.</td></tr>
@@ -40,12 +40,12 @@ updated: 2026-12-16
       <tr><td><strong>Recommandé</strong></td><td>Les réglages que l’app propose pour ta machine. Tu restes libre de n’en activer aucun.</td></tr>
       <tr><td><strong>Mode expert</strong></td><td>Les réglages à risque sont regroupés dans un mode à part. Chacun affiche un avertissement et demande une confirmation.</td></tr>
     </tbody></table></div>
-    <div class="rv">
+    <div>
       <p>Les packs (Latence, Stabilité, Performance) appliquent d’un coup une sélection de réglages. Un seul pack est actif à la fois, et la liste complète s’affiche avant l’application : tu décoches ce que tu ne veux pas. Aucun pack ne coupe les protections de Windows (isolation du noyau, protections contre Spectre, hyperviseur) : ces réglages ne s’appliquent qu’à la main, un par un, avec un avertissement.</p>
     </div>
 
     <h2 class="rv" id="sauvegarde">Ce qui se passe avant chaque changement</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li><strong>L’état exact est sauvegardé.</strong> Avant de modifier une valeur, Unlag enregistre la valeur actuelle de ton PC, pas une valeur « par défaut » supposée. Pour un service Windows, il note son mode de démarrage précis. C’est cette sauvegarde qui sert au retour.</li>
         <li><strong>Un point de restauration Windows est créé</strong> avant les changements importants. Windows limite leur création à un point toutes les 24 heures : si un point récent existe, il sert de filet de sécurité. Si Windows refuse d’en créer un, Unlag te prévient et te laisse choisir de continuer ou non.</li>
@@ -54,13 +54,13 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="promesse">Pourquoi on ne promet aucun gain de FPS</h2>
-    <div class="rv">
+    <div>
       <p>Parce que personne ne peut le promettre honnêtement. Le gain d’un réglage dépend de ton processeur, de ta carte graphique, de tes pilotes, de ton jeu, de ce qui tourne en fond, et de l’état de départ de ton Windows. Un réglage qui aide nettement sur un PC encombré peut ne rien changer sur un PC déjà propre. Un chiffre affiché sur une boîte serait au mieux une moyenne qui ne te concerne pas, au pire une invention.</p>
       <p>Ce qu’on fait à la place : on t’explique ce que fait chaque réglage, on te dit quand il est situationnel, et on te donne de quoi vérifier. La page <span class="ui">Latence DPC</span> d’Unlag propose une mesure avant et après. Pour les FPS et la fluidité, le guide <a href="frametime-1-low.html">FPS 1 % low et frametime</a> explique comment comparer avec des outils gratuits : même scène, plusieurs passes, médiane des résultats.</p>
     </div>
 
     <h2 class="rv" id="jamais">Ce qu’Unlag ne fait pas</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>Il n’applique rien sans toi.</strong> Chaque changement est déclenché par une action de ta part.</li>
         <li><strong>Aucun pack ni bouton groupé ne coupe ton antivirus.</strong> La page Services affiche le service Microsoft Defender parmi les services sensibles, marqué à risque : il ne change que si tu le désactives toi-même, et on te le déconseille.</li>
@@ -70,15 +70,15 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="mises-a-jour">Mises à jour et réglages retirés</h2>
-    <div class="rv">
+    <div>
       <p>Windows change, les pilotes aussi. Un réglage utile il y a quelques années peut devenir sans effet, ou être déjà la valeur par défaut. Quand on le constate, on le sort des packs, on change son étiquette ou on le retire du catalogue, et on corrige sa description. Unlag se met à jour depuis l’app, et ne télécharge ses mises à jour que depuis notre adresse officielle.</p>
       <p>Si tu penses qu’une étiquette ou une description ne dit pas la vérité, écris-nous depuis le <a href="support.html">support</a> : c’est exactement le genre de retour qui nous fait corriger.</p>
     </div>
 
-    <div class="callout rv"><strong>Envie d’essayer avec cette méthode ?</strong><p>Unlag coûte {{price_fr}} en achat unique, sans abonnement. Tout est sur la page <a href="prix.html">prix</a>.</p></div>
+    <div class="callout"><strong>Envie d’essayer avec cette méthode ?</strong><p>Unlag coûte {{price_fr}} en achat unique, sans abonnement. Tout est sur la page <a href="prix.html">prix</a>.</p></div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="frametime-1-low.html">FPS 1 % low et frametime : mesurer la fluidité</a></li>
       <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer, dans le bon ordre</a></li>
       <li><a href="fonctionnalites.html">Ce que fait Unlag, section par section</a></li>

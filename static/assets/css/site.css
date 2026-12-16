@@ -42,7 +42,7 @@ mark.todo{background:rgba(242,179,61,.16);color:var(--warn);padding:.1em .35em;f
 .skip:focus{top:12px}
 
 /* ── Barre du haut ── */
-.top{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.top{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.96);border-bottom:1px solid var(--ln)}
 .top-in{display:flex;align-items:center;gap:20px;height:68px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
 .brand img{width:34px;height:34px}
@@ -99,7 +99,7 @@ mark.todo{background:rgba(242,179,61,.16);color:var(--warn);padding:.1em .35em;f
   background-image:linear-gradient(90deg,var(--red),rgba(255,20,56,0) 38%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 50%);
   background-size:100% 1px,100% 100%;background-repeat:no-repeat}
 .card.hov{transition:transform .25s ease}
-.card.hov:hover{transform:translateY(-2px);background-image:linear-gradient(90deg,var(--red),rgba(255,20,56,0) 38%),radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),rgba(255,255,255,0) 45%)}
+.card.hov:hover{transform:translateY(-2px);background-image:linear-gradient(90deg,var(--red),rgba(255,20,56,0) 38%)}
 .card h3,.card .h3{margin-bottom:12px}
 .card p:last-child,.card ul:last-child{margin-bottom:0}
 .card .tl{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;margin-bottom:18px;background:var(--s4);color:#fff;clip-path:var(--cut5)}
@@ -121,7 +121,7 @@ a.card .more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;colo
 .shot{position:relative;clip-path:var(--cut16);background:#0b0b0b}
 .shot img{width:100%}
 .shot-glow{position:relative}
-.shot-glow::before{content:"";position:absolute;inset:8% 6% -6%;background:radial-gradient(closest-side,rgba(255,20,56,.38),transparent);filter:blur(30px);z-index:-1}
+.shot-glow::before{content:"";position:absolute;inset:8% 6% -6%;background:radial-gradient(closest-side,rgba(255,20,56,.38),transparent);z-index:-1}
 .cap{margin-top:12px;font-size:13.5px;color:var(--ink3)}
 
 /* ── Bandeau rouge (carte héros des maquettes) ── */
@@ -132,6 +132,7 @@ a.card .more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;colo
 .band>*{position:relative;z-index:1}
 .band .h2{color:#fff}
 .band p{color:rgba(255,255,255,.92)}
+.band p a{color:#fff;text-decoration-color:rgba(255,255,255,.75)}
 .band .btn.sec{background:rgba(0,0,0,.32)}
 .band .btn.sec:hover{background:rgba(0,0,0,.45)}
 
@@ -267,7 +268,7 @@ ol.how>li:last-child::before{background:var(--red2)}
 .foot-note a{color:var(--ink2)}
 
 /* ── Apparition au défilement (seulement si le JS tourne) ── */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(8px);transition:opacity .4s ease-out,transform .4s ease-out}
 .js .rv.in{opacity:1;transform:none}
 
 /* ── Écrans moyens ── */
@@ -364,14 +365,14 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .hero-c .chips{margin-top:26px}
 
 /* ── Scène : fenêtre de l'app en perspective, halo rouge et ligne d'horizon ── */
-.stage{position:relative;margin-top:clamp(40px,4.5vw,60px);perspective:1800px}
+.stage{position:relative;margin-top:clamp(40px,4.5vw,60px)}
 .stage::before{content:"";position:absolute;left:8%;right:8%;top:18%;bottom:-4%;z-index:-1;pointer-events:none;
-  background:radial-gradient(50% 60% at 50% 55%,rgba(255,20,56,.42),rgba(255,20,56,.10) 55%,transparent 75%);filter:blur(40px)}
+  background:radial-gradient(50% 60% at 50% 55%,rgba(255,20,56,.42),rgba(255,20,56,.10) 55%,transparent 75%)}
 .win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:3;
   background:linear-gradient(180deg,rgba(12,12,12,0),rgba(12,12,12,.85))}
 .demo-fig{max-width:1120px;margin-inline:auto}
 .demo-fig .cap{text-align:center;margin:22px auto 0;padding-bottom:clamp(24px,4vw,48px);max-width:640px}
-.demo{transform-origin:50% 0;transform:rotateX(var(--tilt,10deg)) scale(var(--sc,.96));transition:transform .2s linear;will-change:transform}
+.demo{position:relative}
 .win{position:relative;background:#0c0c0c;clip-path:var(--cut16);font-size:13px;color:var(--ink2);text-align:left;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
   background-image:radial-gradient(70% 220px at 60% 0,rgba(255,20,56,.14),transparent 70%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
@@ -493,7 +494,6 @@ a.card:hover .go{color:var(--red);transform:translate(2px,-2px)}
   .hero{padding-top:44px}
   .hero-c .chips{display:none}
   .stage{margin-top:40px}
-  .demo{--tilt:0deg!important;--sc:1!important}
   .win{font-size:12px}
   .win-top{height:44px;gap:10px;padding:0 12px}
   .win-search{display:none}
@@ -525,7 +525,6 @@ a.card:hover .go{color:var(--red);transform:translate(2px,-2px)}
   .route .n{margin:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .demo{--tilt:0deg!important;--sc:1!important}
 }
 .band .h2{margin-bottom:14px}
 .band .ticks li::before{background:#fff}

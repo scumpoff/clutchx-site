@@ -19,17 +19,17 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>Les interruptions MSI remplacent les anciennes interruptions par ligne : le périphérique écrit un message en mémoire au lieu d’utiliser une broche partagée.</li><li>Microsoft prévoit que c’est le pilote qui active MSI lors de son installation. Beaucoup de pilotes graphiques récents le font déjà.</li><li>Si MSI est déjà actif, le forcer ne change rien. S’il ne l’est pas, l’activer peut réduire des problèmes de partage d’interruption, mais l’effet sur les FPS n’est pas garanti.</li><li>En cas d’écran noir, le mode sans échec permet de remettre la valeur d’origine.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>Les interruptions MSI remplacent les anciennes interruptions par ligne : le périphérique écrit un message en mémoire au lieu d’utiliser une broche partagée.</li><li>Microsoft prévoit que c’est le pilote qui active MSI lors de son installation. Beaucoup de pilotes graphiques récents le font déjà.</li><li>Si MSI est déjà actif, le forcer ne change rien. S’il ne l’est pas, l’activer peut réduire des problèmes de partage d’interruption, mais l’effet sur les FPS n’est pas garanti.</li><li>En cas d’écran noir, le mode sans échec permet de remettre la valeur d’origine.</li></ul></div>
 
     <h2 class="rv" id="definition">C’est quoi, le mode MSI ?</h2>
-    <div class="rv">
+    <div>
       <p>Quand un périphérique (carte graphique, carte réseau, contrôleur USB) a besoin du processeur, il déclenche une <strong>interruption</strong>. Historiquement, cela passait par une ligne physique, parfois partagée entre plusieurs appareils : le processeur devait alors demander à chacun qui l’avait appelé.</p>
       <p>Les <strong>interruptions signalées par message</strong> (<em>Message Signaled Interrupts</em>, MSI), introduites avec PCI 2.2, fonctionnent autrement : le périphérique écrit une valeur à une adresse mémoire précise pour déclencher l’interruption. Pas de ligne partagée, et une extension, MSI-X, permet à un même appareil d’utiliser de nombreux messages distincts. Microsoft le décrit dans son <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-message-signaled-interrupts" rel="noopener">introduction aux interruptions MSI</a>.</p>
       <p>Point clé : selon Microsoft, c’est le <strong>fichier d’installation du pilote</strong> qui doit activer MSI, en écrivant la valeur <code>MSISupported</code> à 1 dans le registre de l’appareil (<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/enabling-message-signaled-interrupts-in-the-registry" rel="noopener">activer MSI dans le registre</a>). Si le fabricant ne l’a pas fait, c’est soit un oubli, soit un choix.</p>
     </div>
 
     <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div class="rv">
+    <div>
       <p>Le mode MSI ne rend pas la carte graphique plus puissante. Il peut, dans certains cas, rendre la prise en charge de ses interruptions plus directe et éviter qu’elle partage une ligne avec un autre appareil. Concrètement :</p>
       <ul>
         <li><strong>MSI déjà actif</strong> (cas fréquent avec les pilotes graphiques récents) : forcer la valeur ne change strictement rien.</li>
@@ -40,7 +40,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="verifier">Comment savoir si MSI est déjà actif</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li>Ouvre le <span class="ui">Gestionnaire de périphériques</span> (clic droit sur le bouton Démarrer).</li>
         <li>Menu <span class="ui">Affichage</span> › <span class="ui">Ressources par type</span>.</li>
@@ -50,7 +50,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="risques">Les risques</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>Écran noir ou plantage au démarrage</strong> : si le périphérique ou son pilote gère mal MSI, Windows peut ne plus afficher d’image ou planter. C’est rare avec les cartes graphiques récentes, mais c’est le risque principal.</li>
         <li><strong>Réinitialisation par le pilote</strong> : une mise à jour du pilote graphique réinstalle l’appareil et peut remettre la valeur d’origine. Le réglage manuel est donc à refaire, ou au contraire s’efface tout seul.</li>
@@ -58,10 +58,10 @@ updated: 2026-12-16
       </ul>
     </div>
 
-    <div class="callout warn rv"><strong>Avant de commencer</strong><p>Crée un point de restauration et vérifie que tu sais démarrer en mode sans échec (étapes plus bas). Ne modifie qu’un appareil à la fois, et jamais le contrôleur de stockage qui porte Windows sans savoir ce que tu fais.</p></div>
+    <div class="callout warn"><strong>Avant de commencer</strong><p>Crée un point de restauration et vérifie que tu sais démarrer en mode sans échec (étapes plus bas). Ne modifie qu’un appareil à la fois, et jamais le contrôleur de stockage qui porte Windows sans savoir ce que tu fais.</p></div>
 
     <h2 class="rv" id="activer">Comment activer ou désactiver le mode MSI</h2>
-    <div class="rv">
+    <div>
       <ol>
         <li>Dans le <span class="ui">Gestionnaire de périphériques</span>, ouvre les propriétés de ta carte graphique, onglet <span class="ui">Détails</span>, propriété <span class="ui">Chemin d’accès d’instance de périphérique</span>. Note la valeur (elle commence par <code>PCI\VEN_</code>).</li>
         <li>Ouvre <code>regedit</code> et va dans <code>HKLM\SYSTEM\CurrentControlSet\Enum\PCI\</code>, puis dans le sous-dossier qui correspond à ce chemin.</li>
@@ -72,7 +72,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière, même avec un écran noir</h2>
-    <div class="rv">
+    <div>
       <p>Si Windows démarre : remets <code>MSISupported</code> à sa valeur d’origine (ou supprime-la si elle n’existait pas), puis redémarre.</p>
       <p>Si l’écran reste noir :</p>
       <ol>
@@ -85,13 +85,13 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag propose <strong>« Mode MSI pour le GPU (interruptions) »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>. Il écrit <code>MSISupported</code> à 1 pour chaque appareil de la classe « carte graphique » trouvé sur le bus PCI, après avoir enregistré la valeur d’origine de chacun. Le réglage n’est annoncé comme réussi que si au moins une carte a bien reçu la valeur. Il est classé <strong>Impact fort</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</p>
       <p>Pour être clair : « Impact fort » est le classement interne de l’app. Si ton pilote active déjà MSI, ce réglage ne change rien. Comme tout réglage expert, il demande une confirmation et crée un point de restauration. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet les valeurs d’origine ; en cas d’écran noir, la méthode du mode sans échec ci-dessus permet ensuite d’annuler depuis Unlag. Unlag ne règle pas le nombre de messages ni la priorité d’interruption.</p>
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Le mode MSI augmente-t-il les FPS ?</summary><div class="ans"><p>Pas de façon démontrée. Son intérêt possible porte sur la régularité et la latence des interruptions, et seulement si MSI n’était pas déjà actif.</p></div></details>
       <details><summary>Faut-il le refaire après chaque mise à jour du pilote ?</summary><div class="ans"><p>Parfois. La réinstallation du pilote peut remettre la valeur par défaut. Vérifie avec le Gestionnaire de périphériques après une mise à jour.</p></div></details>
       <details><summary>Et pour la carte réseau ou les contrôleurs USB ?</summary><div class="ans"><p>Le principe est le même, mais le risque aussi. Une carte réseau ou un contrôleur mal pris en charge peut cesser de fonctionner. Ne modifie qu’un appareil à la fois.</p></div></details>
@@ -99,7 +99,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="latence-dpc.html">Latence DPC : trouver le pilote qui fait saccader</a></li>
       <li><a href="reglage-planification-gpu.html">Planification GPU (HAGS)</a></li>
       <li><a href="input-lag.html">Réduire l’input lag</a></li>

@@ -19,10 +19,10 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul><li>Le frametime est le temps entre deux images, en millisecondes. Les FPS 1 % low résument les images les plus lentes de ta session.</li><li>Deux PC à 120 FPS de moyenne peuvent être très différents : l’un régulier, l’autre plein de saccades. Le frametime le montre, la moyenne non.</li><li>Pour mesurer : RTSS pour l’overlay en direct, PresentMon ou FrameView pour enregistrer, CapFrameX pour analyser.</li><li>Pour comparer : même scène, même durée, plusieurs passes, et la médiane des résultats.</li></ul></div>
+    <div class="callout"><strong>En bref</strong><ul><li>Le frametime est le temps entre deux images, en millisecondes. Les FPS 1 % low résument les images les plus lentes de ta session.</li><li>Deux PC à 120 FPS de moyenne peuvent être très différents : l’un régulier, l’autre plein de saccades. Le frametime le montre, la moyenne non.</li><li>Pour mesurer : RTSS pour l’overlay en direct, PresentMon ou FrameView pour enregistrer, CapFrameX pour analyser.</li><li>Pour comparer : même scène, même durée, plusieurs passes, et la médiane des résultats.</li></ul></div>
 
     <h2 class="rv" id="definitions">C’est quoi, le frametime et les FPS 1 % low ?</h2>
-    <div class="rv">
+    <div>
       <p>Le <strong>frametime</strong> est la durée d’une image : le temps écoulé entre l’affichage d’une image et la suivante. C’est l’inverse des FPS : 60 FPS réguliers, c’est une image toutes les 16,7 ms ; 144 FPS, toutes les 6,9 ms. Un pic à 50 ms au milieu d’une série à 7 ms, c’est une image qui reste affichée sept fois plus longtemps que les autres : tu le vois comme un accroc.</p>
       <p>Les <strong>FPS 1 % low</strong> résument les images les plus lentes. L’idée : sur toute ta session, on isole le 1 % des images qui ont pris le plus de temps et on exprime leur durée en FPS. Les <strong>0,1 % low</strong> font la même chose avec le 0,1 % le plus lent, donc les accrocs les plus rares et les plus visibles.</p>
       <p>Attention, tous les outils ne calculent pas ce chiffre de la même façon. Comme l’explique <a href="https://www.capframex.com/blog/post/Explanation%20of%20different%20performance%20metrics" rel="noopener">CapFrameX dans son article sur les métriques</a>, il existe au moins trois méthodes :</p>
@@ -35,26 +35,26 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="moyenne">Pourquoi la moyenne de FPS trompe-t-elle ?</h2>
-    <div class="rv">
+    <div>
       <p>Imagine une seconde de jeu avec 119 images à 8 ms et une image à 50 ms. Le compteur affiche 120 FPS, ce qui paraît excellent. Pourtant, tu as vu un accroc net. À l’inverse, une seconde à 90 images parfaitement régulières donne une moyenne plus basse et paraît plus fluide à l’œil.</p>
       <p>La moyenne écrase les pics, alors que ton œil les remarque. C’est pour ça que les tests sérieux de cartes graphiques publient les 1 % low à côté de la moyenne, et que la fluidité se juge sur le graphique de frametime. Si tes FPS moyens sont bons mais que le jeu te paraît haché, c’est presque toujours là que ça se voit. Le guide <a href="saccades-windows-11.html">saccades sous Windows 11</a> liste les causes les plus courantes.</p>
     </div>
 
     <h2 class="rv" id="outils">Avec quels outils mesurer ?</h2>
-    <div class="tbl rv"><table><thead><tr><th>Outil</th><th>À quoi il sert</th><th>Points à savoir</th></tr></thead><tbody>
+    <div class="tbl"><table><thead><tr><th>Outil</th><th>À quoi il sert</th><th>Points à savoir</th></tr></thead><tbody>
       <tr><td><a href="https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/" rel="noopener">RTSS</a> (RivaTuner Statistics Server)</td><td>Overlay en jeu : FPS, frametime, graphique en direct. Aussi limiteur de FPS.</td><td>Gratuit. Souvent installé avec MSI Afterburner. Télécharge-le depuis Guru3D, des sites frauduleux le copient.</td></tr>
       <tr><td><a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a> (Intel)</td><td>Enregistre chaque image dans un fichier CSV, overlay intégré, estimations de latence.</td><td>Gratuit et libre. Fonctionne avec toutes les cartes graphiques, en DirectX, Vulkan et OpenGL.</td></tr>
       <tr><td><a href="https://www.nvidia.com/en-us/geforce/technologies/frameview/" rel="noopener">FrameView</a> (NVIDIA)</td><td>Enregistre FPS, frametime et consommation de la carte graphique.</td><td>Gratuit. Basé sur PresentMon. La consommation détaillée concerne surtout les cartes NVIDIA.</td></tr>
       <tr><td><a href="https://www.capframex.com/" rel="noopener">CapFrameX</a></td><td>Capture et surtout analyse : graphiques, percentiles, comparaison de plusieurs passes.</td><td>Basé sur PresentMon, overlay via RTSS. Idéal pour comparer avant et après.</td></tr>
     </tbody></table></div>
-    <div class="rv">
+    <div>
       <p>Pour un premier diagnostic, l’overlay de RTSS suffit : affiche le graphique de frametime et joue. Pour une vraie comparaison, enregistre avec CapFrameX, PresentMon ou FrameView, et analyse les fichiers à froid.</p>
     </div>
 
-    <div class="callout warn rv"><strong>Les overlays ne sont pas gratuits</strong><p>Un overlay et un outil de capture consomment un peu de ressources, et deux overlays en même temps (celui du jeu, de Discord, de Steam et de RTSS) peuvent se gêner. Garde le même overlay actif pendant toutes tes passes, avant comme après, pour que la comparaison reste juste.</p></div>
+    <div class="callout warn"><strong>Les overlays ne sont pas gratuits</strong><p>Un overlay et un outil de capture consomment un peu de ressources, et deux overlays en même temps (celui du jeu, de Discord, de Steam et de RTSS) peuvent se gêner. Garde le même overlay actif pendant toutes tes passes, avant comme après, pour que la comparaison reste juste.</p></div>
 
     <h2 class="rv" id="lire">Comment lire un graphique de frametime ?</h2>
-    <div class="rv">
+    <div>
       <p>Le graphique montre le temps de chaque image, de gauche à droite. Plus la ligne est <strong>basse</strong>, plus les FPS sont élevés. Plus elle est <strong>plate</strong>, plus c’est fluide.</p>
       <ul>
         <li><strong>Ligne plate et basse</strong> : idéal. Le jeu est régulier.</li>
@@ -66,7 +66,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="comparer">Comment comparer avant et après honnêtement ?</h2>
-    <div class="rv">
+    <div>
       <p>C’est là que la plupart des comparaisons sur internet échouent. Un réglage qui « donne +15 FPS » sur une seule passe peut ne rien changer du tout. Voici une méthode simple qui tient la route :</p>
       <ol>
         <li><strong>Même scène.</strong> Utilise le test intégré du jeu s’il en a un. Sinon, choisis un trajet précis, toujours le même, d’une à deux minutes. Évite les scènes où le hasard compte (combat, joueurs en ligne).</li>
@@ -79,7 +79,7 @@ updated: 2026-12-16
       <p>Note tes résultats dans un tableau : moyenne, 1 % low et 0,1 % low pour chaque passe. Un réglage qui ne bouge que la moyenne n’améliore pas forcément la fluidité ; un réglage qui remonte les 1 % low sans toucher à la moyenne peut, lui, se sentir nettement.</p>
     </div>
 
-    <div class="tbl rv"><table><thead><tr><th>Exemple de relevé</th><th>Moyenne</th><th>1 % low</th><th>0,1 % low</th></tr></thead><tbody>
+    <div class="tbl"><table><thead><tr><th>Exemple de relevé</th><th>Moyenne</th><th>1 % low</th><th>0,1 % low</th></tr></thead><tbody>
       <tr><td>Avant, passe 1</td><td>…</td><td>…</td><td>…</td></tr>
       <tr><td>Avant, passe 2</td><td>…</td><td>…</td><td>…</td></tr>
       <tr><td>Avant, passe 3</td><td>…</td><td>…</td><td>…</td></tr>
@@ -88,13 +88,13 @@ updated: 2026-12-16
     </tbody></table></div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <p>Unlag ne mesure pas les FPS ni les frametimes de tes jeux : pour ça, les outils ci-dessus sont les bons, et ils sont gratuits. La page <span class="ui">Surveillance</span> suit chaque seconde la charge et les températures du processeur, de la carte graphique et de la mémoire, signale un bridage possible ou détecté, et exporte les mesures en CSV. Utile pour repérer une surchauffe pendant une passe, mais ce n’est pas une mesure image par image.</p>
       <p>La page <span class="ui">Latence DPC</span> mesure le temps processeur pris par les pilotes, une cause fréquente de pics de frametime, avec une mesure avant et après. Tous les réglages d’Unlag sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Quel écart entre moyenne et 1 % low est normal ?</summary><div class="ans"><p>Il n’y a pas de règle fixe : ça dépend du jeu, de la scène et de ce qui limite ton PC. Ce qui compte, c’est l’évolution sur ta machine, dans la même scène, avant et après un changement.</p></div></details>
       <details><summary>Mes 1 % low sont différents dans RTSS et dans CapFrameX, lequel croire ?</summary><div class="ans"><p>Les deux peuvent être justes : ils ne calculent pas forcément ce chiffre de la même façon (percentile, moyenne ou méthode basée sur le temps). Choisis un outil et garde-le pour toutes tes comparaisons.</p></div></details>
       <details><summary>Une limite de FPS améliore-t-elle les 1 % low ?</summary><div class="ans"><p>Souvent, la régularité s’améliore quand la limite est un peu sous ce que ton PC tient en permanence : les images arrivent à intervalles égaux. Les 1 % low exprimés en FPS ne peuvent pas dépasser la limite, mais l’écart avec la moyenne se resserre.</p></div></details>
@@ -102,7 +102,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="saccades-windows-11.html">Saccades sous Windows 11 : les causes et les corrections</a></li>
       <li><a href="augmenter-fps.html">Augmenter ses FPS sans promesses en l’air</a></li>
       <li><a href="input-lag.html">Réduire l’input lag sur PC</a></li>

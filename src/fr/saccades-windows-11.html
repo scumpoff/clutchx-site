@@ -19,7 +19,7 @@ updated: 2026-12-16
 
 <section class="sec tight">
   <div class="narrow prose">
-    <div class="callout rv"><strong>En bref</strong><ul>
+    <div class="callout"><strong>En bref</strong><ul>
       <li>Regarde le graphique du frametime, pas seulement les FPS : c’est là que les saccades se voient.</li>
       <li>Le moment où ça saccade est le meilleur indice : première apparition d’un effet (shaders), à intervalle régulier (tâche de fond, pilote), en tournant la caméra (mémoire vidéo, stockage), après quelques minutes (chaleur).</li>
       <li>Avec un écran G-Sync ou FreeSync, une limite de FPS juste sous la fréquence de l’écran règle beaucoup de problèmes.</li>
@@ -27,7 +27,7 @@ updated: 2026-12-16
     </ul></div>
 
     <h2 class="rv" id="definitions">Saccade, micro-freeze, stuttering : de quoi parle-t-on ?</h2>
-    <div class="rv">
+    <div>
       <p>À 120 FPS, ton PC devrait livrer une image toutes les 8,3 millisecondes environ. Ce délai entre deux images s’appelle le <strong>frametime</strong>. Une saccade (ou « stutter ») est une image qui met beaucoup plus de temps que les autres : 40 ms, 80 ms, parfois plus. Le jeu paraît se figer une fraction de seconde, puis repart. Un micro-freeze, c’est la même chose en plus long.</p>
       <p>Le problème : un compteur de FPS fait une moyenne sur une seconde. Une image lente au milieu de cent images rapides passe inaperçue dans la moyenne, mais tes yeux la voient très bien. C’est pour ça qu’on regarde le frametime et les <a href="frametime-1-low.html">1 % low</a>.</p>
       <p>Ne confonds pas avec deux autres problèmes :</p>
@@ -38,11 +38,11 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="diagnostiquer">Pourquoi mon jeu saccade ? Diagnostique d’abord</h2>
-    <div class="rv">
+    <div>
       <p>Affiche un graphique du frametime en jeu. MSI Afterburner avec RivaTuner Statistics Server le fait très bien, tout comme <a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a> (gratuit, publié par Intel) ou <a href="https://www.nvidia.com/en-us/geforce/technologies/frameview/" rel="noopener">FrameView</a>. Une ligne plate, c’est fluide. Des pics, ce sont tes saccades. Note ensuite <strong>quand</strong> elles arrivent :</p>
     </div>
 
-    <div class="tbl rv"><table>
+    <div class="tbl"><table>
       <thead><tr><th>Quand ça saccade</th><th>Cause la plus probable</th><th>Section</th></tr></thead>
       <tbody>
         <tr><td>La première fois qu’un effet, une arme ou une zone apparaît, puis plus</td><td>Compilation des shaders</td><td><a href="#shaders">Shaders</a></td></tr>
@@ -55,12 +55,12 @@ updated: 2026-12-16
       </tbody>
     </table></div>
 
-    <div class="rv">
+    <div>
       <p>Deux tests rapides aident aussi beaucoup : est-ce que ça saccade dans <strong>tous</strong> les jeux ou un seul ? Un seul jeu, c’est souvent le jeu lui-même (shaders, moteur). Tous les jeux, et parfois même le bureau ou une vidéo, c’est le système (pilote, tâche de fond, synchronisation).</p>
     </div>
 
     <h2 class="rv" id="shaders">La compilation des shaders, cause numéro un du stuttering</h2>
-    <div class="rv">
+    <div>
       <p>Les shaders sont les programmes qui calculent l’apparence de chaque surface et de chaque effet. Beaucoup de jeux DirectX 12 et Vulkan les préparent pour ta carte graphique au moment où ils en ont besoin pour la première fois. Pendant cette préparation, le jeu attend : c’est le « shader stutter ». Il touche aussi les PC haut de gamme, parce qu’il dépend surtout du jeu.</p>
       <ul>
         <li><strong>Laisse la compilation se faire</strong> : si le jeu affiche « Compilation des shaders » au lancement ou dans le menu, attends la fin avant de jouer.</li>
@@ -72,7 +72,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="vrr-vsync">G-Sync, FreeSync, V-Sync : le bon réglage contre les saccades</h2>
-    <div class="rv">
+    <div>
       <p>Ton écran affiche un nombre fixe d’images par seconde (sa fréquence, par exemple 144 Hz). Si la carte graphique livre ses images à un autre rythme, il faut les accorder. Trois approches :</p>
       <ul>
         <li><strong>Sans synchronisation</strong> : réactif, mais déchirure d’image. Et si les FPS varient autour de la fréquence de l’écran, le mouvement paraît irrégulier.</li>
@@ -89,7 +89,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="limite-fps">La limite de FPS et la régularité du frametime</h2>
-    <div class="rv">
+    <div>
       <p>Un jeu qui tourne sans limite oscille en permanence : 180 FPS face à un mur, 110 dans une fusillade. Ces variations se ressentent comme un manque de fluidité, même si les chiffres sont hauts. Une limite que ton PC tient presque tout le temps donne un frametime plat, donc une sensation plus fluide.</p>
       <ul>
         <li><strong>Le limiteur du jeu</strong> est en général le plus réactif. Commence par lui.</li>
@@ -100,14 +100,14 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="dpc">Latence DPC et pilotes audio ou réseau</h2>
-    <div class="rv">
+    <div>
       <p>Les pilotes interrompent régulièrement le processeur pour traiter leurs tâches (un paquet réseau reçu, un bloc de son à envoyer). Ces traitements s’appellent des DPC. Un pilote mal écrit ou mal réglé peut monopoliser un cœur pendant plusieurs millisecondes : le jeu attend, l’image accroche, et souvent le son craque en même temps.</p>
       <p>Les suspects habituels : les pilotes Wi-Fi et Bluetooth, la carte réseau, l’audio (notamment les logiciels d’effets audio), parfois le stockage ou la gestion de l’énergie. L’outil gratuit <a href="https://www.resplendence.com/latencymon" rel="noopener">LatencyMon</a> désigne le pilote responsable. Mets-le à jour depuis le site du fabricant, ou désactive temporairement le périphérique pour confirmer.</p>
       <p>On détaille toute la méthode dans <a href="latence-dpc.html">notre guide de la latence DPC</a>.</p>
     </div>
 
     <h2 class="rv" id="stockage">Stockage plein ou lent</h2>
-    <div class="rv">
+    <div>
       <p>Les jeux récents chargent des textures et des zones en continu pendant que tu joues. Si le disque ne suit pas, le jeu attend : saccade en tournant la caméra ou en entrant dans un nouveau lieu.</p>
       <ul>
         <li>Installe les jeux sur un SSD. Sur un disque dur mécanique, les jeux en monde ouvert récents saccadent souvent.</li>
@@ -117,25 +117,25 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="ram">La mémoire : RAM et mémoire vidéo</h2>
-    <div class="rv">
+    <div>
       <p>Quand la RAM est pleine, Windows déplace des données sur le disque ; quand la mémoire vidéo de la carte graphique déborde, le jeu va chercher des textures dans la RAM. Dans les deux cas, ça saccade. Vérifie la RAM et la « Mémoire GPU dédiée » dans l’onglet <span class="ui">Performances</span> du gestionnaire des tâches pendant la partie.</p>
       <p>Si la mémoire vidéo est pleine, baisse la qualité des textures. Si la RAM est pleine, ferme le navigateur et les applications inutiles ; avec 8 Go, envisage de passer à 16 Go en deux barrettes. Une seule barrette (simple canal) peut aussi rendre le frametime plus irrégulier dans les jeux qui sollicitent le processeur.</p>
     </div>
 
     <h2 class="rv" id="rgb">Logiciels de RGB et de monitoring</h2>
-    <div class="rv">
+    <div>
       <p>Les logiciels qui pilotent l’éclairage RGB ou lisent les capteurs de température interrogent régulièrement le matériel. Sur certaines machines, ces interrogations provoquent des micro-saccades à intervalle régulier. Ce sont des causes souvent signalées par les joueurs, faciles à vérifier : quitte complètement ces logiciels (y compris depuis la zone de notification) et rejoue au même endroit.</p>
       <p>Si les saccades disparaissent, cherche dans le logiciel une option pour réduire la fréquence de lecture des capteurs, mets-le à jour, ou n’en garde qu’un seul. Plusieurs outils de monitoring ouverts en même temps aggravent le problème.</p>
     </div>
 
     <h2 class="rv" id="windows-update">Windows Update et tâches de fond</h2>
-    <div class="rv">
+    <div>
       <p>Une mise à jour qui se télécharge ou s’installe, une analyse antivirus, l’indexation de la recherche, un lanceur qui met à jour un autre jeu : tout ça peut créer des saccades ponctuelles. Le mode jeu limite déjà une partie des interruptions de Windows Update. Tu peux aussi régler tes <span class="ui">Heures d’activité</span> dans <span class="ui">Paramètres</span> › <span class="ui">Windows Update</span> › <span class="ui">Options avancées</span>.</p>
       <p>Si les saccades sont apparues juste après une mise à jour, regarde son numéro dans l’historique de Windows Update et cherche si d’autres joueurs signalent le même problème. Microsoft corrige souvent ces régressions dans la mise à jour suivante. Pour un pilote graphique récent qui pose problème, reviens à la version précédente.</p>
     </div>
 
     <h2 class="rv" id="autres-pistes">D’autres pistes, plus situationnelles</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li><strong>La planification GPU accélérée par le matériel (HAGS)</strong> : selon le jeu, la carte et la version du pilote, l’activer ou la désactiver peut améliorer ou dégrader la régularité. Teste les deux. Voir <a href="reglage-planification-gpu.html">notre fiche HAGS</a>.</li>
         <li><strong>Le Multi-Plane Overlay (MPO)</strong> : une fonction d’affichage de Windows mise en cause dans des cas de scintillement et de saccades sur le bureau avec certains pilotes. Le désactiver passe par le registre ; ce n’est utile que si tu as ce symptôme précis.</li>
@@ -144,15 +144,15 @@ updated: 2026-12-16
       </ul>
     </div>
 
-    <div class="callout warn rv"><strong>Ce qu’il vaut mieux éviter</strong><p>Les « packs anti-stutter » qui modifient d’un coup des dizaines de réglages (HPET, timer, services, priorités) rendent le diagnostic impossible, et certains aggravent les saccades. Par exemple, forcer le HPET comme horloge système peut dégrader les performances sur des PC récents. Chaque réglage mérite d’être testé seul : voir <a href="reglage-hpet.html">la fiche HPET</a> et <a href="reglage-timer-resolution.html">la fiche résolution du timer</a>.</p></div>
+    <div class="callout warn"><strong>Ce qu’il vaut mieux éviter</strong><p>Les « packs anti-stutter » qui modifient d’un coup des dizaines de réglages (HPET, timer, services, priorités) rendent le diagnostic impossible, et certains aggravent les saccades. Par exemple, forcer le HPET comme horloge système peut dégrader les performances sur des PC récents. Chaque réglage mérite d’être testé seul : voir <a href="reglage-hpet.html">la fiche HPET</a> et <a href="reglage-timer-resolution.html">la fiche résolution du timer</a>.</p></div>
 
     <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div class="rv">
+    <div>
       <p>Avant de modifier un réglage système, crée un point de restauration (menu Démarrer, tape <span class="ui">Créer un point de restauration</span>). Note la valeur d’origine de chaque réglage changé dans le pilote graphique ou le jeu. Pour un pilote, réinstalle la version précédente depuis le site du fabricant. Si quelque chose se passe mal, le <a href="reparation.html">guide de réparation</a> explique toutes les solutions, de la plus simple à la plus poussée.</p>
     </div>
 
     <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
-    <div class="rv">
+    <div>
       <ul>
         <li>L’<strong>Accueil</strong> affiche en permanence la latence système : le temps processeur pris par les pilotes. La page <strong>Latence DPC</strong> du Diagnostic la mesure en détail (temps DPC, temps d’interruptions), donne un verdict et compare avant et après un changement.</li>
         <li>La <strong>Surveillance</strong> montre la charge, la RAM et les températures en direct, et signale un bridage thermique.</li>
@@ -164,7 +164,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq rv">
+    <div class="faq">
       <details><summary>Pourquoi mon jeu saccade alors que j’ai beaucoup de FPS ?</summary><div class="ans"><p>Parce que les FPS sont une moyenne. Quelques images très lentes passent inaperçues dans le chiffre mais se voient à l’écran. Regarde le frametime et les 1 % low, puis vérifie la synchronisation et la limite de FPS.</p></div></details>
       <details><summary>Les saccades sont-elles pires sous Windows 11 que sous Windows 10 ?</summary><div class="ans"><p>Pas de façon générale. Certaines mises à jour, de Windows comme des pilotes, ont causé des problèmes ponctuels, corrigés ensuite. Si les saccades sont apparues après une mise à jour précise, c’est une piste à creuser.</p></div></details>
       <details><summary>Mon jeu saccade seulement les premières minutes, c’est normal ?</summary><div class="ans"><p>Oui, très souvent : c’est la compilation des shaders, surtout après une mise à jour du jeu ou du pilote. Ça s’atténue en jouant.</p></div></details>
@@ -173,7 +173,7 @@ updated: 2026-12-16
     </div>
 
     <h2 class="rv">À lire aussi</h2>
-    <ul class="rv">
+    <ul>
       <li><a href="latence-dpc.html">Latence DPC : la trouver et la corriger</a></li>
       <li><a href="frametime-1-low.html">Frametime et 1 % low expliqués</a></li>
       <li><a href="fps-qui-chutent.html">Pourquoi mes FPS chutent</a></li>
