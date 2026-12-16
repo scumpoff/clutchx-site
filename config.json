@@ -1,6 +1,6 @@
 {
   "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : false tant que Polar est en bac à sable (noindex + robots.txt fermé) ; passer à true au lancement.",
-  "base_url": "https://scumpoff.github.io/unlag-site/",
+  "base_url": "https://unlag.fr/",
   "indexable": true,
   "contact_email": "",
   "purchase_url": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_kaO3BrXhah61HvZEG9vzPXfN8hrNhy5MUh5Vq3q0UeZ/redirect",

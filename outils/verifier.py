@@ -69,8 +69,11 @@ def main() -> int:
             if u.scheme in ("http", "https", "mailto") or lien.startswith("data:"):
                 continue
             if lien.startswith("/"):
-                base = urlparse("https://x" + lien).path.split("/", 2)
-                cible = DIST / (base[2] if len(base) > 2 else "")
+                # sur github.io les chemins absolus commencent par /unlag-site/ ; avec un domaine perso (CNAME), à la racine
+                chemin = urlparse("https://x" + lien).path
+                if not (DIST / "CNAME").exists():
+                    chemin = "/" + (chemin.split("/", 2)[2] if chemin.count("/") >= 2 else "")
+                cible = DIST / chemin.lstrip("/")
             else:
                 cible = (p.parent / u.path).resolve() if u.path else p
             if cible.is_dir():
