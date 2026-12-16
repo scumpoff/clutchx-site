@@ -1,0 +1,50 @@
+<!--
+title: Titre court de la page (sans « · Unlag », ajouté automatiquement), 45 à 60 caractères avec le mot-clé principal
+description: Description de 140 à 160 caractères, avec le mot-clé principal, au tutoiement, qui donne envie de cliquer sans promesse chiffrée.
+nav: guides
+noalt: 1
+schema: article
+crumb: guides
+published: 2026-12-16
+updated: 2026-12-16
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{{icon:gauge}} Guide · Les bases</span>
+    <h1 class="page-h">Titre H1 (peut différer un peu du title, contient le mot-clé)</h1>
+    <p class="lead">Chapeau de 2 ou 3 phrases : la réponse courte à la question, tout de suite.</p>
+    <p class="updated">Mis à jour le 16 décembre 2026 · 9 min de lecture</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <div class="callout rv"><strong>En bref</strong><ul><li>…</li><li>…</li><li>…</li></ul></div>
+
+    <h2 class="rv" id="ancre-1">Intertitre qui reprend une vraie question des joueurs</h2>
+    <div class="rv">
+      <p>…</p>
+      <ol><li>Étape avec chemin Windows : <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Affichage</span>.</li></ol>
+    </div>
+
+    <div class="callout warn rv"><strong>Attention</strong><p>Risque ou cas où il ne faut pas le faire.</p></div>
+
+    <div class="tbl rv"><table><thead><tr><th>…</th><th>…</th></tr></thead><tbody><tr><td>…</td><td>…</td></tr></tbody></table></div>
+
+    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
+    <div class="rv"><p>…</p></div>
+
+    <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
+    <div class="rv"><p>… uniquement ce qui est vérifié dans le code de l’app …</p></div>
+
+    <h2 class="rv" id="faq">Questions fréquentes</h2>
+    <div class="faq rv">
+      <details><summary>Question ?</summary><div class="ans"><p>Réponse.</p></div></details>
+    </div>
+
+    <h2 class="rv">À lire aussi</h2>
+    <ul class="rv"><li><a href="autre-page.html">…</a></li></ul>
+  </div>
+</section>
+
+{{inc:cta-article}}

@@ -531,3 +531,40 @@ a.card:hover .go{color:var(--red);transform:translate(2px,-2px)}
 .band .ticks li::before{background:#fff}
 .win-toast{z-index:4}
 .win-undo{white-space:nowrap;flex:none}
+
+/* ── Fil d'Ariane des articles ── */
+.crumbs{padding-top:22px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--ink3)}
+.crumbs li+li::before{content:"›";margin-right:6px;color:var(--red);font-weight:800}
+.crumbs a{color:var(--ink2);text-decoration:none}
+.crumbs a:hover{color:#fff;text-decoration:underline}
+.crumbs li[aria-current]{color:var(--ink3);max-width:46ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumbs+.page-hero{padding-top:clamp(24px,4vw,48px)}
+.prose .faq details{margin-bottom:10px}
+.prose .faq summary{color:var(--ink)}
+.prose dl.gloss{display:block}
+.prose dl.gloss dt{font:600 1.15rem var(--fd);color:#fff;padding:18px 0 4px;border:0}
+.prose dl.gloss dd{padding:0 0 18px;margin:0;border-bottom:1px solid var(--ln)}
+
+/* ── Journal des versions ── */
+[data-releases] [data-msg]{display:none}
+[data-releases] [data-msg=wait]{display:block}
+.no-js [data-releases] [data-msg=wait]{display:none}
+.no-js [data-releases] [data-msg=nojs]{display:block}
+[data-releases][data-state] [data-msg=wait]{display:none}
+[data-releases][data-state=none] [data-msg=none],[data-releases][data-state=error] [data-msg=error]{display:block}
+.rel-list{list-style:none;margin:0;padding:0}
+.rel-list>li{padding:28px 0;border-top:1px solid var(--ln)}
+.rel-list>li:first-child{border-top:0;padding-top:0}
+.rel-list .small{margin:6px 0 14px}
+.rel-body{color:var(--ink2)}
+.rel-body li{margin:0 0 6px 1.1em;list-style:square}
+.rel-body li::marker{color:var(--red)}
+
+/* Menu à 7 entrées : plus serré entre 960 et 1180 px */
+@media (max-width:1180px) and (min-width:961px){
+  .nav ul a{padding:0 9px;font-size:14.5px}
+  .top-in{gap:12px}
+}
+.after-grid{margin-top:22px}
+.crumbs+.page-hero .page-h{font-size:clamp(2.1rem,4.4vw,3.3rem);line-height:1.04;max-width:20ch}

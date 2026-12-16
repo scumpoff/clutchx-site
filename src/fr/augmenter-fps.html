@@ -1,0 +1,185 @@
+<!--
+title: Augmenter ses FPS sur PC : ce qui marche vraiment
+description: Augmenter ses FPS sur PC sans fausse promesse : réglages graphiques, DLSS, FSR, XeSS, pilotes, XMP/EXPO, Resizable BAR. Et ce qui ne sert à rien.
+nav: guides
+noalt: 1
+schema: article
+crumb: guides
+published: 2026-12-16
+updated: 2026-12-16
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{{icon:bolt}} Guide · Les bases</span>
+    <h1 class="page-h">Augmenter ses FPS sur PC : ce qui marche, et ce qui ne sert à rien</h1>
+    <p class="lead">Pour augmenter ses FPS sur PC, les leviers qui pèsent vraiment sont dans le jeu lui-même : les réglages graphiques, la résolution et la mise à l’échelle (DLSS, FSR, XeSS). Viennent ensuite le pilote, la RAM et l’alimentation. Les réglages de Windows jouent surtout sur la régularité et la réactivité, rarement sur le nombre moyen d’images.</p>
+    <p class="updated">Mis à jour le 16 décembre 2026 · 13 min de lecture</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <div class="callout rv"><strong>En bref</strong><ul>
+      <li>Les plus gros gains viennent des réglages graphiques qui coûtent cher pour peu d’effet visible (ombres, ray tracing, effets volumétriques) et de la mise à l’échelle en mode Qualité.</li>
+      <li>La génération d’images augmente les FPS affichés, pas la réactivité : elle ajoute même un peu de latence.</li>
+      <li>Côté PC : pilote à jour, RAM à sa vraie vitesse (XMP/EXPO) en deux barrettes, mode d’alimentation performant, températures maîtrisées.</li>
+      <li>Aucun logiciel ne peut créer de la puissance que ta carte graphique n’a pas. Méfie-toi des pourcentages promis.</li>
+    </ul></div>
+
+    <h2 class="rv" id="quel-chiffre">FPS moyens, 1 % low, réactivité : que veux-tu améliorer ?</h2>
+    <div class="rv">
+      <p>« Avoir plus de FPS » recouvre en réalité trois objectifs différents, qui ne se règlent pas de la même façon :</p>
+      <ul>
+        <li><strong>Les FPS moyens</strong> : le nombre d’images par seconde affiché par un compteur. Ils dépendent surtout de la puissance de la carte graphique et du processeur, et des réglages graphiques.</li>
+        <li><strong>Les 1 % low</strong> : la moyenne des images les plus lentes. Ils disent si le jeu est régulier ou s’il accroche. On peut avoir 150 FPS de moyenne et une sensation hachée si les 1 % low tombent à 40. On les explique dans <a href="frametime-1-low.html">notre guide du frametime et des 1 % low</a>.</li>
+        <li><strong>La réactivité</strong> : le délai entre ton clic et l’effet à l’écran, qu’on appelle l’<a href="input-lag.html">input lag</a>. Plus de FPS la réduit en général, mais d’autres choses comptent aussi : la fréquence de l’écran, NVIDIA Reflex ou AMD Anti-Lag, le V-Sync.</li>
+      </ul>
+      <p>Avant de commencer, mesure ces chiffres dans une scène que tu peux refaire à l’identique, avec l’overlay de la Game Bar (touche Windows + G), celui de ton pilote ou <a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a>. Puis change une chose à la fois.</p>
+    </div>
+
+    <h2 class="rv" id="avant-tout">Avant tout : les erreurs qui coûtent le plus de FPS</h2>
+    <div class="rv">
+      <ul>
+        <li><strong>L’écran branché sur la carte mère</strong> au lieu de la carte graphique : le jeu peut alors tourner sur la puce graphique du processeur, bien moins puissante.</li>
+        <li><strong>Un PC portable sur batterie</strong>, ou dont le jeu tourne sur la puce graphique intégrée. Vérifie dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Écran</span> › <span class="ui">Graphiques</span> que ton jeu utilise la carte « Hautes performances ».</li>
+        <li><strong>Un PC qui chauffe</strong> et se bride après quelques minutes. Voir <a href="fps-qui-chutent.html">pourquoi tes FPS chutent</a>.</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="reglages-graphiques">Quels réglages graphiques changer pour augmenter ses FPS ?</h2>
+    <div class="rv">
+      <p>Tous les réglages ne coûtent pas la même chose. Certains font perdre beaucoup d’images pour une différence que tu remarqueras à peine en pleine action. Le coût exact varie selon le jeu et la carte graphique, mais les tendances sont assez constantes :</p>
+    </div>
+
+    <div class="tbl rv"><table>
+      <thead><tr><th>Réglage</th><th>Coût en FPS</th><th>Différence visible en jeu</th></tr></thead>
+      <tbody>
+        <tr><td>Ray tracing (reflets, ombres, éclairage global)</td><td>Très élevé</td><td>Nette dans certaines scènes, discrète dans d’autres</td></tr>
+        <tr><td>Ombres en qualité maximale</td><td>Élevé</td><td>Faible entre « Élevé » et « Ultra »</td></tr>
+        <tr><td>Nuages, brouillard, éclairage volumétriques</td><td>Élevé</td><td>Faible à moyenne</td></tr>
+        <tr><td>Occlusion ambiante poussée, reflets en espace écran</td><td>Moyen</td><td>Faible à moyenne</td></tr>
+        <tr><td>Distance d’affichage, densité de végétation et de foule</td><td>Moyen (pèse surtout sur le processeur)</td><td>Moyenne</td></tr>
+        <tr><td>Qualité des textures</td><td>Faible tant que la mémoire vidéo suffit</td><td>Nette</td></tr>
+        <tr><td>Filtrage anisotrope</td><td>Très faible</td><td>Nette sur les sols</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="rv">
+      <p>La méthode la plus simple : pars du préréglage « Élevé » plutôt que « Ultra », puis baisse d’abord les ombres, les effets volumétriques et le ray tracing. Garde les textures hautes si ta carte a assez de mémoire vidéo : elles coûtent peu en calcul et se voient beaucoup. Dans les jeux compétitifs, beaucoup de joueurs baissent aussi les effets de post-traitement (flou de mouvement, profondeur de champ, grain), qui gênent la lisibilité.</p>
+    </div>
+
+    <h2 class="rv" id="resolution">La résolution et l’échelle de rendu</h2>
+    <div class="rv">
+      <p>La résolution est le réglage qui pèse le plus sur la carte graphique : passer de 1440p à 1080p réduit fortement le nombre de pixels à calculer. Mais jouer sous la résolution native de ton écran donne une image floue.</p>
+      <p>Beaucoup de jeux proposent une « échelle de rendu » : le jeu calcule l’image un peu plus petite, puis l’agrandit. C’est une solution de dépannage. Si ta carte est compatible, la mise à l’échelle intelligente fait presque toujours mieux.</p>
+    </div>
+
+    <h2 class="rv" id="dlss-fsr-xess">DLSS, FSR et XeSS : la mise à l’échelle intelligente</h2>
+    <div class="rv">
+      <p><a href="https://www.nvidia.com/en-us/geforce/technologies/dlss/" rel="noopener">DLSS</a> (NVIDIA), <a href="https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html" rel="noopener">FSR</a> (AMD) et XeSS (Intel) calculent l’image dans une définition plus basse, puis reconstruisent une image à la résolution de ton écran en s’aidant des images précédentes. Le résultat est souvent très proche de l’image native, pour bien plus d’images par seconde.</p>
+      <ul>
+        <li><strong>Mode Qualité</strong> : le meilleur compromis dans la plupart des cas, surtout en 1440p et en 4K.</li>
+        <li><strong>Modes Performance et Ultra Performance</strong> : plus de FPS, mais une image plus douce. Utiles en 4K, plus visibles en 1080p, où la définition de départ devient très basse.</li>
+        <li>DLSS demande une carte NVIDIA RTX. FSR et XeSS fonctionnent sur de nombreuses cartes, avec une qualité qui varie selon la version intégrée au jeu.</li>
+      </ul>
+      <div class="callout"><strong>Génération d’images : plus de FPS affichés, pas plus de réactivité</strong><p>La génération d’images (DLSS Frame Generation, FSR Frame Generation, AFMF) insère des images calculées entre les vraies. Le compteur grimpe et le mouvement paraît plus fluide, mais le jeu ne réagit pas plus vite à tes actions : il ajoute même un peu de latence. Elle donne les meilleurs résultats quand le jeu tourne déjà correctement sans elle. Pour les jeux compétitifs, préfère de vrais FPS.</p></div>
+    </div>
+
+    <h2 class="rv" id="pilote">Le pilote graphique</h2>
+    <div class="rv">
+      <p>Les fabricants publient régulièrement des pilotes optimisés pour les jeux récents. Sur un jeu sorti il y a quelques semaines, un pilote à jour peut faire une vraie différence ; sur un jeu ancien, souvent aucune. Télécharge-le sur le site du fabricant (<a href="https://www.nvidia.com/fr-fr/drivers/" rel="noopener">NVIDIA</a>, <a href="https://www.amd.com/fr/support/download/drivers.html" rel="noopener">AMD</a>, Intel), pas via un « updater » tiers. Si une nouvelle version fait baisser tes FPS, reviens à la précédente.</p>
+    </div>
+
+    <h2 class="rv" id="alimentation">Le mode d’alimentation</h2>
+    <div class="rv">
+      <p>Dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation</span>, le mode <span class="ui">Performances optimales</span> laisse le processeur monter plus vite et plus haut en fréquence. Sur un PC fixe récent, l’effet sur les FPS moyens est souvent faible ; il se voit plutôt sur la régularité. Sur un portable, et surtout sur secteur avec le mode performances du constructeur, la différence peut être nette. Les plans plus poussés, comme « Performances ultimes », sont situationnels : voir <a href="reglage-plan-alimentation.html">notre fiche sur le plan d’alimentation</a>.</p>
+    </div>
+
+    <h2 class="rv" id="ram">La RAM : XMP/EXPO et dual channel</h2>
+    <div class="rv">
+      <p>Sans réglage, la plupart des barrettes tournent à une vitesse standard, plus basse que celle écrite sur la boîte. Le profil <a href="https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html" rel="noopener">XMP</a> ou <a href="https://www.amd.com/en/products/processors/technologies/expo.html" rel="noopener">EXPO</a>, à activer dans le BIOS, applique la vitesse prévue par le fabricant. Le gain est surtout visible dans les jeux où le processeur limite, et plus sur les 1 % low que sur la moyenne.</p>
+      <p>Deux barrettes identiques (dual channel) au lieu d’une seule doublent la bande passante mémoire. C’est l’un des rares « gains gratuits » réels sur les PC préassemblés ou portables livrés avec une seule barrette, et c’est encore plus net quand le jeu tourne sur une puce graphique intégrée.</p>
+      <p>Le XMP/EXPO est une forme d’overclocking validée par le fabricant de la RAM : si le PC devient instable, choisis un profil moins rapide. Détails et précautions dans <a href="reglage-xmp-expo.html">notre fiche XMP/EXPO</a>.</p>
+    </div>
+
+    <h2 class="rv" id="resizable-bar">Resizable BAR : utile selon le cas</h2>
+    <div class="rv">
+      <p>Le Resizable BAR (appelé Smart Access Memory chez AMD) permet au processeur d’accéder à toute la mémoire de la carte graphique d’un coup, au lieu de petits morceaux. Selon le jeu, ça apporte quelques images, rien du tout, ou plus rarement un peu moins. NVIDIA ne l’active d’ailleurs que pour une liste de jeux testés, comme l’explique <a href="https://www.nvidia.com/en-us/geforce/news/geforce-rtx-30-series-resizable-bar-support/" rel="noopener">son annonce</a>. Sur les cartes Intel Arc, en revanche, il est fortement recommandé.</p>
+      <ul>
+        <li>Il faut une carte graphique, un processeur et une carte mère compatibles, avec un BIOS à jour et Windows installé en mode UEFI.</li>
+        <li>Dans le BIOS, les options s’appellent en général « Above 4G Decoding » et « Re-Size BAR Support ».</li>
+        <li>Pour vérifier : <span class="ui">Panneau de configuration NVIDIA</span> › <span class="ui">Informations système</span>, ou le logiciel AMD Adrenalin, indiquent s’il est actif.</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="temperatures">Des températures maîtrisées</h2>
+    <div class="rv">
+      <p>Ce n’est pas un gain à proprement parler, mais c’est ce qui te permet de garder tes FPS sur la durée. Un processeur ou une carte graphique trop chaud baisse sa fréquence. Dépoussière, vérifie le flux d’air, et pose une limite de FPS juste sous la fréquence de ton écran : la carte chauffe moins, reste plus haut en fréquence et livre des images plus régulières.</p>
+    </div>
+
+    <h2 class="rv" id="inutile">Ce qui ne donne quasiment pas de FPS</h2>
+    <div class="rv">
+      <ul>
+        <li><strong>Les nettoyeurs de registre et « RAM cleaners »</strong> : aucun effet positif en jeu. Vider la RAM force même Windows à recharger ce qu’il avait gardé en cache.</li>
+        <li><strong>Désactiver les effets visuels de Windows</strong> (animations, transparence) : ça rend le bureau plus vif sur une petite machine, mais le jeu en plein écran n’en profite presque pas.</li>
+        <li><strong>Désactiver des services en masse</strong> : quelques mégaoctets de RAM libérés, un gain impossible à mesurer en jeu sur un PC correct, et un risque de casser Windows Update, le son ou la manette. Voir <a href="reglage-services-windows.html">notre fiche sur les services</a>.</li>
+        <li><strong>Mettre le jeu en priorité « Haute » ou « Temps réel »</strong> dans le gestionnaire des tâches : Windows donne déjà la priorité à la fenêtre au premier plan. « Temps réel » peut même bloquer le son ou la souris.</li>
+        <li><strong>Changer de DNS</strong> : il sert à trouver l’adresse des serveurs, pas à calculer des images. Zéro effet sur les FPS (et sur le ping en jeu, voir <a href="ping-eleve.html">le guide du ping</a>).</li>
+        <li><strong>HPET, résolution du timer, mode MSI</strong> : ces réglages touchent à la régularité et à la latence dans des cas précis, pas au nombre moyen d’images. Certains sont des placebos sur la plupart des PC. On les détaille dans <a href="reglage-hpet.html">la fiche HPET</a>, <a href="reglage-timer-resolution.html">la fiche résolution du timer</a> et <a href="reglage-mode-msi.html">la fiche mode MSI</a>.</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="boosters">Pourquoi les « boosters » de FPS promettent trop</h2>
+    <div class="rv">
+      <p>Un logiciel qui annonce « +30 % de FPS » ne peut pas le savoir : le gain dépend entièrement de ce qui limite ton PC. Si ta carte graphique tourne déjà à 99 % dans ton jeu, aucun réglage de Windows ne la rendra plus puissante. Le gain possible se limite alors à ce que Windows prenait en trop, souvent presque rien sur un PC propre.</p>
+      <p>Concrètement, la plupart de ces « boosters » font trois choses : fermer des programmes en arrière-plan, changer le mode d’alimentation, et modifier des priorités. Tu peux faire les deux premières toi-même en deux minutes. Les chiffres spectaculaires viennent souvent d’une machine encombrée au départ, d’un seul jeu choisi, ou d’une mesure faite une seule fois.</p>
+      <p>Un outil honnête explique ce qu’il change, garde l’état d’origine, te laisse annuler et t’invite à mesurer toi-même. C’est ce que nous expliquons dans <a href="methode.html">notre méthode</a>.</p>
+    </div>
+
+    <h2 class="rv" id="materiel">Quand faut-il changer de matériel ?</h2>
+    <div class="rv">
+      <p>Si tu as appliqué ce guide et que tes FPS restent insuffisants, regarde ce qui limite pendant la partie :</p>
+      <ul>
+        <li><strong>Carte graphique à 95-99 %</strong> en réglages modestes : c’est elle qu’il faut changer en premier.</li>
+        <li><strong>Carte graphique sous-utilisée, un cœur du processeur saturé</strong> : c’est le processeur (et parfois la RAM) qui limite. Une carte graphique plus puissante n’y changerait rien.</li>
+        <li><strong>RAM ou mémoire vidéo pleine</strong> : ajouter de la RAM est souvent l’amélioration la moins chère. La mémoire vidéo, elle, ne s’ajoute pas : il faut baisser les textures ou changer de carte.</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
+    <div class="rv">
+      <p>Les réglages graphiques se remettent d’un clic avec le préréglage du jeu. Pour le pilote, réinstalle la version précédente. Pour le BIOS (XMP/EXPO, Resizable BAR), l’option <span class="ui">Load Optimized Defaults</span> remet tout comme à l’origine. Le <a href="reparation.html">guide de réparation</a> couvre aussi les cas où le PC ne démarre plus après un réglage.</p>
+    </div>
+
+    <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
+    <div class="rv">
+      <ul>
+        <li>Le <strong>pack Performance</strong> de l’Accueil vise le maximum de FPS : processeur et carte graphique à pleine puissance, réglages les plus poussés. Il demande un redémarrage et se retire comme il est venu. Attention : il inclut des réglages classés à risque élevé, comme la désactivation de l’isolation du noyau et des protections Spectre/Meltdown. Regarde la liste de ses réglages avant de l’appliquer.</li>
+        <li>La page <strong>Optimisations</strong> regroupe plus de 200 réglages, dont des sections dédiées à la carte graphique et à l’écran. Chaque réglage est étiqueté selon son impact (fort, situationnel, léger) et son risque.</li>
+        <li>La page <strong>Système</strong> permet de couper des fonctionnalités optionnelles de Windows comme Hyper-V et la plateforme de machine virtuelle, avec un redémarrage à chaque changement.</li>
+        <li>La fiche <strong>Ma configuration</strong> repère le composant le plus faible de ton PC, signale une RAM qui tourne sous sa vitesse prévue faute de XMP/EXPO, et donne une estimation indicative de FPS, qui n’est pas une mesure.</li>
+        <li>La <strong>Surveillance</strong> indique en direct si tu es limité par la carte graphique ou par le processeur.</li>
+      </ul>
+      <p>Unlag ne touche pas aux réglages graphiques de tes jeux, n’active pas le XMP/EXPO ni le Resizable BAR à ta place (le guide BIOS t’indique où les trouver) et ne promet aucun gain chiffré : tu mesures avant et après. Tout est sauvegardé avant chaque changement et annulable depuis l’Historique. Voir <a href="fonctionnalites.html">les fonctionnalités</a> et <a href="prix.html">le prix</a>.</p>
+    </div>
+
+    <h2 class="rv" id="faq">Questions fréquentes</h2>
+    <div class="faq rv">
+      <details><summary>Est-ce que Windows 11 fait perdre des FPS ?</summary><div class="ans"><p>Pas de façon générale. Certaines fonctions, comme l’intégrité de la mémoire, ont un coût sur certains processeurs, mais c’est un compromis de sécurité à évaluer. Voir <a href="reglage-isolation-noyau.html">notre fiche sur l’isolation du noyau</a>.</p></div></details>
+      <details><summary>Plein écran ou fenêtré sans bordure, lequel donne le plus de FPS ?</summary><div class="ans"><p>Sur un Windows 11 à jour, l’écart est généralement faible, car le mode fenêtré utilise désormais un mode de présentation efficace. Teste les deux dans ton jeu et garde celui qui donne les meilleurs 1 % low.</p></div></details>
+      <details><summary>Overclocker sa carte graphique, ça vaut le coup ?</summary><div class="ans"><p>Le gain est en général modeste, et il demande des tests de stabilité. Baisser la tension (undervolting) est souvent plus intéressant : la carte chauffe moins et tient mieux ses fréquences. Dans les deux cas, procède par petites étapes.</p></div></details>
+      <details><summary>Pourquoi j’ai beaucoup de FPS mais le jeu ne paraît pas fluide ?</summary><div class="ans"><p>Les FPS moyens cachent les images lentes. Regarde le frametime et les 1 % low, et vérifie la fréquence de ton écran et ta limite de FPS. Voir <a href="saccades-windows-11.html">le guide des saccades</a>.</p></div></details>
+    </div>
+
+    <h2 class="rv">À lire aussi</h2>
+    <ul class="rv">
+      <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer : le guide complet</a></li>
+      <li><a href="fps-qui-chutent.html">Pourquoi mes FPS chutent</a></li>
+      <li><a href="frametime-1-low.html">Frametime et 1 % low</a></li>
+      <li><a href="input-lag.html">Réduire l’input lag</a></li>
+      <li><a href="reglage-planification-gpu.html">La planification GPU accélérée par le matériel</a></li>
+    </ul>
+  </div>
+</section>
+
+{{inc:cta-article}}

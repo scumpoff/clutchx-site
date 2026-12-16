@@ -1,0 +1,110 @@
+<!--
+title: Isolation du noyau : faut-il la désactiver pour jouer ?
+description: Isolation du noyau, intégrité de la mémoire (HVCI), VBS : faut-il les couper pour jouer ? Le vrai compromis sécurité et les anti-triches qui les exigent.
+nav: guides
+noalt: 1
+schema: article
+crumb: guides
+published: 2026-12-16
+updated: 2026-12-16
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{{icon:shield}} Réglage Windows</span>
+    <h1 class="page-h">Isolation du noyau et intégrité de la mémoire : faut-il les désactiver pour jouer ?</h1>
+    <p class="lead">Isolation du noyau : faut-il la désactiver ? Pour la plupart des joueurs, non. L’intégrité de la mémoire (HVCI) et la sécurité basée sur la virtualisation (VBS) peuvent coûter un peu de performance, surtout sur les processeurs anciens, mais elles bloquent une famille d’attaques sérieuses. Et certains anti-triches, comme Vanguard chez Riot ou celui de FACEIT, peuvent exiger qu’elles soient actives pour te laisser jouer.</p>
+    <p class="updated">Mis à jour le 16 décembre 2026 · 8 min de lecture</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <div class="callout rv"><strong>En bref</strong><ul><li>L’intégrité de la mémoire empêche un pilote ou un logiciel malveillant d’injecter du code dans le cœur de Windows. C’est une vraie protection, pas un gadget.</li><li>Microsoft reconnaît qu’elle peut réduire les performances en jeu et indique comment la couper, tout en rappelant qu’elle protège ton PC.</li><li>Riot Vanguard (Valorant, League of Legends) et FACEIT peuvent refuser de lancer le jeu si elle est désactivée.</li><li>Si tu la coupes, fais-le en connaissance de cause, mesure avant et après, et réactive-la si le gain n’est pas net.</li></ul></div>
+
+    <h2 class="rv" id="definition">C’est quoi, l’isolation du noyau, HVCI et VBS ?</h2>
+    <div class="rv">
+      <p>Trois termes reviennent sans arrêt, et ils ne désignent pas tout à fait la même chose :</p>
+      <ul>
+        <li><strong>VBS</strong> (<em>Virtualization-Based Security</em>, sécurité basée sur la virtualisation) : Windows utilise son hyperviseur pour créer une petite zone isolée, que même un noyau compromis ne peut pas modifier.</li>
+        <li><strong>Intégrité de la mémoire</strong>, aussi appelée <strong>HVCI</strong> (<em>Hypervisor-protected Code Integrity</em>) : la fonction la plus connue qui s’appuie sur VBS. Elle vérifie, depuis cette zone isolée, que tout code qui tourne en mode noyau (les pilotes, par exemple) est signé et n’a pas été modifié.</li>
+        <li><strong>Isolation du noyau</strong> : le nom de la rubrique de Sécurité Windows qui regroupe ces protections. Quand les joueurs disent « désactiver l’isolation du noyau », ils parlent presque toujours de l’interrupteur <span class="ui">Intégrité de la mémoire</span>.</li>
+      </ul>
+      <p>Microsoft explique que l’intégrité de la mémoire protège contre les attaques qui injectent du code malveillant dans le noyau, comme celles utilisées par WannaCry, et qu’elle applique aussi la liste de blocage des pilotes vulnérables connus (<a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity" rel="noopener">documentation Microsoft sur l’intégrité de la mémoire</a>). Elle est activée par défaut sur beaucoup de PC récents sous Windows 11 qui remplissent les conditions matérielles.</p>
+    </div>
+
+    <h2 class="rv" id="effet">Ce que ça change vraiment en jeu</h2>
+    <div class="rv">
+      <p>Microsoft le dit lui-même dans une page d’aide dédiée au jeu : l’intégrité de la mémoire et la plateforme de machine virtuelle peuvent avoir un impact sur les performances, et les couper est une option si tu donnes la priorité au jeu (<a href="https://support.microsoft.com/topic/a255f612-2949-4373-a566-ff6f3f474613" rel="noopener">Options pour optimiser les performances de jeu dans Windows 11</a>). La même page rappelle que tu peux les réactiver à tout moment.</p>
+      <p>L’ampleur dépend surtout du processeur. Microsoft précise que l’intégrité de la mémoire fonctionne mieux sur les Intel à partir de la 7<sup>e</sup> génération (Kaby Lake) et les AMD à partir de Zen 2, qui disposent d’une fonction matérielle dédiée. Les processeurs plus anciens l’émulent, avec un impact plus important. Autrement dit :</p>
+      <ul>
+        <li><strong>PC récent</strong> : l’écart est souvent faible et difficile à distinguer du bruit de mesure. Le compromis sécurité pèse plus lourd que le gain.</li>
+        <li><strong>Processeur ancien</strong>, ou jeu très limité par le processeur : le gain peut être plus visible, notamment sur les <a href="frametime-1-low.html">1 % low</a>.</li>
+        <li><strong>Jeu limité par la carte graphique</strong> : dans ce cas, le processeur attend déjà la carte graphique, et couper HVCI ne change presque rien aux FPS.</li>
+      </ul>
+      <p>Nous ne donnons pas de chiffre : il varie trop d’une machine et d’un jeu à l’autre. La seule réponse fiable est de mesurer chez toi, sur le même passage de jeu, avec la <a href="methode.html">méthode de mesure</a> du site.</p>
+    </div>
+
+    <h2 class="rv" id="risques">Les risques : sécurité et anti-triches</h2>
+    <div class="rv">
+      <p><strong>Côté sécurité</strong>, tu retires une couche qui empêche un pilote piégé ou un logiciel malveillant de prendre la main sur le noyau. Les jeux eux-mêmes ne sont pas plus dangereux, mais les mods, les « trainers », les outils de triche et les logiciels piratés le sont, et c’est précisément le genre de programme que HVCI aide à contenir. À partir de Windows 11 22H2, Sécurité Windows affiche d’ailleurs un avertissement tant que l’intégrité de la mémoire est coupée.</p>
+      <p><strong>Côté anti-triche</strong>, la tendance est claire : les éditeurs s’appuient de plus en plus sur ces protections pour repérer les tricheurs.</p>
+      <ul>
+        <li><strong>Riot Vanguard</strong> (Valorant, League of Legends) peut te demander d’activer TPM 2.0, le démarrage sécurisé, l’intégrité de la mémoire ou l’IOMMU selon ta configuration (<a href="https://support.riotgames.com/riot/performance/vanguard-security-requirements" rel="noopener">exigences de sécurité de Vanguard</a>). L’erreur <code>VAN: RESTRICTION: 5</code> signifie que Vanguard n’a pas pu vérifier que l’intégrité de la mémoire est active, et le jeu ne se lance pas (<a href="https://support.riotgames.com/riot/penalties/error-van-restriction-5" rel="noopener">support Riot</a>).</li>
+        <li><strong>FACEIT</strong> a une page d’aide dédiée au message « Please enable Memory Integrity to continue » (<a href="https://support.faceit.com/hc/en-us/articles/8546882512284-Error-Please-enable-Memory-Integrity-to-continue" rel="noopener">support FACEIT</a>) : son anti-triche peut exiger l’intégrité de la mémoire pour continuer à jouer.</li>
+      </ul>
+      <p>Ces exigences ne s’appliquent pas forcément à tous les joueurs ni à toutes les machines : Riot indique que Vanguard demande telle ou telle protection selon la configuration. Si tu joues à ces jeux, le plus simple est de laisser l’intégrité de la mémoire active.</p>
+    </div>
+
+    <div class="callout warn rv"><strong>Attention à l’hyperviseur</strong><p>Couper l’hyperviseur entier (<code>hypervisorlaunchtype off</code>) va plus loin que décocher l’intégrité de la mémoire : cela arrête aussi Hyper-V, WSL 2, le bac à sable Windows et tout ce qui dépend de la virtualisation de Windows. À ne faire que si tu n’utilises aucun de ces outils.</p></div>
+
+    <h2 class="rv" id="activer">Comment activer ou désactiver l’intégrité de la mémoire</h2>
+    <div class="rv">
+      <p>Vérifie d’abord où tu en es : touche Windows + R, tape <code>msinfo32</code>, puis regarde en bas du <span class="ui">Résumé système</span> la ligne <span class="ui">Sécurité basée sur la virtualisation</span>. « En cours d’exécution » veut dire que VBS tourne.</p>
+      <ol>
+        <li>Ouvre <span class="ui">Sécurité Windows</span> depuis le menu Démarrer.</li>
+        <li>Va dans <span class="ui">Sécurité de l’appareil</span> › <span class="ui">Détails de l’isolation du noyau</span>.</li>
+        <li>Bascule l’interrupteur <span class="ui">Intégrité de la mémoire</span>.</li>
+        <li>Redémarre le PC : le changement ne s’applique qu’au démarrage suivant.</li>
+      </ol>
+      <p>Si l’interrupteur refuse de s’activer, Windows affiche en général la liste des pilotes incompatibles. Mets-les à jour ou désinstalle le logiciel concerné. Si la rubrique n’apparaît pas du tout, la virtualisation du processeur (Intel VT-x ou AMD SVM) est probablement désactivée dans le BIOS.</p>
+      <p>La plateforme de machine virtuelle, l’autre réglage cité par Microsoft, se trouve dans <span class="ui">Activer ou désactiver des fonctionnalités Windows</span> › <span class="ui">Plateforme de machine virtuelle</span>. Elle sert notamment à WSL 2 et à certains émulateurs Android.</p>
+    </div>
+
+    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
+    <div class="rv">
+      <p>Il suffit de réactiver l’interrupteur <span class="ui">Intégrité de la mémoire</span> et de redémarrer. Si tu as coupé l’hyperviseur en ligne de commande, la commande inverse dans un terminal administrateur est <code>bcdedit /set hypervisorlaunchtype auto</code>, puis un redémarrage.</p>
+      <p>Si Windows ne démarre plus correctement après avoir <em>activé</em> l’intégrité de la mémoire (cas rare, dû à un pilote incompatible), Microsoft décrit la récupération depuis l’environnement de récupération Windows : passer la valeur <code>Enabled</code> de la clé <code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity</code> à <code>0</code>, puis redémarrer. Le <a href="reparation.html">guide de réparation</a> explique comment atteindre cet environnement.</p>
+    </div>
+
+    <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
+    <div class="rv">
+      <p>Unlag propose ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Sécurité &amp; virtualisation (FPS)</span> :</p>
+      <ul>
+        <li><strong>« Désactiver l’isolation du noyau (VBS) »</strong> : passe la valeur <code>Enabled</code> de l’intégrité de la mémoire à 0.</li>
+        <li><strong>« Désactiver l’hyperviseur (VBS) »</strong> : <code>bcdedit /set hypervisorlaunchtype off</code>.</li>
+        <li><strong>« Désactiver le mode sécurisé virtuel (VSM) »</strong> : <code>bcdedit /set vsmlaunchtype off</code>.</li>
+      </ul>
+      <p>Les trois sont classés <strong>Impact fort</strong>, <strong>Expert</strong>, avec <strong>risque élevé</strong> et <strong>redémarrage requis</strong>. Avant de les appliquer, Unlag demande de cocher une case « j’ai compris » et crée un point de restauration. Ils font partie du seul pack <strong>Performance</strong>, qui affiche avant tout un avertissement « Ce profil désactive des protections Windows » à valider ; tu peux aussi décocher ces lignes dans l’aperçu du pack. Le pack Latence et le pack Stabilité ne les contiennent pas.</p>
+      <p>Chaque réglage garde l’état d’origine : un clic dans <span class="ui">Historique</span> le remet comme avant. En revanche, Unlag <strong>ne détecte pas</strong> si tu joues à un jeu protégé par Vanguard ou FACEIT : c’est à toi de ne pas activer ces réglages dans ce cas. Unlag ne touche pas non plus au démarrage sécurisé ni au TPM.</p>
+    </div>
+
+    <h2 class="rv" id="faq">Questions fréquentes</h2>
+    <div class="faq rv">
+      <details><summary>VBS on or off pour jouer : quelle est la bonne réponse ?</summary><div class="ans"><p>Laisse VBS et l’intégrité de la mémoire activés par défaut. Envisage de les couper seulement si tu ne joues à aucun jeu dont l’anti-triche les exige, si ton processeur est ancien et si une mesure sérieuse montre un gain net chez toi.</p></div></details>
+      <details><summary>Valorant ne se lance plus avec l’erreur VAN: RESTRICTION, c’est lié ?</summary><div class="ans"><p>Très probablement, si le message mentionne l’intégrité de la mémoire (code 5). Réactive-la dans Sécurité Windows, vérifie que la virtualisation est activée dans le BIOS, redémarre, puis relance le jeu.</p></div></details>
+      <details><summary>Couper l’intégrité de la mémoire, est-ce que c’est dangereux ?</summary><div class="ans"><p>Ce n’est pas dangereux pour le matériel. C’est une protection en moins contre des attaques visant le noyau. Le risque augmente surtout si tu installes des logiciels de sources douteuses.</p></div></details>
+      <details><summary>Mon antivirus remplace-t-il l’intégrité de la mémoire ?</summary><div class="ans"><p>Non. Un antivirus analyse les fichiers et les comportements ; l’intégrité de la mémoire empêche du code non validé de s’exécuter dans le noyau. Les deux se complètent.</p></div></details>
+    </div>
+
+    <h2 class="rv">À lire aussi</h2>
+    <ul class="rv">
+      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer sans casser Windows</a></li>
+      <li><a href="augmenter-fps.html">Augmenter ses FPS : ce qui marche vraiment</a></li>
+      <li><a href="reglage-planification-gpu.html">Planification GPU (HAGS) : on ou off ?</a></li>
+      <li><a href="reglage-mode-jeu.html">Mode jeu de Windows 11 : activer ou pas ?</a></li>
+      <li><a href="methode.html">Notre méthode de mesure</a></li>
+    </ul>
+  </div>
+</section>
+
+{{inc:cta-article}}

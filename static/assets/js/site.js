@@ -165,6 +165,37 @@
       chiffres.forEach(function (c) { obs.observe(c); });
     }
 
+    // ── Nouveautés : journal tiré des versions publiées sur GitHub ──
+    var journalRel = document.querySelector('[data-releases]');
+    if (journalRel) {
+      var liste = journalRel.querySelector('[data-list]');
+      fetch(journalRel.getAttribute('data-releases'), { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+        if (r.status === 404) return [];
+        if (!r.ok) throw new Error('réseau');
+        return r.json();
+      }).then(function (versions) {
+        versions = (versions || []).filter(function (v) { return !v.draft; });
+        if (!versions.length) { journalRel.setAttribute('data-state', 'none'); return; }
+        versions.forEach(function (v) {
+          var li = document.createElement('li');
+          var h = document.createElement('h2'); h.className = 'h3'; h.textContent = v.name || v.tag_name;
+          var d = document.createElement('p'); d.className = 'small';
+          d.textContent = new Date(v.published_at).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + (v.prerelease ? (fr ? ' · préversion' : ' · pre-release') : '');
+          var corps = document.createElement('div'); corps.className = 'rel-body';
+          (v.body || '').split(/\r?\n/).forEach(function (ligne) {
+            ligne = ligne.replace(/^#+\s*/, '').replace(/\*\*/g, '').trim();
+            if (!ligne) return;
+            var el = document.createElement(/^[-*]\s+/.test(ligne) ? 'li' : 'p');
+            el.textContent = ligne.replace(/^[-*]\s+/, '');
+            corps.appendChild(el);
+          });
+          li.appendChild(h); li.appendChild(d); li.appendChild(corps);
+          liste.appendChild(li);
+        });
+        journalRel.setAttribute('data-state', 'ok');
+      }).catch(function () { journalRel.setAttribute('data-state', 'error'); });
+    }
+
     // ── Bouton « Copier » (chemin du dossier dans le guide antivirus) ──
     document.querySelectorAll('.copy button[data-copy]').forEach(function (b) {
       var lib = b.querySelector('span');

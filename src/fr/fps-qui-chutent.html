@@ -1,0 +1,194 @@
+<!--
+title: Chute de FPS en jeu : pourquoi tes FPS chutent et quoi faire
+description: Chute de FPS ou FPS instables en jeu ? Trouve la cause (chaleur, processeur, VRAM, tâches de fond, shaders, pilotes) et applique la bonne solution.
+nav: guides
+noalt: 1
+schema: article
+crumb: guides
+published: 2026-12-16
+updated: 2026-12-16
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{{icon:pulse}} Guide · Les bases</span>
+    <h1 class="page-h">Chute de FPS : pourquoi tes FPS chutent en jeu, et comment y remédier</h1>
+    <p class="lead">Une chute de FPS a presque toujours une cause précise : une puce qui chauffe et se bride, un processeur ou une carte graphique saturé, une mémoire pleine, une tâche de fond, ou un jeu qui compile ses shaders. Le plus important est d’identifier la tienne avant de changer quoi que ce soit. Ce guide te montre comment, cause par cause.</p>
+    <p class="updated">Mis à jour le 16 décembre 2026 · 13 min de lecture</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <div class="callout rv"><strong>En bref</strong><ul>
+      <li>Observe ce qui se passe au moment précis du drop de FPS : utilisation du processeur et de la carte graphique, températures, mémoire vidéo, RAM, disque.</li>
+      <li>Des FPS qui baissent après quelques minutes de jeu : pense d’abord à la température. Des chutes dans les scènes chargées avec une carte graphique peu utilisée : pense au processeur.</li>
+      <li>Des chutes uniquement la première fois qu’un effet ou une zone apparaît : c’est souvent la compilation des shaders, qui disparaît d’elle-même.</li>
+      <li>Une chute apparue du jour au lendemain : regarde ce qui a changé (pilote, mise à jour de Windows ou du jeu, nouveau logiciel).</li>
+    </ul></div>
+
+    <h2 class="rv" id="definitions">Chute de FPS, saccades, FPS instables : de quoi parle-t-on ?</h2>
+    <div class="rv">
+      <p>Le nombre de FPS (images par seconde) affiché par un compteur est une moyenne. Il peut cacher des choses très différentes :</p>
+      <ul>
+        <li><strong>Un drop de FPS durable</strong> : le compteur passe de 140 à 70 et y reste un moment. Le PC n’arrive plus à suivre, pour une raison précise (scène chargée, chaleur, mémoire pleine).</li>
+        <li><strong>Des FPS instables</strong> : le chiffre fait le yo-yo en permanence, même dans une scène calme. Souvent une limite de FPS absente, une tâche de fond ou un problème d’alimentation du processeur.</li>
+        <li><strong>Des saccades</strong> (ou « stutters ») : la moyenne reste haute, mais certaines images mettent beaucoup plus de temps à arriver. Le compteur de FPS les voit mal ; il faut regarder le <a href="frametime-1-low.html">frametime et les 1 % low</a>. On les traite en détail dans <a href="saccades-windows-11.html">le guide des saccades sous Windows 11</a>.</li>
+      </ul>
+      <p>Note aussi le <strong>moment</strong> où ça arrive : dès le lancement, après dix minutes, seulement dans certaines zones, seulement en ligne, seulement depuis hier. C’est l’indice le plus précieux.</p>
+    </div>
+
+    <h2 class="rv" id="identifier">Comment savoir pourquoi mes FPS chutent ?</h2>
+    <div class="rv">
+      <p>Il te faut un outil qui affiche, en jeu, plusieurs mesures en même temps. Tu as le choix :</p>
+      <ul>
+        <li><strong>La Game Bar de Windows</strong> : touche Windows + G, puis le widget <span class="ui">Performances</span>. Processeur, carte graphique, mémoire vidéo, RAM et FPS. Simple, déjà installé.</li>
+        <li><strong>L’overlay du pilote graphique</strong> : celui de l’application NVIDIA ou du logiciel AMD Adrenalin. Pratique pour la fréquence et la température de la carte.</li>
+        <li><strong>MSI Afterburner avec <a href="https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/" rel="noopener">RivaTuner Statistics Server</a></strong> : le duo le plus complet pour afficher l’utilisation de chaque cœur, les températures, les fréquences et le frametime.</li>
+        <li><strong><a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a></strong> (gratuit, open source, publié par Intel) ou <a href="https://www.nvidia.com/en-us/geforce/technologies/frameview/" rel="noopener">FrameView</a> (NVIDIA) : pour enregistrer précisément le frametime et comparer avant et après.</li>
+        <li><strong>Le gestionnaire des tâches</strong> (<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Échap</kbd>) sur un deuxième écran : onglet <span class="ui">Processus</span> trié par processeur ou par disque, onglet <span class="ui">Performances</span> pour la mémoire GPU dédiée.</li>
+      </ul>
+      <p>Ensuite, reproduis la chute de FPS au même endroit du jeu et regarde ce qui change au moment exact où elle arrive. Le tableau ci-dessous t’aide à lire ce que tu vois.</p>
+    </div>
+
+    <div class="tbl rv"><table>
+      <thead><tr><th>Ce que tu observes au moment du drop</th><th>Cause probable</th></tr></thead>
+      <tbody>
+        <tr><td>Température au maximum, fréquences qui baissent, FPS qui déclinent après quelques minutes</td><td>Bridage thermique</td></tr>
+        <tr><td>Carte graphique utilisée à 95-99 %</td><td>Limite de la carte graphique (normal dans les scènes lourdes)</td></tr>
+        <tr><td>Carte graphique peu utilisée, un ou deux cœurs du processeur au maximum</td><td>Limite du processeur</td></tr>
+        <tr><td>Mémoire GPU dédiée presque pleine, saccades en tournant la caméra</td><td>VRAM saturée</td></tr>
+        <tr><td>RAM au-delà de 90 %, disque très sollicité</td><td>RAM saturée, Windows utilise le disque</td></tr>
+        <tr><td>Un autre processus grimpe en processeur ou en disque</td><td>Tâche de fond</td></tr>
+        <tr><td>Accrocs la première fois qu’un effet ou une zone apparaît</td><td>Compilation des shaders</td></tr>
+        <tr><td>Problème apparu après une mise à jour</td><td>Pilote ou mise à jour en cause</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 class="rv" id="temperature">1. Température et bridage thermique</h2>
+    <div class="rv">
+      <p>Quand un processeur ou une carte graphique atteint sa température limite, il baisse sa fréquence pour se protéger : c’est le bridage thermique, ou « throttling ». Le signe typique : tout va bien pendant cinq ou dix minutes, puis les FPS chutent peu à peu. Les processeurs récents se brident à l’approche de leur limite, souvent autour de 95 à 100 °C selon le modèle.</p>
+      <p><strong>Solutions</strong> :</p>
+      <ul>
+        <li>Dépoussière les filtres, les radiateurs et les ventilateurs (PC éteint et débranché).</li>
+        <li>Vérifie que l’air circule : ventilateurs dans le bon sens, boîtier pas collé à un mur, portable surélevé et pas posé sur un tissu.</li>
+        <li>Mets une limite de FPS. Une carte qui produit 300 images alors que ton écran en affiche 144 chauffe pour rien.</li>
+        <li>Sur un vieux PC, la pâte thermique séchée peut être en cause. Fais-toi aider si tu n’as jamais démonté de ventirad.</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="goulot">2. Goulot d’étranglement : processeur ou carte graphique ?</h2>
+    <div class="rv">
+      <p>À chaque image, le processeur prépare le travail (logique du jeu, physique, ce qu’il faut dessiner) et la carte graphique le dessine. Le plus lent des deux fixe le nombre de FPS. Ce n’est pas un défaut : il y a toujours un facteur limitant.</p>
+      <ul>
+        <li><strong>Carte graphique à 95-99 %</strong> : c’est elle qui limite. Baisse les réglages qui pèsent le plus (ombres, ray tracing, résolution) ou active DLSS, FSR ou XeSS. Voir <a href="augmenter-fps.html">comment augmenter ses FPS</a>.</li>
+        <li><strong>Carte graphique bien en dessous, FPS qui chutent dans les scènes pleines de joueurs ou d’unités</strong> : c’est le processeur. Attention, son utilisation totale peut afficher 40 % alors qu’un seul cœur est saturé : regarde les cœurs un par un. Les réglages graphiques n’aideront presque pas ; baisse plutôt la distance d’affichage, la densité de foule ou la physique, et vérifie que ta RAM tourne à sa vraie vitesse (profil XMP ou EXPO, voir <a href="reglage-xmp-expo.html">notre fiche</a>).</li>
+      </ul>
+      <p>Un processeur limitant donne souvent des FPS plus irréguliers qu’une carte graphique limitante. Une limite de FPS un peu en dessous de ce que le processeur tient dans les pires scènes rend l’ensemble plus régulier.</p>
+    </div>
+
+    <h2 class="rv" id="vram">3. Mémoire vidéo (VRAM) saturée</h2>
+    <div class="rv">
+      <p>La carte graphique a sa propre mémoire pour les textures et les effets. Quand elle déborde, le jeu doit aller chercher des données dans la RAM du PC, beaucoup plus lente depuis la carte : saccades en tournant la caméra, textures floues qui se chargent tard, chutes brutales.</p>
+      <p><strong>Comment le voir</strong> : dans le gestionnaire des tâches, onglet <span class="ui">Performances</span> › <span class="ui">GPU</span>, la ligne « Mémoire GPU dédiée ». Beaucoup de jeux affichent aussi une jauge de mémoire vidéo dans leurs options graphiques.</p>
+      <p><strong>Solutions</strong> : baisse d’abord la qualité des textures, puis le ray tracing et la résolution. La génération d’images (frame generation) consomme aussi de la mémoire vidéo. Ferme les applications qui utilisent la carte en arrière-plan (navigateur avec vidéos, logiciel de streaming).</p>
+    </div>
+
+    <h2 class="rv" id="ram">4. RAM pleine</h2>
+    <div class="rv">
+      <p>Quand la RAM est presque pleine, Windows déplace une partie des données sur le disque (le fichier d’échange). Même un SSD rapide répond beaucoup plus lentement que la RAM : chaque fois que le jeu a besoin d’une donnée déplacée, l’image attend.</p>
+      <p><strong>Comment le voir</strong> : gestionnaire des tâches, onglet <span class="ui">Performances</span> › <span class="ui">Mémoire</span>, pendant la partie. Au-delà de 90 % avec un disque très actif, tu as trouvé.</p>
+      <p><strong>Solutions</strong> : ferme le navigateur et ses dizaines d’onglets, les logiciels de création et les lanceurs inutiles. Si ça arrive souvent avec 8 Go, c’est une limite matérielle : 16 Go en deux barrettes est aujourd’hui le minimum confortable pour beaucoup de jeux récents. Les « RAM cleaners » n’arrangent rien : ils vident un cache que Windows devra recharger.</p>
+    </div>
+
+    <h2 class="rv" id="taches-fond">5. Les tâches de fond</h2>
+    <div class="rv">
+      <p>Un antivirus qui lance une analyse, un client de synchronisation qui envoie des photos, un lanceur qui met à jour un autre jeu, l’indexation de Windows : n’importe quel programme peut voler du processeur ou du disque au mauvais moment. Le signe : des chutes à intervalles irréguliers, sans lien avec ce qui se passe à l’écran.</p>
+      <p><strong>Solutions</strong> :</p>
+      <ul>
+        <li>Garde le gestionnaire des tâches ouvert sur un second écran et repère le processus qui grimpe au moment du drop.</li>
+        <li>Planifie les analyses antivirus et les sauvegardes en dehors de tes heures de jeu.</li>
+        <li>Trie les applications au démarrage : <span class="ui">Paramètres</span> › <span class="ui">Applications</span> › <span class="ui">Démarrage</span>.</li>
+        <li>Coupe l’enregistrement en arrière-plan de la Game Bar si tu ne l’utilises pas (voir <a href="reglage-game-bar.html">notre fiche Game Bar</a>).</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="pilotes">6. Les pilotes</h2>
+    <div class="rv">
+      <p>Un pilote graphique trop ancien peut manquer des optimisations d’un jeu récent. À l’inverse, une nouvelle version peut introduire un bug. Si tes FPS chutent depuis une mise à jour du pilote, reviens à la version précédente ; si ton pilote a plus de quelques mois, installe le dernier depuis le site du fabricant.</p>
+      <p>Pour repartir propre, notamment après un changement de marque de carte graphique, l’outil gratuit Display Driver Uninstaller (DDU) supprime toute trace de l’ancien pilote. Les pilotes du chipset, du réseau et de l’audio comptent aussi : un pilote défaillant peut monopoliser le processeur par à-coups, ce qu’on appelle une <a href="latence-dpc.html">latence DPC</a> élevée.</p>
+    </div>
+
+    <h2 class="rv" id="shaders">7. La compilation des shaders</h2>
+    <div class="rv">
+      <p>Les shaders sont les petits programmes qui calculent l’apparence de chaque surface et de chaque effet. Beaucoup de jeux DirectX 12 et Vulkan les préparent pour ta carte au moment où ils en ont besoin pour la première fois. Pendant cette préparation, l’image se fige une fraction de seconde. C’est le fameux « shader stutter ».</p>
+      <ul>
+        <li><strong>Le signe</strong> : des accrocs la première fois qu’un sort, une explosion ou une zone apparaît, puis plus rien. Ça revient après une mise à jour du pilote ou du jeu, qui invalide les shaders déjà préparés.</li>
+        <li><strong>Solutions</strong> : si le jeu propose une compilation des shaders au lancement, laisse-la aller jusqu’au bout. Sur Steam, l’option de pré-cache des shaders (dans les paramètres de Steam) peut aider pour certains jeux. Pour le reste, ça s’améliore en jouant.</li>
+      </ul>
+      <p>Vider le cache de shaders n’accélère rien : il sera reconstruit, avec à nouveau des accrocs au début. Ça n’a d’intérêt que si le cache est corrompu, par exemple avec des artefacts graphiques après une mise à jour du pilote.</p>
+    </div>
+
+    <h2 class="rv" id="stockage">8. Le stockage</h2>
+    <div class="rv">
+      <p>Les jeux récents chargent en permanence de nouvelles données pendant que tu te déplaces. Sur un disque dur mécanique, ça ne suit pas toujours : chutes de FPS en arrivant dans une nouvelle zone, textures qui apparaissent en retard. Un disque presque plein ralentit aussi, y compris un SSD.</p>
+      <p><strong>Solutions</strong> : installe tes jeux sur un SSD et garde une marge d’espace libre sur le disque des jeux et sur le disque système. Dans le gestionnaire des tâches, un disque à 100 % d’activité pendant le drop est un indice clair.</p>
+    </div>
+
+    <h2 class="rv" id="alimentation">9. L’alimentation et les modes d’économie</h2>
+    <div class="rv">
+      <p>Un PC portable sur batterie se bride presque toujours, parfois fortement. Les logiciels des constructeurs ont aussi des modes « silencieux » qui limitent la puissance. Sur un PC fixe, un mode d’alimentation en économie d’énergie laisse le processeur réagir moins vite aux pics de charge.</p>
+      <ul>
+        <li>Branche le portable sur secteur et choisis le mode performances de son logiciel constructeur.</li>
+        <li>Dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation</span>, choisis <span class="ui">Performances optimales</span>. Plus d’explications dans <a href="reglage-plan-alimentation.html">notre fiche sur le plan d’alimentation</a>.</li>
+      </ul>
+    </div>
+
+    <h2 class="rv" id="overlays">10. Les overlays</h2>
+    <div class="rv">
+      <p>Discord, Steam, la Game Bar, le logiciel du pilote, un enregistreur : chaque overlay s’insère dans le rendu du jeu. Plusieurs en même temps peuvent causer des chutes de FPS et des saccades, surtout s’ils enregistrent ou diffusent. Teste en les coupant tous, puis réactive seulement celui dont tu as besoin.</p>
+    </div>
+
+    <h2 class="rv" id="windows-update">11. Windows Update</h2>
+    <div class="rv">
+      <p>Windows peut télécharger et préparer des mises à jour pendant que tu joues : disque et réseau occupés, processeur sollicité pendant l’installation. Le mode jeu limite déjà une partie de ces interruptions. Tu peux aussi définir tes heures d’activité dans <span class="ui">Paramètres</span> › <span class="ui">Windows Update</span> › <span class="ui">Options avancées</span> › <span class="ui">Heures d’activité</span>, ou suspendre les mises à jour avant une session importante. Ne les bloque pas définitivement : elles corrigent des failles de sécurité.</p>
+    </div>
+
+    <div class="callout warn rv"><strong>Si les chutes s’accompagnent de plantages</strong><p>Écrans bleus, redémarrages ou jeu qui se ferme : ce n’est plus seulement une question de performances. Retire d’abord tout overclocking (y compris le XMP/EXPO, pour tester), vérifie les températures et consulte le <a href="reparation.html">guide de réparation</a>.</p></div>
+
+    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
+    <div class="rv">
+      <p>Change une seule chose à la fois et mesure après chaque changement. Si un réglage n’apporte rien, remets-le comme avant : un réglage inutile n’est pas neutre, il complique le prochain diagnostic. Pour un pilote, réinstalle la version précédente depuis le site du fabricant. Pour un réglage de Windows ou du BIOS, le <a href="reparation.html">guide de réparation</a> explique comment revenir à un point de restauration ou aux réglages par défaut.</p>
+    </div>
+
+    <h2 class="rv" id="unlag">Ce qu’Unlag fait (et ne fait pas)</h2>
+    <div class="rv">
+      <ul>
+        <li>La page <strong>Surveillance</strong> du Diagnostic affiche la charge du processeur, de la carte graphique et de la RAM ainsi que les températures, actualisées chaque seconde. Elle indique la marge thermique, signale un bridage possible ou détecté, et repère quand le processeur est le facteur limitant.</li>
+        <li>Le <strong>stress test</strong> pousse le processeur à 100 % pour vérifier les températures et la stabilité de ton refroidissement.</li>
+        <li>La mesure de <strong>latence DPC</strong> montre le temps processeur pris par les pilotes, avec une comparaison avant et après.</li>
+        <li>Le <strong>Nettoyage</strong> permet de trier les applications au démarrage et de vider certains caches, dont celui des shaders, en choisissant toi-même ce qui part.</li>
+        <li>La page <strong>Optimisations</strong> regroupe des réglages comme la coupure de l’enregistrement en arrière-plan ou le mode d’alimentation, chacun sauvegardé avant d’être changé et annulable depuis l’<strong>Historique</strong>.</li>
+      </ul>
+      <p>Unlag n’affiche pas de compteur de FPS par-dessus le jeu : pour mesurer le frametime, utilise PresentMon ou un des overlays cités plus haut. Il ne remplace pas un dépoussiérage, une barrette de RAM en plus ou une carte graphique plus puissante, et ne promet aucun gain chiffré. Voir <a href="fonctionnalites.html">toutes les fonctionnalités</a>.</p>
+    </div>
+
+    <h2 class="rv" id="faq">Questions fréquentes</h2>
+    <div class="faq rv">
+      <details><summary>Pourquoi mes FPS chutent alors que mon PC est puissant ?</summary><div class="ans"><p>Un PC puissant peut quand même chauffer, manquer de mémoire vidéo dans un jeu très gourmand, ou être limité par un seul cœur du processeur. Les tâches de fond et la compilation des shaders touchent aussi les configurations haut de gamme. Mesure au moment du drop pour savoir.</p></div></details>
+      <details><summary>Mes FPS chutent au bout de quelques minutes, c’est grave ?</summary><div class="ans"><p>C’est très souvent la température. Ce n’est pas dangereux en soi, la puce se protège, mais c’est le signe d’un refroidissement insuffisant : poussière, flux d’air, pâte thermique.</p></div></details>
+      <details><summary>Mes FPS chutent seulement en ligne, pourquoi ?</summary><div class="ans"><p>Les parties en ligne ont souvent plus de joueurs et d’effets à l’écran, ce qui sollicite davantage le processeur. Si c’est la connexion qui pose problème (joueurs qui se téléportent), ce n’est pas une chute de FPS mais du lag réseau : voir <a href="ping-eleve.html">le guide du ping élevé</a>.</p></div></details>
+      <details><summary>Faut-il réinstaller le jeu ?</summary><div class="ans"><p>Rarement utile. Commence par vérifier l’intégrité des fichiers depuis le lanceur (Steam, Epic, Battle.net le proposent), ce qui répare les fichiers abîmés sans tout retélécharger.</p></div></details>
+    </div>
+
+    <h2 class="rv">À lire aussi</h2>
+    <ul class="rv">
+      <li><a href="saccades-windows-11.html">Jeu qui saccade sous Windows 11</a></li>
+      <li><a href="frametime-1-low.html">Frametime et 1 % low expliqués</a></li>
+      <li><a href="augmenter-fps.html">Augmenter ses FPS sur PC</a></li>
+      <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer : le guide complet</a></li>
+      <li><a href="latence-dpc.html">Latence DPC : la trouver et la corriger</a></li>
+    </ul>
+  </div>
+</section>
+
+{{inc:cta-article}}

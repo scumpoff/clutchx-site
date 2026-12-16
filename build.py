@@ -85,19 +85,20 @@ def icone(nom: str) -> str:
 # ── Pages : correspondance FR ↔ EN et menus ──────────────────────────────────
 NAV = {
     "fr": [("features", "fonctionnalites.html", "Fonctionnalités"), ("pricing", "prix.html", "Prix"),
-           ("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
-           ("download", "telecharger.html", "Télécharger")],
+           ("guides", "guides.html", "Guides"), ("faq", "faq.html", "FAQ"),
+           ("download", "telecharger.html", "Télécharger"), ("account", "compte.html", "Mon compte")],
     "en": [("features", "features.html", "Features"), ("pricing", "pricing.html", "Pricing"),
            ("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
-           ("download", "download.html", "Download")],
+           ("download", "download.html", "Download"), ("account", "account.html", "My account")],
 }
 
 PIED = {
-    "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger")]),
-           ("Aide", [("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"), ("reparation.html", "Guide de réparation")]),
+    "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger"), ("nouveautes.html", "Nouveautés"), ("methode.html", "Notre méthode")]),
+           ("Guides", [("optimiser-pc-gamer.html", "Optimiser son PC gamer"), ("fps-qui-chutent.html", "FPS qui chutent"), ("ping-eleve.html", "Ping élevé"), ("guides.html#reglages", "Réglages Windows"), ("glossaire.html", "Glossaire")]),
+           ("Aide", [("compte.html", "Mon compte"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"), ("reparation.html", "Guide de réparation")]),
            ("Légal", [("cgu.html", "CGU"), ("mentions-legales.html", "Mentions légales"), ("confidentialite.html", "Confidentialité"), ("remboursement.html", "Remboursement et rétractation")])],
     "en": [("Product", [("features.html", "Features"), ("pricing.html", "Pricing"), ("download.html", "Download")]),
-           ("Help", [("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"), ("repair.html", "Repair guide")]),
+           ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"), ("repair.html", "Repair guide")]),
            ("Legal", [("terms.html", "Terms of Use"), ("legal-notice.html", "Legal notice"), ("privacy.html", "Privacy"), ("refund.html", "Refunds and withdrawal")])],
 }
 
@@ -106,15 +107,18 @@ TEXTES = {
            "lang_code_other": "EN", "lang_label": "Read this page in English", "home": "Accueil Unlag",
            "nav_label": "Navigation principale", "foot_note": "Unlag est un logiciel indépendant, sans lien avec Microsoft ni avec un éditeur de jeu ou d’anti-triche. Windows est une marque de Microsoft Corporation.",
            "foot_privacy": "Ce site ne dépose aucun cookie et ne contient aucun traceur ni outil de mesure d’audience.",
-           "todo": "À compléter"},
+           "todo": "À compléter", "home_short": "Accueil", "crumbs": "Fil d’Ariane"},
     "en": {"skip": "Skip to content", "menu": "Menu", "buy": "Buy", "lang_other": "Français",
            "lang_code_other": "FR", "lang_label": "Lire cette page en français", "home": "Unlag home",
            "nav_label": "Main navigation", "foot_note": "Unlag is independent software, not affiliated with Microsoft or with any game or anti-cheat publisher. Windows is a trademark of Microsoft Corporation.",
            "foot_privacy": "This site sets no cookies and contains no trackers or audience measurement.",
-           "todo": "To be completed"},
+           "todo": "To be completed", "home_short": "Home", "crumbs": "Breadcrumb"},
 }
 
 LOCALE = {"fr": "fr_FR", "en": "en_US"}
+
+# Rubriques des articles (meta « crumb: guides ») : fichier du sommaire et libellé
+RUBRIQUES = {"guides": {"fr": ("guides.html", "Guides")}}
 
 
 def lire_config() -> dict:
@@ -200,14 +204,38 @@ def remplacer(contenu: str, lang: str, r: str, plat: dict, etiquettes: dict) -> 
     return re.sub(r"\{\{([a-z0-9_.:\-]+)\}\}", rep, contenu)
 
 
+def insecables(contenu: str) -> str:
+    """Typographie française : espace insécable avant ? ! : ; » et après «, dans le texte seulement."""
+    morceaux = re.split(r"(<[^>]+>)", contenu)
+    ferme = 0
+    for i, m in enumerate(morceaux):
+        if m.startswith("<"):
+            nom = re.match(r"</?([a-zA-Z0-9]+)", m)
+            if nom and nom.group(1).lower() in ("code", "pre", "script", "style", "kbd"):
+                ferme += -1 if m.startswith("</") else 1
+            continue
+        if ferme == 0 and m.strip():
+            m = re.sub(r"[ \u00a0]([?!;:»])", "\u00a0\\1", m)
+            m = re.sub(r"«[ \u00a0]", "«\u00a0", m)
+            morceaux[i] = m
+    return "".join(morceaux)
+
+
 def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
     t = TEXTES[lang]
+    rub = RUBRIQUES.get(meta.get("crumb", ""), {}).get(lang)
+    if rub:
+        corps = (f'<nav class="crumbs wrap" aria-label="{t["crumbs"]}"><ol><li><a href="index.html">{t["home_short"]}</a></li>'
+                 f'<li><a href="{rub[0]}">{rub[1]}</a></li><li aria-current="page">{html.escape(meta["title"])}</li></ol></nav>\n' + corps)
     ici = "" if r in ("", "../") else (r if lang == "fr" else r + "en/")
     autre = "en" if lang == "fr" else "fr"
     base = cfg["base_url"]
     url = base + ("" if lang == "fr" else "en/") + ("" if nom == "index.html" else nom)
     alt = meta.get("alt", nom)
     url_alt = base + ("" if autre == "fr" else "en/") + ("" if alt == "index.html" else alt)
+    if meta.get("noalt"):
+        alt = "index.html"
+        url_alt = base + ("" if autre == "fr" else "en/")
     lien_alt = (r if autre == "fr" else r + "en/") + alt
     fr_url, en_url = (url, url_alt) if lang == "fr" else (url_alt, url)
     titre = meta["title"]
@@ -229,6 +257,36 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
             "offers": {"@type": "Offer", "price": cfg["price_amount"], "priceCurrency": "EUR", "url": cfg["purchase_url"]},
         }
         ldjson = '<script type="application/ld+json">' + json.dumps(donnees, ensure_ascii=False) + "</script>"
+    if nom == "index.html" and r in ("", "../"):
+        racine = base + ("" if lang == "fr" else "en/")
+        site = {"@context": "https://schema.org", "@graph": [
+            {"@type": "Organization", "@id": base + "#org", "name": "Unlag", "url": base,
+             "logo": base + "assets/img/logo-512.png", "sameAs": [cfg["discord_url"]]},
+            {"@type": "WebSite", "@id": racine + "#site", "name": "Unlag", "url": racine,
+             "inLanguage": lang, "publisher": {"@id": base + "#org"}}]}
+        ldjson += '<script type="application/ld+json">' + json.dumps(site, ensure_ascii=False) + "</script>"
+    rub = RUBRIQUES.get(meta.get("crumb", ""), {}).get(lang)
+    if rub:
+        racine = base + ("" if lang == "fr" else "en/")
+        fil = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t["home_short"], "item": racine},
+            {"@type": "ListItem", "position": 2, "name": rub[1], "item": racine + rub[0]},
+            {"@type": "ListItem", "position": 3, "name": titre, "item": url}]}
+        ldjson += '<script type="application/ld+json">' + json.dumps(fil, ensure_ascii=False) + "</script>"
+    if meta.get("schema") == "article":
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": desc,
+               "inLanguage": lang, "url": url, "mainEntityOfPage": url,
+               "image": base + "assets/img/og-" + lang + ".jpg",
+               "datePublished": meta.get("published", meta.get("updated", date.today().isoformat())),
+               "dateModified": meta.get("updated", date.today().isoformat()),
+               "author": {"@type": "Organization", "name": "Unlag", "url": base},
+               "publisher": {"@type": "Organization", "name": "Unlag", "logo": {"@type": "ImageObject", "url": base + "assets/img/logo-512.png"}}}
+        ldjson += '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>"
+    verif = ""
+    if cfg.get("google_site_verification"):
+        verif += f'<meta name="google-site-verification" content="{html.escape(cfg["google_site_verification"], quote=True)}">\n'
+    if cfg.get("bing_site_verification"):
+        verif += f'<meta name="msvalidate.01" content="{html.escape(cfg["bing_site_verification"], quote=True)}">\n'
     noindex = '<meta name="robots" content="noindex">' if meta.get("noindex") or not cfg.get("indexable", True) else ""
     html_alt = "" if meta.get("noalt") else (
         f'<link rel="alternate" hreflang="fr" href="{fr_url}"><link rel="alternate" hreflang="en" href="{en_url}">'
@@ -242,7 +300,7 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{html.escape(titre_complet)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
-{noindex}<link rel="canonical" href="{url}">
+{noindex}{verif}<link rel="canonical" href="{url}">
 {html_alt}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unlag">
@@ -317,6 +375,8 @@ def construire() -> None:
             if chemin.name == "404.html":   # servie à n'importe quelle profondeur : chemins absolus
                 r = urlparse(cfg["base_url"]).path
             corps = remplacer(corps, lang, r, plat, etiquettes)
+            if lang == "fr":
+                corps = insecables(corps)
             meta = {k: remplacer(v, lang, r, plat, etiquettes) if k in ("title", "description") else v
                     for k, v in meta.items()}
             meta["title"] = html.unescape(meta["title"])
@@ -325,18 +385,21 @@ def construire() -> None:
             sortie.parent.mkdir(parents=True, exist_ok=True)
             sortie.write_text(page(lang, chemin.name, meta, corps, cfg, r), encoding="utf-8")
             if not meta.get("noindex"):
-                sitemap.append((lang, chemin.name, meta.get("alt", chemin.name)))
+                sitemap.append((lang, chemin.name, None if meta.get("noalt") else meta.get("alt", chemin.name),
+                                meta.get("updated", date.today().isoformat())))
 
     base = cfg["base_url"]
     def u(lang: str, nom: str) -> str:
         return base + ("" if lang == "fr" else "en/") + ("" if nom == "index.html" else nom)
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for lang, nom, alt in sitemap:
-        fr, en = (u("fr", nom), u("en", alt)) if lang == "fr" else (u("fr", alt), u("en", nom))
-        lignes.append(f"  <url><loc>{u(lang, nom)}</loc><lastmod>{date.today().isoformat()}</lastmod>"
-                      f'<xhtml:link rel="alternate" hreflang="fr" href="{fr}"/>'
-                      f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/></url>')
+    for lang, nom, alt, maj in sitemap:
+        liens = ""
+        if alt:
+            fr, en = (u("fr", nom), u("en", alt)) if lang == "fr" else (u("fr", alt), u("en", nom))
+            liens = (f'<xhtml:link rel="alternate" hreflang="fr" href="{fr}"/>'
+                     f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>')
+        lignes.append(f"  <url><loc>{u(lang, nom)}</loc><lastmod>{maj}</lastmod>{liens}</url>")
     lignes.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
     if cfg.get("indexable", True):

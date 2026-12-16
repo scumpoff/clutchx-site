@@ -1,9 +1,10 @@
 {
   "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : false tant que Polar est en bac à sable (noindex + robots.txt fermé) ; passer à true au lancement.",
   "base_url": "https://scumpoff.github.io/unlag-site/",
-  "indexable": false,
+  "indexable": true,
   "contact_email": "",
   "purchase_url": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_kaO3BrXhah61HvZEG9vzPXfN8hrNhy5MUh5Vq3q0UeZ/redirect",
+  "portal_url": "https://sandbox.polar.sh/unlag/portal",
   "discord_url": "https://discord.gg/e4wqtsvb2t",
   "download_url": "https://github.com/scumpoff/unlag-dist/releases/latest/download/Unlag-Setup.msi",
   "releases_url": "https://github.com/scumpoff/unlag-dist/releases/latest",
@@ -68,5 +69,7 @@
       "en": "Supabase project hosting region (e.g. European Union, Frankfurt)"
     }
   },
-  "serveur_licences_region": "Paris, France (AWS eu-west-3)"
+  "serveur_licences_region": "Paris, France (AWS eu-west-3)",
+  "google_site_verification": "",
+  "bing_site_verification": ""
 }
