@@ -6,7 +6,7 @@ alt: index.html
 schema: app
 -->
 <section class="hero">
-  <div class="wrap hero-in">
+  <div class="wrap hero-c">
     <div class="rv">
       <span class="kicker">{{icon:windows}} Windows 10 and 11</span>
       <h1 class="h1">Your PC,<br>minus the lag.</h1>
@@ -21,12 +21,13 @@ schema: app
         <li class="chip">{{icon:key}} One-time purchase, 1 PC for life</li>
       </ul>
     </div>
-    <figure class="rv shot-glow">
-      <div class="shot"><img src="../assets/img/app-accueil.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 100vw, 620px" width="1440" height="900" alt="Unlag home screen: performance score, system latency, processor, graphics card, memory, disk, temperature and pack choice." fetchpriority="high"></div>
-      <figcaption class="cap">Real screenshot of the app, taken by our automated test machine (French interface). The values are that machine’s, not a promise.</figcaption>
-    </figure>
+  </div>
+  <div class="wrap stage">
+{{inc:demo}}
   </div>
 </section>
+
+{{inc:chiffres}}
 
 <section class="sec tight" aria-labelledby="t-video">
   <div class="wrap">
@@ -63,16 +64,16 @@ schema: app
       <p class="lead">Everything you would normally tweak by hand across ten different Windows menus, gathered and explained.</p>
     </div>
     <div class="grid g5">
-      <a class="card hov rv" href="features.html#home"><span class="tl red">{{icon:home}}</span><h3 class="h3">Home</h3><p class="muted">Measured score, latency, temperatures, packs.</p></a>
-      <a class="card hov rv" href="features.html#optimizations"><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimizations</h3><p class="muted">200+ tweaks, graphics card, mouse, audio, display.</p></a>
-      <a class="card hov rv" href="features.html#network"><span class="tl">{{icon:wifi}}</span><h3 class="h3">Network</h3><p class="muted">TCP settings, network adapter, ping, DNS, speed.</p></a>
-      <a class="card hov rv" href="features.html#system"><span class="tl">{{icon:cog}}</span><h3 class="h3">System</h3><p class="muted">Windows services and features, original value kept.</p></a>
-      <a class="card hov rv" href="features.html#bios"><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Read and write when your board allows it, otherwise a guide.</p></a>
-      <a class="card hov rv" href="features.html#cleanup"><span class="tl">{{icon:trash}}</span><h3 class="h3">Cleanup</h3><p class="muted">Junk files, startup, Microsoft apps, uninstaller.</p></a>
-      <a class="card hov rv" href="features.html#repair"><span class="tl">{{icon:wrench}}</span><h3 class="h3">Repair</h3><p class="muted">Sound, mic, Internet, system files, devices.</p></a>
-      <a class="card hov rv" href="features.html#diagnostics"><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostics</h3><p class="muted">Monitoring, DPC latency, stress test, configuration.</p></a>
-      <a class="card hov rv" href="features.html#presets"><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Export your selection, import it on another PC.</p></a>
-      <a class="card hov rv" href="features.html#history"><span class="tl">{{icon:clock}}</span><h3 class="h3">History</h3><p class="muted">Every action dated, undoable, exportable.</p></a>
+      <a class="card hov rv" href="features.html#home"><span class="go">{{icon:arrow}}</span><span class="tl red">{{icon:home}}</span><h3 class="h3">Home</h3><p class="muted">Measured score, latency, temperatures, packs.</p></a>
+      <a class="card hov rv" href="features.html#optimizations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimizations</h3><p class="muted">200+ tweaks, graphics card, mouse, audio, display.</p></a>
+      <a class="card hov rv" href="features.html#network"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Network</h3><p class="muted">TCP settings, network adapter, ping, DNS, speed.</p></a>
+      <a class="card hov rv" href="features.html#system"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">System</h3><p class="muted">Windows services and features, original value kept.</p></a>
+      <a class="card hov rv" href="features.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Read and write when your board allows it, otherwise a guide.</p></a>
+      <a class="card hov rv" href="features.html#cleanup"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Cleanup</h3><p class="muted">Junk files, startup, Microsoft apps, uninstaller.</p></a>
+      <a class="card hov rv" href="features.html#repair"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Repair</h3><p class="muted">Sound, mic, Internet, system files, devices.</p></a>
+      <a class="card hov rv" href="features.html#diagnostics"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostics</h3><p class="muted">Monitoring, DPC latency, stress test, configuration.</p></a>
+      <a class="card hov rv" href="features.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Export your selection, import it on another PC.</p></a>
+      <a class="card hov rv" href="features.html#history"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">History</h3><p class="muted">Every action dated, undoable, exportable.</p></a>
     </div>
   </div>
 </section>
@@ -104,6 +105,8 @@ schema: app
     </div>
   </div>
 </section>
+
+{{inc:comparatif}}
 
 <section class="sec" aria-labelledby="t-price">
   <div class="wrap">

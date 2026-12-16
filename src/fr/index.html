@@ -6,7 +6,7 @@ alt: index.html
 schema: app
 -->
 <section class="hero">
-  <div class="wrap hero-in">
+  <div class="wrap hero-c">
     <div class="rv">
       <span class="kicker">{{icon:windows}} Windows 10 et 11</span>
       <h1 class="h1">Ton PC,<br>sans le lag.</h1>
@@ -21,12 +21,13 @@ schema: app
         <li class="chip">{{icon:key}} Achat unique, 1 PC à vie</li>
       </ul>
     </div>
-    <figure class="rv shot-glow">
-      <div class="shot"><img src="assets/img/app-accueil.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 100vw, 620px" width="1440" height="900" alt="Accueil d’Unlag : score de performance, latence système, processeur, carte graphique, mémoire, disque, température et choix du pack." fetchpriority="high"></div>
-      <figcaption class="cap">Capture réelle de l’app, prise par notre machine de test automatique. Les valeurs sont celles de cette machine, pas une promesse.</figcaption>
-    </figure>
+  </div>
+  <div class="wrap stage">
+{{inc:demo}}
   </div>
 </section>
+
+{{inc:chiffres}}
 
 <section class="sec tight" aria-labelledby="t-video">
   <div class="wrap">
@@ -63,16 +64,16 @@ schema: app
       <p class="lead">Tout ce qu’on règle d’habitude à la main dans dix menus Windows différents, regroupé et expliqué.</p>
     </div>
     <div class="grid g5">
-      <a class="card hov rv" href="fonctionnalites.html#accueil"><span class="tl red">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#optimisations"><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">Plus de 200 tweaks, carte graphique, souris, audio, écran.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#reseau"><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#systeme"><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#bios"><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Lecture et écriture quand ta carte le permet, sinon guide.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#nettoyage"><span class="tl">{{icon:trash}}</span><h3 class="h3">Nettoyage</h3><p class="muted">Fichiers inutiles, démarrage, apps Microsoft, désinstalleur.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#reparation"><span class="tl">{{icon:wrench}}</span><h3 class="h3">Réparation</h3><p class="muted">Son, micro, Internet, fichiers système, périphériques.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#diagnostic"><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostic</h3><p class="muted">Surveillance, latence DPC, stress test, configuration.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#presets"><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Exporte ta sélection, importe-la sur un autre PC.</p></a>
-      <a class="card hov rv" href="fonctionnalites.html#historique"><span class="tl">{{icon:clock}}</span><h3 class="h3">Historique</h3><p class="muted">Chaque action datée, annulable, exportable.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl red">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">Plus de 200 tweaks, carte graphique, souris, audio, écran.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#reseau"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#systeme"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Lecture et écriture quand ta carte le permet, sinon guide.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#nettoyage"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Nettoyage</h3><p class="muted">Fichiers inutiles, démarrage, apps Microsoft, désinstalleur.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#reparation"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Réparation</h3><p class="muted">Son, micro, Internet, fichiers système, périphériques.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#diagnostic"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostic</h3><p class="muted">Surveillance, latence DPC, stress test, configuration.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Exporte ta sélection, importe-la sur un autre PC.</p></a>
+      <a class="card hov rv" href="fonctionnalites.html#historique"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">Historique</h3><p class="muted">Chaque action datée, annulable, exportable.</p></a>
     </div>
   </div>
 </section>
@@ -104,6 +105,8 @@ schema: app
     </div>
   </div>
 </section>
+
+{{inc:comparatif}}
 
 <section class="sec" aria-labelledby="t-price">
   <div class="wrap">

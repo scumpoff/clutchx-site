@@ -159,7 +159,19 @@ def lire_page(chemin: Path) -> tuple[dict, str]:
     return meta, texte[m.end():]
 
 
+def inclure(contenu: str, lang: str) -> str:
+    """{{inc:nom}} insère src/_partiels/<lang>/nom.html (blocs partagés entre pages)."""
+    def rep(m: re.Match) -> str:
+        f = ICI / "src" / "_partiels" / lang / (m.group(1) + ".html")
+        if not f.exists():
+            sys.exit(f"Partiel introuvable : {f}")
+        return f.read_text(encoding="utf-8")
+    return re.sub(r"\{\{inc:([a-z0-9\-]+)\}\}", rep, contenu)
+
+
 def remplacer(contenu: str, lang: str, r: str, plat: dict, etiquettes: dict) -> str:
+    contenu = inclure(contenu, lang)
+
     def rep(m: re.Match) -> str:
         cle = m.group(1)
         if cle == "r":
@@ -246,6 +258,7 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{r}assets/img/logo-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
+<link rel="preload" href="{r}assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <script src="{r}assets/js/site.js" defer></script>
 {ldjson}
