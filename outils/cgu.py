@@ -2,7 +2,7 @@
 """Recopie les CGU de l'app (src/Core/Services/I18n/TermsI18n.cs, clé Terms_Full) dans
 src/fr/cgu.html et src/en/terms.html, pour que le site affiche exactement le même texte.
 
-À lancer depuis le dossier site/ du dépôt Mako, après toute modification des CGU :
+À lancer depuis le dossier site/ du dépôt clutchx, après toute modification des CGU :
     python3 outils/cgu.py
 """
 import html

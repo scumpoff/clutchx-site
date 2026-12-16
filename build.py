@@ -222,7 +222,7 @@ def verifier_production(cfg: dict) -> None:
 
 
 def verifier_lien_achat(cfg: dict) -> None:
-    """Dans le dépôt Mako, signale un écart avec AppConfig.PurchaseUrl (la source de vérité de l'app)."""
+    """Dans le dépôt clutchx, signale un écart avec AppConfig.PurchaseUrl (la source de vérité de l'app)."""
     src = ICI.parent / "src" / "Core" / "Services" / "AppConfig.cs"
     if not src.exists():
         return

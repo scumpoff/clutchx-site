@@ -1,5 +1,5 @@
 #!/bin/bash
-# Publie le dossier site/ du dépôt Mako sur le dépôt public scumpoff/clutchx-site.
+# Publie le dossier site/ du dépôt clutchx sur le dépôt public scumpoff/clutchx-site.
 # GitHub Actions y génère le site et le met en ligne sur GitHub Pages (1 à 2 minutes).
 #   ./publier.sh "message du commit"
 # Le dossier est recopié tel quel (rsync) : par sécurité, le script refuse de publier si site/
