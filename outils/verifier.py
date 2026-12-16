@@ -80,6 +80,8 @@ def main() -> int:
                 cible = cible / "index.html"
             if "media/" in lien:
                 continue   # vidéos du showroom : facultatives, chargées seulement si présentes
+            if "telechargement/" in lien:
+                continue   # installeur et manifeste : recopiés du stockage privé à la mise en ligne (pages.yml)
             if not cible.exists():
                 erreurs.append(f"{rel} : lien cassé {lien}")
                 continue

@@ -1,31 +1,31 @@
 <!--
 title: Télécharger
-description: Télécharge la dernière version d’Unlag pour Windows 10 et 11 (installeur MSI), directement depuis la page officielle des versions.
+description: Télécharge la dernière version d’Unlag pour Windows 10 et 11 : installeur MSI signé, servi par ce site.
 nav: download
 alt: download.html
 -->
 <section class="page-hero">
   <div class="wrap">
     <h1 class="page-h">Télécharger Unlag</h1>
-    <p class="lead">L’installeur est publié sur la page officielle des versions d’Unlag. Il te faut une clé de licence pour l’activer : si tu n’en as pas encore, <a href="prix.html">achète Unlag</a>.</p>
+    <p class="lead">L’installeur officiel est servi par ce site, signé par l’éditeur. Il te faut une clé de licence pour l’activer : si tu n’en as pas encore, <a href="prix.html">achète Unlag</a>.</p>
   </div>
 </section>
 
 <section class="sec tight">
   <div class="wrap price-wrap">
-    <div class="card" data-release="https://api.github.com/repos/scumpoff/unlag-dist/releases/latest">
+    <div class="card" data-release="{{r}}telechargement/infos.json">
       <span class="tl red">{{icon:download}}</span>
       <h2 class="h3">Unlag pour Windows</h2>
       <p class="muted">Windows 10 et 11, 64 bits · fichier <code>Unlag-Setup.msi</code></p>
-      <div class="btns"><a class="btn pri lg" data-download href="{{download_url}}">{{icon:download}} Télécharger l’installeur</a></div>
+      <div class="btns"><a class="btn pri lg" data-download href="{{r}}telechargement/Unlag-Setup.msi">{{icon:download}} Télécharger l’installeur</a></div>
       <div class="dl-state" aria-live="polite">
         <p data-msg="wait">Recherche de la dernière version…</p>
-        <p data-msg="nojs">Le bouton télécharge toujours la dernière version publiée.</p>
+        <p data-msg="nojs">Dernière version : {{version_actuelle}}. Le bouton télécharge toujours la dernière version publiée.</p>
         <p data-msg="ok">Version <b data-f="version"></b> · publiée le <b data-f="date"></b> · <b data-f="size"></b></p>
         <p data-msg="none"><strong>La première version publique est en préparation.</strong> Rejoins le <a href="{{discord_url}}" rel="noopener">Discord</a> pour être prévenu de sa sortie.</p>
-        <p data-msg="error">Impossible de lire la version en ce moment ; le bouton reste valable. Toutes les versions : <a href="{{releases_url}}" rel="noopener">page des versions</a>.</p>
+        <p data-msg="error">Impossible de lire la version en ce moment ; le bouton reste valable. L’historique est sur la page <a href="{{fr:nouveautes.html}}">Nouveautés</a>.</p>
       </div>
-      <p class="small">Source officielle : <a href="{{releases_url}}" rel="noopener">github.com/scumpoff/unlag-dist</a>. Ne télécharge jamais Unlag ailleurs.</p>
+      <p class="small">Source officielle : cette page uniquement. Ne télécharge jamais Unlag ailleurs : l’installeur est signé, et l’app vérifie elle-même la signature de chaque mise à jour.</p>
     </div>
     <div class="card">
       <span class="tl">{{icon:list}}</span>

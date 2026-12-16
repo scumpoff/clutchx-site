@@ -19,7 +19,9 @@ Chaque page commence par un bloc de métadonnées :
   -->
 Dans le contenu, {{cle}} est remplacé par la valeur de config.json (ou par une marque
 « À compléter » bien visible si la valeur est vide), {{r}} par le chemin vers la racine,
-{{icon:nom}} par une icône, {{fr:fichier}} / {{en:fichier}} par le lien vers une page.
+{{icon:nom}} par une icône, {{fr:fichier}} / {{en:fichier}} par le lien vers une page,
+{{journal}} par la liste des versions et {{version_actuelle}} par le dernier numéro publié
+(les deux lus dans versions.json, tenu par la publication : scripts/publication/canal_site.py).
 """
 from __future__ import annotations
 
@@ -95,10 +97,10 @@ NAV = {
 PIED = {
     "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger"), ("nouveautes.html", "Nouveautés"), ("methode.html", "Notre méthode")]),
            ("Guides", [("optimiser-pc-gamer.html", "Optimiser son PC gamer"), ("fps-qui-chutent.html", "FPS qui chutent"), ("ping-eleve.html", "Ping élevé"), ("guides.html#reglages", "Réglages Windows"), ("glossaire.html", "Glossaire")]),
-           ("Aide", [("compte.html", "Mon compte"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"), ("reparation.html", "Guide de réparation")]),
+           ("Aide", [("compte.html", "Mon compte"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"), ("reparation.html", "Guide de réparation"), ("kit-reparation.html", "Kit de réparation")]),
            ("Légal", [("cgu.html", "CGU"), ("mentions-legales.html", "Mentions légales"), ("confidentialite.html", "Confidentialité"), ("remboursement.html", "Remboursement et rétractation")])],
-    "en": [("Product", [("features.html", "Features"), ("pricing.html", "Pricing"), ("download.html", "Download")]),
-           ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"), ("repair.html", "Repair guide")]),
+    "en": [("Product", [("features.html", "Features"), ("pricing.html", "Pricing"), ("download.html", "Download"), ("changelog.html", "Changelog")]),
+           ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"), ("repair.html", "Repair guide"), ("repair-kit.html", "Repair kit")]),
            ("Legal", [("terms.html", "Terms of Use"), ("legal-notice.html", "Legal notice"), ("privacy.html", "Privacy"), ("refund.html", "Refunds and withdrawal")])],
 }
 
@@ -129,6 +131,86 @@ def lire_config() -> dict:
     if not cfg["base_url"].endswith("/"):
         cfg["base_url"] += "/"
     return cfg
+
+
+MOIS = {"fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+               "octobre", "novembre", "décembre"],
+        "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+               "October", "November", "December"]}
+
+JOURNAL_VIDE = {
+    "fr": 'Aucune version publiée pour l’instant. La première arrivera au lancement : rejoins le <a href="{d}" rel="noopener">Discord</a> pour être prévenu.',
+    "en": 'No version published yet. The first one will arrive at launch: join the <a href="{d}" rel="noopener">Discord</a> to hear about it.',
+}
+
+
+def lire_versions() -> list:
+    """Versions publiées (versions.json), la plus récente en premier ; les versions retirées sont exclues."""
+    f = ICI / "versions.json"
+    if not f.exists():
+        return []
+    donnees = json.loads(f.read_text(encoding="utf-8"))
+    vues = [v for v in donnees.get("versions", []) if not v.get("retiree")]
+    return sorted(vues, key=lambda v: tuple(int(x) for x in v["version"].split(".")), reverse=True)
+
+
+def date_longue(iso: str, lang: str) -> str:
+    a, m, j = (int(x) for x in iso.split("-"))
+    return f"{j} {MOIS['fr'][m - 1]} {a}" if lang == "fr" else f"{MOIS['en'][m - 1]} {j}, {a}"
+
+
+def journal(lang: str, versions: list, cfg: dict) -> str:
+    if not versions:
+        return f'<p class="muted">{JOURNAL_VIDE[lang].format(d=html.escape(cfg["discord_url"], quote=True))}</p>'
+    lignes = ['<ol class="rel-list">']
+    for v in versions:
+        notes = v.get("notes_" + lang) or v.get("notes_fr") or []
+        quand = date_longue(v["date"], lang)
+        if v.get("obligatoire"):
+            quand += " · mise à jour importante" if lang == "fr" else " · important update"
+        puces = "".join(f"<li>{html.escape(n)}</li>" for n in notes)
+        lignes.append(f'<li id="v{html.escape(v["version"])}"><h2 class="h3">Unlag {html.escape(v["version"])}</h2>'
+                      f'<p class="small">{quand}</p><div class="rel-body"><ul>{puces}</ul></div></li>')
+    lignes.append("</ol>")
+    return "\n".join(lignes)
+
+
+def version_actuelle(lang: str, versions: list) -> str:
+    if not versions:
+        return "à venir" if lang == "fr" else "coming soon"
+    v = versions[0]
+    return f"{html.escape(v['version'])} ({date_longue(v['date'], lang)})"
+
+
+VERSIONS: list = []
+
+# Vente ouverte seulement quand une version est publiée (décision du 16/12/2026) : on ne vend pas un
+# produit qu'on ne peut pas télécharger. Sans version dans versions.json, chaque bouton d'achat devient
+# un libellé sans lien de paiement ; site.js refait le contrôle au chargement (telechargement/infos.json).
+ACHAT_FERME = {
+    "fr": "Disponible avec la première version publique",
+    "en": "Available with the first public release",
+}
+ACHAT_FERME_COURT = {"fr": "Première version à venir", "en": "First release coming"}   # boutons « sm »
+
+
+def vente_ouverte() -> bool:
+    return bool(VERSIONS)
+
+
+def fermer_achats(page_html: str, cfg: dict, lang: str) -> str:
+    """Remplace chaque lien vers le paiement par un libellé inerte (aucune adresse Polar dans la page)."""
+    url = re.escape(html.escape(cfg["purchase_url"], quote=True))
+    motif = re.compile(r'<a (?P<av>[^>]*?)href="' + url + r'"(?P<ap>[^>]*)>.*?</a>', re.S)
+
+    def rep(m: re.Match) -> str:
+        attrs = (m.group("av") + m.group("ap")).replace('rel="noopener"', "").strip()
+        attrs = re.sub(r'class="([^"]*)"', lambda c: f'class="{c.group(1)} off"', attrs, count=1)
+        court = re.search(r'class="[^"]*\bsm\b', attrs) is not None
+        libelle = ACHAT_FERME_COURT[lang] if court else ACHAT_FERME[lang]
+        return f'<span {attrs} data-achat-ferme aria-disabled="true" title="{ACHAT_FERME[lang]}">{libelle}</span>'
+
+    return motif.sub(rep, page_html)
 
 
 def verifier_production(cfg: dict) -> None:
@@ -196,6 +278,10 @@ def remplacer(contenu: str, lang: str, r: str, plat: dict, etiquettes: dict) -> 
             return r + "en/" + cle[3:]
         if cle == "year":
             return str(date.today().year)
+        if cle == "journal":
+            return journal(lang, VERSIONS, plat)
+        if cle == "version_actuelle":
+            return version_actuelle(lang, VERSIONS)
         if cle == "email_link":
             email = plat.get("contact_email", "")
             if email:
@@ -229,7 +315,13 @@ def insecables(contenu: str) -> str:
     return "".join(morceaux)
 
 
-def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
+def origine_api(cfg: dict) -> str:
+    """Origine de la fonction de désinscription, ajoutée au connect-src du CSP."""
+    u = urlparse(cfg.get("desinscription_api", ""))
+    return f" {u.scheme}://{u.netloc}" if u.scheme == "https" and u.netloc else ""
+
+
+def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
     t = TEXTES[lang]
     rub = RUBRIQUES.get(meta.get("crumb", ""), {}).get(lang)
     if rub:
@@ -264,6 +356,10 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
             "url": url, "image": base + "assets/img/og-" + lang + ".jpg", "description": desc, "inLanguage": ["fr", "en"],
             "offers": {"@type": "Offer", "price": cfg["price_amount"], "priceCurrency": "EUR", "url": cfg["purchase_url"]},
         }
+        if not vente_ouverte():
+            donnees["offers"].pop("url")
+        if VERSIONS:
+            donnees["softwareVersion"] = VERSIONS[0]["version"]
         ldjson = '<script type="application/ld+json">' + json.dumps(donnees, ensure_ascii=False) + "</script>"
     if nom == "index.html" and r in ("", "../"):
         racine = base + ("" if lang == "fr" else "en/")
@@ -315,7 +411,7 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'{origine_api(cfg)}; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{html.escape(titre_complet)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
@@ -335,7 +431,6 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{r}assets/img/logo-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
-<link rel="preload" href="{r}assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <script src="{r}assets/js/site.js" defer></script>
 {ldjson}
@@ -372,8 +467,15 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
 """
 
 
+def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
+    texte = _page(lang, nom, meta, corps, cfg, r)
+    return texte if vente_ouverte() else fermer_achats(texte, cfg, lang)
+
+
 def construire() -> None:
+    global VERSIONS
     cfg = lire_config()
+    VERSIONS = lire_versions()
     verifier_lien_achat(cfg)
     verifier_production(cfg)
     etiquettes = cfg.get("_etiquettes", {})
@@ -423,7 +525,7 @@ def construire() -> None:
     lignes.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
     if cfg.get("indexable", True):
-        robots = f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n"
+        robots = f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {base}sitemap.xml\n"   # /admin : espace privé du staff
     else:   # site en ligne mais pas encore référencé (paiement Polar en bac à sable)
         robots = "User-agent: *\nDisallow: /\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")

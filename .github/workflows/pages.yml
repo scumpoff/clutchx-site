@@ -1,4 +1,5 @@
-# Publie le site sur GitHub Pages à chaque envoi sur main (dépôt public scumpoff/unlag-site).
+# Publie le site sur GitHub Pages à chaque envoi sur main (dépôt public scumpoff/unlag-site), avec la
+# dernière version d'Unlag dans /telechargement/ (lancé aussi par la publication, workflow_dispatch).
 # Actions épinglées par SHA (version en commentaire).
 name: Site
 
@@ -25,6 +26,12 @@ jobs:
         run: python3 build.py
       - name: Vérifier les liens et les pages
         run: python3 outils/verifier.py
+      # Dernière version d'Unlag servie par le site (installeur, manifeste des apps, infos) : copiée du
+      # stockage privé et contrôlée (version, SHA-256, adresse) ; un écart arrête la mise en ligne.
+      - name: Recopier la dernière version (stockage privé)
+        env:
+          GH_TOKEN: ${{ secrets.DIST_LECTURE }}
+        run: python3 outils/telechargement.py
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

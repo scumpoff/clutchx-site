@@ -122,6 +122,101 @@
       }
     }
 
+    // ── En-tête : filet visible dès qu'on a défilé ──
+    var haut = document.querySelector('.top');
+    var stick = document.querySelector('[data-stick]');
+    var prix = document.getElementById('prix');
+    var auDefilement = function () {
+      if (haut) haut.classList.toggle('sc', window.scrollY > 10);
+      if (stick && prix) {
+        // barre d'achat mobile : après le héros, cachée quand la carte de prix est à l'écran
+        var r = prix.getBoundingClientRect();
+        stick.classList.toggle('on', window.scrollY > window.innerHeight * 0.8 && (r.top > window.innerHeight || r.bottom < 0));
+      }
+    };
+    window.addEventListener('scroll', auDefilement, { passive: true });
+    auDefilement();
+
+    // ── Choix du problème : un panneau à la fois (sans JS, les quatre restent lisibles) ──
+    var pb = document.querySelector('[data-pb]');
+    if (pb) {
+      var seg = pb.querySelector('.pb-seg');
+      var panneaux = [].slice.call(pb.querySelectorAll('.pb-p'));
+      var choisir = function (i) {
+        panneaux.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+        [].forEach.call(seg.children, function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      };
+      panneaux.forEach(function (p, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = p.getAttribute('data-label');
+        b.setAttribute('aria-controls', p.id || (p.id = 'pb-p' + i));
+        b.addEventListener('click', function () { choisir(i); });
+        seg.appendChild(b);
+      });
+      choisir(0);
+    }
+
+    // ── Étapes en onglets : la liste devient onglets + capture, avec avance automatique ──
+    var gal = document.querySelector('[data-gal]');
+    if (gal) {
+      var etapes = [].slice.call(gal.children);
+      var boite = document.createElement('div');
+      boite.className = 'gal-js';
+      var onglets = document.createElement('div');
+      onglets.className = 'gal-tabs';
+      onglets.setAttribute('role', 'tablist');
+      onglets.setAttribute('aria-label', fr ? 'Étapes' : 'Steps');
+      var vue = document.createElement('div');
+      vue.className = 'gal-view';
+      etapes.forEach(function (li, i) {
+        var o = document.createElement('button');
+        o.type = 'button';
+        o.className = 'gal-tab';
+        o.id = 'gal-t' + i;
+        o.setAttribute('role', 'tab');
+        o.setAttribute('aria-controls', 'gal-v' + i);
+        var b = document.createElement('b'), s = document.createElement('span');
+        b.textContent = li.querySelector('h3').textContent;
+        s.textContent = li.querySelector('p').textContent;
+        o.appendChild(b); o.appendChild(s);
+        onglets.appendChild(o);
+        var f = li.querySelector('figure');
+        f.id = 'gal-v' + i;
+        f.setAttribute('role', 'tabpanel');
+        f.setAttribute('aria-labelledby', o.id);
+        vue.appendChild(f);
+      });
+      boite.appendChild(onglets); boite.appendChild(vue);
+      gal.parentNode.replaceChild(boite, gal);
+      var cour = 0, minut = null, visibleGal = false;
+      var tabs = [].slice.call(onglets.children), vues = [].slice.call(vue.children);
+      var montrerEtape = function (i, focus) {
+        cour = (i + tabs.length) % tabs.length;
+        tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === cour ? 'true' : 'false'); t.tabIndex = k === cour ? 0 : -1; });
+        vues.forEach(function (v, k) { v.classList.toggle('on', k === cour); });
+        if (focus) tabs[cour].focus();
+        planifier();
+      };
+      var planifier = function () {
+        clearTimeout(minut);
+        if (!reduit && visibleGal && !boite.classList.contains('paused')) minut = setTimeout(function () { montrerEtape(cour + 1); }, 6000);
+      };
+      onglets.addEventListener('click', function (e) { var t = e.target.closest('.gal-tab'); if (t) montrerEtape(tabs.indexOf(t)); });
+      onglets.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); montrerEtape(cour + 1, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); montrerEtape(cour - 1, true); }
+      });
+      // pause au survol et dès que le clavier entre dans les onglets
+      boite.addEventListener('pointerenter', function () { boite.classList.add('paused'); clearTimeout(minut); });
+      boite.addEventListener('pointerleave', function () { boite.classList.remove('paused'); planifier(); });
+      boite.addEventListener('focusin', function () { boite.classList.add('paused'); clearTimeout(minut); });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { visibleGal = e[0].isIntersecting; boite.classList.toggle('live', visibleGal); planifier(); }, { threshold: 0.3 }).observe(boite);
+      }
+      montrerEtape(0);
+    }
+
     // ── Chiffres qui montent une fois visibles ──
     var chiffres = document.querySelectorAll('.stats b[data-to]');
     if (!reduit && chiffres.length && 'IntersectionObserver' in window) {
@@ -142,35 +237,30 @@
       chiffres.forEach(function (c) { obs.observe(c); });
     }
 
-    // ── Nouveautés : journal tiré des versions publiées sur GitHub ──
-    var journalRel = document.querySelector('[data-releases]');
-    if (journalRel) {
-      var liste = journalRel.querySelector('[data-list]');
-      fetch(journalRel.getAttribute('data-releases'), { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
-        if (r.status === 404) return [];
-        if (!r.ok) throw new Error('réseau');
-        return r.json();
-      }).then(function (versions) {
-        versions = (versions || []).filter(function (v) { return !v.draft; });
-        if (!versions.length) { journalRel.setAttribute('data-state', 'none'); return; }
-        versions.forEach(function (v) {
-          var li = document.createElement('li');
-          var h = document.createElement('h2'); h.className = 'h3'; h.textContent = v.name || v.tag_name;
-          var d = document.createElement('p'); d.className = 'small';
-          d.textContent = new Date(v.published_at).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + (v.prerelease ? (fr ? ' · préversion' : ' · pre-release') : '');
-          var corps = document.createElement('div'); corps.className = 'rel-body';
-          (v.body || '').split(/\r?\n/).forEach(function (ligne) {
-            ligne = ligne.replace(/^#+\s*/, '').replace(/\*\*/g, '').trim();
-            if (!ligne) return;
-            var el = document.createElement(/^[-*]\s+/.test(ligne) ? 'li' : 'p');
-            el.textContent = ligne.replace(/^[-*]\s+/, '');
-            corps.appendChild(el);
+    // ── Désinscription des e-mails : le jeton est dans l'ancre (#j=…), jamais envoyé au site ──
+    var desinscr = document.querySelector('[data-desinscription]');
+    if (desinscr) {
+      var jeton = (location.hash.match(/(?:^#|&)j=([0-9a-f]{32,128})(?:&|$)/) || [])[1];
+      var api = desinscr.getAttribute('data-desinscription');
+      if (!jeton || !/^https:\/\//.test(api)) {
+        desinscr.setAttribute('data-state', 'invalid');
+      } else {
+        desinscr.setAttribute('data-state', 'ready');
+        var confirmer = desinscr.querySelector('[data-confirm]');
+        confirmer.addEventListener('click', function () {
+          confirmer.disabled = true;
+          // Requête simple (sans pré-vérification CORS). Corps « source=page » : le serveur la compte
+          // comme un clic sur le lien, distinct du désabonnement en un clic des messageries.
+          fetch(api + '?j=' + jeton, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'source=page' }).then(function (r) {
+            if (r.status === 404) { desinscr.setAttribute('data-state', 'invalid'); return; }
+            if (!r.ok) throw new Error('serveur');
+            desinscr.setAttribute('data-state', 'done');
+          }).catch(function () {
+            confirmer.disabled = false;
+            desinscr.setAttribute('data-state', 'error');
           });
-          li.appendChild(h); li.appendChild(d); li.appendChild(corps);
-          liste.appendChild(li);
         });
-        journalRel.setAttribute('data-state', 'ok');
-      }).catch(function () { journalRel.setAttribute('data-state', 'error'); });
+      }
     }
 
     // ── Bouton « Copier » (chemin du dossier dans le guide antivirus) ──
@@ -208,24 +298,51 @@
       }).catch(function () { /* la capture reste affichée avec la mention « bientôt » */ });
     });
 
-    // ── Téléchargement : dernière version publiée sur GitHub ──
+    // ── Achat : ouvert seulement si une version est en ligne (décision du 16/12/2026). build.py ferme
+    //    déjà les boutons sans version publiée ; ce contrôle couvre une version retirée ou absente du site. ──
+    var achats = document.querySelectorAll('a[href^="https://buy.polar.sh/"]');
+    if (achats.length && location.protocol === 'https:') {
+      fetch('/telechargement/infos.json', { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+        if (r.ok) return;
+        achats.forEach(function (lien) {
+          var s = document.createElement('span');
+          s.className = lien.className + ' off';
+          s.setAttribute('data-achat-ferme', '');
+          s.setAttribute('aria-disabled', 'true');
+          var long = fr ? 'Disponible avec la première version publique' : 'Available with the first public release';
+          s.title = long;
+          s.textContent = /\bsm\b/.test(lien.className) ? (fr ? 'Première version à venir' : 'First release coming') : long;
+          lien.replaceWith(s);
+        });
+      }).catch(function () { /* réseau : les liens restent tels quels */ });
+    }
+
+    // ── Fichier servi par le site (kit de réparation) : bouton désactivé tant qu'il n'est pas en ligne ──
+    document.querySelectorAll('a[data-fichier]').forEach(function (lien) {
+      fetch(lien.getAttribute('href'), { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+        if (r.status !== 404) return;
+        lien.setAttribute('aria-disabled', 'true');
+        lien.removeAttribute('href');
+        var absent = lien.closest('.btns') && lien.closest('.btns').parentNode.querySelector('[data-absent]');
+        if (absent) absent.hidden = false;
+      }).catch(function () { /* réseau : le lien reste tel quel */ });
+    });
+
+    // ── Téléchargement : dernière version servie par le site (telechargement/infos.json,
+    //    écrit à la mise en ligne par outils/telechargement.py) ──
     var etat = document.querySelector('[data-release]');
     if (etat) {
-      var api = etat.getAttribute('data-release');
       var bouton = document.querySelector('[data-download]');
       var champ = function (nom) { return etat.querySelector('[data-f=' + nom + ']'); };
-      fetch(api, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
+      fetch(etat.getAttribute('data-release'), { cache: 'no-cache' }).then(function (r) {
         if (r.status === 404) throw new Error('aucune');
         if (!r.ok) throw new Error('réseau');
         return r.json();
-      }).then(function (rel) {
-        var msi = (rel.assets || []).filter(function (a) { return /\.msi$/i.test(a.name); })[0];
-        champ('version').textContent = rel.tag_name || rel.name || '';
-        champ('date').textContent = new Date(rel.published_at).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        if (msi) {
-          champ('size').textContent = (msi.size / 1048576).toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 1 }) + (fr ? ' Mo' : ' MB');
-          if (bouton) bouton.href = msi.browser_download_url;
-        }
+      }).then(function (info) {
+        if (!info || !info.version) throw new Error('aucune');
+        champ('version').textContent = info.version;
+        champ('date').textContent = new Date(info.publiee_le).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        champ('size').textContent = (info.taille / 1048576).toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 1 }) + (fr ? ' Mo' : ' MB');
         etat.setAttribute('data-state', 'ok');
       }).catch(function (e) {
         if (e.message === 'aucune') {

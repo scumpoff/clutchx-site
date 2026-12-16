@@ -5,66 +5,140 @@ nav: home
 alt: index.html
 schema: app
 -->
-<section class="hero">
-  <div class="wrap hero-c">
-    <div>
-      <span class="kicker">{{icon:windows}} Windows 10 et 11</span>
-      <h1 class="h1">Ton PC,<br>sans le lag.</h1>
-      <p class="lead">Unlag analyse ton PC, te montre ce qui freine tes jeux et applique les réglages que tu choisis. Chaque changement est sauvegardé avant d’être fait, et tu peux l’annuler en un clic.</p>
-      <div class="btns">
-        <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">{{icon:bolt}} Acheter Unlag · {{price_fr}}</a>
-        <a class="btn sec lg" href="fonctionnalites.html">Voir les fonctionnalités</a>
-      </div>
-      <ul class="chips" aria-label="En bref">
-        <li class="chip">{{icon:undo}} Tout est réversible</li>
-        <li class="chip">{{icon:shield}} Point de restauration avant chaque changement</li>
-        <li class="chip">{{icon:key}} Achat unique, 1 PC à vie</li>
-      </ul>
+<section class="ph" aria-labelledby="t-hero">
+  <div class="wrap">
+    <span class="chip">{{icon:windows}} Windows 10 et 11 · fait pour le jeu</span>
+    <h1 class="h1" id="t-hero">Ton PC, sans le lag. <span>Et tout reste réversible.</span></h1>
+    <p class="lead">Saccades, input lag, ping qui grimpe : Unlag trouve ce qui freine tes parties et règle Windows pour le jeu. Tu choisis chaque réglage, et tu l’annules en un clic.</p>
+    <div class="btns">
+      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter Unlag · {{price_fr}}</a>
+      <a class="btn sec lg" href="#probleme">Trouver mon problème <span class="arr">{{icon:arrow}}</span></a>
     </div>
-  </div>
-  <div class="wrap stage">
-{{inc:demo}}
+    <ul class="meta" aria-label="En bref">
+      <li>258 tweaks expliqués</li>
+      <li>Point de restauration automatique</li>
+      <li>Achat unique, 1 PC à vie</li>
+    </ul>
+    <figure class="ph-shot">
+      <div class="frame"><img src="assets/img/app-accueil.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 1240px) 92vw, 1180px" width="1440" height="900" alt="Accueil d’Unlag : score de performance, latence système, processeur, carte graphique, mémoire et choix du pack." fetchpriority="high"></div>
+      <div class="fade"></div>
+    </figure>
   </div>
 </section>
 
-{{inc:chiffres}}
-
-<section class="sec tight" aria-labelledby="t-video">
+<section class="sec" id="probleme" aria-labelledby="t-pb">
   <div class="wrap">
-    <div class="sec-h rv">
-      <h2 class="h2 bar" id="t-video">Unlag en une minute</h2>
+    <div class="sec-h">
+      <span class="ey">Ton problème</span>
+      <h2 class="h2" id="t-pb">Qu’est-ce qui te gêne en jeu ?</h2>
+      <p class="lead">Choisis ce que tu ressens en partie : tu vois d’où ça vient le plus souvent, et ce qu’Unlag règle pour toi.</p>
+    </div>
+    <div class="pb" data-pb>
+      <div class="pb-seg" role="group" aria-label="Choisir ton problème"></div>
+      <article class="pb-p" data-label="Ça saccade" aria-labelledby="pb1">
+        <div>
+          <span class="lab">Ça saccade</span>
+          <h3 id="pb1">Des images qui accrochent alors que tes FPS ont l’air bons.</h3>
+          <dl>
+            <dt>D’où ça vient</dt><dd>Souvent un pilote qui monopolise le processeur, ou une tâche de fond qui se réveille en pleine partie.</dd>
+            <dt>Ce que fait Unlag</dt><dd>Il mesure la latence des pilotes (DPC) et montre lequel coince. Le pack Stabilité applique les réglages contre les à-coups et les décrochages.</dd>
+          </dl>
+          <p class="small">Guide gratuit : <a href="saccades-windows-11.html">saccades sous Windows 11</a>.</p>
+          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
+          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec Unlag · {{price_fr}}</a></div>
+        </div>
+        <figure class="frame"><img src="assets/img/app-dpc-720.jpg" srcset="assets/img/app-dpc-720.jpg 720w, assets/img/app-dpc.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Mesure de la latence DPC dans Unlag : verdict, temps passé dans les pilotes et pilotes à surveiller." loading="lazy"></figure>
+      </article>
+      <article class="pb-p" data-label="Mes clics répondent mal" aria-labelledby="pb2">
+        <div>
+          <span class="lab">Mes clics répondent mal</span>
+          <h3 id="pb2">Le viseur suit ta souris avec un temps de retard.</h3>
+          <dl>
+            <dt>D’où ça vient</dt><dd>La planification de Windows, l’alimentation et certains pilotes ajoutent de la latence entre ton clic et l’écran.</dd>
+            <dt>Ce que fait Unlag</dt><dd>Le pack Latence applique des réglages reconnus pour réduire la latence du système. Redémarrage requis, annulable en un clic.</dd>
+          </dl>
+          <p class="small">Guide gratuit : <a href="input-lag.html">réduire l’input lag</a>.</p>
+          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
+          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec Unlag · {{price_fr}}</a></div>
+        </div>
+        <figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Page Tweaks d’Unlag : les catégories de réglages, le pack actif et les réglages recommandés." loading="lazy"></figure>
+      </article>
+      <article class="pb-p" data-label="Mon ping grimpe" aria-labelledby="pb3">
+        <div>
+          <span class="lab">Mon ping grimpe</span>
+          <h3 id="pb3">Des pics en pleine partie, une connexion qui décroche.</h3>
+          <dl>
+            <dt>D’où ça vient</dt><dd>Les économies d’énergie de la carte réseau, des réglages TCP par défaut ou un DNS lent.</dd>
+            <dt>Ce que fait Unlag</dt><dd>La section Réseau règle la carte et TCP, teste les DNS et mesure ton ping. Si ça vient du Wi-Fi ou du serveur, nos guides t’aident à le vérifier.</dd>
+          </dl>
+          <p class="small">Guide gratuit : <a href="ping-eleve.html">ping élevé ou instable</a>.</p>
+          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
+          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec Unlag · {{price_fr}}</a></div>
+        </div>
+        <figure class="frame"><img src="assets/img/app-reseau-720.jpg" srcset="assets/img/app-reseau-720.jpg 720w, assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Page Tweaks réseau d’Unlag : réglages TCP et latence, chacun expliqué." loading="lazy"></figure>
+      </article>
+      <article class="pb-p" data-label="Pas assez de FPS" aria-labelledby="pb4">
+        <div>
+          <span class="lab">Pas assez de FPS</span>
+          <h3 id="pb4">Les jeux exigeants tournent en dessous de ce que ta config devrait donner.</h3>
+          <dl>
+            <dt>D’où ça vient</dt><dd>Un plan d’alimentation trop sage et une carte graphique qui ne donne pas tout.</dd>
+            <dt>Ce que fait Unlag</dt><dd>Le pack Performance met le processeur et la carte graphique à pleine puissance. Le PC consomme et chauffe davantage : tu choisis en connaissance de cause.</dd>
+          </dl>
+          <p class="small">Guide gratuit : <a href="fps-qui-chutent.html">pourquoi mes FPS chutent</a>.</p>
+          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
+          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec Unlag · {{price_fr}}</a></div>
+        </div>
+        <figure class="frame"><img src="assets/img/app-accueil-720.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Accueil d’Unlag avec le choix des packs Latence, Stabilité et Performance." loading="lazy"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="app" aria-labelledby="t-how">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="ey">Comment ça marche</span>
+      <h2 class="h2" id="t-how">Analyse, choisis, vérifie. Annule si tu veux.</h2>
+      <p class="lead">Rien ne change sur ton PC sans ton clic. Chaque réglage est expliqué en une phrase avant d’être appliqué.</p>
+    </div>
+    <ol class="gal" data-gal>
+      <li><figure class="frame"><img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Écran d’analyse d’Unlag : score du PC et points à corriger." loading="lazy"></figure><h3>Analyse</h3><p>Unlag lit ton matériel et tes réglages Windows, calcule un score sur 100 à partir de mesures réelles, et te dit ce qui freine, et pourquoi.</p></li>
+      <li><figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Page Tweaks d’Unlag : les catégories de réglages et les réglages recommandés." loading="lazy"></figure><h3>Tu choisis</h3><p>Un pack (Latence, Stabilité ou Performance) ou des tweaks un par un. Avant d’appliquer, Unlag crée un point de restauration.</p></li>
+      <li><figure class="frame"><img src="assets/img/app-surveillance-720.jpg" srcset="assets/img/app-surveillance-720.jpg 720w, assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Page Surveillance d’Unlag : charge et températures en direct." loading="lazy"></figure><h3>Tu vérifies</h3><p>La latence système, les températures et la charge sont mesurées en direct, avant et après.</p></li>
+      <li><figure class="frame"><img src="assets/img/app-historique-720.jpg" srcset="assets/img/app-historique-720.jpg 720w, assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Page Historique d’Unlag : chaque action datée, avec ses filtres." loading="lazy"></figure><h3>Tu annules si tu veux</h3><p>Chaque action est datée dans l’Historique, avec son bouton Annuler. Tu peux aussi tout retirer d’un coup.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Emplacement réservé : démo interactive /essayer (session 06). Elle viendra ici, entre « Comment ça marche » et la vidéo. -->
+
+<section class="sec" aria-labelledby="t-video">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="ey">En vidéo</span>
+      <h2 class="h2" id="t-video">Unlag en une minute</h2>
       <p class="lead">L’analyse, le choix d’un pack, la vérification et l’historique : le parcours complet, tel qu’il s’affiche dans l’app.</p>
     </div>
     <div class="showroom" data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
-      <img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 1240px) 100vw, 1200px" width="1440" height="900" alt="Écran d’analyse d’Unlag : score du PC et points à corriger." loading="lazy">
+      <img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 1240px) 92vw, 1180px" width="1440" height="900" alt="Écran d’analyse d’Unlag : score du PC et points à corriger." loading="lazy">
       <video preload="none" playsinline data-poster="assets/img/app-analyse.jpg" aria-label="Vidéo de présentation d’Unlag"></video>
       <p class="soon">{{icon:play}} Vidéo de présentation bientôt en ligne</p>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-how">
-  <div class="wrap">
-    <div class="sec-h rv">
-      <h2 class="h2 bar" id="t-how">Comment ça marche</h2>
-      <p class="lead">Rien ne change sur ton PC sans une action de ta part.</p>
-    </div>
-    <ol class="steps">
-      <li class="on"><span class="lab">Étape 1</span><h3>Analyse</h3><p>Unlag lit ton matériel et tes réglages Windows, puis calcule un score sur 100 à partir de mesures réelles. Il te dit ce qu’il a trouvé et pourquoi.</p></li>
-      <li class="on"><span class="lab">Étape 2</span><h3>Tu choisis</h3><p>Un pack (Latence, Stabilité ou Performance) ou des tweaks un par un, avec une phrase claire sous chacun. Avant d’appliquer, Unlag crée un point de restauration.</p></li>
-      <li class="on"><span class="lab">Étape 3</span><h3>Tu vérifies</h3><p>La latence système, les températures et la charge sont mesurées en direct. Si un réglage ne te plaît pas, l’Historique le remet comme avant.</p></li>
-    </ol>
-  </div>
-</section>
+{{inc:chiffres}}
 
 <section class="sec" aria-labelledby="t-sections">
   <div class="wrap">
-    <div class="sec-h rv">
-      <h2 class="h2 bar" id="t-sections">Dix sections, un seul outil</h2>
+    <div class="sec-h">
+      <span class="ey">Tout dans une app</span>
+      <h2 class="h2" id="t-sections">Dix sections, un seul outil</h2>
       <p class="lead">Tout ce qu’on règle d’habitude à la main dans dix menus Windows différents, regroupé et expliqué.</p>
     </div>
     <div class="grid g5">
-      <a class="card hov" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl red">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
+      <a class="card hov" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
       <a class="card hov" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">258 tweaks, carte graphique, souris, audio, écran.</p></a>
       <a class="card hov" href="fonctionnalites.html#reseau"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
       <a class="card hov" href="fonctionnalites.html#systeme"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
@@ -78,71 +152,78 @@ schema: app
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-honest">
+<section class="sec" aria-labelledby="t-safe">
   <div class="wrap">
-    <div class="sec-h rv">
-      <h2 class="h2 bar" id="t-honest">Sûr, et sans promesse en l’air</h2>
-      <p class="lead">Ce qu’on peut te montrer, ce sont des mesures avant et après sur ton propre PC : latence système, températures, score.</p>
+    <div class="sec-h">
+      <span class="ey">Zéro risque pour ta config</span>
+      <h2 class="h2" id="t-safe">Tu peux tout remettre comme avant.</h2>
+      <p class="lead">Ce qu’on te montre, ce sont des mesures avant et après sur ton propre PC. Aucun nombre de FPS promis, aucun chiffre inventé : une mesure qui manque s’affiche comme non disponible.</p>
     </div>
-    <div class="grid g2">
-      <ul class="ticks">
-        <li>Chaque tweak garde l’état exact de ton PC avant de le changer, et sait le remettre.</li>
-        <li>Un point de restauration Windows est créé avant les changements importants.</li>
-        <li>Rien n’est appliqué sans ton clic, et tout s’annule depuis l’Historique.</li>
-      </ul>
-      <ul class="ticks no">
-        <li>Aucun nombre de FPS promis : ça dépend de ton matériel et de tes jeux.</li>
-        <li>Aucun chiffre inventé : une mesure qui manque s’affiche comme non disponible.</li>
-      </ul>
+    <div class="safe">
+      <div>{{icon:undo}}<h3>État d’origine gardé</h3><p>Chaque tweak note la valeur exacte avant de la changer, et sait la remettre.</p></div>
+      <div>{{icon:shield}}<h3>Point de restauration</h3><p>Créé tout seul avant les changements importants.</p></div>
+      <div>{{icon:gamepad}}<h3>Rien dans tes jeux</h3><p>Unlag règle Windows. Il n’injecte rien et ne touche pas aux fichiers de tes jeux sans ta demande.</p></div>
+      <div>{{icon:clock}}<h3>Historique</h3><p>Chaque action datée, avec son bouton Annuler.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-price">
+<section class="sec" id="prix" aria-labelledby="t-price">
+  <div class="wrap pr">
+    <div class="sec-h">
+      <span class="ey">Prix</span>
+      <h2 class="h2" id="t-price">{{price_fr}}, une seule fois.</h2>
+      <p class="lead">Pas d’abonnement, pas de version bridée. Une licence pour ton PC, à vie, avec toutes les mises à jour. <a href="prix.html#t-cmp">Comparer avec les abonnements et les scripts gratuits</a>.</p>
+    </div>
+    <div class="pr-card">
+      <p class="price"><b>{{price_fr}}</b><span>une seule fois</span></p>
+      <ul>
+        <li>Les 10 sections, les 258 tweaks et les 3 packs</li>
+        <li>Licence liée à ton PC, à vie : réinstalle Windows autant que tu veux</li>
+        <li>Mises à jour à vie, installées depuis l’app</li>
+        <li>Support sur Discord</li>
+      </ul>
+      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter Unlag</a>
+      <small>Paiement sécurisé par Polar · ta clé s’affiche juste après le paiement. <a href="prix.html">Détails de l’offre</a></small>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq" aria-labelledby="t-faq">
   <div class="wrap">
-    <div class="band">
-      <div class="grid g2">
-        <div>
-          <h2 class="h2" id="t-price">{{price_fr}}, une fois.</h2>
-          <p>Pas d’abonnement, pas de version limitée. Une licence pour ton PC, à vie, avec toutes les mises à jour. <a href="prix.html#t-cmp">Comparer avec les abonnements et les scripts gratuits</a>.</p>
-          <ul class="ticks">
-            <li>Réinstalle Windows autant que tu veux : la licence reste</li>
-            <li>Mises à jour à vie, installées depuis l’app</li>
-            <li>Support sur Discord</li>
-          </ul>
-        </div>
-        <div class="btns">
-          <a class="btn dark lg" href="{{purchase_url}}" rel="noopener">{{icon:bolt}} Acheter Unlag</a>
-          <a class="btn sec lg" href="prix.html">Détails de l’offre</a>
-        </div>
+    <div class="sec-h">
+      <span class="ey">Questions</span>
+      <h2 class="h2" id="t-faq">Ce qu’on nous demande avant d’acheter</h2>
+    </div>
+    <div class="grid g2">
+      <div class="faq">
+        <details><summary>Je vais gagner combien de FPS ?</summary><div class="ans"><p>On ne te promet pas de chiffre : ça dépend de ton PC et de tes jeux. Unlag agit surtout sur la réactivité (latence système, planification, réseau, tâches de fond), et l’app te montre les mesures avant et après.</p></div></details>
+        <details><summary>Est-ce que je risque un bannissement dans mes jeux ?</summary><div class="ans"><p>Unlag ne touche à aucun jeu en mémoire, n’injecte rien et ne modifie pas les fichiers des jeux sans ta demande. Il règle Windows, comme tu pourrais le faire à la main. Nous ne parlons pas au nom des éditeurs ni des anti-triche : le respect des règles de chaque jeu reste de ta responsabilité.</p></div></details>
+        <details><summary>Et si un réglage pose problème ?</summary><div class="ans"><p>Tu l’annules depuis l’Historique, ou tu retires tout d’un coup. Un point de restauration Windows existe en dernier recours. Voir le <a href="reparation.html">guide de réparation</a>.</p></div></details>
+        <details><summary>Mon antivirus bloque Unlag, c’est normal ?</summary><div class="ans"><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier d’Unlag.</p></div></details>
+        <p><a class="btn sec" href="faq.html">Toutes les questions <span class="arr">{{icon:arrow}}</span></a></p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight" aria-labelledby="t-faq">
-  <div class="wrap">
-    <div class="sec-h rv">
-      <h2 class="h2 bar" id="t-faq">Comprendre avant d’acheter</h2>
-      <p class="lead">Des guides gratuits, sans promesse de FPS, et les questions qu’on nous pose le plus.</p>
-    </div>
-    <div class="grid g2">
-      <div>
-        <h3 class="h3">Guides</h3>
+      <div class="faq">
+        <h3 class="h3">Guides gratuits</h3>
         <ul class="ticks">
           <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer</a> : le guide complet, dans l’ordre de ce qui compte.</li>
           <li><a href="fps-qui-chutent.html">Pourquoi mes FPS chutent</a> : trouver la vraie cause d’un drop.</li>
           <li><a href="ping-eleve.html">Ping élevé ou instable</a> : PC, Wi-Fi, box ou serveur.</li>
         </ul>
-        <p><a class="btn sec" href="guides.html">Tous les guides {{icon:arrow}}</a></p>
-      </div>
-      <div class="faq">
-        <h3 class="h3">Questions fréquentes</h3>
-        <details><summary>Est-ce que ça va augmenter mes FPS ?</summary><div class="ans"><p>Peut-être, peut-être pas : ça dépend de ton PC. Unlag agit surtout sur la réactivité (latence système, planification, réseau, tâches de fond), et l’app te montre les mesures avant et après.</p></div></details>
-        <details><summary>Et si un réglage pose problème ?</summary><div class="ans"><p>Tu l’annules depuis l’Historique, ou tu retires tout d’un coup. Un point de restauration Windows existe en dernier recours. Voir le <a href="reparation.html">guide de réparation</a>.</p></div></details>
-        <details><summary>Mon antivirus bloque Unlag, c’est normal ?</summary><div class="ans"><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier d’Unlag.</p></div></details>
-        <p><a class="btn sec" href="faq.html">Toutes les questions {{icon:arrow}}</a></p>
+        <p><a class="btn sec" href="guides.html">Tous les guides <span class="arr">{{icon:arrow}}</span></a></p>
       </div>
     </div>
   </div>
 </section>
+
+<section class="end" aria-labelledby="t-end">
+  <div class="wrap">
+    <h2 class="h2" id="t-end">Ta prochaine partie, sans le lag.</h2>
+    <div class="btns">
+      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter Unlag · {{price_fr}}</a>
+      <a class="btn sec lg" href="telecharger.html">Télécharger l’installeur</a>
+    </div>
+  </div>
+</section>
+
+<div class="stick" data-stick><span><b>Unlag</b> · {{price_fr}}, une seule fois</span><a class="btn pri sm" href="{{purchase_url}}" rel="noopener">Acheter</a></div>

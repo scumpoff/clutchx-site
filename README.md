@@ -10,7 +10,5 @@ recopiées ici par `publier.sh`. Ne modifie pas ce dépôt à la main.
 
 ## Police
 
-Les titres utilisent **Clash Display** (Indian Type Foundry, via Fontshare), auto-hébergée pour ce
-site seulement, sous la licence ITF Free Font License : `static/assets/fonts/ClashDisplay-LICENCE-FFL.txt`.
-Le fichier de police n’est pas couvert par une éventuelle licence de ce dépôt et ne doit pas être
-réutilisé ailleurs : récupère-le directement sur fontshare.com.
+Le site utilise uniquement la police système (Segoe UI Variable sous Windows, San Francisco sous macOS) :
+aucune police n’est hébergée ni chargée depuis un service tiers.

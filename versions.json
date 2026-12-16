@@ -1,0 +1,4 @@
+{
+  "_lisez_moi": "Journal des versions publiées, tenu par la publication (scripts/publication/canal_site.py) : la page Nouveautés, le numéro de la page Télécharger et les données structurées en sont tirés. Ne pas modifier à la main, sauf pour corriger une faute. Une version retirée garde sa ligne avec \"retiree\": true et n'est plus affichée.",
+  "versions": []
+}

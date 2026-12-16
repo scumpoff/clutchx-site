@@ -13,43 +13,40 @@ BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
 TEXTES = {
-    "fr": ("Ton PC,", "sans le lag.", "Optimiseur Windows pour le jeu", "Tout est réversible · 50 € une fois"),
-    "en": ("Your PC,", "minus the lag.", "Windows optimizer for gaming", "Everything is reversible · €50 once"),
+    "fr": ("Ton PC,", "sans le lag.", "Tout reste réversible.", "258 tweaks expliqués · 50 € une seule fois"),
+    "en": ("Your PC,", "minus the lag.", "Everything stays reversible.", "258 explained tweaks · €50, one time"),
 }
 
 
 def image(lang: str) -> None:
+    """Style « Premium sobre » : noir profond, une seule lueur rouge discrète sous la capture, aucun décor."""
     w, h = 1200, 630
     fond = Image.new("RGB", (w, h), (5, 5, 5))
     lueur = Image.new("RGB", (w, h), (0, 0, 0))
-    ImageDraw.Draw(lueur).ellipse((500, -300, 1400, 250), fill=(140, 8, 30))
-    fond = Image.blend(fond, lueur.filter(ImageFilter.GaussianBlur(140)), 0.6)
+    ImageDraw.Draw(lueur).ellipse((600, 380, 1300, 760), fill=(90, 6, 20))
+    fond = Image.blend(fond, lueur.filter(ImageFilter.GaussianBlur(120)), 0.5)
     d = ImageDraw.Draw(fond)
-    for x in range(0, w, 40):
-        d.line((x, 0, x, h), fill=(14, 14, 14))
-    for y in range(0, h, 40):
-        d.line((0, y, w, y), fill=(14, 14, 14))
 
     capture = Image.open(IMG / "app-accueil.jpg").resize((720, 450))
-    masque = Image.new("L", capture.size, 255)
+    cadre = Image.new("RGB", (736, 466), (27, 27, 27))
+    cadre.paste(capture, (8, 8))
+    masque = Image.new("L", cadre.size, 255)
     md = ImageDraw.Draw(masque)
-    md.polygon([(692, 0), (720, 0), (720, 28)], fill=0)
-    md.polygon([(0, 422), (0, 450), (28, 450)], fill=0)
-    fond.paste(capture, (560, 130), masque)
+    md.polygon([(726, 0), (736, 0), (736, 10)], fill=0)
+    md.polygon([(0, 456), (0, 466), (10, 466)], fill=0)
+    fond.paste(cadre, (552, 122), masque)
 
-    logo = Image.open(IMG / "logo-512.png").resize((84, 84))
-    fond.paste(logo, (70, 70), logo)
+    logo = Image.open(IMG / "logo-512.png").resize((60, 60))
+    fond.paste(logo, (70, 74), logo)
 
     t1, t2, t3, t4 = TEXTES[lang]
     gros = ImageFont.truetype(BOLD, 64)
-    d.text((172, 92), "Unlag", font=ImageFont.truetype(BOLD, 40), fill=(246, 246, 241))
-    d.text((70, 215), t1, font=gros, fill=(246, 246, 241))
-    d.text((70, 290), t2, font=gros, fill=(246, 246, 241))
-    d.rectangle((72, 382, 128, 388), fill=(255, 20, 56))
-    petit = ImageFont.truetype(REG, 27)
-    d.text((70, 415), t3, font=petit, fill=(169, 169, 162))
-    d.text((70, 455), t4, font=petit, fill=(169, 169, 162))
-    fond.save(IMG / f"og-{lang}.jpg", quality=86)
+    d.text((146, 85), "Unlag", font=ImageFont.truetype(BOLD, 34), fill=(246, 246, 241))
+    d.text((70, 212), t1, font=gros, fill=(246, 246, 241))
+    d.text((70, 286), t2, font=gros, fill=(246, 246, 241))
+    d.text((70, 372), t3, font=ImageFont.truetype(BOLD, 34), fill=(138, 138, 132))
+    d.text((70, 462), t4, font=ImageFont.truetype(REG, 24), fill=(169, 169, 162))
+    fond.save(IMG / f"og-{lang}.jpg", quality=86, optimize=True)
 
 
 if __name__ == "__main__":

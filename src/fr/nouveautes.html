@@ -1,8 +1,8 @@
 <!--
 title: Nouveautés : journal des versions d’Unlag
-description: Toutes les versions d’Unlag, avec les réglages ajoutés, retirés ou corrigés. Le journal est tiré directement des versions publiées.
+description: Toutes les versions d’Unlag, avec les réglages ajoutés, retirés ou corrigés. Le journal est mis à jour à chaque publication.
 nav: guides
-noalt: 1
+alt: changelog.html
 -->
 <section class="page-hero">
   <div class="wrap">
@@ -12,11 +12,8 @@ noalt: 1
 </section>
 
 <section class="sec tight">
-  <div class="narrow" data-releases="https://api.github.com/repos/scumpoff/unlag-dist/releases?per_page=15">
-    <p class="muted" data-msg="wait">Chargement des versions…</p>
-    <p class="muted" data-msg="nojs">Active JavaScript pour afficher le journal, ou consulte <a href="{{releases_url}}" rel="noopener">les versions sur GitHub</a>.</p>
-    <p class="muted" data-msg="none">Aucune version publiée pour l’instant. La première arrivera au lancement : rejoins le <a href="{{discord_url}}" rel="noopener">Discord</a> pour être prévenu.</p>
-    <p class="muted" data-msg="error">Impossible de joindre GitHub pour l’instant. Consulte <a href="{{releases_url}}" rel="noopener">les versions sur GitHub</a>.</p>
-    <ol class="rel-list" data-list></ol>
+  <div class="narrow">
+    {{journal}}
+    <p class="small">La dernière version se télécharge sur la page <a href="{{fr:telecharger.html}}">Télécharger</a>.</p>
   </div>
 </section>

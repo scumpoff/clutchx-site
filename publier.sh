@@ -5,7 +5,9 @@
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
 DEPOT="https://github.com/scumpoff/unlag-site.git"
-GH="$HOME/.local/bin/gh"
+# gh du Mac ; sous GitHub Actions, celui du serveur (jeton dans GH_TOKEN).
+GH="${GH:-$HOME/.local/bin/gh}"
+[[ -x "$GH" ]] || GH="$(command -v gh)"
 MSG="${1:-Mise à jour du site}"
 
 cd "$ICI"
@@ -23,6 +25,11 @@ cd "$TMP/depot"
 git add -A
 if git diff --cached --quiet; then
   echo "Rien à publier : le dépôt public est déjà à jour."
+  exit 0
+fi
+if [[ -n "${PUBLIER_ESSAI:-}" ]]; then   # essai à blanc : montre ce qui changerait, n'envoie rien
+  echo "Essai : $(git diff --cached --name-only | wc -l | tr -d ' ') fichier(s) changeraient sur le dépôt public :"
+  git diff --cached --stat | tail -n 15
   exit 0
 fi
 git -c user.name="Elias" -c user.email="scumpoff@users.noreply.github.com" commit -q -m "$MSG"
