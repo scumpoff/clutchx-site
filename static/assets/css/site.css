@@ -60,7 +60,7 @@ mark.todo{background:rgba(242,179,61,.16);color:var(--warn);padding:.1em .35em;f
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;font:700 15.5px/1.2 var(--f);color:#fff;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .12s,filter .2s,box-shadow .2s}
 .btn.pri{background:linear-gradient(180deg,var(--red2),var(--red3));clip-path:var(--btn)}
 .btn.pri:hover{filter:brightness(1.12);color:#fff}
-.btn.sec{background:var(--s3);clip-path:var(--btn);font-weight:600}
+.btn.sec{padding:0 24px;background:var(--s3);clip-path:var(--btn);font-weight:600}
 .btn.sec:hover{background:var(--s4);color:#fff}
 .btn.dark{background:#0A0A0A;clip-path:var(--btn)}
 .btn.dark:hover{background:#000;color:#fff}
@@ -115,7 +115,7 @@ a.card .more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;colo
 
 /* ── Héros de l'accueil ── */
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,6vw,72px)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
 .hero .lead{margin:22px 0 30px}
 .hero .chips{margin-top:28px}
 .shot{position:relative;clip-path:var(--cut16);background:#0b0b0b}
