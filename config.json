@@ -1,0 +1,72 @@
+{
+  "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : false tant que Polar est en bac à sable (noindex + robots.txt fermé) ; passer à true au lancement.",
+  "base_url": "https://scumpoff.github.io/unlag-site/",
+  "indexable": false,
+  "contact_email": "",
+  "purchase_url": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_kaO3BrXhah61HvZEG9vzPXfN8hrNhy5MUh5Vq3q0UeZ/redirect",
+  "discord_url": "https://discord.gg/e4wqtsvb2t",
+  "download_url": "https://github.com/scumpoff/unlag-dist/releases/latest/download/Unlag-Setup.msi",
+  "releases_url": "https://github.com/scumpoff/unlag-dist/releases/latest",
+  "price_amount": "50.00",
+  "price_fr": "50 €",
+  "price_en": "€50",
+  "editeur": {
+    "nom": "",
+    "statut": "Entrepreneur individuel (micro-entreprise)",
+    "adresse": "",
+    "siret": "",
+    "rcs_rm": "",
+    "tva": "",
+    "directeur_publication": "",
+    "telephone": "",
+    "mediateur": ""
+  },
+  "hebergeur": {
+    "nom": "GitHub, Inc.",
+    "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",
+    "site": "https://github.com"
+  },
+  "_etiquettes": {
+    "contact_email": {
+      "fr": "adresse e-mail de contact",
+      "en": "contact e-mail address"
+    },
+    "editeur.nom": {
+      "fr": "prénom et nom de l'entrepreneur",
+      "en": "first and last name of the owner"
+    },
+    "editeur.adresse": {
+      "fr": "adresse postale de l'entreprise",
+      "en": "business postal address"
+    },
+    "editeur.siret": {
+      "fr": "numéro SIRET",
+      "en": "SIRET number"
+    },
+    "editeur.rcs_rm": {
+      "fr": "immatriculation RCS ou RNE, ou « dispensé »",
+      "en": "trade register entry, or “exempt”"
+    },
+    "editeur.tva": {
+      "fr": "n° de TVA, ou « TVA non applicable, art. 293 B du CGI »",
+      "en": "VAT number, or “VAT not applicable, art. 293 B CGI”"
+    },
+    "editeur.directeur_publication": {
+      "fr": "directeur de la publication (en général : vous)",
+      "en": "publication director (usually: you)"
+    },
+    "editeur.telephone": {
+      "fr": "numéro de téléphone",
+      "en": "phone number"
+    },
+    "editeur.mediateur": {
+      "fr": "médiateur de la consommation (nom et site)",
+      "en": "consumer mediator (name and website)"
+    },
+    "serveur_licences_region": {
+      "fr": "région d'hébergement du projet Supabase (ex. : Union européenne, Francfort)",
+      "en": "Supabase project hosting region (e.g. European Union, Frankfurt)"
+    }
+  },
+  "serveur_licences_region": "Paris, France (AWS eu-west-3)"
+}

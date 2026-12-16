@@ -1,0 +1,60 @@
+<!--
+title: Politique de confidentialité
+description: Quelles données Unlag collecte réellement : empreinte hachée de la carte mère, clé hachée, e-mail transmis par Polar, journaux du serveur gardés 30 jours. Vos droits RGPD.
+alt: privacy.html
+-->
+<section class="page-hero">
+  <div class="narrow">
+    <h1 class="page-h">Politique de confidentialité</h1>
+    <p class="lead">Unlag fonctionne sur votre PC. Il n’envoie que ce qui est nécessaire pour vérifier votre licence et vous proposer les mises à jour. Voici la liste complète.</p>
+    <p class="updated">Dernière mise à jour : décembre 2026.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <h2>Responsable du traitement</h2>
+    <p>{{editeur.nom}}, {{editeur.statut}}, {{editeur.adresse}}. Contact pour toute question ou demande relative à vos données : {{email_link}}.</p>
+
+    <h2>Ce que le logiciel envoie</h2>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Données</th><th scope="col">Pourquoi</th><th scope="col">Base légale</th><th scope="col">Durée</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Empreinte de la carte mère</strong> : un code calculé par hachage (SHA-256) à partir du fabricant, du modèle et du numéro de série de la carte mère (ou, si ce numéro est générique, de l’identifiant du firmware). Ces informations elles-mêmes ne sont pas envoyées.</td><td>Lier la licence à un seul PC.</td><td>Exécution du contrat (licence).</td><td>Tant que la licence existe.</td></tr>
+        <tr><td><strong>Clé de licence</strong> : transmise par connexion chiffrée (HTTPS), vérifiée auprès de Polar, puis enregistrée uniquement sous forme hachée (SHA-256). La clé en clair n’est jamais enregistrée sur le serveur.</td><td>Reconnaître votre licence.</td><td>Exécution du contrat.</td><td>Tant que la licence existe.</td></tr>
+        <tr><td><strong>Adresse e-mail de l’acheteur</strong> et identifiant de la clé chez Polar, récupérés auprès de Polar à la première activation.</td><td>Retrouver votre licence quand vous contactez le support (changement de carte mère, par exemple).</td><td>Exécution du contrat.</td><td>Tant que la licence existe.</td></tr>
+        <tr><td><strong>Statut et dates</strong> de la licence : première activation, dernière vérification, statut chez Polar.</td><td>Gérer l’accès hors ligne de 30 jours et les remboursements.</td><td>Exécution du contrat.</td><td>Tant que la licence existe.</td></tr>
+        <tr><td><strong>Journal du serveur</strong> : date, résultat de la vérification, empreinte de la carte mère, clé hachée et empreinte hachée de l’adresse IP (l’adresse IP elle-même n’est pas enregistrée).</td><td>Sécurité : limiter les abus et détecter le partage de clé.</td><td>Intérêt légitime (protéger le service).</td><td><strong>30 jours</strong>, puis suppression automatique.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Ces données sont hébergées par Supabase (région : {{serveur_licences_region}}). L’hébergeur technique peut conserver brièvement ses propres journaux de requêtes, qui contiennent l’adresse IP, selon sa politique de sécurité.</p>
+
+    <h2>Ce qui ne quitte jamais votre PC</h2>
+    <p>Votre historique d’actions, les sauvegardes de vos réglages, vos notifications, vos préférences, vos mesures de température et de latence restent dans <code>C:\ProgramData\Unlag</code> et <code>%AppData%\Unlag</code>, sur votre PC. Unlag ne lit pas vos fichiers personnels, ne collecte pas votre historique de navigation, ne contient aucune publicité ni aucun outil de mesure d’audience.</p>
+
+    <h2>Services tiers contactés</h2>
+    <ul>
+      <li><strong>Polar</strong> (paiement) : lors de l’achat, vous fournissez directement à Polar votre e-mail, votre adresse de facturation et vos moyens de paiement. Polar agit comme revendeur et responsable de ses propres traitements : voir la <a href="https://polar.sh/legal/privacy" rel="noopener">politique de confidentialité de Polar</a>. Nous ne recevons jamais vos données bancaires.</li>
+      <li><strong>GitHub</strong> (mises à jour et téléchargement) : l’app vérifie au lancement s’il existe une nouvelle version et télécharge l’installeur depuis GitHub, qui voit alors votre adresse IP, comme pour n’importe quel téléchargement. Voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</li>
+      <li><strong>Tests réseau</strong> : seulement quand vous les lancez, le test de débit contacte les serveurs de Cloudflare (<code>speed.cloudflare.com</code>) et la comparaison des DNS interroge les serveurs DNS publics listés dans l’app.</li>
+      <li><strong>Support</strong> : si vous nous écrivez sur Discord ou par e-mail, nous conservons l’échange le temps de traiter votre demande. Discord applique sa propre politique de confidentialité.</li>
+    </ul>
+
+    <h2>Ce site</h2>
+    <p>Ce site ne dépose aucun cookie, ne contient aucun traceur et aucun outil de mesure d’audience. Il est hébergé par GitHub Pages, qui enregistre l’adresse IP des visiteurs pour des raisons de sécurité. La page Télécharger interroge l’API publique de GitHub depuis votre navigateur pour afficher le numéro de la dernière version.</p>
+
+    <h2>Transferts hors de l’Union européenne</h2>
+    <p>Polar, GitHub et Discord peuvent traiter des données aux États-Unis. Ces transferts reposent sur les garanties prévues par le RGPD (décision d’adéquation du cadre de protection des données UE–États-Unis ou clauses contractuelles types de la Commission européenne), selon le prestataire.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement, vous opposer au traitement fondé sur l’intérêt légitime et demander la portabilité de vos données. Écrivez à {{email_link}} en indiquant l’e-mail utilisé lors de l’achat. Nous répondons sous un mois.</p>
+    <p>L’effacement des données de licence rend la licence inutilisable : nous vous le signalerons avant de procéder.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
+
+    <h2>Mineurs</h2>
+    <p>L’achat est réservé aux personnes majeures ou autorisées par un représentant légal (section 1 des <a href="cgu.html">CGU</a>). Nous ne collectons sciemment aucune donnée concernant des enfants.</p>
+
+    <h2>Modifications</h2>
+    <p>Si cette politique change, la nouvelle version est publiée sur cette page avec sa date. Un changement important est aussi annoncé dans l’app.</p>
+  </div>
+</section>

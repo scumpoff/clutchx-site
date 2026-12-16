@@ -1,0 +1,9 @@
+# Site d’Unlag
+
+Site de présentation et de vente d’Unlag, optimiseur Windows pour le jeu.
+Statique, sans framework : `python3 build.py` génère `dist/` à partir de `src/` (pages FR et EN),
+`static/` (CSS, JS, images) et `config.json` (adresses et identité de l’éditeur).
+GitHub Actions publie `dist/` sur GitHub Pages à chaque envoi sur `main`.
+
+Les sources de référence vivent dans le dépôt privé du logiciel (dossier `site/`) et sont
+recopiées ici par `publier.sh`. Ne modifie pas ce dépôt à la main.

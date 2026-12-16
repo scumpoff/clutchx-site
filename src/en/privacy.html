@@ -1,0 +1,60 @@
+<!--
+title: Privacy policy
+description: What Unlag really collects: hashed motherboard fingerprint, hashed key, e-mail passed on by Polar, server logs kept 30 days. Your GDPR rights.
+alt: confidentialite.html
+-->
+<section class="page-hero">
+  <div class="narrow">
+    <h1 class="page-h">Privacy policy</h1>
+    <p class="lead">Unlag runs on your PC. It only sends what’s needed to check your license and offer you updates. Here is the complete list.</p>
+    <p class="updated">Last updated: December 2026. This is a translation; the French version prevails.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <h2>Data controller</h2>
+    <p>{{editeur.nom}}, sole trader (French micro-entreprise), {{editeur.adresse}}. Contact for any question or request about your data: {{email_link}}.</p>
+
+    <h2>What the software sends</h2>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Legal basis</th><th scope="col">Retention</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Motherboard fingerprint</strong>: a code computed by hashing (SHA-256) the motherboard’s manufacturer, model and serial number (or, if that number is generic, the firmware identifier). That information itself is not sent.</td><td>Bind the license to a single PC.</td><td>Performance of the contract (license).</td><td>As long as the license exists.</td></tr>
+        <tr><td><strong>License key</strong>: sent over an encrypted connection (HTTPS), checked with Polar, then stored only in hashed form (SHA-256). The plain key is never stored on the server.</td><td>Recognize your license.</td><td>Performance of the contract.</td><td>As long as the license exists.</td></tr>
+        <tr><td><strong>Buyer’s e-mail address</strong> and the key’s Polar identifier, retrieved from Polar at first activation.</td><td>Find your license when you contact support (for a motherboard change, for instance).</td><td>Performance of the contract.</td><td>As long as the license exists.</td></tr>
+        <tr><td><strong>License status and dates</strong>: first activation, last check, status at Polar.</td><td>Manage the 30-day offline period and refunds.</td><td>Performance of the contract.</td><td>As long as the license exists.</td></tr>
+        <tr><td><strong>Server log</strong>: date, check result, motherboard fingerprint, hashed key and hashed fingerprint of the IP address (the IP address itself is not stored).</td><td>Security: limit abuse and detect key sharing.</td><td>Legitimate interest (protecting the service).</td><td><strong>30 days</strong>, then automatic deletion.</td></tr>
+      </tbody>
+    </table></div>
+    <p>This data is hosted by Supabase (region: {{serveur_licences_region}}). The technical host may briefly keep its own request logs, which contain the IP address, under its security policy.</p>
+
+    <h2>What never leaves your PC</h2>
+    <p>Your action history, backups of your settings, notifications, preferences, temperature and latency measurements stay in <code>C:\ProgramData\Unlag</code> and <code>%AppData%\Unlag</code>, on your PC. Unlag doesn’t read your personal files, doesn’t collect your browsing history, and contains no ads or audience measurement tools.</p>
+
+    <h2>Third-party services contacted</h2>
+    <ul>
+      <li><strong>Polar</strong> (payment): at checkout, you give your e-mail, billing address and payment details directly to Polar. Polar acts as reseller and controller of its own processing: see <a href="https://polar.sh/legal/privacy" rel="noopener">Polar’s privacy policy</a>. We never receive your bank details.</li>
+      <li><strong>GitHub</strong> (updates and download): at launch, the app checks for a new version and downloads the installer from GitHub, which then sees your IP address, as with any download. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub’s privacy statement</a>.</li>
+      <li><strong>Network tests</strong>: only when you start them, the speed test contacts Cloudflare’s servers (<code>speed.cloudflare.com</code>) and the DNS comparison queries the public DNS servers listed in the app.</li>
+      <li><strong>Support</strong>: if you write to us on Discord or by e-mail, we keep the exchange while handling your request. Discord applies its own privacy policy.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>This website sets no cookies and contains no trackers or audience measurement. It is hosted by GitHub Pages, which logs visitors’ IP addresses for security. The Download page queries GitHub’s public API from your browser to show the latest version number.</p>
+
+    <h2>Transfers outside the European Union</h2>
+    <p>Polar, GitHub and Discord may process data in the United States. These transfers rely on the safeguards provided by the GDPR (the EU–US Data Privacy Framework adequacy decision or the European Commission’s standard contractual clauses), depending on the provider.</p>
+
+    <h2>Your rights</h2>
+    <p>You can request access to your data, its rectification or erasure, restriction of processing, object to processing based on legitimate interest, and request data portability. Write to {{email_link}} with the e-mail used at checkout. We reply within one month.</p>
+    <p>Erasing license data makes the license unusable: we’ll tell you before proceeding.</p>
+    <p>If you believe your rights are not respected, you can lodge a complaint with the CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>) or your local data protection authority.</p>
+
+    <h2>Minors</h2>
+    <p>Purchase is reserved for adults or people authorized by a legal guardian (section 1 of the <a href="terms.html">Terms of Use</a>). We don’t knowingly collect any data about children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version is published on this page with its date. A significant change is also announced in the app.</p>
+  </div>
+</section>

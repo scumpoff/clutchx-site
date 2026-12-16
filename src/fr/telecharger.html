@@ -1,0 +1,52 @@
+<!--
+title: Télécharger
+description: Télécharge la dernière version d’Unlag pour Windows 10 et 11 (installeur MSI), directement depuis la page officielle des versions.
+nav: download
+alt: download.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-h">Télécharger Unlag</h1>
+    <p class="lead">L’installeur est publié sur la page officielle des versions d’Unlag. Il te faut une clé de licence pour l’activer : si tu n’en as pas encore, <a href="prix.html">achète Unlag</a>.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap price-wrap">
+    <div class="card rv" data-release="https://api.github.com/repos/scumpoff/unlag-dist/releases/latest">
+      <span class="tl red">{{icon:download}}</span>
+      <h2 class="h3">Unlag pour Windows</h2>
+      <p class="muted">Windows 10 et 11, 64 bits · fichier <code>Unlag-Setup.msi</code></p>
+      <div class="btns"><a class="btn pri lg" data-download href="{{download_url}}">{{icon:download}} Télécharger l’installeur</a></div>
+      <div class="dl-state" aria-live="polite">
+        <p data-msg="wait">Recherche de la dernière version…</p>
+        <p data-msg="nojs">Le bouton télécharge toujours la dernière version publiée.</p>
+        <p data-msg="ok">Version <b data-f="version"></b> · publiée le <b data-f="date"></b> · <b data-f="size"></b></p>
+        <p data-msg="none"><strong>La première version publique est en préparation.</strong> Rejoins le <a href="{{discord_url}}" rel="noopener">Discord</a> pour être prévenu de sa sortie.</p>
+        <p data-msg="error">Impossible de lire la version en ce moment ; le bouton reste valable. Toutes les versions : <a href="{{releases_url}}" rel="noopener">page des versions</a>.</p>
+      </div>
+      <p class="small">Source officielle : <a href="{{releases_url}}" rel="noopener">github.com/scumpoff/unlag-dist</a>. Ne télécharge jamais Unlag ailleurs.</p>
+    </div>
+    <div class="card rv">
+      <span class="tl">{{icon:list}}</span>
+      <h2 class="h3">Installation</h2>
+      <ol class="how">
+        <li>Ouvre <code>Unlag-Setup.msi</code> et accepte la demande d’autorisation de Windows (Unlag s’installe pour tous les comptes, dans <code>C:\Program Files\Unlag</code>).</li>
+        <li>Si Windows SmartScreen affiche « Windows a protégé votre ordinateur », clique sur <span class="ui">Informations complémentaires</span> puis <span class="ui">Exécuter quand même</span>. Ce message apparaît pour les logiciels récents encore peu téléchargés ; il ne désactive rien.</li>
+        <li>Au premier lancement, lis et accepte les <a href="cgu.html">CGU</a>, puis colle ta clé de licence.</li>
+        <li>Laisse Unlag analyser ton PC, puis suis la visite guidée.</li>
+      </ol>
+      <div class="callout warn"><strong>Ton antivirus bloque l’installation ?</strong><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Suis le <a href="antivirus.html">guide antivirus</a> : il explique comment autoriser seulement le dossier d’Unlag, sans jamais couper ta protection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" aria-labelledby="t-maj">
+  <div class="narrow">
+    <div class="sec-h rv"><h2 class="h2 bar" id="t-maj">Mises à jour et désinstallation</h2></div>
+    <div class="prose rv">
+      <p>Unlag vérifie les mises à jour au lancement et les installe depuis l’app, en vérifiant la signature du fichier. Tu n’as pas besoin de revenir ici.</p>
+      <p>Pour désinstaller, si tu veux retrouver Windows comme avant, commence par <span class="ui">Historique › Tout retirer</span> dans Unlag. Quand la désinstallation est lancée depuis Unlag, l’app te le propose elle-même (option cochée par défaut). Sinon : <span class="ui">Paramètres Windows › Applications › Unlag › Désinstaller</span>. Tes réglages et ton historique, gardés dans <code>C:\ProgramData\Unlag</code>, restent sur le disque pour une éventuelle réinstallation.</p>
+    </div>
+  </div>
+</section>

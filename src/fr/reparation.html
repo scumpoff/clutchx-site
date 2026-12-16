@@ -1,0 +1,85 @@
+<!--
+title: Guide de réparation
+description: Un réglage pose problème après Unlag ? Annuler depuis l’Historique, revenir à un point de restauration Windows, réparer un PC qui ne démarre plus, remettre le BIOS par défaut.
+nav: support
+alt: repair.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-h">Guide de réparation</h1>
+    <p class="lead">Quelque chose ne va plus depuis un réglage ? Pas de panique : tout ce qu’Unlag change peut être remis. Suis les étapes dans l’ordre, de la plus simple à la plus poussée.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="band rv">
+      <span class="kicker">{{icon:wrench}} Bientôt</span>
+      <h2 class="h2">Le kit de réparation Unlag</h2>
+      <p>Un outil autonome, à lancer même quand Unlag ne s’ouvre plus, pour remettre d’un clic les réglages d’origine sauvegardés. Il est en préparation : il sera téléchargeable ici dès sa sortie. En attendant, les étapes ci-dessous font le même travail à la main.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow">
+    <ol class="steps rv">
+      <li class="on"><span class="lab">Niveau 1</span><h3>Depuis Unlag</h3><p>Le PC démarre et Unlag s’ouvre.</p></li>
+      <li><span class="lab">Niveau 2</span><h3>Depuis Windows</h3><p>Unlag ne s’ouvre plus.</p></li>
+      <li><span class="lab">Niveau 3</span><h3>Hors de Windows</h3><p>Le PC ne démarre plus.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <h2 class="rv">1. Annuler depuis Unlag</h2>
+    <div class="rv">
+      <ol>
+        <li>Ouvre <span class="ui">Historique</span> dans le menu de gauche.</li>
+        <li>Repère le changement fait juste avant le problème (les actions sont classées par jour) et clique sur <span class="ui">Annuler</span>.</li>
+        <li>Si tu ne sais pas lequel est en cause, utilise <span class="ui">Tout retirer</span> : tous les tweaks, y compris ceux en échec et ceux de la carte graphique, reviennent à leur valeur d’origine.</li>
+        <li>Redémarre le PC si Unlag te le demande.</li>
+      </ol>
+      <p>Un pack activé se désactive aussi depuis l’Accueil. Le DNS, les services et les fonctionnalités Windows reviennent exactement à leur état d’avant.</p>
+    </div>
+
+    <h2 class="rv">2. Revenir à un point de restauration Windows</h2>
+    <div class="rv">
+      <p>Avant les changements importants, Unlag crée un point de restauration Windows. Il remet le registre, les pilotes et les services à leur état de ce moment-là, sans toucher à tes fichiers personnels.</p>
+      <ol>
+        <li>Ouvre le menu Démarrer, tape <span class="ui">Créer un point de restauration</span> et ouvre le résultat.</li>
+        <li>Dans l’onglet « Protection du système », clique sur <span class="ui">Restauration du système…</span>.</li>
+        <li>Choisis le point créé juste avant le problème (repère-le à sa date et à son heure), puis <span class="ui">Suivant</span> et <span class="ui">Terminer</span>.</li>
+        <li>Le PC redémarre et applique la restauration. Ne l’éteins pas pendant l’opération.</li>
+      </ol>
+      <p class="small">Raccourci : touche Windows + R, tape <code>rstrui</code>, Entrée.</p>
+    </div>
+
+    <h2 class="rv">3. Le PC ne démarre plus normalement</h2>
+    <div class="rv">
+      <p>Windows ouvre son environnement de récupération après deux ou trois démarrages ratés. Tu peux aussi le forcer : allume le PC, et dès que le logo apparaît, coupe-le en restant appuyé sur le bouton d’alimentation. Recommence deux fois ; au troisième démarrage, l’écran « Réparation automatique » s’affiche.</p>
+      <ol>
+        <li>Clique sur <span class="ui">Options avancées</span>, puis <span class="ui">Dépannage</span> › <span class="ui">Options avancées</span>.</li>
+        <li>Choisis <span class="ui">Restauration du système</span> et le point créé juste avant le problème.</li>
+        <li>Si aucun point ne convient, essaie <span class="ui">Paramètres</span> › <span class="ui">Activer le mode sans échec</span> : depuis le mode sans échec, ouvre Unlag et utilise <span class="ui">Historique › Tout retirer</span>.</li>
+      </ol>
+    </div>
+
+    <h2 class="rv">4. Après un réglage du BIOS</h2>
+    <div class="rv">
+      <div class="callout warn"><strong>Le PC s’allume mais n’affiche rien, ou redémarre en boucle ?</strong><p>Le BIOS de la plupart des cartes mères revient de lui-même aux réglages sûrs après plusieurs échecs de démarrage. Laisse-lui deux ou trois essais.</p></div>
+      <ol>
+        <li>Si le PC atteint l’écran du BIOS (touche <kbd>Suppr</kbd>, <kbd>F2</kbd> ou <kbd>F10</kbd> au démarrage selon la marque), choisis <span class="ui">Load Optimized Defaults</span> ou l’équivalent (souvent <kbd>F5</kbd> ou <kbd>F9</kbd>), puis enregistre et quitte.</li>
+        <li>S’il n’y arrive pas, réinitialise le BIOS (« Clear CMOS ») : bouton ou cavalier sur la carte mère, ou pile retirée quelques minutes, PC débranché. La méthode exacte est dans le manuel de ta carte mère.</li>
+        <li>Une fois Windows revenu, ne réapplique pas le même réglage : signale-le sur le <a href="support.html">support</a> pour qu’on regarde ta carte mère.</li>
+      </ol>
+      <p class="small">Si tu n’es pas à l’aise avec l’intérieur d’un PC, fais-toi aider : une erreur de manipulation coûte plus cher qu’un réglage.</p>
+    </div>
+
+    <h2 class="rv">5. Toujours bloqué</h2>
+    <div class="rv">
+      <p>Ouvre un ticket sur le <a href="support.html">support</a> en indiquant ce que tu as fait, à quel niveau de ce guide tu es arrivé, et ce qui s’affiche. On t’aide à t’en sortir.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+<!--
+title: Repair guide
+description: A setting causes trouble after Unlag? Undo from the History, go back to a Windows restore point, fix a PC that no longer boots, reset the BIOS to defaults.
+nav: support
+alt: reparation.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-h">Repair guide</h1>
+    <p class="lead">Something is wrong since a setting? Don’t panic: everything Unlag changes can be put back. Follow the steps in order, from simplest to most advanced.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="band rv">
+      <span class="kicker">{{icon:wrench}} Coming soon</span>
+      <h2 class="h2">The Unlag repair kit</h2>
+      <p>A standalone tool, to run even when Unlag no longer opens, that restores the saved original settings in one click. It’s in the works and will be downloadable here as soon as it’s released. Meanwhile, the steps below do the same job by hand.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow">
+    <ol class="steps rv">
+      <li class="on"><span class="lab">Level 1</span><h3>From Unlag</h3><p>The PC boots and Unlag opens.</p></li>
+      <li><span class="lab">Level 2</span><h3>From Windows</h3><p>Unlag no longer opens.</p></li>
+      <li><span class="lab">Level 3</span><h3>Outside Windows</h3><p>The PC no longer boots.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <h2 class="rv">1. Undo from Unlag</h2>
+    <div class="rv">
+      <ol>
+        <li>Open <span class="ui">History</span> in the left menu.</li>
+        <li>Find the change made just before the problem (actions are grouped by day) and click <span class="ui">Undo</span>.</li>
+        <li>If you don’t know which one is at fault, use <span class="ui">Remove all</span>: every tweak, including failed ones and graphics card tweaks, returns to its original value.</li>
+        <li>Restart the PC if Unlag asks you to.</li>
+      </ol>
+      <p>An active pack can also be turned off from the Home screen. DNS, services and Windows features return exactly to their previous state.</p>
+    </div>
+
+    <h2 class="rv">2. Go back to a Windows restore point</h2>
+    <div class="rv">
+      <p>Before major changes, Unlag creates a Windows restore point. It returns the registry, drivers and services to their state at that moment, without touching your personal files.</p>
+      <ol>
+        <li>Open the Start menu, type <span class="ui">Create a restore point</span> and open the result.</li>
+        <li>On the “System Protection” tab, click <span class="ui">System Restore…</span>.</li>
+        <li>Choose the point created just before the problem (spot it by its date and time), then <span class="ui">Next</span> and <span class="ui">Finish</span>.</li>
+        <li>The PC restarts and applies the restore. Don’t turn it off during the operation.</li>
+      </ol>
+      <p class="small">Shortcut: Windows key + R, type <code>rstrui</code>, Enter.</p>
+    </div>
+
+    <h2 class="rv">3. The PC no longer boots normally</h2>
+    <div class="rv">
+      <p>Windows opens its recovery environment after two or three failed boots. You can also force it: turn the PC on, and as soon as the logo appears, hold the power button to turn it off. Do it twice more; on the third boot, the “Automatic Repair” screen appears.</p>
+      <ol>
+        <li>Click <span class="ui">Advanced options</span>, then <span class="ui">Troubleshoot</span> › <span class="ui">Advanced options</span>.</li>
+        <li>Choose <span class="ui">System Restore</span> and the point created just before the problem.</li>
+        <li>If no point fits, try <span class="ui">Startup Settings</span> › <span class="ui">Enable Safe Mode</span>: from Safe Mode, open Unlag and use <span class="ui">History › Remove all</span>.</li>
+      </ol>
+    </div>
+
+    <h2 class="rv">4. After a BIOS setting</h2>
+    <div class="rv">
+      <div class="callout warn"><strong>The PC powers on but shows nothing, or keeps restarting?</strong><p>Most motherboards’ BIOS returns to safe settings on its own after several failed boots. Give it two or three tries.</p></div>
+      <ol>
+        <li>If the PC reaches the BIOS screen (<kbd>Del</kbd>, <kbd>F2</kbd> or <kbd>F10</kbd> at boot depending on the brand), choose <span class="ui">Load Optimized Defaults</span> or the equivalent (often <kbd>F5</kbd> or <kbd>F9</kbd>), then save and exit.</li>
+        <li>If it doesn’t get there, reset the BIOS (“Clear CMOS”): button or jumper on the motherboard, or remove the battery for a few minutes with the PC unplugged. The exact method is in your motherboard manual.</li>
+        <li>Once Windows is back, don’t apply the same setting again: report it via <a href="support.html">support</a> so we can look at your motherboard.</li>
+      </ol>
+      <p class="small">If you’re not comfortable working inside a PC, get help: a handling mistake costs more than a setting.</p>
+    </div>
+
+    <h2 class="rv">5. Still stuck</h2>
+    <div class="rv">
+      <p>Open a ticket via <a href="support.html">support</a> describing what you did, which level of this guide you reached, and what is displayed. We’ll help you out.</p>
+    </div>
+  </div>
+</section>

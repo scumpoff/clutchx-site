@@ -1,0 +1,52 @@
+<!--
+title: Download
+description: Download the latest version of Unlag for Windows 10 and 11 (MSI installer), straight from the official releases page.
+nav: download
+alt: telecharger.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-h">Download Unlag</h1>
+    <p class="lead">The installer is published on Unlag’s official releases page. You need a license key to activate it: if you don’t have one yet, <a href="pricing.html">buy Unlag</a>.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap price-wrap">
+    <div class="card rv" data-release="https://api.github.com/repos/scumpoff/unlag-dist/releases/latest">
+      <span class="tl red">{{icon:download}}</span>
+      <h2 class="h3">Unlag for Windows</h2>
+      <p class="muted">Windows 10 and 11, 64-bit · file <code>Unlag-Setup.msi</code></p>
+      <div class="btns"><a class="btn pri lg" data-download href="{{download_url}}">{{icon:download}} Download the installer</a></div>
+      <div class="dl-state" aria-live="polite">
+        <p data-msg="wait">Looking for the latest version…</p>
+        <p data-msg="nojs">The button always downloads the latest published version.</p>
+        <p data-msg="ok">Version <b data-f="version"></b> · released <b data-f="date"></b> · <b data-f="size"></b></p>
+        <p data-msg="none"><strong>The first public version is being prepared.</strong> Join the <a href="{{discord_url}}" rel="noopener">Discord</a> to hear when it’s out.</p>
+        <p data-msg="error">Can’t read the version right now; the button still works. All versions: <a href="{{releases_url}}" rel="noopener">releases page</a>.</p>
+      </div>
+      <p class="small">Official source: <a href="{{releases_url}}" rel="noopener">github.com/scumpoff/unlag-dist</a>. Never download Unlag anywhere else.</p>
+    </div>
+    <div class="card rv">
+      <span class="tl">{{icon:list}}</span>
+      <h2 class="h3">Installation</h2>
+      <ol class="how">
+        <li>Open <code>Unlag-Setup.msi</code> and accept the Windows permission prompt (Unlag installs for all accounts, in <code>C:\Program Files\Unlag</code>).</li>
+        <li>If Windows SmartScreen shows “Windows protected your PC”, click <span class="ui">More info</span> then <span class="ui">Run anyway</span>. This message appears for recent software that hasn’t been downloaded much yet; it doesn’t turn anything off.</li>
+        <li>On first launch, read and accept the <a href="terms.html">Terms of Use</a>, then paste your license key.</li>
+        <li>Let Unlag scan your PC, then follow the guided tour.</li>
+      </ol>
+      <div class="callout warn"><strong>Your antivirus blocks the installation?</strong><p>It’s a common false positive for tools that change system settings. Follow the <a href="antivirus.html">antivirus guide</a>: it shows how to allow only Unlag’s folder, without ever turning your protection off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" aria-labelledby="t-maj">
+  <div class="narrow">
+    <div class="sec-h rv"><h2 class="h2 bar" id="t-maj">Updates and uninstalling</h2></div>
+    <div class="prose rv">
+      <p>Unlag checks for updates at launch and installs them from the app, verifying the file’s signature. You don’t need to come back here.</p>
+      <p>To uninstall and get Windows back as it was, start with <span class="ui">History › Remove all</span> in Unlag. When uninstalling is started from Unlag, the app offers it itself (option ticked by default). Otherwise: <span class="ui">Windows Settings › Apps › Unlag › Uninstall</span>. Your settings and history, kept in <code>C:\ProgramData\Unlag</code>, stay on the disk in case you reinstall.</p>
+    </div>
+  </div>
+</section>

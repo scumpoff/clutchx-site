@@ -1,0 +1,181 @@
+<!--
+title: Features
+description: Unlag’s ten sections: home and score, 200+ tweaks, network, services, BIOS, cleanup, repair, diagnostics, presets and history. Everything is reversible.
+nav: features
+alt: fonctionnalites.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <h1 class="page-h">Features</h1>
+    <p class="lead">Ten sections, the same as in the app’s menu. Every screenshot is real: they are taken automatically on our Windows test machine, which has no dedicated graphics card, so some values are low or missing. The app is shown in French; it is fully available in English.</p>
+    <ul class="toc" aria-label="Sections">
+      <li><a href="#home">{{icon:home}} Home</a></li>
+      <li><a href="#optimizations">{{icon:sliders}} Optimizations</a></li>
+      <li><a href="#network">{{icon:wifi}} Network</a></li>
+      <li><a href="#system">{{icon:cog}} System</a></li>
+      <li><a href="#bios">{{icon:chip}} BIOS</a></li>
+      <li><a href="#cleanup">{{icon:trash}} Cleanup</a></li>
+      <li><a href="#repair">{{icon:wrench}} Repair</a></li>
+      <li><a href="#diagnostics">{{icon:pulse}} Diagnostics</a></li>
+      <li><a href="#presets">{{icon:layers}} Presets</a></li>
+      <li><a href="#history">{{icon:clock}} History</a></li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="feat" id="home" aria-labelledby="f1">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:home}} 1 of 10</span>
+      <h2 id="f1">Home: where your PC stands</h2>
+      <p class="muted">A score out of 100 computed from real measurements, system latency (time taken by drivers), the state of your processor, graphics card, memory and disk, and the temperature curve.</p>
+      <ul class="ticks">
+        <li>Three ready-made packs: Latency, Stability, Performance. Only one active at a time.</li>
+        <li>“Optimize now” starts a guided flow: scan, pack choice, check.</li>
+        <li>A restore point is created before every pack change.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-accueil-720.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag home screen: score, system latency, hardware, temperature and packs."></div></figure>
+  </section>
+
+  <section class="feat" id="optimizations" aria-labelledby="f2">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:sliders}} 2 of 10</span>
+      <h2 id="f2">Optimizations: 200+ explained tweaks</h2>
+      <p class="muted">Tweaks are sorted by category (processor, memory, storage, power, interface, privacy, gaming…). Each one has a short sentence under its name and a full explanation on hover.</p>
+      <ul class="ticks">
+        <li>All, Active and Recommended filters, plus search with Ctrl K.</li>
+        <li>Dedicated pages: graphics card, mouse and keyboard, controller, audio, display.</li>
+        <li>Impact and whether a restart is needed are shown before you apply.</li>
+      </ul>
+      <p class="note">Not every tweak suits every PC: the app marks the ones it recommends for your machine, and you remain free to enable nothing.</p>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-tweaks-720.jpg" srcset="../assets/img/app-tweaks-720.jpg 720w, ../assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag Tweaks page with the Processor category panel open."></div></figure>
+  </section>
+
+  <section class="feat" id="network" aria-labelledby="f3">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:wifi}} 3 of 10</span>
+      <h2 id="f3">Network: less waiting between you and the server</h2>
+      <p class="muted">TCP and network adapter settings, public DNS servers compared by their response time from your home, and a speed test.</p>
+      <ul class="ticks">
+        <li>Every network change is reversible.</li>
+        <li>DNS returns exactly to its original configuration.</li>
+        <li>The speed test uses Cloudflare’s public servers.</li>
+      </ul>
+      <p class="note">Unlag can’t fix a bad connection: if your router or Wi-Fi is the cause, the app shows it rather than hiding it.</p>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-reseau-720.jpg" srcset="../assets/img/app-reseau-720.jpg 720w, ../assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag network tweaks page: TCP and latency."></div></figure>
+  </section>
+
+  <section class="feat" id="system" aria-labelledby="f4">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:cog}} 4 of 10</span>
+      <h2 id="f4">System: Windows services and features</h2>
+      <p class="muted">Services running for no reason and Windows features useless for gaming, presented one by one with what they do.</p>
+      <ul class="ticks">
+        <li>Each service’s original value is kept and restored.</li>
+        <li>Sensitive services require ticking “I understand” and create a restore point.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-services-720.jpg" srcset="../assets/img/app-services-720.jpg 720w, ../assets/img/app-services.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag Services page."></div></figure>
+  </section>
+
+  <section class="feat" id="bios" aria-labelledby="f5">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:chip}} 5 of 10</span>
+      <h2 id="f5">BIOS: settings closest to the hardware</h2>
+      <p class="muted">On compatible motherboards, Unlag reads and changes BIOS settings from Windows, with a backup before every write and a trial mode. On others, it shows a clear manual guide instead of pretending.</p>
+      <p class="note">BIOS settings carry a real hardware risk. Read section 5 of the <a href="terms.html">Terms of Use</a> before using them, and keep the <a href="repair.html">repair guide</a> at hand.</p>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-bios-720.jpg" srcset="../assets/img/app-bios-720.jpg 720w, ../assets/img/app-bios.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag BIOS page."></div></figure>
+  </section>
+
+  <section class="feat" id="cleanup" aria-labelledby="f6">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:trash}} 6 of 10</span>
+      <h2 id="f6">Cleanup: more space, less background noise</h2>
+      <p class="muted">Junk files, startup programs, preinstalled Microsoft apps and a full uninstaller.</p>
+      <ul class="ticks">
+        <li>Everything that will be deleted is listed before you confirm.</li>
+        <li>No fake success: the app shows what was really deleted, and what couldn’t be.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-nettoyage-720.jpg" srcset="../assets/img/app-nettoyage-720.jpg 720w, ../assets/img/app-nettoyage.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag junk files page."></div></figure>
+  </section>
+
+  <section class="feat" id="repair" aria-labelledby="f7">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:wrench}} 7 of 10</span>
+      <h2 id="f7">Repair: when Windows acts up</h2>
+      <p class="muted">No sound, muted mic, Internet down, unstable Windows: the right repair starts on its own. System files (SFC), system image (DISM), disk check, and Windows devices.</p>
+      <ul class="ticks">
+        <li>Estimated duration shown, real result read at the end.</li>
+        <li>USB device power saving can be turned off and back on.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-reparations-720.jpg" srcset="../assets/img/app-reparations-720.jpg 720w, ../assets/img/app-reparations.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag Repairs page."></div></figure>
+  </section>
+
+  <section class="feat" id="diagnostics" aria-labelledby="f8">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:pulse}} 8 of 10</span>
+      <h2 id="f8">Diagnostics: measurements, not impressions</h2>
+      <p class="muted">Live monitoring (load, temperatures, memory), driver DPC latency, stress test and a full sheet of your configuration.</p>
+      <ul class="ticks">
+        <li>Select a range on the curve to see average and peak.</li>
+        <li>When a sensor doesn’t respond, the app says “unavailable” instead of making something up.</li>
+        <li>Adjustable alerts when temperature or memory cross a threshold.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-surveillance-720.jpg" srcset="../assets/img/app-surveillance-720.jpg 720w, ../assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag Monitoring page with the load curve."></div></figure>
+  </section>
+
+  <section class="feat" id="presets" aria-labelledby="f9">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:layers}} 9 of 10</span>
+      <h2 id="f9">Presets: your selection, anywhere</h2>
+      <p class="muted">Export your tweaks to a file and import them again after reinstalling Windows, or share them with a friend who also has Unlag.</p>
+      <ul class="ticks">
+        <li>Full preview of what a preset will change before importing it.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-presets-720.jpg" srcset="../assets/img/app-presets-720.jpg 720w, ../assets/img/app-presets.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag Presets page: export and import."></div></figure>
+  </section>
+
+  <section class="feat" id="history" aria-labelledby="f10">
+    <div class="feat-txt rv">
+      <span class="num">{{icon:clock}} 10 of 10</span>
+      <h2 id="f10">History: everything is logged, everything can be undone</h2>
+      <p class="muted">Every tweak applied or removed, every pack, cleanup, repair and restore, with date and result.</p>
+      <ul class="ticks">
+        <li>Undo button on the latest change of each tweak.</li>
+        <li>“Remove all” puts Windows back as it was, failures included.</li>
+        <li>Filters, search and log export.</li>
+      </ul>
+    </div>
+    <figure class="rv"><div class="shot"><img src="../assets/img/app-historique-720.jpg" srcset="../assets/img/app-historique-720.jpg 720w, ../assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="Unlag History page."></div></figure>
+  </section>
+</div>
+
+<section class="sec" aria-labelledby="t-plus">
+  <div class="wrap">
+    <div class="sec-h rv"><h2 class="h2 bar" id="t-plus">And also</h2></div>
+    <div class="grid g4">
+      <div class="card rv"><span class="tl">{{icon:gamepad}}</span><h3 class="h3">Game mode</h3><p class="muted">A small window with ping, load and temperatures while you play (Ctrl Shift F).</p></div>
+      <div class="card rv"><span class="tl">{{icon:bell}}</span><h3 class="h3">Notifications</h3><p class="muted">Machine alerts, updates and security, kept 30 days, adjustable by family.</p></div>
+      <div class="card rv"><span class="tl">{{icon:refresh}}</span><h3 class="h3">Updates</h3><p class="muted">Checked at launch and installed from the app, for life.</p></div>
+      <div class="card rv"><span class="tl">{{icon:globe}}</span><h3 class="h3">French and English</h3><p class="muted">The full interface in both languages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <div class="band rv">
+      <h2 class="h2">All of this for {{price_en}}, once.</h2>
+      <p>Every section, every update, for your PC, for life.</p>
+      <div class="btns"><a class="btn dark lg" href="{{purchase_url}}" rel="noopener">{{icon:bolt}} Buy Unlag</a><a class="btn sec lg" href="pricing.html">See the offer</a></div>
+    </div>
+  </div>
+</section>
