@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ClutchX · démo</title>
+<meta name="description" content="Démo jouable de ClutchX, rejouée dans le navigateur : simulation, rien n’est modifié sur le PC.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<h1 class="cache">ClutchX · démo jouable (simulation)</h1>
+<!-- Démo de ClutchX rejouée en web (simulation : rien n'est modifié sur le PC du visiteur).
+     Données lues dans donnees.json, généré depuis le code de l'app par scripts/demo.
+     ?lang=en : interface anglaise · ?apercu=1 : version intégrée à l'accueil du site. -->
+<div class="scene"><div class="win" id="win" aria-live="polite"><p class="charge">Chargement de la démo…</p></div></div>
+<noscript><p class="nojs">La démo a besoin de JavaScript. The demo needs JavaScript.</p></noscript>
+<script src="demo.js"></script>
+</body>
+</html>

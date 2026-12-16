@@ -111,7 +111,19 @@ schema: app
   </div>
 </section>
 
-<!-- Emplacement réservé : démo interactive /essayer (session 06). Elle viendra ici, entre « Comment ça marche » et la vidéo. -->
+<section class="sec" id="essayer" aria-labelledby="t-essai">
+  <link rel="stylesheet" href="{{r}}essayer/page.css">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="ey">Démo</span>
+      <h2 class="h2" id="t-essai">Essaie l’app avant de l’acheter.</h2>
+      <p class="lead">L’interface de ClutchX rejouée dans ton navigateur : coche des tweaks, choisis un pack, regarde le score bouger. C’est une simulation : rien n’est mesuré ni modifié sur ton PC, et les chiffres affichés sont inventés.</p>
+    </div>
+    <div class="demo-cadre frame"><iframe src="{{r}}essayer/app.html?apercu=1" title="Démo jouable de ClutchX (simulation)" loading="lazy"></iframe></div>
+    <div class="demo-mobile"><figure class="frame"><img src="{{r}}essayer/captures/Tweaks-720.jpg" width="1440" height="900" loading="lazy" alt="Page Tweaks de ClutchX : catégories, recommandations et pack actif."></figure></div>
+    <div class="btns" style="margin-top:22px"><a class="btn sec" href="{{fr:essayer.html}}">Ouvrir la démo en grand <span class="arr">{{icon:arrow}}</span></a></div>
+  </div>
+</section>
 
 <section class="sec" aria-labelledby="t-video">
   <div class="wrap">

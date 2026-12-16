@@ -1,0 +1,6819 @@
+{
+  "source": "Généré par scripts/demo depuis le code de l'app : ne pas modifier à la main.",
+  "version": "1.0.0",
+  "familles": [
+    {
+      "cle": "Cpu",
+      "nom": {
+        "fr": "Processeur",
+        "en": "Processor"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Ordonnanceur & priorités",
+          "en": "Scheduler & priorities"
+        },
+        {
+          "fr": "Timers & horloges",
+          "en": "Timers & clocks"
+        },
+        {
+          "fr": "Fréquences & turbo",
+          "en": "Clocks & turbo"
+        }
+      ]
+    },
+    {
+      "cle": "Perf",
+      "nom": {
+        "fr": "Performance",
+        "en": "Performance"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Sécurité & virtualisation (FPS)",
+          "en": "Security & virtualization (FPS)"
+        }
+      ]
+    },
+    {
+      "cle": "Memory",
+      "nom": {
+        "fr": "Mémoire",
+        "en": "Memory"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Mémoire vive",
+          "en": "RAM"
+        }
+      ]
+    },
+    {
+      "cle": "Storage",
+      "nom": {
+        "fr": "Stockage",
+        "en": "Storage"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Disque & NTFS",
+          "en": "Disk & NTFS"
+        },
+        {
+          "fr": "PCIe & stockage",
+          "en": "PCIe & storage"
+        }
+      ]
+    },
+    {
+      "cle": "Power",
+      "nom": {
+        "fr": "Alimentation",
+        "en": "Power"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Plan & veilles",
+          "en": "Plan & sleep states"
+        },
+        {
+          "fr": "Comportement du processeur",
+          "en": "Processor behavior"
+        }
+      ]
+    },
+    {
+      "cle": "Interface",
+      "nom": {
+        "fr": "Interface",
+        "en": "Interface"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Animations & effets",
+          "en": "Animations & effects"
+        },
+        {
+          "fr": "Réactivité de l’interface",
+          "en": "UI responsiveness"
+        },
+        {
+          "fr": "Barre des tâches",
+          "en": "Taskbar"
+        }
+      ]
+    },
+    {
+      "cle": "Privacy",
+      "nom": {
+        "fr": "Confidentialité",
+        "en": "Privacy"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Télémétrie",
+          "en": "Telemetry"
+        },
+        {
+          "fr": "Données & suivi",
+          "en": "Data & tracking"
+        },
+        {
+          "fr": "Assistants & widgets",
+          "en": "Assistants & widgets"
+        }
+      ]
+    },
+    {
+      "cle": "Ads",
+      "nom": {
+        "fr": "Publicité",
+        "en": "Ads"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Publicité & suggestions",
+          "en": "Ads & suggestions"
+        },
+        {
+          "fr": "Publicités Windows",
+          "en": "Windows ads"
+        }
+      ]
+    },
+    {
+      "cle": "System",
+      "nom": {
+        "fr": "Système",
+        "en": "System"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Maintenance & arrière-plan",
+          "en": "Maintenance & background"
+        },
+        {
+          "fr": "Démarrage & notifications",
+          "en": "Startup & notifications"
+        }
+      ]
+    },
+    {
+      "cle": "Gaming",
+      "nom": {
+        "fr": "Jeu",
+        "en": "Gaming"
+      },
+      "sousGroupes": [
+        {
+          "fr": "Jeu & capture",
+          "en": "Gaming & capture"
+        }
+      ]
+    }
+  ],
+  "tweaks": [
+    {
+      "id": "tcp_ack_freq",
+      "nom": {
+        "fr": "ACK TCP immédiat",
+        "en": "Immediate TCP ACK"
+      },
+      "court": {
+        "fr": "Paquets TCP reçus confirmés sans délai.",
+        "en": "Received TCP packets are acknowledged with no delay."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "network_throttle",
+      "nom": {
+        "fr": "Désactiver la limitation réseau",
+        "en": "Disable network throttling"
+      },
+      "court": {
+        "fr": "Plus de bridage réseau pendant le multimédia.",
+        "en": "No more network throttling during media playback."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "system_resp",
+      "nom": {
+        "fr": "Réactivité multimédia (MMCSS)",
+        "en": "Multimedia responsiveness (MMCSS)"
+      },
+      "court": {
+        "fr": "Valeur ramenée par Windows à son défaut : sans effet.",
+        "en": "Windows clamps it back to its default: no effect."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_platform_tick",
+      "nom": {
+        "fr": "Tick plateforme forcé (timer stable)",
+        "en": "Forced platform tick (stable timer)"
+      },
+      "court": {
+        "fr": "Option de débogage Microsoft, effet non démontré en jeu.",
+        "en": "Microsoft debugging option, no proven effect in games."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_mmcss_latency_sensitive",
+      "nom": {
+        "fr": "Jeux déclarés « sensibles à la latence » (MMCSS)",
+        "en": "Games flagged “Latency Sensitive” (MMCSS)"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_tsx_off",
+      "nom": {
+        "fr": "Désactiver Intel TSX",
+        "en": "Disable Intel TSX"
+      },
+      "court": {
+        "fr": "Coupe TSX (Intel), gain non mesurable.",
+        "en": "Turns off TSX (Intel), no measurable gain."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "input_markc_curve",
+      "nom": {
+        "fr": "Courbes souris linéaires (MarkC)",
+        "en": "Linear mouse curves (MarkC)"
+      },
+      "court": {
+        "fr": "Souris 1:1 même si un jeu réactive l’accélération.",
+        "en": "1:1 mouse even if a game re-enables acceleration."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "stor_nvme_d3_off",
+      "nom": {
+        "fr": "SSD NVMe sans veille D3 en veille moderne",
+        "en": "No NVMe D3 in Modern Standby"
+      },
+      "court": {
+        "fr": "SSD NVMe sans état D3 pendant la veille moderne.",
+        "en": "No NVMe D3 state during Modern Standby."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "PCIe & stockage",
+        "en": "PCIe & storage"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_energy_estimation_off",
+      "nom": {
+        "fr": "Couper l’estimation d’énergie (SleepStudy)",
+        "en": "Disable energy estimation (SleepStudy)"
+      },
+      "court": {
+        "fr": "Arrête le suivi permanent de la consommation.",
+        "en": "Stops constant power usage tracking."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_net_autologgers_off",
+      "nom": {
+        "fr": "Couper les traces réseau permanentes (ETW)",
+        "en": "Disable permanent network traces (ETW)"
+      },
+      "court": {
+        "fr": "Coupe trois traces réseau qui tournent en continu.",
+        "en": "Stops three always-on network traces."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_ctcp",
+      "nom": {
+        "fr": "Algorithme de congestion CTCP",
+        "en": "CTCP congestion algorithm"
+      },
+      "court": {
+        "fr": "Algorithme CTCP pour les envois TCP, pour tester.",
+        "en": "CTCP algorithm for TCP sends, for testing."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_interrupt_moderation_off",
+      "nom": {
+        "fr": "Désactiver la modération d’interruptions NIC",
+        "en": "Disable NIC interrupt moderation"
+      },
+      "court": {
+        "fr": "Une interruption par paquet, plus de charge processeur.",
+        "en": "One interrupt per packet, more CPU load."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_nic_flow_control_off",
+      "nom": {
+        "fr": "Désactiver le contrôle de flux NIC",
+        "en": "Disable NIC flow control"
+      },
+      "court": {
+        "fr": "Le lien réseau ne se met plus en pause sous charge.",
+        "en": "The network link never pauses under load."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_nic_eee_off",
+      "nom": {
+        "fr": "Désactiver l’Ethernet écoénergétique",
+        "en": "Disable Energy-Efficient Ethernet"
+      },
+      "court": {
+        "fr": "Plus de veille du lien entre deux rafales de paquets.",
+        "en": "No link sleep between packet bursts."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_nic_green_eth_off",
+      "nom": {
+        "fr": "Désactiver le Green Ethernet",
+        "en": "Disable Green Ethernet"
+      },
+      "court": {
+        "fr": "La carte réseau reste à pleine puissance.",
+        "en": "The network card stays at full power."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_nic_selective_suspend_off",
+      "nom": {
+        "fr": "Désactiver la suspension sélective NIC",
+        "en": "Disable NIC selective suspend"
+      },
+      "court": {
+        "fr": "La carte réseau ne se suspend plus au repos.",
+        "en": "The network card no longer suspends when idle."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_nic_power_saving_off",
+      "nom": {
+        "fr": "Désactiver le mode économie d’énergie de la carte",
+        "en": "Disable card power-saving mode"
+      },
+      "court": {
+        "fr": "Plus d’économie d’énergie sur la carte réseau.",
+        "en": "No power saving on the network card."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_tcp_rsc_off",
+      "nom": {
+        "fr": "Désactiver le Receive Segment Coalescing",
+        "en": "Disable Receive Segment Coalescing"
+      },
+      "court": {
+        "fr": "Les paquets reçus sont livrés sans être regroupés.",
+        "en": "Received packets are delivered without merging."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_tcp_ecn_off",
+      "nom": {
+        "fr": "Désactiver TCP ECN",
+        "en": "Disable TCP ECN"
+      },
+      "court": {
+        "fr": "ECN TCP désactivé, souvent déjà le défaut.",
+        "en": "TCP ECN off, often already the default."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "mouse_accel",
+      "nom": {
+        "fr": "Désactiver l’accélération de la souris",
+        "en": "Disable mouse acceleration"
+      },
+      "court": {
+        "fr": "Plus d’accélération : la souris suit ta main 1:1.",
+        "en": "No acceleration: the mouse follows your hand 1:1."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "mouse_queue",
+      "nom": {
+        "fr": "Réduire la file d’attente souris",
+        "en": "Shrink the mouse queue"
+      },
+      "court": {
+        "fr": "File d’entrée souris réduite de 100 à 50.",
+        "en": "Mouse input queue cut from 100 to 50."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "keyboard_queue",
+      "nom": {
+        "fr": "Réduire la file d’attente clavier",
+        "en": "Shrink the keyboard queue"
+      },
+      "court": {
+        "fr": "File d’entrée clavier réduite de 100 à 50.",
+        "en": "Keyboard input queue cut from 100 to 50."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "usb_suspend",
+      "nom": {
+        "fr": "Désactiver la suspension sélective USB",
+        "en": "Disable USB selective suspend"
+      },
+      "court": {
+        "fr": "Suspension sélective USB coupée sur secteur.",
+        "en": "USB selective suspend off on AC power."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "usb_device_suspend",
+      "nom": {
+        "fr": "Désactiver la suspension sélective des périphériques USB",
+        "en": "Disable USB device selective suspend"
+      },
+      "court": {
+        "fr": "Valeur USB héritée, prise en compte non documentée.",
+        "en": "Legacy USB value, support undocumented."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "cpu_parking",
+      "nom": {
+        "fr": "Désactiver le parking des cœurs CPU",
+        "en": "Disable CPU core parking"
+      },
+      "court": {
+        "fr": "Tous les cœurs restent actifs, sauf conseil X3D.",
+        "en": "All cores stay awake, except on dual-chip X3D."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Fréquences & turbo",
+        "en": "Clocks & turbo"
+      },
+      "impact": "fort",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_throttle",
+      "nom": {
+        "fr": "Désactiver la limitation CPU",
+        "en": "Disable CPU throttling"
+      },
+      "court": {
+        "fr": "Processeur à 100 % sur secteur, sans montée en fréquence.",
+        "en": "CPU at 100% on AC power, no ramp-up delay."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Fréquences & turbo",
+        "en": "Clocks & turbo"
+      },
+      "impact": "fort",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_boost",
+      "nom": {
+        "fr": "Turbo Boost agressif",
+        "en": "Aggressive Turbo Boost"
+      },
+      "court": {
+        "fr": "Turbo du processeur en mode « Agressif ».",
+        "en": "CPU turbo set to “Aggressive”."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Fréquences & turbo",
+        "en": "Clocks & turbo"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ultimate_perf",
+      "nom": {
+        "fr": "Plan d’alimentation Performances ultimes",
+        "en": "Ultimate Performance power plan"
+      },
+      "court": {
+        "fr": "Active le plan d’alimentation Performances ultimes.",
+        "en": "Turns on the Ultimate Performance power plan."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "fort",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win32_priority",
+      "nom": {
+        "fr": "Priorité au premier plan (valeur Windows)",
+        "en": "Foreground priority (Windows default)"
+      },
+      "court": {
+        "fr": "Rétablit la priorité par défaut du premier plan.",
+        "en": "Restores the default foreground priority."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "timer_res",
+      "nom": {
+        "fr": "Résolution du timer à 0,5 ms",
+        "en": "Timer resolution at 0.5 ms"
+      },
+      "court": {
+        "fr": "Timer à 0,5 ms tant que ClutchX est ouvert.",
+        "en": "0.5 ms timer while ClutchX is open."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_global_timer_req",
+      "nom": {
+        "fr": "Requêtes globales de résolution du timer",
+        "en": "Global timer resolution requests"
+      },
+      "court": {
+        "fr": "Le timer fin s’applique à tout le système.",
+        "en": "The fine timer applies to the whole system."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "spectre_off",
+      "nom": {
+        "fr": "Désactiver les mitigations Spectre/Meltdown",
+        "en": "Disable Spectre/Meltdown mitigations"
+      },
+      "court": {
+        "fr": "Retire les protections Spectre et Meltdown : moins de sécurité.",
+        "en": "Removes Spectre and Meltdown protections: less security."
+      },
+      "famille": "Perf",
+      "sousGroupe": {
+        "fr": "Sécurité & virtualisation (FPS)",
+        "en": "Security & virtualization (FPS)"
+      },
+      "impact": "moyen",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_vbs_off",
+      "nom": {
+        "fr": "Désactiver l’isolation du noyau (VBS)",
+        "en": "Disable Core Isolation (VBS)"
+      },
+      "court": {
+        "fr": "Coupe l’isolation du noyau : gain variable, moins de sécurité.",
+        "en": "Turns off core isolation: variable gain, less security."
+      },
+      "famille": "Perf",
+      "sousGroupe": {
+        "fr": "Sécurité & virtualisation (FPS)",
+        "en": "Security & virtualization (FPS)"
+      },
+      "impact": "fort",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_modern_standby_off",
+      "nom": {
+        "fr": "Désactiver le Modern Standby",
+        "en": "Disable Modern Standby"
+      },
+      "court": {
+        "fr": "Veille classique S3 à la place de la veille moderne.",
+        "en": "Classic S3 sleep instead of Modern Standby."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Fréquences & turbo",
+        "en": "Clocks & turbo"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_cs_off",
+      "nom": {
+        "fr": "Désactiver le Connected Standby",
+        "en": "Disable Connected Standby"
+      },
+      "court": {
+        "fr": "Demande la veille S3 : effet incertain sur Windows récent.",
+        "en": "Requests S3 sleep: effect uncertain on recent Windows."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_distribute_timers",
+      "nom": {
+        "fr": "Répartir les timers système",
+        "en": "Distribute system timers"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pagefile_exec",
+      "nom": {
+        "fr": "Garder le noyau en RAM",
+        "en": "Keep the kernel in RAM"
+      },
+      "court": {
+        "fr": "Le noyau et les pilotes restent en mémoire vive.",
+        "en": "The kernel and drivers stay in RAM."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_power_throttling_off",
+      "nom": {
+        "fr": "Désactiver le Power Throttling",
+        "en": "Disable Power Throttling"
+      },
+      "court": {
+        "fr": "Windows ne bride plus les threads d’arrière-plan.",
+        "en": "Windows no longer throttles background threads."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_mmcss_games",
+      "nom": {
+        "fr": "Priorité jeu MMCSS",
+        "en": "MMCSS game priority"
+      },
+      "court": {
+        "fr": "Tâche « Jeux » de Windows en catégorie haute.",
+        "en": "Windows “Games” task set to the High category."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_cpu_idle_disable",
+      "nom": {
+        "fr": "Désactiver les états de repos CPU",
+        "en": "Disable CPU idle states"
+      },
+      "court": {
+        "fr": "Cœurs jamais au repos : plus de chaleur et de conso.",
+        "en": "Cores never idle: more heat and power draw."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "fort",
+      "risque": "eleve",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_dynamic_tick_off",
+      "nom": {
+        "fr": "Désactiver le tick dynamique",
+        "en": "Disable dynamic tick"
+      },
+      "court": {
+        "fr": "Tick fixe : option de débogage, effet non démontré en jeu.",
+        "en": "Fixed tick: debugging option, no proven effect in games."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_tsc_enhanced",
+      "nom": {
+        "fr": "Politique de synchro TSC améliorée",
+        "en": "Enhanced TSC sync policy"
+      },
+      "court": {
+        "fr": "Synchro TSC forcée : option de débogage, effet non démontré.",
+        "en": "Forced TSC sync: debugging option, no proven effect."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_prefetch_off",
+      "nom": {
+        "fr": "Désactiver Prefetch / SuperFetch",
+        "en": "Disable Prefetch / SuperFetch"
+      },
+      "court": {
+        "fr": "Plus de préchargement en fond, lent sur disque dur.",
+        "en": "No background preloading, slower on hard drives."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_mem_compression_off",
+      "nom": {
+        "fr": "Désactiver la compression mémoire",
+        "en": "Disable memory compression"
+      },
+      "court": {
+        "fr": "Plus de compression mémoire : à éviter avec 16 Go ou moins.",
+        "en": "No memory compression: avoid with 16 GB or less."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_diagtrack_off",
+      "nom": {
+        "fr": "Désactiver le service de télémétrie",
+        "en": "Disable the telemetry service"
+      },
+      "court": {
+        "fr": "Coupe le service de télémétrie de Windows.",
+        "en": "Turns off the Windows telemetry service."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_sysmain_off",
+      "nom": {
+        "fr": "Désactiver SysMain (SuperFetch)",
+        "en": "Disable SysMain (SuperFetch)"
+      },
+      "court": {
+        "fr": "Coupe SysMain, lancements plus lents sur disque dur.",
+        "en": "Turns off SysMain, slower launches on hard drives."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_ntfs_lastaccess_off",
+      "nom": {
+        "fr": "Désactiver l’horodatage du dernier accès NTFS",
+        "en": "Disable NTFS last-access timestamp"
+      },
+      "court": {
+        "fr": "Plus d’horodatage à la lecture, souvent déjà fait.",
+        "en": "No timestamp on file reads, often already off."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_gpu_tdr_delay",
+      "nom": {
+        "fr": "Allonger le délai de récupération TDR du GPU",
+        "en": "Extend GPU TDR recovery delay"
+      },
+      "court": {
+        "fr": "Le pilote graphique a 10 s avant d’être réinitialisé.",
+        "en": "The graphics driver gets 10 s before being reset."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_dwm_mpo_off",
+      "nom": {
+        "fr": "Désactiver le Multi-Plane Overlay (MPO)",
+        "en": "Disable Multi-Plane Overlay (MPO)"
+      },
+      "court": {
+        "fr": "Corrige scintillements et saccades sur les PC touchés.",
+        "en": "Fixes flicker and stutter on affected PCs."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_paging_combine_off",
+      "nom": {
+        "fr": "Désactiver la combinaison de pages mémoire",
+        "en": "Disable memory page combining"
+      },
+      "court": {
+        "fr": "Plus de fusion de pages mémoire en arrière-plan.",
+        "en": "No more background memory page merging."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "mem_large_system_cache",
+      "nom": {
+        "fr": "Cache système privilégié (serveur de fichiers)",
+        "en": "Privileged system cache (file server)"
+      },
+      "court": {
+        "fr": "Plus de cache fichier, moins de mémoire pour les jeux.",
+        "en": "More file cache, less memory for games."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "mem_io_page_lock",
+      "nom": {
+        "fr": "Limite de pages I/O verrouillables relevée",
+        "en": "Higher lockable I/O page limit"
+      },
+      "court": {
+        "fr": "Paramètre obsolète, effet non démontré.",
+        "en": "Obsolete parameter, effect unproven."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "mem_desktop_heap",
+      "nom": {
+        "fr": "Tas du bureau agrandi (SharedSection)",
+        "en": "Larger desktop heap (SharedSection)"
+      },
+      "court": {
+        "fr": "Plus de mémoire pour les bureaux des services Windows.",
+        "en": "More memory for the desktops of Windows services."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_serialize_timers",
+      "nom": {
+        "fr": "Expiration des timers en série",
+        "en": "Serialize timer expiration"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "cpu_dpc_watchdog_off",
+      "nom": {
+        "fr": "Désactiver le chien de garde DPC",
+        "en": "Disable the DPC watchdog"
+      },
+      "court": {
+        "fr": "Sans chien de garde DPC : un blocage fige le PC.",
+        "en": "No DPC watchdog: a hang freezes the PC."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_tcp1323_window",
+      "nom": {
+        "fr": "Fenêtre TCP & window scaling optimisées",
+        "en": "Optimized TCP window & scaling"
+      },
+      "court": {
+        "fr": "Paramètres TCP hérités, effet non démontré.",
+        "en": "Legacy TCP parameters, effect unproven."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_pmtu_bh_off",
+      "nom": {
+        "fr": "Détection black-hole PMTU désactivée",
+        "en": "Disable PMTU black-hole detection"
+      },
+      "court": {
+        "fr": "Coupe la détection des trous noirs de MTU.",
+        "en": "Turns off MTU black-hole detection."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_default_ttl",
+      "nom": {
+        "fr": "TTL par défaut à 64",
+        "en": "Default TTL at 64"
+      },
+      "court": {
+        "fr": "Durée de vie des paquets à 64, comme Linux.",
+        "en": "Packet lifetime set to 64, like Linux."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_classic_context_menu",
+      "nom": {
+        "fr": "Menu contextuel classique (Windows 10)",
+        "en": "Classic context menu (Windows 10)"
+      },
+      "court": {
+        "fr": "Retour du menu clic droit complet de Windows 10.",
+        "en": "Brings back the full Windows 10 right-click menu."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_recall_off",
+      "nom": {
+        "fr": "Désactiver Recall (capture IA)",
+        "en": "Disable Recall (AI snapshots)"
+      },
+      "court": {
+        "fr": "Coupe Recall et ses captures d’écran continues.",
+        "en": "Turns off Recall and its constant screenshots."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_copilot_off",
+      "nom": {
+        "fr": "Désactiver Copilot",
+        "en": "Disable Copilot"
+      },
+      "court": {
+        "fr": "Retire Copilot de la barre des tâches (anciennes versions).",
+        "en": "Removes Copilot from the taskbar (older versions)."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Assistants & widgets",
+        "en": "Assistants & widgets"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_clipboard_history_off",
+      "nom": {
+        "fr": "Couper l’historique du presse-papiers",
+        "en": "Disable clipboard history"
+      },
+      "court": {
+        "fr": "Ce que tu copies n’est plus gardé en historique.",
+        "en": "What you copy is no longer kept in history."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_sensors_off",
+      "nom": {
+        "fr": "Couper l’autorisation de localisation",
+        "en": "Disable location permission"
+      },
+      "court": {
+        "fr": "Les applications n’ont plus accès à ta position.",
+        "en": "Apps can no longer access your location."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "boot_logon_bg_off",
+      "nom": {
+        "fr": "Pas d’image de fond à la connexion",
+        "en": "No logon background image"
+      },
+      "court": {
+        "fr": "Écran de connexion uni, ouverture un peu plus rapide.",
+        "en": "Plain sign-in screen, slightly faster sign-in."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "boot_menu_legacy",
+      "nom": {
+        "fr": "Menu de démarrage legacy (plus rapide)",
+        "en": "Legacy boot menu (faster)"
+      },
+      "court": {
+        "fr": "Menu de démarrage texte, plus rapide à afficher.",
+        "en": "Text boot menu that shows up faster."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_clock_seconds",
+      "nom": {
+        "fr": "Secondes dans l’horloge",
+        "en": "Seconds in the clock"
+      },
+      "court": {
+        "fr": "L’horloge de la barre des tâches affiche les secondes.",
+        "en": "The taskbar clock shows seconds."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Barre des tâches",
+        "en": "Taskbar"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_snap_assist_off",
+      "nom": {
+        "fr": "Désactiver Snap Assist",
+        "en": "Disable Snap Assist"
+      },
+      "court": {
+        "fr": "Plus de suggestions en déplaçant une fenêtre.",
+        "en": "No suggestions when you move a window."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "dwm_input_iocp",
+      "nom": {
+        "fr": "DWM : entrées via port d’achèvement I/O",
+        "en": "DWM: input via I/O completion port"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "dwm_timer_res",
+      "nom": {
+        "fr": "DWM : résolution de timer fine",
+        "en": "DWM: fine timer resolution"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "gamedvr_policy_off",
+      "nom": {
+        "fr": "Désactiver GameDVR (machine)",
+        "en": "Disable GameDVR (machine)"
+      },
+      "court": {
+        "fr": "Coupe GameDVR et son processus de fond.",
+        "en": "Turns off GameDVR and its background process."
+      },
+      "famille": "Gaming",
+      "sousGroupe": {
+        "fr": "Jeu & capture",
+        "en": "Gaming & capture"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "svc_dusm_off",
+      "nom": {
+        "fr": "Désactiver le service Data Usage (DusmSvc)",
+        "en": "Disable Data Usage service (DusmSvc)"
+      },
+      "court": {
+        "fr": "Coupe le suivi des données réseau : plus de statistiques.",
+        "en": "Turns off data usage tracking: no more statistics."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "disk_timeout_high",
+      "nom": {
+        "fr": "Délai d’attente disque relevé (anti-blocage)",
+        "en": "Higher disk timeout (anti-stall)"
+      },
+      "court": {
+        "fr": "Windows attend 200 s avant de déclarer un disque bloqué.",
+        "en": "Windows waits 200 s before calling a disk stalled."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_initial_rtt_low",
+      "nom": {
+        "fr": "RTT initial TCP bas",
+        "en": "Low TCP initial RTT"
+      },
+      "court": {
+        "fr": "Paramètre TCP hérité, risqué sur ligne lente.",
+        "en": "Legacy TCP parameter, risky on slow lines."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_maxfreetcbs",
+      "nom": {
+        "fr": "Table TCP agrandie (MaxFreeTcbs)",
+        "en": "Larger TCP table (MaxFreeTcbs)"
+      },
+      "court": {
+        "fr": "Paramètre TCP hérité, effet non démontré.",
+        "en": "Legacy TCP parameter, effect unproven."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "smb_bandwidth_throttle_off",
+      "nom": {
+        "fr": "SMB : retirer la limite de débit",
+        "en": "SMB: remove bandwidth throttling"
+      },
+      "court": {
+        "fr": "Transferts de fichiers plus rapides en réseau local.",
+        "en": "Faster file transfers on your local network."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_start_recommended_off",
+      "nom": {
+        "fr": "Masquer « Recommandé » (menu Démarrer)",
+        "en": "Hide “Recommended” (Start menu)"
+      },
+      "court": {
+        "fr": "Retire « Recommandé » du menu Démarrer (éditions Pro).",
+        "en": "Removes Recommended from Start (Pro editions)."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_search_suggestions_off",
+      "nom": {
+        "fr": "Couper les suggestions de recherche",
+        "en": "Disable search suggestions"
+      },
+      "court": {
+        "fr": "Plus de suggestions web dans la recherche Windows.",
+        "en": "No web suggestions in Windows search."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_people_band_off",
+      "nom": {
+        "fr": "Masquer le bouton People",
+        "en": "Hide the People button"
+      },
+      "court": {
+        "fr": "Retire l’icône Contacts (Windows 10 uniquement).",
+        "en": "Removes the People icon (Windows 10 only)."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Barre des tâches",
+        "en": "Taskbar"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_edge_sidebar_off",
+      "nom": {
+        "fr": "Désactiver la barre latérale Edge",
+        "en": "Disable the Edge sidebar"
+      },
+      "court": {
+        "fr": "Retire la barre latérale de Microsoft Edge.",
+        "en": "Removes the Microsoft Edge sidebar."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_scoobe_off",
+      "nom": {
+        "fr": "Pas d’écran « Tirez le meilleur de Windows »",
+        "en": "No “Get even more out of Windows” screen"
+      },
+      "court": {
+        "fr": "Plus d’écran de configuration après les mises à jour.",
+        "en": "No setup screen after updates."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_online_tips_off",
+      "nom": {
+        "fr": "Couper les conseils en ligne (Paramètres)",
+        "en": "Disable online tips (Settings)"
+      },
+      "court": {
+        "fr": "Paramètres ne télécharge plus de conseils en ligne.",
+        "en": "Settings no longer downloads online tips."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "boot_logon_acrylic_off",
+      "nom": {
+        "fr": "Pas de flou à l’écran de connexion",
+        "en": "No blur on the sign-in screen"
+      },
+      "court": {
+        "fr": "Plus de flou à l’écran de connexion.",
+        "en": "No blur on the sign-in screen."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_windows_ink_off",
+      "nom": {
+        "fr": "Désactiver l’espace de travail stylet",
+        "en": "Disable the pen workspace"
+      },
+      "court": {
+        "fr": "Retire l’espace Windows Ink, inutile sans stylet.",
+        "en": "Removes Windows Ink, useless without a pen."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ndu_off",
+      "nom": {
+        "fr": "Désactiver le pilote NDU (usage réseau)",
+        "en": "Disable the NDU driver (network usage)"
+      },
+      "court": {
+        "fr": "Coupe le pilote d’usage réseau : plus de statistiques.",
+        "en": "Turns off the network usage driver: no more statistics."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_fth_off",
+      "nom": {
+        "fr": "Désactiver le Fault Tolerant Heap",
+        "en": "Disable the Fault Tolerant Heap"
+      },
+      "court": {
+        "fr": "Windows n’applique plus le tas tolérant aux pannes.",
+        "en": "Windows stops applying the Fault Tolerant Heap."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_bg_apps_off",
+      "nom": {
+        "fr": "Désactiver les apps UWP en arrière-plan",
+        "en": "Disable background UWP apps"
+      },
+      "court": {
+        "fr": "Apps du Store bloquées en fond (sans effet sur Windows 11).",
+        "en": "Blocks Store apps in the background (no effect on Windows 11)."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_win_search_off",
+      "nom": {
+        "fr": "Désactiver l’indexation de recherche",
+        "en": "Disable search indexing"
+      },
+      "court": {
+        "fr": "Coupe l’indexation : la recherche de fichiers ralentit.",
+        "en": "Turns off indexing: file search gets slower."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "gpu_hags",
+      "nom": {
+        "fr": "Planification GPU accélérée par le matériel",
+        "en": "Hardware-accelerated GPU scheduling"
+      },
+      "court": {
+        "fr": "La carte gère sa file de travail : effet selon le jeu.",
+        "en": "The card manages its own queue: effect varies by game."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_max_perf",
+      "nom": {
+        "fr": "NVIDIA — PowerMizer au niveau maximal",
+        "en": "NVIDIA — PowerMizer at maximum level"
+      },
+      "court": {
+        "fr": "Carte NVIDIA à pleine fréquence, plus chaude au repos.",
+        "en": "NVIDIA card at full clock, warmer when idle."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_ulps_off",
+      "nom": {
+        "fr": "AMD — désactiver ULPS",
+        "en": "AMD — disable ULPS"
+      },
+      "court": {
+        "fr": "Pas de veille profonde AMD, utile surtout à deux cartes.",
+        "en": "No AMD deep sleep, mostly useful with two cards."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_no_preempt",
+      "nom": {
+        "fr": "AMD — désactiver la préemption compute",
+        "en": "AMD — disable compute preemption"
+      },
+      "court": {
+        "fr": "Moins d’interruptions des calculs sur la carte AMD.",
+        "en": "Fewer compute interruptions on the AMD card."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_dynamic_pstate_off",
+      "nom": {
+        "fr": "NVIDIA — verrouiller le P-State",
+        "en": "NVIDIA — lock the P-State"
+      },
+      "court": {
+        "fr": "Carte NVIDIA à fréquence haute, même au repos.",
+        "en": "NVIDIA card stays at high clocks, even when idle."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_antilag",
+      "nom": {
+        "fr": "AMD Anti-Lag (pilote)",
+        "en": "AMD Anti-Lag (driver)"
+      },
+      "court": {
+        "fr": "Active Anti-Lag dans la clé du pilote AMD.",
+        "en": "Turns on Anti-Lag in the AMD driver key."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_stutter_off",
+      "nom": {
+        "fr": "AMD — désactiver le buffer de lissage d’images",
+        "en": "AMD — disable frame-smoothing buffer"
+      },
+      "court": {
+        "fr": "Les images s’affichent dès qu’elles sont prêtes.",
+        "en": "Frames are shown as soon as they are ready."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_powerdown_off",
+      "nom": {
+        "fr": "AMD — désactiver l’extinction du GPU",
+        "en": "AMD — disable GPU power-down"
+      },
+      "court": {
+        "fr": "La carte AMD ne s’éteint plus entre les images.",
+        "en": "The AMD card no longer powers down between frames."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_frt_off",
+      "nom": {
+        "fr": "AMD — désactiver le gouverneur Frame-Rate Target",
+        "en": "AMD — disable Frame-Rate Target governor"
+      },
+      "court": {
+        "fr": "Coupe le limiteur de cadence AMD, souvent déjà éteint.",
+        "en": "Turns off the AMD frame-rate limiter, often already off."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_aspm_off",
+      "nom": {
+        "fr": "AMD — désactiver l’ASPM PCIe du GPU",
+        "en": "AMD — disable GPU PCIe ASPM"
+      },
+      "court": {
+        "fr": "Le bus de la carte AMD reste à pleine puissance.",
+        "en": "The AMD card bus stays at full power."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_aspm_off",
+      "nom": {
+        "fr": "NVIDIA — désactiver l’ASPM PCIe du GPU",
+        "en": "NVIDIA — disable GPU PCIe ASPM"
+      },
+      "court": {
+        "fr": "Lien PCIe NVIDIA à pleine puissance, effet non garanti.",
+        "en": "NVIDIA PCIe link at full power, effect not guaranteed."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_max_perf_dc",
+      "nom": {
+        "fr": "NVIDIA — performance max sur batterie",
+        "en": "NVIDIA — max performance on battery"
+      },
+      "court": {
+        "fr": "Pleine fréquence NVIDIA même sur batterie.",
+        "en": "Full NVIDIA clock even on battery."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_sclk_deepsleep_off",
+      "nom": {
+        "fr": "AMD — désactiver le Deep Sleep SCLK",
+        "en": "AMD — disable SCLK Deep Sleep"
+      },
+      "court": {
+        "fr": "L’horloge de la carte AMD ne s’endort plus.",
+        "en": "The AMD card clock no longer goes to sleep."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_clock_gating_off",
+      "nom": {
+        "fr": "AMD — désactiver le clock-gating GFX",
+        "en": "AMD — disable GFX clock-gating"
+      },
+      "court": {
+        "fr": "Blocs de calcul AMD toujours alimentés, plus de chaleur.",
+        "en": "AMD shader blocks always powered, more heat."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_media_powergating_off",
+      "nom": {
+        "fr": "AMD — désactiver le power-gating des blocs média",
+        "en": "AMD — disable media block power-gating"
+      },
+      "court": {
+        "fr": "Les moteurs vidéo AMD restent prêts pour la capture.",
+        "en": "AMD video engines stay ready for capture."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_dma_powergating_off",
+      "nom": {
+        "fr": "AMD — désactiver le power-gating du moteur DMA",
+        "en": "AMD — disable DMA engine power-gating"
+      },
+      "court": {
+        "fr": "Copies mémoire plus stables sur la carte AMD.",
+        "en": "Steadier memory copies on the AMD card."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_preempt_off",
+      "nom": {
+        "fr": "Désactiver la préemption GPU",
+        "en": "Disable GPU preemption"
+      },
+      "court": {
+        "fr": "Réglage de débogage : préemption GPU coupée.",
+        "en": "Debugging setting: GPU preemption off."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_iommu_contiguous",
+      "nom": {
+        "fr": "Mappage mémoire GPU contigu",
+        "en": "Contiguous GPU memory mapping"
+      },
+      "court": {
+        "fr": "Mémoire graphique en bloc par l’IOMMU, gain non mesuré.",
+        "en": "Contiguous graphics memory via the IOMMU, gain unmeasured."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_prefer_contig_sysmem",
+      "nom": {
+        "fr": "NVIDIA — mémoire système contiguë",
+        "en": "NVIDIA — contiguous system memory"
+      },
+      "court": {
+        "fr": "Le pilote NVIDIA utilise une mémoire moins fragmentée.",
+        "en": "The NVIDIA driver uses less fragmented memory."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_percore_dpc",
+      "nom": {
+        "fr": "NVIDIA — DPC GPU par cœur",
+        "en": "NVIDIA — per-core GPU DPC"
+      },
+      "court": {
+        "fr": "Le travail du pilote NVIDIA est réparti sur les cœurs.",
+        "en": "NVIDIA driver work is spread across cores."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_perf_src_max",
+      "nom": {
+        "fr": "NVIDIA — forcer la source de perf max",
+        "en": "NVIDIA — force max perf source"
+      },
+      "court": {
+        "fr": "Override de P-state NVIDIA, plus de chaleur au repos.",
+        "en": "NVIDIA P-state override, more heat when idle."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_nv_rtd3_off",
+      "nom": {
+        "fr": "NVIDIA — désactiver le sommeil profond RTD3 / GC6",
+        "en": "NVIDIA — disable RTD3 / GC6 deep sleep"
+      },
+      "court": {
+        "fr": "La carte NVIDIA ne s’endort plus, même au repos.",
+        "en": "The NVIDIA card never sleeps, even when idle."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_thermal_throttle_off",
+      "nom": {
+        "fr": "AMD — désactiver le bridage thermique du pilote",
+        "en": "AMD — disable driver thermal throttle"
+      },
+      "court": {
+        "fr": "Le pilote AMD ne bride plus selon sa chaleur.",
+        "en": "The AMD driver no longer throttles on its own heat."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_mclk_switch_off",
+      "nom": {
+        "fr": "AMD — désactiver le switch MCLK (Vsync)",
+        "en": "AMD — disable MCLK switch (Vsync)"
+      },
+      "court": {
+        "fr": "Mémoire AMD à fréquence fixe : moins de scintillement.",
+        "en": "Fixed AMD memory clock for less flicker."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_amd_powergating_off",
+      "nom": {
+        "fr": "AMD — désactiver le power-gating (tout)",
+        "en": "AMD — disable power-gating (all)"
+      },
+      "court": {
+        "fr": "Carte AMD toujours alimentée : chaleur au repos.",
+        "en": "AMD card always powered: heat when idle."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_game_mode",
+      "nom": {
+        "fr": "Activer le Mode Jeu de Windows",
+        "en": "Enable Windows Game Mode"
+      },
+      "court": {
+        "fr": "Rétablit le Mode Jeu, actif par défaut.",
+        "en": "Restores Game Mode, on by default."
+      },
+      "famille": "Gaming",
+      "sousGroupe": {
+        "fr": "Jeu & capture",
+        "en": "Gaming & capture"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "gamedvr_off",
+      "nom": {
+        "fr": "Désactiver Game DVR / l’enregistrement en arrière-plan",
+        "en": "Disable Game DVR / background recording"
+      },
+      "court": {
+        "fr": "Coupe l’enregistrement de fond de la Game Bar, s’il est actif.",
+        "en": "Turns off Game Bar background recording, if it is on."
+      },
+      "famille": "Gaming",
+      "sousGroupe": {
+        "fr": "Jeu & capture",
+        "en": "Gaming & capture"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "fps_gpu_pref_high",
+      "nom": {
+        "fr": "VRR + optimisations jeux fenêtrés",
+        "en": "VRR + windowed-game optimizations"
+      },
+      "court": {
+        "fr": "Optimisations des jeux fenêtrés et VRR activés.",
+        "en": "Windowed game optimizations and VRR turned on."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "ui_visual_perf",
+      "nom": {
+        "fr": "Effets visuels : meilleures performances",
+        "en": "Visual effects: best performance"
+      },
+      "court": {
+        "fr": "Choisit « meilleures performances », effet réel incertain.",
+        "en": "Picks “best performance”, actual effect uncertain."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_animations_off",
+      "nom": {
+        "fr": "Désactiver les animations de fenêtres",
+        "en": "Disable window animations"
+      },
+      "court": {
+        "fr": "Plus d’animation en réduisant ou agrandissant.",
+        "en": "No animation when minimizing or maximizing."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_transparency_off",
+      "nom": {
+        "fr": "Désactiver les effets de transparence",
+        "en": "Disable transparency effects"
+      },
+      "court": {
+        "fr": "Plus de transparence : moins de travail graphique.",
+        "en": "No transparency for less graphics work."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_menu_delay",
+      "nom": {
+        "fr": "Délai d’ouverture des menus nul",
+        "en": "Zero menu-open delay"
+      },
+      "court": {
+        "fr": "Les menus s’ouvrent instantanément.",
+        "en": "Menus open instantly."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_widgets_off",
+      "nom": {
+        "fr": "Désactiver les Widgets & Actualités",
+        "en": "Disable Widgets & News"
+      },
+      "court": {
+        "fr": "Coupe les Widgets et Actualités en arrière-plan.",
+        "en": "Turns off Widgets and News in the background."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Assistants & widgets",
+        "en": "Assistants & widgets"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_startup_delay_off",
+      "nom": {
+        "fr": "Délai des apps de démarrage nul",
+        "en": "Zero startup-app delay"
+      },
+      "court": {
+        "fr": "Tes apps de démarrage se lancent sans attendre.",
+        "en": "Your startup apps launch without waiting."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_foreground_lock_off",
+      "nom": {
+        "fr": "Bascule instantanée au premier plan",
+        "en": "Instant foreground switch"
+      },
+      "court": {
+        "fr": "Toute application prend le focus sans délai.",
+        "en": "Any app takes focus without delay."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_fastboot_off",
+      "nom": {
+        "fr": "Désactiver le démarrage rapide",
+        "en": "Disable Fast Startup"
+      },
+      "court": {
+        "fr": "Démarrage complet à chaque fois, sans démarrage rapide.",
+        "en": "A full boot every time, no Fast Startup."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_hibernate_off",
+      "nom": {
+        "fr": "Désactiver la mise en veille prolongée",
+        "en": "Disable hibernation"
+      },
+      "court": {
+        "fr": "Plus de veille prolongée, plusieurs Go libérés.",
+        "en": "No more hibernation, several GB freed."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_disk_idle_off",
+      "nom": {
+        "fr": "Ne jamais arrêter le disque",
+        "en": "Never turn off the disk"
+      },
+      "court": {
+        "fr": "Le disque dur ne s’arrête plus sur secteur (pas un SSD).",
+        "en": "The hard drive never spins down on AC (not SSDs)."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "svc_xbox_off",
+      "nom": {
+        "fr": "Désactiver les services Xbox",
+        "en": "Disable Xbox services"
+      },
+      "court": {
+        "fr": "Coupe les services Xbox si tu ne t’en sers pas.",
+        "en": "Turns off Xbox services if you don’t use them."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_print_off",
+      "nom": {
+        "fr": "Désactiver le spouleur d’impression",
+        "en": "Disable Print Spooler"
+      },
+      "court": {
+        "fr": "Coupe le service d’impression si tu n’imprimes pas.",
+        "en": "Turns off printing if you never print."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_remote_reg_off",
+      "nom": {
+        "fr": "Désactiver le Registre à distance",
+        "en": "Disable Remote Registry"
+      },
+      "court": {
+        "fr": "Coupe le registre à distance, souvent déjà coupé.",
+        "en": "Turns off remote registry, often already off."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "fso_global",
+      "nom": {
+        "fr": "Désactiver les optimisations plein écran",
+        "en": "Disable Fullscreen Optimizations"
+      },
+      "court": {
+        "fr": "Désactive les optimisations plein écran de Windows.",
+        "en": "Turns off Windows fullscreen optimizations."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "net_timestamps_off",
+      "nom": {
+        "fr": "Désactiver les horodatages TCP",
+        "en": "Disable TCP timestamps"
+      },
+      "court": {
+        "fr": "Paquets TCP sans horodatage, souvent déjà le défaut.",
+        "en": "TCP packets without timestamps, often already default."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_dynamic_port",
+      "nom": {
+        "fr": "Élargir la plage de ports dynamiques",
+        "en": "Widen the dynamic port range"
+      },
+      "court": {
+        "fr": "Plage de ports élargie : conflits possibles avec des services.",
+        "en": "Wider port range: possible conflicts with services."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_max_user_port",
+      "nom": {
+        "fr": "Réutilisation des ports plus rapide",
+        "en": "Faster port reuse"
+      },
+      "court": {
+        "fr": "Les connexions fermées sont libérées plus vite.",
+        "en": "Closed connections are freed faster."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_lso_off",
+      "nom": {
+        "fr": "Désactiver le Large Send Offload",
+        "en": "Disable Large Send Offload"
+      },
+      "court": {
+        "fr": "Découpage des gros envois TCP rendu au processeur.",
+        "en": "Large TCP sends are split by the CPU again."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "pwr_pcie_aspm_off",
+      "nom": {
+        "fr": "Désactiver l’économie d’énergie PCIe (ASPM)",
+        "en": "Disable PCIe power saving (ASPM)"
+      },
+      "court": {
+        "fr": "Le bus PCIe reste à pleine puissance sur secteur.",
+        "en": "The PCIe bus stays at full power on AC."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "PCIe & stockage",
+        "en": "PCIe & storage"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "svc_mapsbroker_off",
+      "nom": {
+        "fr": "Désactiver le gestionnaire de cartes téléchargées",
+        "en": "Disable Downloaded Maps Manager"
+      },
+      "court": {
+        "fr": "Coupe le service des cartes hors ligne.",
+        "en": "Turns off the offline maps service."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_dmwappush_off",
+      "nom": {
+        "fr": "Désactiver WAP Push (télémétrie)",
+        "en": "Disable WAP Push (telemetry)"
+      },
+      "court": {
+        "fr": "Coupe un service de routage lié à la télémétrie.",
+        "en": "Turns off a telemetry-related routing service."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_fax_off",
+      "nom": {
+        "fr": "Désactiver le service Fax",
+        "en": "Disable the Fax service"
+      },
+      "court": {
+        "fr": "Coupe le service Fax, inutile pour jouer.",
+        "en": "Turns off the Fax service, useless for gaming."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_wmpnetwork_off",
+      "nom": {
+        "fr": "Désactiver le partage réseau WMP",
+        "en": "Disable WMP network sharing"
+      },
+      "court": {
+        "fr": "Windows Media Player ne partage plus sur le réseau.",
+        "en": "Windows Media Player stops sharing on the network."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_diaghub_off",
+      "nom": {
+        "fr": "Désactiver le Diagnostics Hub",
+        "en": "Disable Diagnostics Hub"
+      },
+      "court": {
+        "fr": "Coupe le collecteur de diagnostics en arrière-plan.",
+        "en": "Turns off the background diagnostics collector."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "sys_telemetry_off",
+      "nom": {
+        "fr": "Désactiver la télémétrie (stratégie)",
+        "en": "Disable telemetry (policy)"
+      },
+      "court": {
+        "fr": "Collecte de données au minimum permis par ton édition.",
+        "en": "Data collection at the minimum your edition allows."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Télémétrie",
+        "en": "Telemetry"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_svchost_split",
+      "nom": {
+        "fr": "Regrouper les processus Service Host",
+        "en": "Group Service Host processes"
+      },
+      "court": {
+        "fr": "Seuil de 4 Go : sans effet au-delà de 4 Go de mémoire.",
+        "en": "4 GB threshold: no effect above 4 GB of RAM."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_no_lowdisk",
+      "nom": {
+        "fr": "Désactiver les alertes de disque plein",
+        "en": "Disable full-disk alerts"
+      },
+      "court": {
+        "fr": "Plus d’alertes de disque plein en arrière-plan.",
+        "en": "No more low disk space alerts."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_menu_no_balloon",
+      "nom": {
+        "fr": "Désactiver les bulles de notification",
+        "en": "Disable balloon notifications"
+      },
+      "court": {
+        "fr": "Plus de bulles de notification qui volent le focus.",
+        "en": "No notification balloons stealing focus."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_wersvc_off",
+      "nom": {
+        "fr": "Désactiver le rapport d’erreurs",
+        "en": "Disable error reporting"
+      },
+      "court": {
+        "fr": "Les rapports de plantage ne sont plus envoyés.",
+        "en": "Crash reports are no longer sent."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "sys_cortana_off",
+      "nom": {
+        "fr": "Désactiver Cortana",
+        "en": "Disable Cortana"
+      },
+      "court": {
+        "fr": "Coupe Cortana là où elle existe encore.",
+        "en": "Turns off Cortana where it still exists."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Assistants & widgets",
+        "en": "Assistants & widgets"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "mem_ntfs_memory_usage",
+      "nom": {
+        "fr": "Cache NTFS plus grand",
+        "en": "Larger NTFS cache"
+      },
+      "court": {
+        "fr": "Plus de cache NTFS, sans effet sur les FPS.",
+        "en": "More NTFS cache, no effect on FPS."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "fs_8dot3_off",
+      "nom": {
+        "fr": "Désactiver les noms courts 8.3",
+        "en": "Disable 8.3 short names"
+      },
+      "court": {
+        "fr": "Plus de noms courts DOS dans les nouveaux fichiers.",
+        "en": "No DOS short names for new files."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "svc_dosvc_off",
+      "nom": {
+        "fr": "Désactiver l’optimisation de distribution",
+        "en": "Disable Delivery Optimization"
+      },
+      "court": {
+        "fr": "Windows Update ne partage plus ta connexion.",
+        "en": "Windows Update stops sharing your bandwidth."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "boot_no_logo",
+      "nom": {
+        "fr": "Passer le logo de démarrage animé",
+        "en": "Skip the animated boot logo"
+      },
+      "court": {
+        "fr": "Démarrage sans animation, un peu plus rapide.",
+        "en": "Boot without animation, a bit faster."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_taskbar_search_off",
+      "nom": {
+        "fr": "Masquer la zone de recherche de la barre des tâches",
+        "en": "Hide the taskbar search box"
+      },
+      "court": {
+        "fr": "Retire la recherche de la barre des tâches.",
+        "en": "Removes search from the taskbar."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Barre des tâches",
+        "en": "Taskbar"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_taskview_off",
+      "nom": {
+        "fr": "Masquer le bouton Affichage des tâches",
+        "en": "Hide the Task View button"
+      },
+      "court": {
+        "fr": "Retire le bouton Affichage des tâches.",
+        "en": "Removes the Task View button."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Barre des tâches",
+        "en": "Taskbar"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_aero_shake_off",
+      "nom": {
+        "fr": "Désactiver Aero Shake",
+        "en": "Disable Aero Shake"
+      },
+      "court": {
+        "fr": "Secouer une fenêtre ne réduit plus les autres.",
+        "en": "Shaking a window no longer minimizes the others."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_dragfullwindows_off",
+      "nom": {
+        "fr": "Déplacement de fenêtre allégé",
+        "en": "Lightweight window drag"
+      },
+      "court": {
+        "fr": "Seul le contour s’affiche en déplaçant une fenêtre.",
+        "en": "Only an outline shows when moving a window."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_advertising_id_off",
+      "nom": {
+        "fr": "Désactiver l’identifiant de publicité",
+        "en": "Disable the advertising ID"
+      },
+      "court": {
+        "fr": "Coupe l’identifiant qui te suit entre les apps.",
+        "en": "Turns off the ID that tracks you across apps."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_activity_history_off",
+      "nom": {
+        "fr": "Désactiver l’historique d’activité",
+        "en": "Disable Activity History"
+      },
+      "court": {
+        "fr": "Windows ne garde plus ton historique d’activité.",
+        "en": "Windows no longer keeps your activity history."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_tailored_off",
+      "nom": {
+        "fr": "Désactiver les expériences personnalisées",
+        "en": "Disable tailored experiences"
+      },
+      "court": {
+        "fr": "Plus de conseils basés sur tes données.",
+        "en": "No tips based on your data."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_tips_off",
+      "nom": {
+        "fr": "Désactiver les conseils de Windows",
+        "en": "Disable Windows tips"
+      },
+      "court": {
+        "fr": "Coupe les conseils et suggestions de Windows.",
+        "en": "Turns off Windows tips and suggestions."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_start_tracking_off",
+      "nom": {
+        "fr": "Désactiver le suivi des lancements d’apps",
+        "en": "Disable app-launch tracking"
+      },
+      "court": {
+        "fr": "Windows ne suit plus les apps que tu ouvres.",
+        "en": "Windows no longer tracks the apps you open."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_lockscreen_ads_off",
+      "nom": {
+        "fr": "Désactiver les pubs de l’écran de verrouillage",
+        "en": "Disable lock-screen ads"
+      },
+      "court": {
+        "fr": "Plus de pubs sur l’écran de verrouillage.",
+        "en": "No ads on the lock screen."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_start_suggestions_off",
+      "nom": {
+        "fr": "Désactiver les suggestions du menu Démarrer",
+        "en": "Disable Start menu suggestions"
+      },
+      "court": {
+        "fr": "Plus d’apps suggérées dans le menu Démarrer.",
+        "en": "No suggested apps in the Start menu."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_explorer_ads_off",
+      "nom": {
+        "fr": "Désactiver les pubs de l’Explorateur",
+        "en": "Disable File Explorer ads"
+      },
+      "court": {
+        "fr": "Plus de pubs dans l’Explorateur de fichiers.",
+        "en": "No ads in File Explorer."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_chat_taskbar_off",
+      "nom": {
+        "fr": "Masquer l’icône Chat de la barre des tâches",
+        "en": "Hide the taskbar Chat icon"
+      },
+      "court": {
+        "fr": "Retire l’icône Chat (sans effet depuis Windows 11 23H2).",
+        "en": "Removes the Chat icon (no effect since Windows 11 23H2)."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "win_autoplay_off",
+      "nom": {
+        "fr": "Désactiver l’exécution automatique",
+        "en": "Disable AutoPlay"
+      },
+      "court": {
+        "fr": "Plus d’invite à chaque branchement de clé ou disque.",
+        "en": "No prompt each time you plug in a drive."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "svc_retaildemo_off",
+      "nom": {
+        "fr": "Désactiver le service Démo magasin",
+        "en": "Disable Retail Demo service"
+      },
+      "court": {
+        "fr": "Coupe le service de démo en magasin.",
+        "en": "Turns off the retail demo service."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_wisvc_off",
+      "nom": {
+        "fr": "Désactiver le service Windows Insider",
+        "en": "Disable Windows Insider service"
+      },
+      "court": {
+        "fr": "Coupe le service Windows Insider.",
+        "en": "Turns off the Windows Insider service."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_pcasvc_off",
+      "nom": {
+        "fr": "Désactiver l’Assistant de compatibilité des programmes",
+        "en": "Disable Program Compatibility Assistant"
+      },
+      "court": {
+        "fr": "Coupe l’assistant qui surveille les lancements d’apps.",
+        "en": "Turns off the assistant that watches app launches."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_touchkbd_off",
+      "nom": {
+        "fr": "Désactiver le service Clavier tactile",
+        "en": "Disable Touch Keyboard service"
+      },
+      "court": {
+        "fr": "Coupe le clavier tactile sur les PC sans écran tactile.",
+        "en": "Turns off the touch keyboard on non-touch PCs."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "svc_wbio_off",
+      "nom": {
+        "fr": "Désactiver le service biométrique",
+        "en": "Disable biometric service"
+      },
+      "court": {
+        "fr": "Coupe la biométrie si tu n’utilises pas Windows Hello.",
+        "en": "Turns off biometrics if you don’t use Windows Hello."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_cpu_irq8_priority",
+      "nom": {
+        "fr": "Priorité de l’IRQ horloge temps-réel (IRQ8)",
+        "en": "Real-time clock IRQ priority (IRQ8)"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Timers & horloges",
+        "en": "Timers & clocks"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_sys_kill_timeouts",
+      "nom": {
+        "fr": "Raccourcir les délais de fermeture des applis",
+        "en": "Shorten app-close timeouts"
+      },
+      "court": {
+        "fr": "Arrêt plus rapide, sans demande d’enregistrement.",
+        "en": "Faster shutdown, with no prompt to save."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_svc_kill_timeout",
+      "nom": {
+        "fr": "Raccourcir le délai d’arrêt des services",
+        "en": "Shorten service stop timeout"
+      },
+      "court": {
+        "fr": "Arrêt plus rapide, services coupés au bout de 2 s.",
+        "en": "Faster shutdown, services cut off after 2 s."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_mem_clearpagefile_off",
+      "nom": {
+        "fr": "Ne pas effacer le fichier d’échange à l’arrêt",
+        "en": "Don’t clear the pagefile at shutdown"
+      },
+      "court": {
+        "fr": "Déjà le défaut : n’efface plus le fichier d’échange.",
+        "en": "Already default: the page file is not wiped."
+      },
+      "famille": "Memory",
+      "sousGroupe": {
+        "fr": "Mémoire vive",
+        "en": "RAM"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_priv_diagtrack_autologger_off",
+      "nom": {
+        "fr": "Couper l’autologger de télémétrie",
+        "en": "Stop the telemetry autologger"
+      },
+      "court": {
+        "fr": "Coupe le journal de télémétrie lancé au démarrage.",
+        "en": "Turns off the telemetry log started at boot."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Télémétrie",
+        "en": "Telemetry"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_win_notifications_off",
+      "nom": {
+        "fr": "Désactiver les notifications toast",
+        "en": "Disable toast notifications"
+      },
+      "court": {
+        "fr": "Plus de notifications qui surgissent en jeu.",
+        "en": "No notifications popping up while gaming."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_win_search_highlights_off",
+      "nom": {
+        "fr": "Désactiver les temps forts de la recherche",
+        "en": "Disable search highlights"
+      },
+      "court": {
+        "fr": "Retire le contenu dynamique de la recherche.",
+        "en": "Removes dynamic content from search."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_net_initial_rto",
+      "nom": {
+        "fr": "Abaisser le RTO initial TCP",
+        "en": "Lower the initial TCP RTO"
+      },
+      "court": {
+        "fr": "Premier délai de retransmission TCP fixé à 2000 ms.",
+        "en": "First TCP retransmission timeout set to 2000 ms."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_jumbo_off",
+      "nom": {
+        "fr": "Forcer les trames standard (désactiver Jumbo)",
+        "en": "Force standard frames (disable Jumbo)"
+      },
+      "court": {
+        "fr": "Remet les trames réseau standard si Jumbo était actif.",
+        "en": "Restores standard network frames if Jumbo was on."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_wol_off",
+      "nom": {
+        "fr": "Désactiver le Wake-on-LAN",
+        "en": "Disable Wake-on-LAN"
+      },
+      "court": {
+        "fr": "Coupe le réveil du PC par le réseau.",
+        "en": "Turns off waking the PC over the network."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_arp_ns_offload_off",
+      "nom": {
+        "fr": "Désactiver les offloads ARP/NS d’énergie",
+        "en": "Disable power ARP/NS offloads"
+      },
+      "court": {
+        "fr": "La carte ne répond plus seule au réseau en veille.",
+        "en": "The card no longer answers the network alone in sleep."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_priority_vlan_off",
+      "nom": {
+        "fr": "Désactiver le marquage priorité/VLAN",
+        "en": "Disable priority/VLAN tagging"
+      },
+      "court": {
+        "fr": "Marquage VLAN coupé : à éviter avec des VLAN.",
+        "en": "VLAN tagging off: avoid if you use VLANs."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_priv_feedback_off",
+      "nom": {
+        "fr": "Couper les sondages de feedback",
+        "en": "Stop feedback prompts"
+      },
+      "court": {
+        "fr": "Plus d’invites « Donnez votre avis » de Windows.",
+        "en": "No more Windows feedback prompts."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_priv_inking_off",
+      "nom": {
+        "fr": "Couper la collecte écriture/frappe",
+        "en": "Stop ink/typing collection"
+      },
+      "court": {
+        "fr": "Windows ne collecte plus ce que tu écris ou tapes.",
+        "en": "Windows no longer collects your typing and inking."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_win_recent_docs_off",
+      "nom": {
+        "fr": "Ne plus historiser les documents récents",
+        "en": "Stop logging recent documents"
+      },
+      "court": {
+        "fr": "Windows ne garde plus la liste des fichiers récents.",
+        "en": "Windows no longer keeps a recent files list."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Démarrage & notifications",
+        "en": "Startup & notifications"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_svc_dps_off",
+      "nom": {
+        "fr": "Désactiver le service de diagnostic (DPS)",
+        "en": "Disable Diagnostic Policy Service (DPS)"
+      },
+      "court": {
+        "fr": "Coupe le service de diagnostic en arrière-plan.",
+        "en": "Turns off the background diagnostic service."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "adv_svc_wdi_off",
+      "nom": {
+        "fr": "Désactiver la pile de diagnostic (WDI)",
+        "en": "Disable diagnostic stack (WDI)"
+      },
+      "court": {
+        "fr": "Coupe la pile de diagnostic de Windows.",
+        "en": "Turns off the Windows diagnostic stack."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "stab_svc_trk_off",
+      "nom": {
+        "fr": "Désactiver le suivi des liens distribués (TrkWks)",
+        "en": "Disable Distributed Link Tracking (TrkWks)"
+      },
+      "court": {
+        "fr": "Coupe le suivi des fichiers déplacés sur le réseau.",
+        "en": "Turns off tracking of files moved on the network."
+      },
+      "famille": "Services",
+      "sousGroupe": {
+        "fr": "Services Windows",
+        "en": "Windows services"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "net_heuristics_off",
+      "nom": {
+        "fr": "Désactiver les heuristiques TCP",
+        "en": "Disable TCP heuristics"
+      },
+      "court": {
+        "fr": "Windows ne bride plus seul la fenêtre TCP.",
+        "en": "Windows no longer restricts the TCP window by itself."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_nonsack_off",
+      "nom": {
+        "fr": "Désactiver la résilience RTT non-SACK",
+        "en": "Disable non-SACK RTT resiliency"
+      },
+      "court": {
+        "fr": "Résilience non-SACK coupée, souvent déjà le défaut.",
+        "en": "Non-SACK resiliency off, often already the default."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_fastopen_on",
+      "nom": {
+        "fr": "Activer TCP Fast Open",
+        "en": "Enable TCP Fast Open"
+      },
+      "court": {
+        "fr": "TCP Fast Open activé, souvent déjà le défaut.",
+        "en": "TCP Fast Open on, often already the default."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_pacing_off",
+      "nom": {
+        "fr": "Désactiver le pacing TCP",
+        "en": "Disable TCP pacing"
+      },
+      "court": {
+        "fr": "Pacing TCP coupé, souvent déjà le défaut.",
+        "en": "TCP pacing off, often already the default."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_qos_reserve_off",
+      "nom": {
+        "fr": "Réservation QoS du planificateur à 0",
+        "en": "QoS scheduler reservation to 0"
+      },
+      "court": {
+        "fr": "Réservation QoS à zéro, effet quasi nul.",
+        "en": "QoS reservation set to zero, almost no effect."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_wake_timers_off",
+      "nom": {
+        "fr": "Désactiver les minuteurs de réveil",
+        "en": "Disable wake timers"
+      },
+      "court": {
+        "fr": "Les tâches programmées ne réveillent plus le PC.",
+        "en": "Scheduled tasks no longer wake the PC."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Plan & veilles",
+        "en": "Plan & sleep states"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_remote_assist_off",
+      "nom": {
+        "fr": "Désactiver l’Assistance à distance",
+        "en": "Disable Remote Assistance"
+      },
+      "court": {
+        "fr": "Coupe l’Assistance à distance de Windows.",
+        "en": "Turns off Windows Remote Assistance."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "rss_disable",
+      "nom": {
+        "fr": "Désactiver le RSS réseau",
+        "en": "Disable network RSS"
+      },
+      "court": {
+        "fr": "Le réseau reste sur un seul cœur : latence régulière.",
+        "en": "Networking stays on one core for steady latency."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "tcp_autotuning",
+      "nom": {
+        "fr": "Désactiver l’auto-tuning TCP",
+        "en": "Disable TCP auto-tuning"
+      },
+      "court": {
+        "fr": "Fenêtre TCP fixe : téléchargements bridés.",
+        "en": "Fixed TCP window: downloads are throttled."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Débit & files d’attente",
+        "en": "Throughput & queues"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_nic_buffers",
+      "nom": {
+        "fr": "Augmenter les buffers de la carte réseau",
+        "en": "Increase NIC buffers"
+      },
+      "court": {
+        "fr": "Tampons réseau à 2048 : moins de paquets perdus.",
+        "en": "Network buffers at 2048: fewer dropped packets."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "Carte réseau",
+        "en": "Network card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "pwr_perf_inc_threshold",
+      "nom": {
+        "fr": "Montée en fréquence instantanée",
+        "en": "Instant clock ramp-up"
+      },
+      "court": {
+        "fr": "Montée en fréquence dès une faible charge.",
+        "en": "Clocks ramp up at a light load."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_perf_dec_threshold",
+      "nom": {
+        "fr": "Seuil de baisse de fréquence à 100 %",
+        "en": "Clock decrease threshold at 100%"
+      },
+      "court": {
+        "fr": "Seuil de baisse à 100 %, effet probablement inverse.",
+        "en": "Decrease threshold at 100%, likely the opposite effect."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_sys_cooling_active",
+      "nom": {
+        "fr": "Refroidissement actif (anti-bridage)",
+        "en": "Active cooling (anti-throttle)"
+      },
+      "court": {
+        "fr": "Le ventilateur accélère avant de brider le processeur.",
+        "en": "Fans speed up before the CPU throttles."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_perf_autonomous_off",
+      "nom": {
+        "fr": "Contrôle manuel des fréquences (HWP désactivé)",
+        "en": "Manual clock control (HWP off)"
+      },
+      "court": {
+        "fr": "Windows choisit les fréquences, souvent moins réactif.",
+        "en": "Windows picks the clocks, often less responsive."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_perf_history_off",
+      "nom": {
+        "fr": "Décisions de fréquence instantanées",
+        "en": "Instant clock decisions"
+      },
+      "court": {
+        "fr": "Historique de performance à 0, valeur peut-être refusée.",
+        "en": "Performance history at 0, value may be refused."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_perf_inc_policy_rocket",
+      "nom": {
+        "fr": "Politique de boost « Rocket »",
+        "en": "“Rocket” boost policy"
+      },
+      "court": {
+        "fr": "Montée en fréquence la plus rapide possible.",
+        "en": "The fastest possible clock ramp-up."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_proc_dc_full",
+      "nom": {
+        "fr": "Pleine fréquence sur batterie",
+        "en": "Full clocks on battery"
+      },
+      "court": {
+        "fr": "Pleine fréquence sur batterie : chaleur et autonomie en baisse.",
+        "en": "Full CPU clock on battery: more heat, less battery life."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "boot_hypervisor_off",
+      "nom": {
+        "fr": "Désactiver l’hyperviseur (VBS)",
+        "en": "Disable hypervisor (VBS)"
+      },
+      "court": {
+        "fr": "Coupe l’hyperviseur : plus de WSL 2 ni d’Hyper-V.",
+        "en": "Turns off the hypervisor: no more WSL 2 or Hyper-V."
+      },
+      "famille": "Perf",
+      "sousGroupe": {
+        "fr": "Sécurité & virtualisation (FPS)",
+        "en": "Security & virtualization (FPS)"
+      },
+      "impact": "fort",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "boot_x2apic_on",
+      "nom": {
+        "fr": "Activer x2APIC (interruptions)",
+        "en": "Enable x2APIC (interrupts)"
+      },
+      "court": {
+        "fr": "Active x2APIC, souvent déjà actif.",
+        "en": "Turns on x2APIC, often already on."
+      },
+      "famille": "Perf",
+      "sousGroupe": {
+        "fr": "Sécurité & virtualisation (FPS)",
+        "en": "Security & virtualization (FPS)"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "boot_vsm_off",
+      "nom": {
+        "fr": "Désactiver le mode sécurisé virtuel (VSM)",
+        "en": "Disable Virtual Secure Mode (VSM)"
+      },
+      "court": {
+        "fr": "Coupe le mode sécurisé virtuel : moins de sécurité.",
+        "en": "Turns off Virtual Secure Mode: less security."
+      },
+      "famille": "Perf",
+      "sousGroupe": {
+        "fr": "Sécurité & virtualisation (FPS)",
+        "en": "Security & virtualization (FPS)"
+      },
+      "impact": "fort",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_thread_dpc_off",
+      "nom": {
+        "fr": "Exécuter les DPC au niveau DISPATCH",
+        "en": "Run DPCs at DISPATCH level"
+      },
+      "court": {
+        "fr": "DPC hors des threads, effet non démontré.",
+        "en": "No threaded DPCs, effect unproven."
+      },
+      "famille": "Cpu",
+      "sousGroupe": {
+        "fr": "Ordonnanceur & priorités",
+        "en": "Scheduler & priorities"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_speech_off",
+      "nom": {
+        "fr": "Couper la reconnaissance vocale en ligne",
+        "en": "Disable online speech recognition"
+      },
+      "court": {
+        "fr": "Ta voix n’est plus envoyée au cloud Microsoft.",
+        "en": "Your voice is no longer sent to Microsoft’s cloud."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_location_off",
+      "nom": {
+        "fr": "Désactiver le suivi de localisation",
+        "en": "Disable location tracking"
+      },
+      "court": {
+        "fr": "Plus aucune app ne peut suivre ta position.",
+        "en": "No app can track your location anymore."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_websearch_off",
+      "nom": {
+        "fr": "Couper la recherche web dans le menu Démarrer",
+        "en": "Disable web search in Start menu"
+      },
+      "court": {
+        "fr": "Recherche locale seule dans le menu Démarrer.",
+        "en": "Local-only search in the Start menu."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_appcompat_telemetry_off",
+      "nom": {
+        "fr": "Désactiver la télémétrie de compatibilité (AppCompat)",
+        "en": "Disable compatibility telemetry (AppCompat)"
+      },
+      "court": {
+        "fr": "Windows n’inventorie plus tes programmes en fond.",
+        "en": "Windows stops scanning your programs in the background."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Télémétrie",
+        "en": "Telemetry"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_feedback_policy_off",
+      "nom": {
+        "fr": "Bloquer les demandes de feedback Windows",
+        "en": "Block Windows feedback prompts"
+      },
+      "court": {
+        "fr": "Windows ne te demande plus ton avis.",
+        "en": "Windows stops asking for your feedback."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_thirdparty_suggestions_off",
+      "nom": {
+        "fr": "Couper les suggestions/pubs tierces",
+        "en": "Disable third-party suggestions/ads"
+      },
+      "court": {
+        "fr": "Plus de contenu sponsorisé ni d’apps suggérées.",
+        "en": "No sponsored content or suggested apps."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicité & suggestions",
+        "en": "Ads & suggestions"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_wifi_sense_off",
+      "nom": {
+        "fr": "Désactiver Wi-Fi Sense",
+        "en": "Disable Wi-Fi Sense"
+      },
+      "court": {
+        "fr": "Wi-Fi Sense coupé, sans effet sur Windows récent.",
+        "en": "Wi-Fi Sense off, no effect on recent Windows."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_delivery_opt_off",
+      "nom": {
+        "fr": "Couper le partage P2P des mises à jour (Delivery Optimization)",
+        "en": "Disable P2P update sharing (Delivery Optimization)"
+      },
+      "court": {
+        "fr": "Ton PC ne relaie plus les mises à jour des autres.",
+        "en": "Your PC stops relaying updates to others."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "stab_services_pipe_timeout",
+      "nom": {
+        "fr": "Allonger le délai de démarrage des services",
+        "en": "Extend service startup timeout"
+      },
+      "court": {
+        "fr": "Les services ont plus de temps pour démarrer.",
+        "en": "Services get more time to start."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "stab_no_auto_reboot",
+      "nom": {
+        "fr": "Pas de redémarrage auto pendant l’utilisation",
+        "en": "No auto-reboot while in use"
+      },
+      "court": {
+        "fr": "Limite les redémarrages automatiques de Windows Update.",
+        "en": "Limits Windows Update automatic restarts."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "fs_ntfs_mft_zone",
+      "nom": {
+        "fr": "Réserver de l’espace pour la table NTFS (MFT)",
+        "en": "Reserve space for the NTFS table (MFT)"
+      },
+      "court": {
+        "fr": "Table des fichiers moins fragmentée sur les gros disques.",
+        "en": "Less file table fragmentation on big drives."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "input_kbd_repeat_fast",
+      "nom": {
+        "fr": "Répétition clavier la plus rapide",
+        "en": "Fastest keyboard repeat"
+      },
+      "court": {
+        "fr": "Une touche maintenue se répète tout de suite.",
+        "en": "A held key repeats right away."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "input_mouse_hover_off",
+      "nom": {
+        "fr": "Réduire le délai de survol souris",
+        "en": "Reduce mouse hover delay"
+      },
+      "court": {
+        "fr": "Infobulles quasi instantanées, aucun effet en jeu.",
+        "en": "Near-instant tooltips, no effect in games."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "input_mouse_trails_off",
+      "nom": {
+        "fr": "Désactiver les traînées du curseur",
+        "en": "Disable pointer trails"
+      },
+      "court": {
+        "fr": "Plus de traînée derrière le curseur (défaut Windows).",
+        "en": "No trail behind the cursor (Windows default)."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "input_sticky_keys_off",
+      "nom": {
+        "fr": "Désactiver les touches rémanentes/filtres/bascule",
+        "en": "Disable Sticky/Filter/Toggle Keys"
+      },
+      "court": {
+        "fr": "Plus de fenêtre surprise en pleine partie.",
+        "en": "No surprise pop-ups mid-game."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "net_tcp_retrans_low",
+      "nom": {
+        "fr": "Détecter plus vite une connexion perdue (TCP)",
+        "en": "Detect a dropped connection faster (TCP)"
+      },
+      "court": {
+        "fr": "Une connexion perdue est détectée plus vite.",
+        "en": "A dropped connection is detected faster."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "edge_background_off",
+      "nom": {
+        "fr": "Couper les processus de fond d’Edge",
+        "en": "Kill Edge background processes"
+      },
+      "court": {
+        "fr": "Edge ne tourne plus en arrière-plan.",
+        "en": "Edge no longer runs in the background."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_monitor_latency_off",
+      "nom": {
+        "fr": "Tolérance de latence d’affichage à zéro",
+        "en": "Zero display latency tolerance"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "audio_mmcss_lowlatency",
+      "nom": {
+        "fr": "Profil planificateur audio basse latence",
+        "en": "Low-latency audio scheduler (MMCSS)"
+      },
+      "court": {
+        "fr": "Tâches audio de Windows en catégorie haute.",
+        "en": "Windows audio tasks set to the High category."
+      },
+      "famille": "Audio",
+      "sousGroupe": {
+        "fr": "Audio",
+        "en": "Audio"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "audio_protected_dg_off",
+      "nom": {
+        "fr": "Sortir audiodg du mode protégé",
+        "en": "Take audiodg out of protected mode"
+      },
+      "court": {
+        "fr": "Moteur audio hors mode protégé, pour diagnostic.",
+        "en": "Audio engine out of protected mode, for diagnostics."
+      },
+      "famille": "Audio",
+      "sousGroupe": {
+        "fr": "Audio",
+        "en": "Audio"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "audio_mmcss_no_lazy",
+      "nom": {
+        "fr": "MMCSS hors mode paresseux",
+        "en": "MMCSS out of lazy mode"
+      },
+      "court": {
+        "fr": "Valeur non documentée, effet non démontré.",
+        "en": "Undocumented value, effect unproven."
+      },
+      "famille": "Audio",
+      "sousGroupe": {
+        "fr": "Audio",
+        "en": "Audio"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": false
+    },
+    {
+      "id": "audio_ducking_off",
+      "nom": {
+        "fr": "Couper la baisse de volume pendant les appels",
+        "en": "Stop volume ducking during calls"
+      },
+      "court": {
+        "fr": "Le son du jeu ne baisse plus pendant les appels.",
+        "en": "Game audio no longer drops during calls."
+      },
+      "famille": "Audio",
+      "sousGroupe": {
+        "fr": "Audio",
+        "en": "Audio"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "audio_bt_absvol_off",
+      "nom": {
+        "fr": "Désactiver l’Absolute Volume Bluetooth",
+        "en": "Disable Bluetooth Absolute Volume"
+      },
+      "court": {
+        "fr": "Volume Bluetooth plus stable sur ton casque.",
+        "en": "Steadier Bluetooth volume on your headset."
+      },
+      "famille": "Audio",
+      "sousGroupe": {
+        "fr": "Audio",
+        "en": "Audio"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "ctrl_nexus_gamebar_off",
+      "nom": {
+        "fr": "Bouton Xbox sans Game Bar",
+        "en": "Xbox button without Game Bar"
+      },
+      "court": {
+        "fr": "Le bouton Xbox n’ouvre plus la Game Bar.",
+        "en": "The Xbox button no longer opens Game Bar."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "ctrl_gamebar_panel_off",
+      "nom": {
+        "fr": "Pas de panneau Game Bar au démarrage",
+        "en": "No Game Bar panel at startup"
+      },
+      "court": {
+        "fr": "Plus de panneau Game Bar au lancement d’un jeu.",
+        "en": "No Game Bar panel when a game starts."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "ctrl_gamebar_tips_off",
+      "nom": {
+        "fr": "Couper les conseils Game Bar",
+        "en": "Disable Game Bar tips"
+      },
+      "court": {
+        "fr": "Plus de conseils Game Bar en pleine partie.",
+        "en": "No Game Bar tips mid-game."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "pwr_perf_dec_time",
+      "nom": {
+        "fr": "Garder les fréquences hautes plus longtemps",
+        "en": "Hold clocks longer"
+      },
+      "court": {
+        "fr": "Le processeur garde ses fréquences hautes plus longtemps.",
+        "en": "The CPU keeps high clocks longer."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_perf_inc_time",
+      "nom": {
+        "fr": "Montée en fréquence sans délai",
+        "en": "No-delay clock ramp"
+      },
+      "court": {
+        "fr": "Délai de montée en fréquence à 0, valeur peut-être refusée.",
+        "en": "Ramp-up delay at 0, value may be refused."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_latency_hint_perf",
+      "nom": {
+        "fr": "Pleine perf pour les apps sensibles à la latence",
+        "en": "Full perf for latency-sensitive apps"
+      },
+      "court": {
+        "fr": "Pleine puissance pour les apps sensibles, effet minime.",
+        "en": "Full power for latency-sensitive apps, minor effect."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "pwr_perf_dec_policy_ideal",
+      "nom": {
+        "fr": "Descente de fréquence « Ideal »",
+        "en": "“Ideal” clock down-shift"
+      },
+      "court": {
+        "fr": "Politique de baisse de fréquence « Ideal ».",
+        "en": "“Ideal” clock decrease policy."
+      },
+      "famille": "Power",
+      "sousGroupe": {
+        "fr": "Comportement du processeur",
+        "en": "Processor behavior"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "gpu_msi_mode",
+      "nom": {
+        "fr": "Mode MSI pour le GPU (interruptions)",
+        "en": "GPU MSI mode (interrupts)"
+      },
+      "court": {
+        "fr": "Interruptions MSI pour la carte graphique, souvent déjà actif.",
+        "en": "MSI interrupts for the graphics card, often already on."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "moyen",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ui_taskbar_anim_off",
+      "nom": {
+        "fr": "Couper l’animation de la barre des tâches",
+        "en": "Disable taskbar animation"
+      },
+      "court": {
+        "fr": "Plus d’animation de la barre des tâches.",
+        "en": "No taskbar animation."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ui_listview_shadow_off",
+      "nom": {
+        "fr": "Supprimer l’ombre des libellés d’icônes",
+        "en": "Remove icon-label shadow"
+      },
+      "court": {
+        "fr": "Plus d’ombre sous le texte des icônes du bureau.",
+        "en": "No shadow under desktop icon labels."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ui_listview_alpha_off",
+      "nom": {
+        "fr": "Supprimer la sélection translucide",
+        "en": "Remove translucent selection"
+      },
+      "court": {
+        "fr": "Sélection opaque dans l’Explorateur, plus légère.",
+        "en": "Solid selection box in Explorer, lighter to draw."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ui_aero_peek_off",
+      "nom": {
+        "fr": "Désactiver l’Aero Peek",
+        "en": "Disable Aero Peek"
+      },
+      "court": {
+        "fr": "Coupe l’aperçu du bureau Aero Peek.",
+        "en": "Turns off the Aero Peek desktop preview."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Animations & effets",
+        "en": "Animations & effects"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ui_taskbar_thumb_delay0",
+      "nom": {
+        "fr": "Aperçus de la barre des tâches instantanés",
+        "en": "Instant taskbar previews"
+      },
+      "court": {
+        "fr": "Les miniatures de la barre des tâches sont instantanées.",
+        "en": "Taskbar thumbnails appear instantly."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_perf_icon_cache_large",
+      "nom": {
+        "fr": "Agrandir le cache d’icônes",
+        "en": "Enlarge the icon cache"
+      },
+      "court": {
+        "fr": "Cache d’icônes agrandi : Explorateur plus fluide.",
+        "en": "Bigger icon cache for a smoother Explorer."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_ui_explorer_separate_process",
+      "nom": {
+        "fr": "Explorateur en processus séparés",
+        "en": "Explorer in separate processes"
+      },
+      "court": {
+        "fr": "Chaque dossier s’ouvre dans son propre processus.",
+        "en": "Each folder window runs in its own process."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Réactivité de l’interface",
+        "en": "UI responsiveness"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_crashdump_off",
+      "nom": {
+        "fr": "Désactiver le vidage mémoire sur incident",
+        "en": "Disable crash memory dump"
+      },
+      "court": {
+        "fr": "Plus de vidage mémoire, donc plus de diagnostic.",
+        "en": "No memory dump, so no crash diagnosis."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "eleve",
+      "redemarrage": true,
+      "expert": true,
+      "fiable": false,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_storage_sense_off",
+      "nom": {
+        "fr": "Désactiver l’assistant de stockage",
+        "en": "Disable Storage Sense"
+      },
+      "court": {
+        "fr": "Plus de nettoyage disque automatique en arrière-plan.",
+        "en": "No automatic disk cleanup in the background."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_nv_telemetry_off",
+      "nom": {
+        "fr": "Couper la télémétrie NVIDIA",
+        "en": "Stop NVIDIA telemetry"
+      },
+      "court": {
+        "fr": "Coupe la télémétrie NVIDIA des anciens pilotes.",
+        "en": "Turns off NVIDIA telemetry on older drivers."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Télémétrie",
+        "en": "Telemetry"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_auto_maintenance_off",
+      "nom": {
+        "fr": "Désactiver la maintenance automatique",
+        "en": "Disable automatic maintenance"
+      },
+      "court": {
+        "fr": "Plus de maintenance automatique, même au repos.",
+        "en": "No more automatic maintenance, even when idle."
+      },
+      "famille": "System",
+      "sousGroupe": {
+        "fr": "Maintenance & arrière-plan",
+        "en": "Maintenance & background"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_compat_telemetry_off",
+      "nom": {
+        "fr": "Désactiver l’évaluateur de compatibilité",
+        "en": "Disable the Compatibility Appraiser"
+      },
+      "court": {
+        "fr": "Coupe une tâche qui peut charger le processeur en fond.",
+        "en": "Turns off a task that can load the CPU in the background."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Télémétrie",
+        "en": "Telemetry"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_telemetry_tasks_off",
+      "nom": {
+        "fr": "Désactiver les tâches de télémétrie",
+        "en": "Disable telemetry tasks"
+      },
+      "court": {
+        "fr": "Coupe les tâches de télémétrie qui se réveillent en fond.",
+        "en": "Turns off telemetry tasks that wake in the background."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Télémétrie",
+        "en": "Telemetry"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "adv_stab_storahci_lpm_off",
+      "nom": {
+        "fr": "Désactiver l’éco-énergie du stockage (AHCI)",
+        "en": "Disable storage power saving (AHCI)"
+      },
+      "court": {
+        "fr": "Le lien SATA ne se met plus en veille sur secteur.",
+        "en": "The SATA link no longer sleeps on AC power."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "PCIe & stockage",
+        "en": "PCIe & storage"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_consumer_features_off",
+      "nom": {
+        "fr": "Bloquer les apps promues auto-installées",
+        "en": "Block auto-installed promoted apps"
+      },
+      "court": {
+        "fr": "Bloque les apps sponsorisées, selon l’édition de Windows.",
+        "en": "Blocks sponsored apps, depending on your Windows edition."
+      },
+      "famille": "Ads",
+      "sousGroupe": {
+        "fr": "Publicités Windows",
+        "en": "Windows ads"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "priv_clipboard_cloud_off",
+      "nom": {
+        "fr": "Couper le presse-papiers cloud",
+        "en": "Disable cloud clipboard"
+      },
+      "court": {
+        "fr": "Ce que tu copies n’est plus envoyé au cloud.",
+        "en": "What you copy is no longer sent to the cloud."
+      },
+      "famille": "Privacy",
+      "sousGroupe": {
+        "fr": "Données & suivi",
+        "en": "Data & tracking"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "ui_taskbar_end_task",
+      "nom": {
+        "fr": "« Terminer la tâche » dans la barre des tâches",
+        "en": "“End task” on the taskbar"
+      },
+      "court": {
+        "fr": "Ferme un jeu figé depuis la barre des tâches.",
+        "en": "Close a frozen game from the taskbar."
+      },
+      "famille": "Interface",
+      "sousGroupe": {
+        "fr": "Barre des tâches",
+        "en": "Taskbar"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_long_paths_on",
+      "nom": {
+        "fr": "Activer les chemins longs (> 260 caractères)",
+        "en": "Enable long paths (> 260 chars)"
+      },
+      "court": {
+        "fr": "Autorise les chemins de plus de 260 caractères.",
+        "en": "Allows paths longer than 260 characters."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": true,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "net_teredo_off",
+      "nom": {
+        "fr": "Désactiver le tunneling Teredo",
+        "en": "Disable Teredo tunneling"
+      },
+      "court": {
+        "fr": "Coupe Teredo, utilisé par le multijoueur Xbox.",
+        "en": "Turns off Teredo, used by Xbox multiplayer."
+      },
+      "famille": "Network",
+      "sousGroupe": {
+        "fr": "TCP & latence",
+        "en": "TCP & latency"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "sys_reserved_storage_off",
+      "nom": {
+        "fr": "Libérer le stockage réservé (~7 Go)",
+        "en": "Free reserved storage (~7 GB)"
+      },
+      "court": {
+        "fr": "Récupère environ 7 Go, au risque de bloquer une mise à jour.",
+        "en": "Frees about 7 GB, at the risk of blocking an update."
+      },
+      "famille": "Storage",
+      "sousGroupe": {
+        "fr": "Disque & NTFS",
+        "en": "Disk & NTFS"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    }
+  ],
+  "packs": [
+    {
+      "cle": "Latency",
+      "nom": {
+        "fr": "Latence",
+        "en": "Latency"
+      },
+      "desc": {
+        "fr": "Pour les PC déjà performants : réglages reconnus pour réduire la latence du système. Redémarrage requis. Réversible.",
+        "en": "For already-fast PCs: settings known to reduce system latency. Restart required. Reversible."
+      },
+      "tweaks": [
+        "ultimate_perf",
+        "timer_res",
+        "adv_mmcss_games",
+        "edge_background_off",
+        "adv_power_throttling_off",
+        "cpu_throttle",
+        "cpu_parking",
+        "cpu_global_timer_req",
+        "cpu_distribute_timers",
+        "boot_x2apic_on",
+        "mouse_accel",
+        "usb_suspend",
+        "input_sticky_keys_off",
+        "ui_foreground_lock_off",
+        "gpu_hags",
+        "gpu_nv_max_perf",
+        "gpu_nv_dynamic_pstate_off",
+        "gpu_amd_ulps_off",
+        "gpu_amd_stutter_off",
+        "gamedvr_off",
+        "fso_global",
+        "gpu_msi_mode",
+        "audio_mmcss_lowlatency",
+        "audio_ducking_off",
+        "network_throttle",
+        "tcp_ack_freq",
+        "adv_nic_power_saving_off",
+        "adv_nic_eee_off",
+        "adv_nic_green_eth_off",
+        "adv_nic_selective_suspend_off",
+        "cpu_serialize_timers",
+        "pwr_pcie_aspm_off",
+        "adv_thread_dpc_off",
+        "adv_nic_interrupt_moderation_off",
+        "gpu_monitor_latency_off"
+      ]
+    },
+    {
+      "cle": "Stability",
+      "nom": {
+        "fr": "Stabilité",
+        "en": "Stability"
+      },
+      "desc": {
+        "fr": "Pour les PC qui saccadent : réglages contre les à-coups et les décrochages. Redémarrage requis. Réversible.",
+        "en": "For PCs that stutter: settings against hitches and drops. Restart required. Reversible."
+      },
+      "tweaks": [
+        "ultimate_perf",
+        "timer_res",
+        "adv_mmcss_games",
+        "edge_background_off",
+        "adv_power_throttling_off",
+        "cpu_throttle",
+        "cpu_parking",
+        "cpu_boost",
+        "gpu_hags",
+        "adv_gpu_tdr_delay",
+        "gpu_nv_max_perf",
+        "gpu_nv_dynamic_pstate_off",
+        "gpu_amd_ulps_off",
+        "gpu_amd_stutter_off",
+        "gpu_amd_mclk_switch_off",
+        "gpu_amd_powerdown_off",
+        "adv_dwm_mpo_off",
+        "gamedvr_off",
+        "fso_global",
+        "gpu_game_mode",
+        "pagefile_exec",
+        "adv_prefetch_off",
+        "adv_sysmain_off",
+        "adv_paging_combine_off",
+        "adv_ntfs_lastaccess_off",
+        "pwr_disk_idle_off",
+        "gamedvr_policy_off",
+        "svc_dusm_off",
+        "adv_diagtrack_off",
+        "adv_win_search_off",
+        "adv_ui_explorer_separate_process",
+        "input_sticky_keys_off",
+        "pwr_fastboot_off",
+        "pwr_wake_timers_off",
+        "sys_telemetry_off",
+        "priv_net_autologgers_off",
+        "adv_ndu_off",
+        "adv_fth_off",
+        "adv_bg_apps_off",
+        "adv_stab_storage_sense_off",
+        "adv_stab_compat_telemetry_off",
+        "adv_stab_telemetry_tasks_off",
+        "adv_stab_nv_telemetry_off",
+        "sys_wersvc_off",
+        "stab_svc_trk_off",
+        "svc_mapsbroker_off",
+        "stab_no_auto_reboot",
+        "fs_8dot3_off"
+      ]
+    },
+    {
+      "cle": "Performance",
+      "nom": {
+        "fr": "Performance",
+        "en": "Performance"
+      },
+      "desc": {
+        "fr": "Carte graphique et processeur à pleine puissance, réglages les plus poussés : le PC consomme et chauffe davantage. Redémarrage requis. Réversible.",
+        "en": "Graphics card and processor at full power, the most aggressive settings: the PC draws more power and runs warmer. Restart required. Reversible."
+      },
+      "tweaks": [
+        "ultimate_perf",
+        "timer_res",
+        "adv_mmcss_games",
+        "edge_background_off",
+        "adv_power_throttling_off",
+        "cpu_throttle",
+        "cpu_parking",
+        "cpu_boost",
+        "cpu_global_timer_req",
+        "cpu_distribute_timers",
+        "gpu_hags",
+        "gpu_nv_max_perf",
+        "gpu_nv_dynamic_pstate_off",
+        "gpu_nv_rtd3_off",
+        "gpu_nv_perf_src_max",
+        "gpu_amd_ulps_off",
+        "gpu_amd_stutter_off",
+        "gpu_amd_powerdown_off",
+        "gpu_amd_frt_off",
+        "gpu_game_mode",
+        "fps_gpu_pref_high",
+        "gpu_iommu_contiguous",
+        "gpu_msi_mode",
+        "gamedvr_off",
+        "fso_global",
+        "pagefile_exec",
+        "adv_prefetch_off",
+        "adv_sysmain_off",
+        "adv_paging_combine_off",
+        "adv_mem_compression_off",
+        "mouse_accel",
+        "adv_ndu_off",
+        "adv_fth_off",
+        "adv_bg_apps_off",
+        "boot_x2apic_on",
+        "gpu_nv_aspm_off",
+        "gpu_amd_clock_gating_off",
+        "gpu_amd_powergating_off",
+        "cpu_tsx_off",
+        "fs_8dot3_off",
+        "pwr_sys_cooling_active",
+        "pwr_latency_hint_perf",
+        "gpu_nv_prefer_contig_sysmem",
+        "gpu_amd_aspm_off",
+        "gpu_amd_sclk_deepsleep_off",
+        "gpu_amd_dma_powergating_off",
+        "gpu_amd_media_powergating_off",
+        "gpu_amd_antilag",
+        "gpu_nv_percore_dpc"
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "cle": "home",
+      "nom": {
+        "fr": "Accueil",
+        "en": "Home"
+      },
+      "icone": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Dashboard",
+          "nom": {
+            "fr": "Accueil",
+            "en": "Home"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "opt",
+      "nom": {
+        "fr": "Optimisations",
+        "en": "Optimizations"
+      },
+      "icone": "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Tweaks",
+          "nom": {
+            "fr": "Tweaks",
+            "en": "Tweaks"
+          }
+        },
+        {
+          "cle": "GpuStudio",
+          "nom": {
+            "fr": "Carte graphique",
+            "en": "Graphics card"
+          }
+        },
+        {
+          "cle": "Devices",
+          "nom": {
+            "fr": "Souris & clavier",
+            "en": "Mouse & keyboard"
+          }
+        },
+        {
+          "cle": "Controller",
+          "nom": {
+            "fr": "Manette",
+            "en": "Controller"
+          }
+        },
+        {
+          "cle": "Audio",
+          "nom": {
+            "fr": "Audio",
+            "en": "Audio"
+          }
+        },
+        {
+          "cle": "Screen",
+          "nom": {
+            "fr": "Écran",
+            "en": "Display"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "net",
+      "nom": {
+        "fr": "Réseau",
+        "en": "Network"
+      },
+      "icone": "M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Network",
+          "nom": {
+            "fr": "Tweaks réseau",
+            "en": "Network tweaks"
+          }
+        },
+        {
+          "cle": "AdapterSettings",
+          "nom": {
+            "fr": "Carte réseau",
+            "en": "Network adapter"
+          }
+        },
+        {
+          "cle": "Dns",
+          "nom": {
+            "fr": "Ping & DNS",
+            "en": "Ping & DNS"
+          }
+        },
+        {
+          "cle": "NetLab",
+          "nom": {
+            "fr": "Speed test",
+            "en": "Speed test"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "sys",
+      "nom": {
+        "fr": "Système",
+        "en": "System"
+      },
+      "icone": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "WinServices",
+          "nom": {
+            "fr": "Services",
+            "en": "Services"
+          }
+        },
+        {
+          "cle": "WinFeatures",
+          "nom": {
+            "fr": "Fonctionnalités",
+            "en": "Features"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "bios",
+      "nom": {
+        "fr": "BIOS",
+        "en": "BIOS"
+      },
+      "icone": "M6 6h12v12H6zM9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "BiosGuide",
+          "nom": {
+            "fr": "BIOS",
+            "en": "BIOS"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "clean",
+      "nom": {
+        "fr": "Nettoyage",
+        "en": "Cleanup"
+      },
+      "icone": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Cleanup",
+          "nom": {
+            "fr": "Fichiers inutiles",
+            "en": "Junk files"
+          }
+        },
+        {
+          "cle": "Startup",
+          "nom": {
+            "fr": "Démarrage",
+            "en": "Startup"
+          }
+        },
+        {
+          "cle": "Debloat",
+          "nom": {
+            "fr": "Apps Microsoft",
+            "en": "Microsoft apps"
+          }
+        },
+        {
+          "cle": "Uninstaller",
+          "nom": {
+            "fr": "Désinstalleur",
+            "en": "Uninstaller"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "repair",
+      "nom": {
+        "fr": "Réparation",
+        "en": "Repair"
+      },
+      "icone": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Diagnostic",
+          "nom": {
+            "fr": "Réparations",
+            "en": "Repairs"
+          }
+        },
+        {
+          "cle": "Drivers",
+          "nom": {
+            "fr": "Périphériques",
+            "en": "Devices"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "diag",
+      "nom": {
+        "fr": "Diagnostic",
+        "en": "Diagnostics"
+      },
+      "icone": "M3 12h4l3-8 4 16 3-8h4",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Monitoring",
+          "nom": {
+            "fr": "Surveillance",
+            "en": "Monitoring"
+          }
+        },
+        {
+          "cle": "DpcLatency",
+          "nom": {
+            "fr": "Latence DPC",
+            "en": "DPC latency"
+          }
+        },
+        {
+          "cle": "StressTest",
+          "nom": {
+            "fr": "Stress test",
+            "en": "Stress test"
+          }
+        },
+        {
+          "cle": "Config",
+          "nom": {
+            "fr": "Ma configuration",
+            "en": "My configuration"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "presets",
+      "nom": {
+        "fr": "Presets",
+        "en": "Presets"
+      },
+      "icone": "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5",
+      "separateur": true,
+      "pages": [
+        {
+          "cle": "Share",
+          "nom": {
+            "fr": "Presets",
+            "en": "Presets"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "hist",
+      "nom": {
+        "fr": "Historique",
+        "en": "History"
+      },
+      "icone": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Journal",
+          "nom": {
+            "fr": "Historique",
+            "en": "History"
+          }
+        }
+      ]
+    }
+  ],
+  "textes": {
+    "Hist_JrSearch": {
+      "fr": "Rechercher un tweak, une page…",
+      "en": "Search a tweak, a page…"
+    },
+    "Mon2_HeadWatching": {
+      "fr": "Surveillance en direct",
+      "en": "Live monitoring"
+    },
+    "Mon2_SubWatching": {
+      "fr": "Tout est réactif, avec une large marge disponible.",
+      "en": "Everything is responsive, with plenty of headroom to spare."
+    },
+    "RDiag_Cpu": {
+      "fr": "Processeur",
+      "en": "Processor"
+    },
+    "RDiag_CpuMargin": {
+      "fr": "Marge du processeur",
+      "en": "Processor headroom"
+    },
+    "RDiag_Gpu": {
+      "fr": "Carte graphique",
+      "en": "Graphics card"
+    },
+    "RDiag_Live": {
+      "fr": "En direct",
+      "en": "Live"
+    },
+    "RDiag_LiveAnalysis": {
+      "fr": "Analyse en direct",
+      "en": "Live analysis"
+    },
+    "RDiag_LoadLive": {
+      "fr": "Charge en direct",
+      "en": "Live load"
+    },
+    "RDiag_Memory": {
+      "fr": "Mémoire",
+      "en": "Memory"
+    },
+    "RDiag_MonSub": {
+      "fr": "Charge et températures, actualisées chaque seconde.",
+      "en": "Load and temperatures, refreshed every second."
+    },
+    "RDiag_MonTitle": {
+      "fr": "Surveillance",
+      "en": "Monitoring"
+    },
+    "RDiag_RunStress": {
+      "fr": "Lancer un stress test",
+      "en": "Run a stress test"
+    },
+    "RDiag_TempMax": {
+      "fr": "Température max",
+      "en": "Max temperature"
+    },
+    "RDiag_ThermalMargin": {
+      "fr": "Marge thermique",
+      "en": "Thermal headroom"
+    },
+    "RDiag_Throttle": {
+      "fr": "Bridage",
+      "en": "Throttling"
+    },
+    "RHome_ActiveNow": {
+      "fr": "Actif actuellement",
+      "en": "Currently active"
+    },
+    "RHome_AgoNow": {
+      "fr": "à l’instant",
+      "en": "just now"
+    },
+    "RHome_AllSetSub": {
+      "fr": "Aucune optimisation recommandée · dernière analyse {0}",
+      "en": "No optimization recommended · last scan {0}"
+    },
+    "RHome_Analyzed": {
+      "fr": "dernière analyse {0}",
+      "en": "last scan {0}"
+    },
+    "RHome_ChipActive": {
+      "fr": "Actif",
+      "en": "Active"
+    },
+    "RHome_Continue": {
+      "fr": "Continuer",
+      "en": "Continue"
+    },
+    "RHome_Cpu": {
+      "fr": "Processeur",
+      "en": "Processor"
+    },
+    "RHome_DiskFreeOf": {
+      "fr": "libres sur {0}",
+      "en": "free of {0}"
+    },
+    "RHome_DiskOf": {
+      "fr": "Disque {0}",
+      "en": "Disk {0}"
+    },
+    "RHome_DpcExcellent": {
+      "fr": "Excellente",
+      "en": "Excellent"
+    },
+    "RHome_DpcSub": {
+      "fr": "Temps processeur pris par les pilotes (DPC)",
+      "en": "CPU time taken by drivers (DPC)"
+    },
+    "RHome_FlowActivePrefix": {
+      "fr": "Pack actif : ",
+      "en": "Active pack: "
+    },
+    "RHome_FlowActiveSuffix": {
+      "fr": " · en changer restaure d’abord ses réglages non communs.",
+      "en": " · switching first restores its non-shared settings."
+    },
+    "RHome_FlowAnalysing": {
+      "fr": "Analyse de ton PC…",
+      "en": "Scanning your PC…"
+    },
+    "RHome_FlowChooseSub": {
+      "fr": "Les trois mêmes packs que sur l’Accueil. Aucun n’est présélectionné : chacun a ses compromis.",
+      "en": "The same three packs as on Home. None is preselected: each has its trade-offs."
+    },
+    "RHome_FlowChooseTitle": {
+      "fr": "Quel pack veux-tu utiliser ?",
+      "en": "Which pack do you want to use?"
+    },
+    "RHome_FlowNoActive": {
+      "fr": "Aucun pack actif pour l’instant.",
+      "en": "No active pack yet."
+    },
+    "RHome_FlowStep1": {
+      "fr": "Analyse du PC",
+      "en": "PC scan"
+    },
+    "RHome_FlowStep2": {
+      "fr": "Choisir un pack",
+      "en": "Pick a pack"
+    },
+    "RHome_FlowStep3": {
+      "fr": "Vérifier et appliquer",
+      "en": "Review and apply"
+    },
+    "RHome_FlowSub": {
+      "fr": "Un seul pack peut être actif à la fois. Tout est réversible.",
+      "en": "Only one pack can be active at a time. Everything is reversible."
+    },
+    "RHome_FlowTitle": {
+      "fr": "Optimiser mon PC",
+      "en": "Optimize my PC"
+    },
+    "RHome_FlowVerifyLabel": {
+      "fr": "Pack choisi",
+      "en": "Chosen pack"
+    },
+    "RHome_Gpu": {
+      "fr": "Carte graphique",
+      "en": "Graphics card"
+    },
+    "RHome_GreetAfternoon": {
+      "fr": "Bon après-midi",
+      "en": "Good afternoon"
+    },
+    "RHome_GreetEvening": {
+      "fr": "Bonsoir",
+      "en": "Good evening"
+    },
+    "RHome_GreetMorning": {
+      "fr": "Bonjour",
+      "en": "Good morning"
+    },
+    "RHome_HeroCanGain": {
+      "fr": "Ton PC peut gagner en réactivité.",
+      "en": "Your PC can feel snappier."
+    },
+    "RHome_HeroGood": {
+      "fr": "Ton PC est bien réglé.",
+      "en": "Your PC is well tuned."
+    },
+    "RHome_HeroNoPack": {
+      "fr": "Aucun pack actif · choisis-en un pour gagner en réactivité.",
+      "en": "No active pack · pick one to gain responsiveness."
+    },
+    "RHome_HeroPending": {
+      "fr": "{0} optimisations recommandées pour gagner encore en latence et en stabilité.",
+      "en": "{0} optimizations recommended to gain even more latency and stability."
+    },
+    "RHome_HeroPendingOne": {
+      "fr": "1 optimisation recommandée pour gagner encore en latence et en stabilité.",
+      "en": "1 optimization recommended to gain even more latency and stability."
+    },
+    "RHome_IdealFor": {
+      "fr": "Idéal pour",
+      "en": "Ideal for"
+    },
+    "RHome_Ideal_Latency": {
+      "fr": "jeux compétitifs en ligne",
+      "en": "competitive online games"
+    },
+    "RHome_Ideal_Performance": {
+      "fr": "jeux solo exigeants",
+      "en": "demanding solo games"
+    },
+    "RHome_Ideal_Stability": {
+      "fr": "longues sessions sans saccade",
+      "en": "long stutter-free sessions"
+    },
+    "RHome_KvReboot": {
+      "fr": "Redémarrage",
+      "en": "Restart"
+    },
+    "RHome_KvRestorePoint": {
+      "fr": "Point de restauration",
+      "en": "Restore point"
+    },
+    "RHome_KvRestorePointVal": {
+      "fr": "Créé avant d’appliquer",
+      "en": "Created before applying"
+    },
+    "RHome_KvSecurity": {
+      "fr": "Compromis",
+      "en": "Trade-off"
+    },
+    "RHome_KvToRevert": {
+      "fr": "Tweaks du pack {0} à restaurer",
+      "en": "{0} pack tweaks to restore"
+    },
+    "RHome_KvTweaks": {
+      "fr": "Tweaks",
+      "en": "Tweaks"
+    },
+    "RHome_LatencyTitle": {
+      "fr": "Latence système",
+      "en": "System latency"
+    },
+    "RHome_No": {
+      "fr": "Non",
+      "en": "No"
+    },
+    "RHome_None": {
+      "fr": "Aucun",
+      "en": "None"
+    },
+    "RHome_OptimizeNow": {
+      "fr": "Optimiser maintenant",
+      "en": "Optimize now"
+    },
+    "RHome_PackActiveLower": {
+      "fr": "actif",
+      "en": "active"
+    },
+    "RHome_PackFoot": {
+      "fr": "Un seul pack actif · point de restauration avant chaque changement.",
+      "en": "One active pack · restore point before every change."
+    },
+    "RHome_PackReboot": {
+      "fr": "redémarrage",
+      "en": "restart"
+    },
+    "RHome_PackTitle": {
+      "fr": "Pack",
+      "en": "Pack"
+    },
+    "RHome_PackTweaks": {
+      "fr": "{0} tweaks",
+      "en": "{0} tweaks"
+    },
+    "RHome_PstApplyN": {
+      "fr": "Appliquer {0} tweaks",
+      "en": "Apply {0} tweaks"
+    },
+    "RHome_PstApplyOne": {
+      "fr": "Appliquer 1 tweak",
+      "en": "Apply 1 tweak"
+    },
+    "RHome_PstSelectedOf": {
+      "fr": " sur {0} sélectionnés",
+      "en": " of {0} selected"
+    },
+    "RHome_Ram": {
+      "fr": "Mémoire",
+      "en": "Memory"
+    },
+    "RHome_RamOf": {
+      "fr": "utilisés sur {0} {1}",
+      "en": "used of {0} {1}"
+    },
+    "RHome_Range10m": {
+      "fr": "10 min",
+      "en": "10 min"
+    },
+    "RHome_Range1h": {
+      "fr": "1 h",
+      "en": "1 h"
+    },
+    "RHome_RangeLive": {
+      "fr": "Direct",
+      "en": "Live"
+    },
+    "RHome_RestorePointRunning": {
+      "fr": "Point de restauration…",
+      "en": "Restore point…"
+    },
+    "RHome_ScoreLabel": {
+      "fr": "Score de performance",
+      "en": "Performance score"
+    },
+    "RHome_SecNone": {
+      "fr": "Aucun tweak à risque élevé.",
+      "en": "No high-risk tweak."
+    },
+    "RHome_SecYes": {
+      "fr": "Tweak à risque élevé, décoché d’office : {0}.",
+      "en": "High-risk tweak, unchecked by default: {0}."
+    },
+    "RHome_SeeDetail": {
+      "fr": "Voir le détail",
+      "en": "See details"
+    },
+    "RHome_StepDone": {
+      "fr": "Fait",
+      "en": "Done"
+    },
+    "RHome_StepNext": {
+      "fr": "À venir",
+      "en": "Up next"
+    },
+    "RHome_StepNow": {
+      "fr": "En cours",
+      "en": "In progress"
+    },
+    "RHome_Switch": {
+      "fr": "Basculer",
+      "en": "Switch"
+    },
+    "RHome_TempStats": {
+      "fr": "Moyenne {0} °C · pic {1} °C",
+      "en": "Average {0} °C · peak {1} °C"
+    },
+    "RHome_TempTitle": {
+      "fr": "Température du processeur",
+      "en": "Processor temperature"
+    },
+    "RHome_Yes": {
+      "fr": "Oui",
+      "en": "Yes"
+    },
+    "ROpt_AllCategories": {
+      "fr": "Toutes les catégories",
+      "en": "All categories"
+    },
+    "ROpt_AppliedMany": {
+      "fr": "{0} tweaks appliqués",
+      "en": "{0} tweaks applied"
+    },
+    "ROpt_AppliedOne": {
+      "fr": "{0} tweak appliqué",
+      "en": "{0} tweak applied"
+    },
+    "ROpt_ApplyMany": {
+      "fr": "Appliquer {0} tweaks",
+      "en": "Apply {0} tweaks"
+    },
+    "ROpt_ApplyOne": {
+      "fr": "Appliquer {0} tweak",
+      "en": "Apply {0} tweak"
+    },
+    "ROpt_Applying": {
+      "fr": "Application… {0} / {1}",
+      "en": "Applying… {0} / {1}"
+    },
+    "ROpt_ByCategory": {
+      "fr": "Par catégorie",
+      "en": "By category"
+    },
+    "ROpt_Cancel": {
+      "fr": "Annuler",
+      "en": "Cancel"
+    },
+    "ROpt_CascadeSubMany": {
+      "fr": "{0} tweaks recommandés, fiables et réversibles.",
+      "en": "{0} recommended tweaks, reliable and reversible."
+    },
+    "ROpt_CascadeSubOne": {
+      "fr": "{0} tweak recommandé, fiable et réversible.",
+      "en": "{0} recommended tweak, reliable and reversible."
+    },
+    "ROpt_CascadeTitle": {
+      "fr": "Optimiser · {0}",
+      "en": "Optimize · {0}"
+    },
+    "ROpt_ChangePack": {
+      "fr": "Changer de pack",
+      "en": "Change pack"
+    },
+    "ROpt_ChoosePack": {
+      "fr": "Choisir un pack",
+      "en": "Choose a pack"
+    },
+    "ROpt_DrSub": {
+      "fr": "{0} actifs sur {1} · {2}",
+      "en": "{0} active out of {1} · {2}"
+    },
+    "ROpt_Enable": {
+      "fr": "Activer",
+      "en": "Enable"
+    },
+    "ROpt_ImpactHigh": {
+      "fr": "Impact fort",
+      "en": "High impact"
+    },
+    "ROpt_ImpactLow": {
+      "fr": "Impact léger",
+      "en": "Light impact"
+    },
+    "ROpt_ImpactMedium": {
+      "fr": "Impact moyen",
+      "en": "Medium impact"
+    },
+    "ROpt_NoPackSub": {
+      "fr": "Un pack applique d’un coup les tweaks adaptés à ton usage. Choisis-le depuis l’Accueil.",
+      "en": "A pack applies the tweaks that fit your use in one go. Pick one from Home."
+    },
+    "ROpt_NothingLeft": {
+      "fr": "Tous les tweaks recommandés sont déjà actifs.",
+      "en": "All recommended tweaks are already active."
+    },
+    "ROpt_Optimize": {
+      "fr": "Optimiser",
+      "en": "Optimize"
+    },
+    "ROpt_PackActive": {
+      "fr": "Pack actif",
+      "en": "Active pack"
+    },
+    "ROpt_PackCount": {
+      "fr": "{0} tweaks",
+      "en": "{0} tweaks"
+    },
+    "ROpt_PackNoReboot": {
+      "fr": "aucun redémarrage",
+      "en": "no restart"
+    },
+    "ROpt_PackNone": {
+      "fr": "Aucun",
+      "en": "None"
+    },
+    "ROpt_PackRebootMany": {
+      "fr": "{0} avec redémarrage",
+      "en": "{0} need a restart"
+    },
+    "ROpt_PackRebootOne": {
+      "fr": "{0} avec redémarrage",
+      "en": "{0} needs a restart"
+    },
+    "ROpt_Reboot": {
+      "fr": "Redémarrage",
+      "en": "Restart"
+    },
+    "ROpt_RecMany": {
+      "fr": "{0} recommandations",
+      "en": "{0} recommendations"
+    },
+    "ROpt_RecOne": {
+      "fr": "{0} recommandation",
+      "en": "{0} recommendation"
+    },
+    "ROpt_Recommended": {
+      "fr": "Recommandés",
+      "en": "Recommended"
+    },
+    "ROpt_TweaksSub": {
+      "fr": "{0} actifs sur {1} · tout est réversible",
+      "en": "{0} active out of {1} · everything is reversible"
+    },
+    "ROpt_TweaksTitle": {
+      "fr": "Tweaks",
+      "en": "Tweaks"
+    },
+    "ROpt_WellTuned": {
+      "fr": "Bien réglé",
+      "en": "Well tuned"
+    },
+    "Risk_High": {
+      "fr": "Risque élevé",
+      "en": "High risk"
+    },
+    "Risk_Low": {
+      "fr": "Risque faible",
+      "en": "Low risk"
+    },
+    "Risk_Medium": {
+      "fr": "Risque moyen",
+      "en": "Medium risk"
+    }
+  }
+}
