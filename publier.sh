@@ -28,3 +28,5 @@ fi
 git -c user.name="Elias" -c user.email="scumpoff@users.noreply.github.com" commit -q -m "$MSG"
 git -c credential.helper= -c credential.helper="!$GH auth git-credential" push -q origin HEAD:main
 echo "Publié. Suivi : https://github.com/scumpoff/unlag-site/actions"
+cd "$ICI"
+python3 outils/indexnow.py || true
