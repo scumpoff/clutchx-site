@@ -131,6 +131,14 @@ def lire_config() -> dict:
     return cfg
 
 
+def verifier_production(cfg: dict) -> None:
+    """Signale un site indexé dont le paiement ou le portail pointe encore vers le bac à sable Polar."""
+    bac = [k for k in ("purchase_url", "portal_url") if "sandbox" in str(cfg.get(k, ""))]
+    if bac:
+        print("ATTENTION : bac à sable Polar encore utilisé pour " + ", ".join(bac)
+              + (" alors que le site est indexable." if cfg.get("indexable", True) else "."))
+
+
 def verifier_lien_achat(cfg: dict) -> None:
     """Dans le dépôt Mako, signale un écart avec AppConfig.PurchaseUrl (la source de vérité de l'app)."""
     src = ICI.parent / "src" / "Core" / "Services" / "AppConfig.cs"
@@ -356,6 +364,7 @@ def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
 def construire() -> None:
     cfg = lire_config()
     verifier_lien_achat(cfg)
+    verifier_production(cfg)
     etiquettes = cfg.get("_etiquettes", {})
     plat = aplatir(cfg)
     if DIST.exists():
