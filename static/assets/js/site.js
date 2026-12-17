@@ -187,7 +187,13 @@
         f.setAttribute('aria-labelledby', o.id);
         vue.appendChild(f);
       });
-      boite.appendChild(onglets); boite.appendChild(vue);
+      // les boutons de la rubrique (démo, vidéo, fonctionnalités) passent sous les onglets, dans la même colonne
+      var cote = document.createElement('div');
+      cote.className = 'gal-side';
+      cote.appendChild(onglets);
+      var boutonsGal = gal.parentNode.querySelector('.how-btns');
+      if (boutonsGal) cote.appendChild(boutonsGal);
+      boite.appendChild(cote); boite.appendChild(vue);
       gal.parentNode.replaceChild(boite, gal);
       var cour = 0, minut = null, visibleGal = false;
       var tabs = [].slice.call(onglets.children), vues = [].slice.call(vue.children);
@@ -403,6 +409,38 @@
 
     // ── Bouton « Voir en vidéo » (accueil) : la vidéo se lit en place sous le bouton, sans quitter la page.
     //    Sans JS, le lien ouvre simplement le fichier. Version anglaise : fichier -en, sinon le français (data-repli). ──
+    // La démo et la vidéo s'ouvrent au même endroit : en ouvrir une referme l'autre.
+    var fermerPanneaux = function () {
+      [].forEach.call(document.querySelectorAll('a[data-video],a[data-demo]'), function (b) {
+        var p = document.getElementById(b.getAttribute('data-video') || b.getAttribute('data-demo'));
+        if (!p || p.hidden) return;
+        var v = p.querySelector('video');
+        if (v) v.pause();
+        p.hidden = true;
+        b.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    // ── Bouton « Essayer la démo » (accueil) : sur ordinateur, la démo s'ouvre en place, chargée au premier clic ;
+    //    sur téléphone ou sans JS, le lien mène à la page de la démo. ──
+    [].forEach.call(document.querySelectorAll('a[data-demo]'), function (btn) {
+      var bloc = document.getElementById(btn.getAttribute('data-demo'));
+      var cadre = bloc && bloc.querySelector('iframe[data-src]');
+      if (!cadre) return;
+      var grand = window.matchMedia('(min-width: 961px)');
+      btn.addEventListener('click', function (e) {
+        if (!grand.matches) return;
+        e.preventDefault();
+        var ouvrir = bloc.hidden;
+        fermerPanneaux();
+        if (!ouvrir) return;
+        if (!cadre.getAttribute('src')) cadre.setAttribute('src', cadre.getAttribute('data-src'));
+        bloc.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        bloc.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    });
+
     [].forEach.call(document.querySelectorAll('a[data-video]'), function (btn) {
       var bloc = document.getElementById(btn.getAttribute('data-video'));
       var video = bloc && bloc.querySelector('video');
@@ -435,6 +473,7 @@
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         if (!bloc.hidden) { video.pause(); montrer(false); return; }
+        fermerPanneaux();
         montrer(true);
         if (!pret) charger(0); else video.play();
         bloc.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'nearest' });

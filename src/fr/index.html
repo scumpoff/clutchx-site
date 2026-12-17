@@ -6,111 +6,119 @@ alt: index.html
 schema: app
 -->
 <section class="ph hx" aria-labelledby="t-hero">
-  <!--si visuels_officiels--><div class="hx-bg" aria-hidden="true"><div class="duo p1"><img src="{{r}}media/jeux/fonds/cs2-960.jpg" alt="" decoding="async"></div><div class="duo p2"><img src="{{r}}media/jeux/fonds/valorant-960.jpg" alt="" loading="lazy" decoding="async"></div><div class="duo p3"><img src="{{r}}media/jeux/fonds/overwatch2-2-960.jpg" alt="" loading="lazy" decoding="async"></div><div class="duo p4"><img src="{{r}}media/jeux/fonds/apex-2-960.jpg" alt="" decoding="async"></div></div><!--fin-->
-  <div class="wrap">
-    <span class="chip">{{icon:windows}} Windows 10 et 11 · fait pour le jeu</span>
-    <h1 class="h1" id="t-hero">Le round se joue à une frame. <span>Sois prêt à clutch.</span></h1>
-    <p class="lead">Saccades, input lag, ping qui grimpe. ClutchX trouve ce qui freine ton PC et règle Windows pour le jeu. Tu choisis chaque réglage. Tu l’annules en un clic.</p>
-    <div class="btns">
-      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
-      <a class="btn sec lg" href="#probleme">Trouver mon problème <span class="arr">{{icon:arrow}}</span></a>
+  <div class="wrap hx-in">
+    <div class="hx-txt">
+      <h1 class="h1" id="t-hero">Windows réglé pour le jeu. <span>Sois prêt à clutch.</span></h1>
+      <p class="lead">ClutchX trouve ce qui freine ton PC et le règle, réglage par réglage.</p>
+      <ul class="pts" aria-label="En bref">
+        <li>258 réglages, chacun expliqué</li>
+        <li>Annulable en un clic</li>
+        <li>Windows 10 et 11</li>
+      </ul>
+      <div class="btns">
+        <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
+        <a class="lien" href="#probleme">Trouver mon problème <span class="arr">{{icon:arrow}}</span></a>
+      </div>
     </div>
-    <ul class="meta" aria-label="En bref">
-      <li>258 tweaks expliqués</li>
-      <li>Point de restauration automatique</li>
-      <li>Achat unique, 1 PC à la fois</li>
-    </ul>
-    {{inc:jeux}}    <figure class="ph-shot">
-      <div class="frame"><img src="assets/img/app-accueil.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 1240px) 92vw, 1180px" width="1440" height="900" alt="Accueil de ClutchX : score de performance, latence système, processeur, carte graphique, mémoire et choix du pack." fetchpriority="high"></div>
-      <div class="fade"></div>
-    </figure>
+    <div class="hx-vis">
+      <!--si visuels_officiels--><div class="hx-bg" aria-hidden="true"><div class="duo nat p1"><img src="{{r}}media/jeux/fonds/valorant-960.jpg" alt="" decoding="async"></div><div class="duo nat epic p2"><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" alt="" decoding="async"></div><div class="duo nat epic p3"><img src="{{r}}media/jeux/fonds/rocketleague-960.jpg" alt="" decoding="async"></div></div><!--fin-->
+      <figure class="ph-shot">
+        <div class="frame"><img src="assets/img/app-accueil.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 640px" width="1440" height="900" alt="Accueil de ClutchX : score de performance, latence système, processeur, carte graphique, mémoire et choix du pack." fetchpriority="high"></div>
+      </figure>
+    </div>
   </div>
+  <div class="wrap">
+    {{inc:jeux}}  </div>
 </section>
 
-<section class="sec fond2" id="probleme" aria-labelledby="t-pb">
-  <!--si visuels_officiels--><div class="duo assombri droite"><img src="{{r}}media/jeux/fonds/overwatch2-960.jpg" srcset="{{r}}media/jeux/fonds/overwatch2-960.jpg 960w, {{r}}media/jeux/fonds/overwatch2.jpg 1920w" sizes="(max-width: 960px) 100vw, 64vw" alt="" loading="lazy" decoding="async"></div><!--fin-->
+<section class="sec cp fond2" id="probleme" aria-labelledby="t-pb">
+  <!--si visuels_officiels--><div class="duo assombri droite"><img src="{{r}}media/jeux/fonds/valorant-action-960.jpg" srcset="{{r}}media/jeux/fonds/valorant-action-960.jpg 960w, {{r}}media/jeux/fonds/valorant-action.jpg 1920w" sizes="(max-width: 960px) 100vw, 64vw" alt="" loading="lazy" decoding="async"></div><!--fin-->
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">Ton problème</span>
-      <h2 class="h2" id="t-pb">Qu’est-ce qui te gêne en jeu ?</h2>
-      <p class="lead">Choisis ce que tu ressens en partie. On te dit d’où ça vient, et ce que ClutchX règle.</p>
+      <h2 class="h2" id="t-pb">Ça saccade, ça lag ? On trouve la cause.</h2>
+      <p class="lead">Aucun chiffre promis : l’app mesure avant et après.</p>
     </div>
     <div class="pb" data-pb>
       <div class="pb-seg" role="group" aria-label="Choisir ton problème"></div>
       <article class="pb-p" data-label="Ça saccade" aria-labelledby="pb1">
         <div>
           <span class="lab">Ça saccade</span>
-          <h3 id="pb1">Le compteur de FPS est bon, mais l’image accroche.</h3>
-          <dl>
-            <dt>D’où ça vient</dt><dd>Souvent un pilote qui monopolise le processeur, ou une tâche de fond qui se réveille en pleine partie.</dd>
-            <dt>Ce que fait ClutchX</dt><dd>Il mesure la latence des pilotes (DPC) et montre lequel coince. Le pack Stabilité applique les réglages contre les à-coups et les décrochages.</dd>
-          </dl>
-          <p class="small">Guide gratuit : <a href="saccades-windows-11.html">saccades sous Windows 11</a>.</p>
-          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec ClutchX · {{price_fr}}</a></div>
+          <h3 id="pb1">FPS correct, mais l’image accroche.</h3>
+          <ul class="pts">
+            <li>Cause : un pilote qui bloque</li>
+            <li>Latence des pilotes mesurée</li>
+            <li>Pack Stabilité contre les à-coups</li>
+          </ul>
+          <a class="lien" href="saccades-windows-11.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="assets/img/app-dpc-720.jpg" srcset="assets/img/app-dpc-720.jpg 720w, assets/img/app-dpc.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Mesure de la latence DPC dans ClutchX : verdict, temps passé dans les pilotes et pilotes à surveiller." loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/app-dpc-720.jpg" srcset="assets/img/app-dpc-720.jpg 720w, assets/img/app-dpc.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Mesure de la latence DPC dans ClutchX : verdict, temps passé dans les pilotes et pilotes à surveiller." loading="lazy"></figure>
       </article>
       <article class="pb-p" data-label="Mes clics répondent mal" aria-labelledby="pb2">
         <div>
           <span class="lab">Mes clics répondent mal</span>
-          <h3 id="pb2">Tu flick, et le viseur arrive après.</h3>
-          <dl>
-            <dt>D’où ça vient</dt><dd>La planification de Windows, l’alimentation et certains pilotes ajoutent de la latence entre ton clic et l’écran.</dd>
-            <dt>Ce que fait ClutchX</dt><dd>Le pack Latence applique des réglages reconnus pour réduire la latence du système. Redémarrage requis, annulable en un clic.</dd>
-          </dl>
-          <p class="small">Guide gratuit : <a href="input-lag.html">réduire l’input lag</a>.</p>
-          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec ClutchX · {{price_fr}}</a></div>
+          <h3 id="pb2">Tu flick, le viseur suit en retard.</h3>
+          <ul class="pts">
+            <li>Cause : planification et alimentation</li>
+            <li>Pack Latence, redémarrage requis</li>
+            <li>Annulable en un clic</li>
+          </ul>
+          <a class="lien" href="input-lag.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Page Tweaks de ClutchX : les catégories de réglages, le pack actif et les réglages recommandés." loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Tweaks de ClutchX : les catégories de réglages, le pack actif et les réglages recommandés." loading="lazy"></figure>
       </article>
       <article class="pb-p" data-label="Mon ping grimpe" aria-labelledby="pb3">
         <div>
           <span class="lab">Mon ping grimpe</span>
-          <h3 id="pb3">Le ping s’envole pile pendant le fight.</h3>
-          <dl>
-            <dt>D’où ça vient</dt><dd>Les économies d’énergie de la carte réseau, des réglages TCP par défaut ou un DNS lent.</dd>
-            <dt>Ce que fait ClutchX</dt><dd>La section Réseau règle la carte et TCP, teste les DNS et mesure ton ping. Si ça vient du Wi-Fi ou du serveur, nos guides t’aident à le vérifier.</dd>
-          </dl>
-          <p class="small">Guide gratuit : <a href="ping-eleve.html">ping élevé ou instable</a>.</p>
-          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec ClutchX · {{price_fr}}</a></div>
+          <h3 id="pb3">Le ping s’envole en plein fight.</h3>
+          <ul class="pts">
+            <li>Cause : carte réseau, TCP, DNS</li>
+            <li>Réglages réseau et test DNS</li>
+            <li>Ping mesuré avant et après</li>
+          </ul>
+          <a class="lien" href="ping-eleve.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="assets/img/app-reseau-720.jpg" srcset="assets/img/app-reseau-720.jpg 720w, assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Page Tweaks réseau de ClutchX : réglages TCP et latence, chacun expliqué." loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/app-reseau-720.jpg" srcset="assets/img/app-reseau-720.jpg 720w, assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Tweaks réseau de ClutchX : réglages TCP et latence, chacun expliqué." loading="lazy"></figure>
       </article>
       <article class="pb-p" data-label="Pas assez de FPS" aria-labelledby="pb4">
         <div>
           <span class="lab">Pas assez de FPS</span>
-          <h3 id="pb4">Ta config vaut mieux que les FPS que tu vois.</h3>
-          <dl>
-            <dt>D’où ça vient</dt><dd>Un plan d’alimentation trop sage et une carte graphique qui ne donne pas tout.</dd>
-            <dt>Ce que fait ClutchX</dt><dd>Le pack Performance met le processeur et la carte graphique à pleine puissance. Le PC consomme et chauffe davantage : tu choisis en connaissance de cause.</dd>
-          </dl>
-          <p class="small">Guide gratuit : <a href="fps-qui-chutent.html">pourquoi mes FPS chutent</a>.</p>
-          <div class="never"><b>Aucun chiffre promis</b><p>L’app mesure avant et après, sur ton PC. Tu juges sur pièces.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Régler ça avec ClutchX · {{price_fr}}</a></div>
+          <h3 id="pb4">Ta config vaut mieux que ça.</h3>
+          <ul class="pts">
+            <li>Cause : alimentation trop sage</li>
+            <li>Pack Performance, pleine puissance</li>
+            <li>Le PC chauffe davantage</li>
+          </ul>
+          <a class="lien" href="fps-qui-chutent.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="assets/img/app-accueil-720.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="Accueil de ClutchX avec le choix des packs Latence, Stabilité et Performance." loading="lazy"></figure>
+        <figure class="frame"><img src="assets/img/app-accueil-720.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Accueil de ClutchX avec le choix des packs Latence, Stabilité et Performance." loading="lazy"></figure>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec" id="app" aria-labelledby="t-how">
+<section class="sec cp" id="app" aria-labelledby="t-how">
+  <link rel="stylesheet" href="{{r}}essayer/page.css">
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">Comment ça marche</span>
-      <h2 class="h2" id="t-how">Analyse. Choisis. Vérifie. Annule si tu veux.</h2>
-      <p class="lead">Rien ne change sur ton PC sans ton clic. Chaque réglage est expliqué en une phrase avant d’être appliqué.</p>
+      <h2 class="h2" id="t-how">Analyse. Choisis. Annule si tu veux.</h2>
+      <p class="lead">Rien ne change sur ton PC sans ton clic.</p>
     </div>
     <ol class="gal" data-gal>
-      <li><figure class="frame"><img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Écran d’analyse de ClutchX : score du PC et points à corriger." loading="lazy"></figure><h3>Analyse</h3><p>ClutchX lit ton matériel et tes réglages Windows, calcule un score sur 100 à partir de mesures réelles, et te dit ce qui freine, et pourquoi.</p></li>
-      <li><figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Page Tweaks de ClutchX : les catégories de réglages et les réglages recommandés." loading="lazy"></figure><h3>Tu choisis</h3><p>Un pack (Latence, Stabilité ou Performance) ou des tweaks un par un. Avant d’appliquer, ClutchX crée un point de restauration.</p></li>
-      <li><figure class="frame"><img src="assets/img/app-surveillance-720.jpg" srcset="assets/img/app-surveillance-720.jpg 720w, assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Page Surveillance de ClutchX : charge et températures en direct." loading="lazy"></figure><h3>Tu vérifies</h3><p>La latence système, les températures et la charge sont mesurées en direct, avant et après.</p></li>
-      <li><figure class="frame"><img src="assets/img/app-historique-720.jpg" srcset="assets/img/app-historique-720.jpg 720w, assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="Page Historique de ClutchX : chaque action datée, avec ses filtres." loading="lazy"></figure><h3>Tu annules si tu veux</h3><p>Chaque action est datée dans l’Historique, avec son bouton Annuler. Tu peux aussi tout retirer d’un coup.</p></li>
+      <li><figure class="frame"><img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Écran d’analyse de ClutchX : score du PC et points à corriger." loading="lazy"></figure><h3>Analyse</h3><p>Un score sur 100, causes expliquées.</p></li>
+      <li><figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Tweaks de ClutchX : les catégories de réglages et les réglages recommandés." loading="lazy"></figure><h3>Tu choisis</h3><p>Un pack, ou réglage par réglage.</p></li>
+      <li><figure class="frame"><img src="assets/img/app-historique-720.jpg" srcset="assets/img/app-historique-720.jpg 720w, assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Historique de ClutchX : chaque action datée, avec ses filtres." loading="lazy"></figure><h3>Tu annules si tu veux</h3><p>Une action, ou tout d’un coup.</p></li>
     </ol>
-    <div class="btns video-btns"><a class="btn sec" href="media/showroom-16x9.mp4" data-video="video-app" aria-controls="video-app" aria-expanded="false">{{icon:play}} Voir en vidéo</a></div>
+    <div class="btns how-btns">
+      <a class="btn sec" href="{{fr:essayer.html}}" data-demo="essayer" aria-controls="essayer" aria-expanded="false">{{icon:gamepad}} Essayer la démo</a>
+      <a class="btn sec" href="media/showroom-16x9.mp4" data-video="video-app" aria-controls="video-app" aria-expanded="false">{{icon:play}} Voir en vidéo</a>
+      <a class="lien" href="fonctionnalites.html">Les 10 sections en détail <span class="arr">{{icon:arrow}}</span></a>
+    </div>
+    <div class="demo-app" id="essayer" hidden>
+      <div class="demo-cadre frame"><iframe data-src="{{r}}essayer/app.html?apercu=1" title="Démo jouable de ClutchX (simulation)"></iframe></div>
+      <p class="small">Simulation : rien n’est mesuré ni modifié sur ton PC. <a href="{{fr:essayer.html}}">Ouvrir en grand</a></p>
+    </div>
     <div class="showroom video-app" id="video-app" hidden data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
       <video preload="none" playsinline data-poster="assets/img/app-analyse.jpg" aria-label="Vidéo de présentation de ClutchX"></video>
       <p class="soon" hidden>{{icon:play}} Vidéo de présentation bientôt en ligne</p>
@@ -118,115 +126,42 @@ schema: app
   </div>
 </section>
 
-<section class="sec rayons" aria-labelledby="t-safe">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Zéro risque pour ta config</span>
-      <h2 class="h2" id="t-safe">Tu peux tout remettre comme avant.</h2>
-      <p class="lead">On te montre des mesures avant et après, sur ton PC. Aucun nombre de FPS promis. Une mesure qui manque s’affiche « non disponible ».</p>
-    </div>
-    <div class="safe">
-      <div>{{icon:undo}}<h3>État d’origine gardé</h3><p>Chaque tweak note la valeur exacte avant de la changer, et sait la remettre.</p></div>
-      <div>{{icon:shield}}<h3>Point de restauration</h3><p>Créé tout seul avant les changements importants.</p></div>
-      <div>{{icon:gamepad}}<h3>Rien dans tes jeux</h3><p>ClutchX règle Windows. Il n’injecte rien et ne touche pas aux fichiers de tes jeux sans ta demande.</p></div>
-      <div>{{icon:clock}}<h3>Historique</h3><p>Chaque action datée, avec son bouton Annuler.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="essayer" aria-labelledby="t-essai">
-  <link rel="stylesheet" href="{{r}}essayer/page.css">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Démo</span>
-      <h2 class="h2" id="t-essai">Essaie l’app avant de l’acheter.</h2>
-      <p class="lead">L’interface de ClutchX rejouée dans ton navigateur : coche des tweaks, choisis un pack, regarde le score bouger. C’est une simulation : rien n’est mesuré ni modifié sur ton PC, et les chiffres affichés sont inventés.</p>
-    </div>
-    <div class="demo-cadre frame"><iframe src="{{r}}essayer/app.html?apercu=1" title="Démo jouable de ClutchX (simulation)" loading="lazy"></iframe></div>
-    <div class="demo-mobile"><figure class="frame"><img src="{{r}}essayer/captures/Tweaks-720.jpg" width="1440" height="900" loading="lazy" alt="Page Tweaks de ClutchX : catégories, recommandations et pack actif."></figure></div>
-    <div class="btns demo-btns"><a class="btn sec" href="{{fr:essayer.html}}">Ouvrir la démo en grand <span class="arr">{{icon:arrow}}</span></a></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="t-sections">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Tout dans une app</span>
-      <h2 class="h2" id="t-sections">Dix sections, un seul outil</h2>
-      <p class="lead">Ce que tu réglerais à la main dans dix menus Windows, au même endroit, et expliqué.</p>
-    </div>
-{{inc:chiffres}}
-    <div class="grid g5">
-      <a class="card hov" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
-      <a class="card hov" href="fonctionnalites.html#optimisations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimisations</h3><p class="muted">258 tweaks, carte graphique, souris, audio, écran.</p></a>
-      <a class="card hov" href="fonctionnalites.html#reseau"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Réseau</h3><p class="muted">Réglages TCP, carte réseau, ping, DNS, débit.</p></a>
-      <a class="card hov" href="fonctionnalites.html#systeme"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">Système</h3><p class="muted">Services et fonctionnalités Windows, valeur d’origine gardée.</p></a>
-      <a class="card hov" href="fonctionnalites.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Lecture et écriture quand ta carte le permet, sinon guide.</p></a>
-      <a class="card hov" href="fonctionnalites.html#nettoyage"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Nettoyage</h3><p class="muted">Fichiers inutiles, démarrage, apps Microsoft, désinstalleur.</p></a>
-      <a class="card hov" href="fonctionnalites.html#reparation"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Réparation</h3><p class="muted">Son, micro, Internet, fichiers système, périphériques.</p></a>
-      <a class="card hov" href="fonctionnalites.html#diagnostic"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostic</h3><p class="muted">Surveillance, latence DPC, stress test, configuration.</p></a>
-      <a class="card hov" href="fonctionnalites.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Exporte ta sélection, importe-la sur un autre PC.</p></a>
-      <a class="card hov" href="fonctionnalites.html#historique"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">Historique</h3><p class="muted">Chaque action datée, annulable, exportable.</p></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec filigrane" id="prix" aria-labelledby="t-price">
+<section class="sec cp rayons filigrane" id="prix" aria-labelledby="t-price">
   <div class="grand-x" aria-hidden="true"></div>
   <div class="wrap pr">
-    <div class="sec-h">
-      <span class="ey">Prix</span>
-      <h2 class="h2" id="t-price">{{price_fr}}, une seule fois.</h2>
-      <p class="lead">Pas d’abonnement, pas de version bridée. Une licence pour ton PC, à vie, avec toutes les mises à jour. <a href="prix.html#t-cmp">Comparer avec les abonnements et les scripts gratuits</a>.</p>
+    <div>
+      <div class="sec-h">
+        <span class="ey">Zéro risque, prix unique</span>
+        <h2 class="h2" id="t-price">{{price_fr}} une fois. Tout reste annulable.</h2>
+        <p class="lead">Pas d’abonnement, mises à jour à vie.</p>
+      </div>
+      <ul class="gar">
+        <li>{{icon:undo}}<b>Valeur d’origine gardée</b></li>
+        <li>{{icon:shield}}<b>Point de restauration automatique</b></li>
+        <li>{{icon:gamepad}}<b>Rien d’injecté dans tes jeux</b></li>
+      </ul>
+      <p class="liens"><a class="lien" href="prix.html">Détails de l’offre <span class="arr">{{icon:arrow}}</span></a><a class="lien" href="faq.html">Questions fréquentes <span class="arr">{{icon:arrow}}</span></a></p>
     </div>
     <div class="pr-card">
       <p class="price"><b>{{price_fr}}</b><span>une seule fois</span></p>
       <ul>
-        <li>Les 10 sections, les 258 tweaks et les 3 packs</li>
-        <li>Licence à vie, liée à ton PC : réinstalle Windows autant que tu veux</li>
-        <li>Mises à jour à vie, installées depuis l’app</li>
-        <li>Support sur Discord</li>
+        <li>10 sections, 258 réglages, 3 packs</li>
+        <li>Licence à vie pour ton PC</li>
+        <li>Mises à jour et support inclus</li>
       </ul>
-      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX</a>
-      <small>Paiement sécurisé par Polar · ta clé s’affiche juste après le paiement. <a href="prix.html">Détails de l’offre</a></small>
+      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
+      <small>Paiement sécurisé par Polar · clé affichée juste après.</small>
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="t-faq">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Questions</span>
-      <h2 class="h2" id="t-faq">Ce qu’on nous demande avant d’acheter</h2>
-    </div>
-    <div class="grid g2">
-      <div class="faq">
-        <details><summary>Je vais gagner combien de FPS ?</summary><div class="ans"><p>On ne te promet pas de chiffre : ça dépend de ton PC et de tes jeux. ClutchX agit surtout sur la réactivité (latence système, planification, réseau, tâches de fond), et l’app te montre les mesures avant et après.</p></div></details>
-        <details><summary>Est-ce que je risque un bannissement dans mes jeux ?</summary><div class="ans"><p>ClutchX ne touche à aucun jeu en mémoire, n’injecte rien et ne modifie pas les fichiers des jeux sans ta demande. Il règle Windows, comme tu pourrais le faire à la main. Nous ne parlons pas au nom des éditeurs ni des anti-triche : le respect des règles de chaque jeu reste de ta responsabilité.</p></div></details>
-        <details><summary>Et si un réglage pose problème ?</summary><div class="ans"><p>Tu l’annules depuis l’Historique, ou tu retires tout d’un coup. Un point de restauration Windows existe en dernier recours. Voir le <a href="reparation.html">guide de réparation</a>.</p></div></details>
-        <details><summary>Mon antivirus bloque ClutchX, c’est normal ?</summary><div class="ans"><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX.</p></div></details>
-        <p><a class="btn sec" href="faq.html">Toutes les questions <span class="arr">{{icon:arrow}}</span></a></p>
-      </div>
-      <div class="faq">
-        <h3 class="h3">Guides gratuits</h3>
-        <ul class="ticks">
-          <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer</a> : le guide complet, dans l’ordre de ce qui compte.</li>
-          <li><a href="fps-qui-chutent.html">Pourquoi mes FPS chutent</a> : trouver la vraie cause d’un drop.</li>
-          <li><a href="ping-eleve.html">Ping élevé ou instable</a> : PC, Wi-Fi, box ou serveur.</li>
-        </ul>
-        <p><a class="btn sec" href="guides.html">Tous les guides <span class="arr">{{icon:arrow}}</span></a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="end ambiance" aria-labelledby="t-end">
+<section class="end cp ambiance" aria-labelledby="t-end">
   <div class="photo-fond" aria-hidden="true"><img src="{{r}}media/ambiance/setup-960.jpg" srcset="{{r}}media/ambiance/setup-960.jpg 960w, {{r}}media/ambiance/setup.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <h2 class="h2" id="t-end">Ton prochain clutch se joue avant la partie.</h2>
     <div class="btns">
       <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
-      <a class="btn sec lg" href="par-jeu.html">Ce qu’il règle pour ton jeu <span class="arr">{{icon:arrow}}</span></a>
+      <a class="lien" href="par-jeu.html">Ce qu’il règle pour ton jeu <span class="arr">{{icon:arrow}}</span></a>
     </div>
   </div>
 </section>

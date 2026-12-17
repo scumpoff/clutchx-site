@@ -8,18 +8,19 @@ alt: fonctionnalites.html
   <div class="wrap">
     <h1 class="page-h">Features</h1>
     <p class="lead">Ten sections, the same as in the app’s menu. Every screenshot is real: they are taken automatically on our Windows test machine, which has no dedicated graphics card, so some values are low or missing. The app is shown in French; it is fully available in English.</p>
-    <ul class="toc" aria-label="Sections">
-      <li><a href="#home">{{icon:home}} Home</a></li>
-      <li><a href="#optimizations">{{icon:sliders}} Optimizations</a></li>
-      <li><a href="#network">{{icon:wifi}} Network</a></li>
-      <li><a href="#system">{{icon:cog}} System</a></li>
-      <li><a href="#bios">{{icon:chip}} BIOS</a></li>
-      <li><a href="#cleanup">{{icon:trash}} Cleanup</a></li>
-      <li><a href="#repair">{{icon:wrench}} Repair</a></li>
-      <li><a href="#diagnostics">{{icon:pulse}} Diagnostics</a></li>
-      <li><a href="#presets">{{icon:layers}} Presets</a></li>
-      <li><a href="#history">{{icon:clock}} History</a></li>
-    </ul>
+{{inc:chiffres}}
+    <div class="grid g5 sections">
+      <a class="card hov" href="#home"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Home</h3><p class="muted">Measured score, latency, temperatures, packs.</p></a>
+      <a class="card hov" href="#optimizations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimizations</h3><p class="muted">258 tweaks, graphics card, mouse, audio, display.</p></a>
+      <a class="card hov" href="#network"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Network</h3><p class="muted">TCP settings, network adapter, ping, DNS, speed.</p></a>
+      <a class="card hov" href="#system"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">System</h3><p class="muted">Windows services and features, original value kept.</p></a>
+      <a class="card hov" href="#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Read and write when your board allows it, otherwise a guide.</p></a>
+      <a class="card hov" href="#cleanup"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Cleanup</h3><p class="muted">Junk files, startup, Microsoft apps, uninstaller.</p></a>
+      <a class="card hov" href="#repair"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Repair</h3><p class="muted">Sound, mic, Internet, system files, devices.</p></a>
+      <a class="card hov" href="#diagnostics"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostics</h3><p class="muted">Monitoring, DPC latency, stress test, configuration.</p></a>
+      <a class="card hov" href="#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Export your selection, import it on another PC.</p></a>
+      <a class="card hov" href="#history"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">History</h3><p class="muted">Every action dated, undoable, exportable.</p></a>
+    </div>
   </div>
 </section>
 

@@ -6,107 +6,119 @@ alt: index.html
 schema: app
 -->
 <section class="ph hx" aria-labelledby="t-hero">
-  <!--si visuels_officiels--><div class="hx-bg" aria-hidden="true"><div class="duo p1"><img src="{{r}}media/jeux/fonds/cs2-960.jpg" alt="" decoding="async"></div><div class="duo p2"><img src="{{r}}media/jeux/fonds/valorant-960.jpg" alt="" loading="lazy" decoding="async"></div><div class="duo p3"><img src="{{r}}media/jeux/fonds/overwatch2-2-960.jpg" alt="" loading="lazy" decoding="async"></div><div class="duo p4"><img src="{{r}}media/jeux/fonds/apex-2-960.jpg" alt="" decoding="async"></div></div><!--fin-->
-  <div class="wrap">
-    <span class="chip">{{icon:windows}} Windows 10 and 11 · built for gaming</span>
-    <h1 class="h1" id="t-hero">Every round comes down to one frame. <span>Be ready to clutch.</span></h1>
-    <p class="lead">Stutter, input lag, ping spikes. ClutchX finds what slows your PC down and tunes Windows for gaming. You pick every setting. You undo it in one click.</p>
-    <div class="btns">
-      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
-      <a class="btn sec lg" href="#problem">Find my problem <span class="arr">{{icon:arrow}}</span></a>
+  <div class="wrap hx-in">
+    <div class="hx-txt">
+      <h1 class="h1" id="t-hero">Windows tuned for gaming. <span>Be ready to clutch.</span></h1>
+      <p class="lead">ClutchX finds what slows your PC down and fixes it, setting by setting.</p>
+      <ul class="pts" aria-label="At a glance">
+        <li>258 tweaks, each one explained</li>
+        <li>Undo in one click</li>
+        <li>Windows 10 and 11</li>
+      </ul>
+      <div class="btns">
+        <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
+        <a class="lien" href="#problem">Find my problem <span class="arr">{{icon:arrow}}</span></a>
+      </div>
     </div>
-    <ul class="meta" aria-label="At a glance">
-      <li>258 explained tweaks</li>
-      <li>Automatic restore point</li>
-      <li>One-time purchase, 1 PC at a time</li>
-    </ul>
-    {{inc:jeux}}    <figure class="ph-shot">
-      <div class="frame"><img src="../assets/img/app-accueil.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 1240px) 92vw, 1180px" width="1440" height="900" alt="ClutchX home screen: performance score, system latency, processor, graphics card, memory and pack choice." fetchpriority="high"></div>
-      <div class="fade"></div>
-    </figure>
+    <div class="hx-vis">
+      <!--si visuels_officiels--><div class="hx-bg" aria-hidden="true"><div class="duo nat p1"><img src="{{r}}media/jeux/fonds/valorant-960.jpg" alt="" decoding="async"></div><div class="duo nat epic p2"><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" alt="" decoding="async"></div><div class="duo nat epic p3"><img src="{{r}}media/jeux/fonds/rocketleague-960.jpg" alt="" decoding="async"></div></div><!--fin-->
+      <figure class="ph-shot">
+        <div class="frame"><img src="../assets/img/app-accueil.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 640px" width="1440" height="900" alt="ClutchX home screen: performance score, system latency, processor, graphics card, memory and pack choice." fetchpriority="high"></div>
+      </figure>
+    </div>
   </div>
+  <div class="wrap">
+    {{inc:jeux}}  </div>
 </section>
 
-<section class="sec fond2" id="problem" aria-labelledby="t-pb">
-  <!--si visuels_officiels--><div class="duo assombri droite"><img src="{{r}}media/jeux/fonds/overwatch2-960.jpg" srcset="{{r}}media/jeux/fonds/overwatch2-960.jpg 960w, {{r}}media/jeux/fonds/overwatch2.jpg 1920w" sizes="(max-width: 960px) 100vw, 64vw" alt="" loading="lazy" decoding="async"></div><!--fin-->
+<section class="sec cp fond2" id="problem" aria-labelledby="t-pb">
+  <!--si visuels_officiels--><div class="duo assombri droite"><img src="{{r}}media/jeux/fonds/valorant-action-960.jpg" srcset="{{r}}media/jeux/fonds/valorant-action-960.jpg 960w, {{r}}media/jeux/fonds/valorant-action.jpg 1920w" sizes="(max-width: 960px) 100vw, 64vw" alt="" loading="lazy" decoding="async"></div><!--fin-->
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">Your problem</span>
-      <h2 class="h2" id="t-pb">What bothers you in game?</h2>
-      <p class="lead">Pick what you feel while playing. We tell you where it comes from, and what ClutchX tunes.</p>
+      <h2 class="h2" id="t-pb">Stutter, lag? We find the cause.</h2>
+      <p class="lead">No promised numbers: the app measures before and after.</p>
     </div>
     <div class="pb" data-pb>
       <div class="pb-seg" role="group" aria-label="Pick your problem"></div>
       <article class="pb-p" data-label="It stutters" aria-labelledby="pb1">
         <div>
           <span class="lab">It stutters</span>
-          <h3 id="pb1">Your FPS counter looks fine, but the picture hitches.</h3>
-          <dl>
-            <dt>Where it comes from</dt><dd>Often a driver hogging the processor, or a background task waking up mid-match.</dd>
-            <dt>What ClutchX does</dt><dd>It measures driver latency (DPC) and shows which one is stuck. The Stability pack applies the settings against hitches and drops.</dd>
-          </dl>
-          <div class="never"><b>No promised numbers</b><p>The app measures before and after, on your PC. You judge for yourself.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Fix it with ClutchX · {{price_en}}</a></div>
+          <h3 id="pb1">Fine FPS, but the picture hitches.</h3>
+          <ul class="pts">
+            <li>Cause: a driver hogging the CPU</li>
+            <li>Driver latency measured</li>
+            <li>Stability pack against hitches</li>
+          </ul>
+          <a class="lien" href="features.html#diagnostics">Learn more <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="../assets/img/app-dpc-720.jpg" srcset="../assets/img/app-dpc-720.jpg 720w, ../assets/img/app-dpc.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="DPC latency measurement in ClutchX: verdict, time spent in drivers and drivers to watch." loading="lazy"></figure>
+        <figure class="frame"><img src="../assets/img/app-dpc-720.jpg" srcset="../assets/img/app-dpc-720.jpg 720w, ../assets/img/app-dpc.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="DPC latency measurement in ClutchX: verdict, time spent in drivers and drivers to watch." loading="lazy"></figure>
       </article>
       <article class="pb-p" data-label="My clicks feel late" aria-labelledby="pb2">
         <div>
           <span class="lab">My clicks feel late</span>
-          <h3 id="pb2">You flick, and the crosshair arrives late.</h3>
-          <dl>
-            <dt>Where it comes from</dt><dd>Windows scheduling, power settings and some drivers add latency between your click and the screen.</dd>
-            <dt>What ClutchX does</dt><dd>The Latency pack applies well-known settings that reduce system latency. Restart required, undoable in one click.</dd>
-          </dl>
-          <div class="never"><b>No promised numbers</b><p>The app measures before and after, on your PC. You judge for yourself.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Fix it with ClutchX · {{price_en}}</a></div>
+          <h3 id="pb2">You flick, the crosshair lags behind.</h3>
+          <ul class="pts">
+            <li>Cause: scheduling and power settings</li>
+            <li>Latency pack, restart required</li>
+            <li>Undo in one click</li>
+          </ul>
+          <a class="lien" href="features.html#optimizations">Learn more <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="../assets/img/app-tweaks-720.jpg" srcset="../assets/img/app-tweaks-720.jpg 720w, ../assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="ClutchX Tweaks page: tweak categories, the active pack and recommended tweaks." loading="lazy"></figure>
+        <figure class="frame"><img src="../assets/img/app-tweaks-720.jpg" srcset="../assets/img/app-tweaks-720.jpg 720w, ../assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="ClutchX Tweaks page: tweak categories, the active pack and recommended tweaks." loading="lazy"></figure>
       </article>
       <article class="pb-p" data-label="My ping spikes" aria-labelledby="pb3">
         <div>
           <span class="lab">My ping spikes</span>
-          <h3 id="pb3">Your ping spikes right in the middle of the fight.</h3>
-          <dl>
-            <dt>Where it comes from</dt><dd>Network adapter power saving, default TCP settings or a slow DNS.</dd>
-            <dt>What ClutchX does</dt><dd>The Network section tunes the adapter and TCP, tests DNS servers and measures your ping.</dd>
-          </dl>
-          <div class="never"><b>No promised numbers</b><p>The app measures before and after, on your PC. You judge for yourself.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Fix it with ClutchX · {{price_en}}</a></div>
+          <h3 id="pb3">Ping spikes right in the fight.</h3>
+          <ul class="pts">
+            <li>Cause: network card, TCP, DNS</li>
+            <li>Network tweaks and DNS test</li>
+            <li>Ping measured before and after</li>
+          </ul>
+          <a class="lien" href="features.html#network">Learn more <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="../assets/img/app-reseau-720.jpg" srcset="../assets/img/app-reseau-720.jpg 720w, ../assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="ClutchX network tweaks page: TCP and latency settings, each one explained." loading="lazy"></figure>
+        <figure class="frame"><img src="../assets/img/app-reseau-720.jpg" srcset="../assets/img/app-reseau-720.jpg 720w, ../assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="ClutchX network tweaks page: TCP and latency settings, each one explained." loading="lazy"></figure>
       </article>
       <article class="pb-p" data-label="Not enough FPS" aria-labelledby="pb4">
         <div>
           <span class="lab">Not enough FPS</span>
-          <h3 id="pb4">Your rig deserves more FPS than you’re seeing.</h3>
-          <dl>
-            <dt>Where it comes from</dt><dd>A power plan that plays it too safe and a graphics card that holds back.</dd>
-            <dt>What ClutchX does</dt><dd>The Performance pack runs the processor and graphics card at full power. Your PC draws more power and runs hotter: you choose knowingly.</dd>
-          </dl>
-          <div class="never"><b>No promised numbers</b><p>The app measures before and after, on your PC. You judge for yourself.</p></div>
-          <div class="btns"><a class="btn pri" href="{{purchase_url}}" rel="noopener">Fix it with ClutchX · {{price_en}}</a></div>
+          <h3 id="pb4">Your rig deserves better.</h3>
+          <ul class="pts">
+            <li>Cause: an overly cautious power plan</li>
+            <li>Performance pack, full power</li>
+            <li>The PC runs hotter</li>
+          </ul>
+          <a class="lien" href="features.html#home">Learn more <span class="arr">{{icon:arrow}}</span></a>
         </div>
-        <figure class="frame"><img src="../assets/img/app-accueil-720.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 680px" width="1440" height="900" alt="ClutchX home screen with the Latency, Stability and Performance packs." loading="lazy"></figure>
+        <figure class="frame"><img src="../assets/img/app-accueil-720.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="ClutchX home screen with the Latency, Stability and Performance packs." loading="lazy"></figure>
       </article>
     </div>
   </div>
 </section>
 
-<section class="sec" id="app" aria-labelledby="t-how">
+<section class="sec cp" id="app" aria-labelledby="t-how">
+  <link rel="stylesheet" href="{{r}}essayer/page.css">
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">How it works</span>
-      <h2 class="h2" id="t-how">Scan. Pick. Check. Undo if you like.</h2>
-      <p class="lead">Nothing changes on your PC without your click. Every setting is explained in one sentence before it is applied.</p>
+      <h2 class="h2" id="t-how">Scan. Pick. Undo if you like.</h2>
+      <p class="lead">Nothing changes on your PC without your click.</p>
     </div>
     <ol class="gal" data-gal>
-      <li><figure class="frame"><img src="../assets/img/app-analyse-720.jpg" srcset="../assets/img/app-analyse-720.jpg 720w, ../assets/img/app-analyse.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="ClutchX scan screen: PC score and items to fix." loading="lazy"></figure><h3>Scan</h3><p>ClutchX reads your hardware and Windows settings, computes a score out of 100 from real measurements, and tells you what slows you down, and why.</p></li>
-      <li><figure class="frame"><img src="../assets/img/app-tweaks-720.jpg" srcset="../assets/img/app-tweaks-720.jpg 720w, ../assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="ClutchX Tweaks page: tweak categories and recommended tweaks." loading="lazy"></figure><h3>You pick</h3><p>A pack (Latency, Stability or Performance) or tweaks one by one. Before applying, ClutchX creates a restore point.</p></li>
-      <li><figure class="frame"><img src="../assets/img/app-surveillance-720.jpg" srcset="../assets/img/app-surveillance-720.jpg 720w, ../assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="ClutchX Monitoring page: live load and temperatures." loading="lazy"></figure><h3>You check</h3><p>System latency, temperatures and load are measured live, before and after.</p></li>
-      <li><figure class="frame"><img src="../assets/img/app-historique-720.jpg" srcset="../assets/img/app-historique-720.jpg 720w, ../assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="ClutchX History page: every action dated, with its filters." loading="lazy"></figure><h3>You undo if you like</h3><p>Every action is dated in the History, with its Undo button. You can also remove everything at once.</p></li>
+      <li><figure class="frame"><img src="../assets/img/app-analyse-720.jpg" srcset="../assets/img/app-analyse-720.jpg 720w, ../assets/img/app-analyse.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="ClutchX scan screen: PC score and items to fix." loading="lazy"></figure><h3>Scan</h3><p>A score out of 100, causes explained.</p></li>
+      <li><figure class="frame"><img src="../assets/img/app-tweaks-720.jpg" srcset="../assets/img/app-tweaks-720.jpg 720w, ../assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="ClutchX Tweaks page: tweak categories and recommended tweaks." loading="lazy"></figure><h3>You pick</h3><p>A pack, or tweak by tweak.</p></li>
+      <li><figure class="frame"><img src="../assets/img/app-historique-720.jpg" srcset="../assets/img/app-historique-720.jpg 720w, ../assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="ClutchX History page: every action dated, with its filters." loading="lazy"></figure><h3>You undo if you like</h3><p>One action, or everything at once.</p></li>
     </ol>
-    <div class="btns video-btns"><a class="btn sec" href="../media/showroom-16x9-en.mp4" data-video="video-app" aria-controls="video-app" aria-expanded="false">{{icon:play}} Watch the video</a></div>
+    <div class="btns how-btns">
+      <a class="btn sec" href="{{en:try.html}}" data-demo="try" aria-controls="try" aria-expanded="false">{{icon:gamepad}} Try the demo</a>
+      <a class="btn sec" href="../media/showroom-16x9-en.mp4" data-video="video-app" aria-controls="video-app" aria-expanded="false">{{icon:play}} Watch the video</a>
+      <a class="lien" href="features.html">The 10 sections in detail <span class="arr">{{icon:arrow}}</span></a>
+    </div>
+    <div class="demo-app" id="try" hidden>
+      <div class="demo-cadre frame"><iframe data-src="{{r}}essayer/app.html?apercu=1&amp;lang=en" title="Playable ClutchX demo (simulation)"></iframe></div>
+      <p class="small">Simulation: nothing is measured or changed on your PC. <a href="{{en:try.html}}">Open full size</a></p>
+    </div>
     <div class="showroom video-app" id="video-app" hidden data-src="../media/showroom-16x9-en.mp4" data-src-vertical="../media/showroom-9x16-en.mp4" data-repli="../media/showroom-16x9.mp4" data-repli-vertical="../media/showroom-9x16.mp4">
       <video preload="none" playsinline data-poster="../assets/img/app-analyse.jpg" aria-label="ClutchX presentation video"></video>
       <p class="soon" hidden>{{icon:play}} Presentation video coming soon</p>
@@ -114,104 +126,42 @@ schema: app
   </div>
 </section>
 
-<section class="sec rayons" aria-labelledby="t-safe">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Zero risk for your setup</span>
-      <h2 class="h2" id="t-safe">You can put everything back.</h2>
-      <p class="lead">We show you before-and-after measurements on your PC. No promised FPS. A missing measurement shows as “unavailable”.</p>
-    </div>
-    <div class="safe">
-      <div>{{icon:undo}}<h3>Original state kept</h3><p>Every tweak records the exact value before changing it, and knows how to put it back.</p></div>
-      <div>{{icon:shield}}<h3>Restore point</h3><p>Created automatically before major changes.</p></div>
-      <div>{{icon:gamepad}}<h3>Nothing in your games</h3><p>ClutchX tunes Windows. It injects nothing and doesn’t touch your game files unless you ask.</p></div>
-      <div>{{icon:clock}}<h3>History</h3><p>Every action dated, with its Undo button.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="try" aria-labelledby="t-try">
-  <link rel="stylesheet" href="{{r}}essayer/page.css">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Demo</span>
-      <h2 class="h2" id="t-try">Try the app before you buy it.</h2>
-      <p class="lead">ClutchX’s interface replayed in your browser: toggle tweaks, pick a pack, watch the score move. It is a simulation: nothing is measured or changed on your PC, and the figures shown are made up.</p>
-    </div>
-    <div class="demo-cadre frame"><iframe src="{{r}}essayer/app.html?apercu=1&amp;lang=en" title="Playable ClutchX demo (simulation)" loading="lazy"></iframe></div>
-    <div class="demo-mobile"><figure class="frame"><img src="{{r}}essayer/captures/Tweaks-720.jpg" width="1440" height="900" loading="lazy" alt="ClutchX Tweaks page: categories, recommendations and active pack (French interface)."></figure></div>
-    <div class="btns demo-btns"><a class="btn sec" href="{{en:try.html}}">Open the full-size demo <span class="arr">{{icon:arrow}}</span></a></div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="t-sections">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">All in one app</span>
-      <h2 class="h2" id="t-sections">Ten sections, one tool</h2>
-      <p class="lead">What you would tweak by hand across ten Windows menus, in one place, and explained.</p>
-    </div>
-{{inc:chiffres}}
-    <div class="grid g5">
-      <a class="card hov" href="features.html#home"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Home</h3><p class="muted">Measured score, latency, temperatures, packs.</p></a>
-      <a class="card hov" href="features.html#optimizations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimizations</h3><p class="muted">258 tweaks, graphics card, mouse, audio, display.</p></a>
-      <a class="card hov" href="features.html#network"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Network</h3><p class="muted">TCP settings, network adapter, ping, DNS, speed.</p></a>
-      <a class="card hov" href="features.html#system"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">System</h3><p class="muted">Windows services and features, original value kept.</p></a>
-      <a class="card hov" href="features.html#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Read and write when your board allows it, otherwise a guide.</p></a>
-      <a class="card hov" href="features.html#cleanup"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Cleanup</h3><p class="muted">Junk files, startup, Microsoft apps, uninstaller.</p></a>
-      <a class="card hov" href="features.html#repair"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Repair</h3><p class="muted">Sound, mic, Internet, system files, devices.</p></a>
-      <a class="card hov" href="features.html#diagnostics"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostics</h3><p class="muted">Monitoring, DPC latency, stress test, configuration.</p></a>
-      <a class="card hov" href="features.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Export your selection, import it on another PC.</p></a>
-      <a class="card hov" href="features.html#history"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">History</h3><p class="muted">Every action dated, undoable, exportable.</p></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec filigrane" id="prix" aria-labelledby="t-price">
+<section class="sec cp rayons filigrane" id="prix" aria-labelledby="t-price">
   <div class="grand-x" aria-hidden="true"></div>
   <div class="wrap pr">
-    <div class="sec-h">
-      <span class="ey">Pricing</span>
-      <h2 class="h2" id="t-price">{{price_en}}, one time.</h2>
-      <p class="lead">No subscription, no limited version. One license for your PC, for life, with every update. <a href="pricing.html#t-cmp">Compare with subscriptions and free scripts</a>.</p>
+    <div>
+      <div class="sec-h">
+        <span class="ey">Zero risk, one price</span>
+        <h2 class="h2" id="t-price">{{price_en}} once. Everything stays undoable.</h2>
+        <p class="lead">No subscription, lifetime updates.</p>
+      </div>
+      <ul class="gar">
+        <li>{{icon:undo}}<b>Original values kept</b></li>
+        <li>{{icon:shield}}<b>Automatic restore point</b></li>
+        <li>{{icon:gamepad}}<b>Nothing injected into your games</b></li>
+      </ul>
+      <p class="liens"><a class="lien" href="pricing.html">Offer details <span class="arr">{{icon:arrow}}</span></a><a class="lien" href="faq.html">Frequent questions <span class="arr">{{icon:arrow}}</span></a></p>
     </div>
     <div class="pr-card">
       <p class="price"><b>{{price_en}}</b><span>one time</span></p>
       <ul>
-        <li>All 10 sections, 258 tweaks and 3 packs</li>
-        <li>Lifetime license, tied to your PC: reinstall Windows as often as you like</li>
-        <li>Lifetime updates, installed from the app</li>
-        <li>Support on Discord</li>
+        <li>10 sections, 258 tweaks, 3 packs</li>
+        <li>Lifetime license for your PC</li>
+        <li>Updates and support included</li>
       </ul>
-      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX</a>
-      <small>Secure payment through Polar · your key shows right after payment. <a href="pricing.html">Offer details</a></small>
+      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
+      <small>Secure payment through Polar · key shown right after.</small>
     </div>
   </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="t-faq">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Questions</span>
-      <h2 class="h2" id="t-faq">What people ask us before buying</h2>
-    </div>
-    <div class="faq narrow-faq">
-      <details><summary>How many FPS will I gain?</summary><div class="ans"><p>We don’t promise a number: it depends on your PC and your games. ClutchX mostly works on responsiveness (system latency, scheduling, network, background tasks), and the app shows you before-and-after measurements.</p></div></details>
-      <details><summary>Could I get banned in my games?</summary><div class="ans"><p>ClutchX doesn’t touch any game in memory, injects nothing and doesn’t change game files unless you ask. It tunes Windows, as you could do by hand. We can’t speak for publishers or anti-cheats: following each game’s rules remains your responsibility.</p></div></details>
-      <details><summary>What if a setting causes a problem?</summary><div class="ans"><p>Undo it from the History, or remove everything at once. A Windows restore point exists as a last resort. See the <a href="repair.html">repair guide</a>.</p></div></details>
-      <details><summary>My antivirus blocks ClutchX, is that normal?</summary><div class="ans"><p>It’s a common false positive for tools that change system settings. The <a href="antivirus.html">antivirus guide</a> explains how to allow only ClutchX’s folder.</p></div></details>
-      <p><a class="btn sec" href="faq.html">All questions <span class="arr">{{icon:arrow}}</span></a></p>
-    </div>
-  </div>
-</section>
-
-<section class="end ambiance" aria-labelledby="t-end">
+<section class="end cp ambiance" aria-labelledby="t-end">
   <div class="photo-fond" aria-hidden="true"><img src="{{r}}media/ambiance/setup-960.jpg" srcset="{{r}}media/ambiance/setup-960.jpg 960w, {{r}}media/ambiance/setup.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <h2 class="h2" id="t-end">Your next clutch happens before the match.</h2>
     <div class="btns">
       <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
-      <a class="btn sec lg" href="by-game.html">What it tunes for your game <span class="arr">{{icon:arrow}}</span></a>
+      <a class="lien" href="by-game.html">What it tunes for your game <span class="arr">{{icon:arrow}}</span></a>
     </div>
   </div>
 </section>
