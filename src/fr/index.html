@@ -5,11 +5,12 @@ nav: home
 alt: index.html
 schema: app
 -->
-<section class="ph" aria-labelledby="t-hero">
+<section class="ph hx" aria-labelledby="t-hero">
+  <!--si visuels_officiels--><div class="hx-bg" aria-hidden="true"><div class="duo p1"><img src="{{r}}media/jeux/fonds/cs2-960.jpg" alt="" decoding="async"></div><div class="duo p2"><img src="{{r}}media/jeux/fonds/valorant-960.jpg" alt="" loading="lazy" decoding="async"></div><div class="duo p3"><img src="{{r}}media/jeux/fonds/overwatch2-2-960.jpg" alt="" loading="lazy" decoding="async"></div><div class="duo p4"><img src="{{r}}media/jeux/fonds/apex-2-960.jpg" alt="" decoding="async"></div></div><!--fin-->
   <div class="wrap">
     <span class="chip">{{icon:windows}} Windows 10 et 11 · fait pour le jeu</span>
-    <h1 class="h1" id="t-hero">Ton PC, sans le lag. <span>Et tout reste réversible.</span></h1>
-    <p class="lead">Saccades, input lag, ping qui grimpe : ClutchX trouve ce qui freine tes parties et règle Windows pour le jeu. Tu choisis chaque réglage, et tu l’annules en un clic.</p>
+    <h1 class="h1" id="t-hero">Le round se joue à une frame. <span>Sois prêt à clutch.</span></h1>
+    <p class="lead">Saccades, input lag, ping qui grimpe. ClutchX trouve ce qui freine ton PC et règle Windows pour le jeu. Tu choisis chaque réglage. Tu l’annules en un clic.</p>
     <div class="btns">
       <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
       <a class="btn sec lg" href="#probleme">Trouver mon problème <span class="arr">{{icon:arrow}}</span></a>
@@ -17,28 +18,29 @@ schema: app
     <ul class="meta" aria-label="En bref">
       <li>258 tweaks expliqués</li>
       <li>Point de restauration automatique</li>
-      <li>Achat unique, 1 PC à vie</li>
+      <li>Achat unique, 1 PC à la fois</li>
     </ul>
-    <figure class="ph-shot">
+    {{inc:jeux}}    <figure class="ph-shot">
       <div class="frame"><img src="assets/img/app-accueil.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 1240px) 92vw, 1180px" width="1440" height="900" alt="Accueil de ClutchX : score de performance, latence système, processeur, carte graphique, mémoire et choix du pack." fetchpriority="high"></div>
       <div class="fade"></div>
     </figure>
   </div>
 </section>
 
-<section class="sec" id="probleme" aria-labelledby="t-pb">
+<section class="sec fond2" id="probleme" aria-labelledby="t-pb">
+  <!--si visuels_officiels--><div class="duo assombri droite"><img src="{{r}}media/jeux/fonds/overwatch2-960.jpg" srcset="{{r}}media/jeux/fonds/overwatch2-960.jpg 960w, {{r}}media/jeux/fonds/overwatch2.jpg 1920w" sizes="(max-width: 960px) 100vw, 64vw" alt="" loading="lazy" decoding="async"></div><!--fin-->
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">Ton problème</span>
       <h2 class="h2" id="t-pb">Qu’est-ce qui te gêne en jeu ?</h2>
-      <p class="lead">Choisis ce que tu ressens en partie : tu vois d’où ça vient le plus souvent, et ce que ClutchX règle pour toi.</p>
+      <p class="lead">Choisis ce que tu ressens en partie. On te dit d’où ça vient, et ce que ClutchX règle.</p>
     </div>
     <div class="pb" data-pb>
       <div class="pb-seg" role="group" aria-label="Choisir ton problème"></div>
       <article class="pb-p" data-label="Ça saccade" aria-labelledby="pb1">
         <div>
           <span class="lab">Ça saccade</span>
-          <h3 id="pb1">Des images qui accrochent alors que tes FPS ont l’air bons.</h3>
+          <h3 id="pb1">Le compteur de FPS est bon, mais l’image accroche.</h3>
           <dl>
             <dt>D’où ça vient</dt><dd>Souvent un pilote qui monopolise le processeur, ou une tâche de fond qui se réveille en pleine partie.</dd>
             <dt>Ce que fait ClutchX</dt><dd>Il mesure la latence des pilotes (DPC) et montre lequel coince. Le pack Stabilité applique les réglages contre les à-coups et les décrochages.</dd>
@@ -52,7 +54,7 @@ schema: app
       <article class="pb-p" data-label="Mes clics répondent mal" aria-labelledby="pb2">
         <div>
           <span class="lab">Mes clics répondent mal</span>
-          <h3 id="pb2">Le viseur suit ta souris avec un temps de retard.</h3>
+          <h3 id="pb2">Tu flick, et le viseur arrive après.</h3>
           <dl>
             <dt>D’où ça vient</dt><dd>La planification de Windows, l’alimentation et certains pilotes ajoutent de la latence entre ton clic et l’écran.</dd>
             <dt>Ce que fait ClutchX</dt><dd>Le pack Latence applique des réglages reconnus pour réduire la latence du système. Redémarrage requis, annulable en un clic.</dd>
@@ -66,7 +68,7 @@ schema: app
       <article class="pb-p" data-label="Mon ping grimpe" aria-labelledby="pb3">
         <div>
           <span class="lab">Mon ping grimpe</span>
-          <h3 id="pb3">Des pics en pleine partie, une connexion qui décroche.</h3>
+          <h3 id="pb3">Le ping s’envole pile pendant le fight.</h3>
           <dl>
             <dt>D’où ça vient</dt><dd>Les économies d’énergie de la carte réseau, des réglages TCP par défaut ou un DNS lent.</dd>
             <dt>Ce que fait ClutchX</dt><dd>La section Réseau règle la carte et TCP, teste les DNS et mesure ton ping. Si ça vient du Wi-Fi ou du serveur, nos guides t’aident à le vérifier.</dd>
@@ -80,7 +82,7 @@ schema: app
       <article class="pb-p" data-label="Pas assez de FPS" aria-labelledby="pb4">
         <div>
           <span class="lab">Pas assez de FPS</span>
-          <h3 id="pb4">Les jeux exigeants tournent en dessous de ce que ta config devrait donner.</h3>
+          <h3 id="pb4">Ta config vaut mieux que les FPS que tu vois.</h3>
           <dl>
             <dt>D’où ça vient</dt><dd>Un plan d’alimentation trop sage et une carte graphique qui ne donne pas tout.</dd>
             <dt>Ce que fait ClutchX</dt><dd>Le pack Performance met le processeur et la carte graphique à pleine puissance. Le PC consomme et chauffe davantage : tu choisis en connaissance de cause.</dd>
@@ -99,7 +101,7 @@ schema: app
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">Comment ça marche</span>
-      <h2 class="h2" id="t-how">Analyse, choisis, vérifie. Annule si tu veux.</h2>
+      <h2 class="h2" id="t-how">Analyse. Choisis. Vérifie. Annule si tu veux.</h2>
       <p class="lead">Rien ne change sur ton PC sans ton clic. Chaque réglage est expliqué en une phrase avant d’être appliqué.</p>
     </div>
     <ol class="gal" data-gal>
@@ -129,7 +131,7 @@ schema: app
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">En vidéo</span>
-      <h2 class="h2" id="t-video">ClutchX en une minute</h2>
+      <h2 class="h2" id="t-video">ClutchX en deux minutes</h2>
       <p class="lead">L’analyse, le choix d’un pack, la vérification et l’historique : le parcours complet, tel qu’il s’affiche dans l’app.</p>
     </div>
     <div class="showroom" data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
@@ -147,7 +149,7 @@ schema: app
     <div class="sec-h">
       <span class="ey">Tout dans une app</span>
       <h2 class="h2" id="t-sections">Dix sections, un seul outil</h2>
-      <p class="lead">Tout ce qu’on règle d’habitude à la main dans dix menus Windows différents, regroupé et expliqué.</p>
+      <p class="lead">Ce que tu réglerais à la main dans dix menus Windows, au même endroit, et expliqué.</p>
     </div>
     <div class="grid g5">
       <a class="card hov" href="fonctionnalites.html#accueil"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Accueil</h3><p class="muted">Score mesuré, latence, températures, packs.</p></a>
@@ -164,12 +166,12 @@ schema: app
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-safe">
+<section class="sec rayons" aria-labelledby="t-safe">
   <div class="wrap">
     <div class="sec-h">
       <span class="ey">Zéro risque pour ta config</span>
       <h2 class="h2" id="t-safe">Tu peux tout remettre comme avant.</h2>
-      <p class="lead">Ce qu’on te montre, ce sont des mesures avant et après sur ton propre PC. Aucun nombre de FPS promis, aucun chiffre inventé : une mesure qui manque s’affiche comme non disponible.</p>
+      <p class="lead">On te montre des mesures avant et après, sur ton PC. Aucun nombre de FPS promis. Une mesure qui manque s’affiche « non disponible ».</p>
     </div>
     <div class="safe">
       <div>{{icon:undo}}<h3>État d’origine gardé</h3><p>Chaque tweak note la valeur exacte avant de la changer, et sait la remettre.</p></div>
@@ -180,7 +182,8 @@ schema: app
   </div>
 </section>
 
-<section class="sec" id="prix" aria-labelledby="t-price">
+<section class="sec filigrane" id="prix" aria-labelledby="t-price">
+  <div class="grand-x" aria-hidden="true"></div>
   <div class="wrap pr">
     <div class="sec-h">
       <span class="ey">Prix</span>
@@ -191,7 +194,7 @@ schema: app
       <p class="price"><b>{{price_fr}}</b><span>une seule fois</span></p>
       <ul>
         <li>Les 10 sections, les 258 tweaks et les 3 packs</li>
-        <li>Licence liée à ton PC, à vie : réinstalle Windows autant que tu veux</li>
+        <li>Licence à vie, liée à ton PC : réinstalle Windows autant que tu veux</li>
         <li>Mises à jour à vie, installées depuis l’app</li>
         <li>Support sur Discord</li>
       </ul>
@@ -228,12 +231,13 @@ schema: app
   </div>
 </section>
 
-<section class="end" aria-labelledby="t-end">
+<section class="end ambiance" aria-labelledby="t-end">
+  <div class="photo-fond" aria-hidden="true"><img src="{{r}}media/ambiance/setup-960.jpg" srcset="{{r}}media/ambiance/setup-960.jpg 960w, {{r}}media/ambiance/setup.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
-    <h2 class="h2" id="t-end">Ta prochaine partie, sans le lag.</h2>
+    <h2 class="h2" id="t-end">Ton prochain clutch se joue avant la partie.</h2>
     <div class="btns">
       <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
-      <a class="btn sec lg" href="telecharger.html">Télécharger l’installeur</a>
+      <a class="btn sec lg" href="par-jeu.html">Ce qu’il règle pour ton jeu <span class="arr">{{icon:arrow}}</span></a>
     </div>
   </div>
 </section>

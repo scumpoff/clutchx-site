@@ -87,10 +87,10 @@ def icone(nom: str) -> str:
 # ── Pages : correspondance FR ↔ EN et menus ──────────────────────────────────
 NAV = {
     "fr": [("features", "fonctionnalites.html", "Fonctionnalités"), ("pricing", "prix.html", "Prix"),
-           ("guides", "guides.html", "Guides"), ("faq", "faq.html", "FAQ"),
+           ("games", "par-jeu.html", "Par jeu"), ("guides", "guides.html", "Guides"), ("faq", "faq.html", "FAQ"),
            ("download", "telecharger.html", "Télécharger"), ("account", "compte.html", "Mon compte")],
     "en": [("features", "features.html", "Features"), ("pricing", "pricing.html", "Pricing"),
-           ("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
+           ("games", "by-game.html", "By game"), ("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
            ("download", "download.html", "Download"), ("account", "account.html", "My account")],
 }
 
@@ -107,12 +107,12 @@ PIED = {
 TEXTES = {
     "fr": {"skip": "Aller au contenu", "menu": "Menu", "buy": "Acheter", "lang_other": "English",
            "lang_code_other": "EN", "lang_label": "Read this page in English", "home": "Accueil ClutchX",
-           "nav_label": "Navigation principale", "foot_note": "ClutchX est un logiciel indépendant, sans lien avec Microsoft ni avec un éditeur de jeu ou d’anti-triche. Windows est une marque de Microsoft Corporation.",
+           "nav_label": "Navigation principale", "foot_note": "ClutchX est un logiciel indépendant, sans lien avec Microsoft ni avec un éditeur de jeu ou d’anti-triche. Windows est une marque de Microsoft Corporation. Marques, logos et visuels appartenant à leurs propriétaires respectifs. ClutchX n’est affilié à aucun éditeur.",
            "foot_privacy": "Ce site ne dépose aucun cookie et ne contient aucun traceur ni outil de mesure d’audience.",
            "todo": "À compléter", "home_short": "Accueil", "crumbs": "Fil d’Ariane"},
     "en": {"skip": "Skip to content", "menu": "Menu", "buy": "Buy", "lang_other": "Français",
            "lang_code_other": "FR", "lang_label": "Lire cette page en français", "home": "ClutchX home",
-           "nav_label": "Main navigation", "foot_note": "ClutchX is independent software, not affiliated with Microsoft or with any game or anti-cheat publisher. Windows is a trademark of Microsoft Corporation.",
+           "nav_label": "Main navigation", "foot_note": "ClutchX is independent software, not affiliated with Microsoft or with any game or anti-cheat publisher. Windows is a trademark of Microsoft Corporation. Trademarks, logos and visuals belong to their respective owners. ClutchX is not affiliated with any publisher.",
            "foot_privacy": "This site sets no cookies and contains no trackers or audience measurement.",
            "todo": "To be completed", "home_short": "Home", "crumbs": "Breadcrumb"},
 }
@@ -263,8 +263,18 @@ def inclure(contenu: str, lang: str) -> str:
     return re.sub(r"\{\{inc:([a-z0-9\-]+)\}\}", rep, contenu)
 
 
+def conditions(contenu: str, plat: dict) -> str:
+    """<!--si cle-->…<!--sinon-->…<!--fin--> : garde le premier bloc si la clé de config.json est vraie, sinon le second.
+    Sert à l'interrupteur « visuels_officiels » (logos et visuels de jeux, voir media/jeux/MARQUES.md)."""
+    def rep(m: re.Match) -> str:
+        if m.group(1) not in plat:
+            sys.exit(f"Condition inconnue : {m.group(1)}")
+        return m.group(2) if plat[m.group(1)] else (m.group(3) or "")
+    return re.sub(r"<!--si ([a-z_]+)-->(.*?)(?:<!--sinon-->(.*?))?<!--fin-->", rep, contenu, flags=re.S)
+
+
 def remplacer(contenu: str, lang: str, r: str, plat: dict, etiquettes: dict) -> str:
-    contenu = inclure(contenu, lang)
+    contenu = conditions(inclure(contenu, lang), plat)
 
     def rep(m: re.Match) -> str:
         cle = m.group(1)
@@ -316,9 +326,25 @@ def insecables(contenu: str) -> str:
 
 
 def origine_api(cfg: dict) -> str:
-    """Origine de la fonction de désinscription, ajoutée au connect-src du CSP."""
-    u = urlparse(cfg.get("desinscription_api", ""))
-    return f" {u.scheme}://{u.netloc}" if u.scheme == "https" and u.netloc else ""
+    """Origines appelées par les pages (désinscription, espace client : Supabase Auth et fonction compte),
+    ajoutées au connect-src du CSP. Seulement en https, sans doublon."""
+    origines = []
+    for cle in ("desinscription_api", "supabase_url"):
+        u = urlparse(cfg.get(cle, ""))
+        o = f"{u.scheme}://{u.netloc}"
+        if u.scheme == "https" and u.netloc and o not in origines:
+            origines.append(o)
+    return "".join(" " + o for o in origines)
+
+
+def script_page(meta: dict, r: str) -> str:
+    """Script propre à une page (métadonnée « js: compte » → assets/js/compte.js), chargé en 'self'."""
+    nom = meta.get("js", "")
+    if not nom:
+        return ""
+    if not re.fullmatch(r"[a-z0-9-]+", nom) or not (ICI / "static" / "assets" / "js" / f"{nom}.js").exists():
+        sys.exit(f"Script de page introuvable : {nom}")
+    return f'<script src="{r}assets/js/{nom}.js" defer></script>\n'
 
 
 def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
@@ -433,7 +459,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 <script src="{r}assets/js/site.js" defer></script>
-{ldjson}
+{script_page(meta, r)}{ldjson}
 </head>
 <body>
 <a class="skip" href="#contenu">{t["skip"]}</a>
@@ -486,8 +512,10 @@ def construire() -> None:
     if (ICI / "CNAME").exists():
         shutil.copy(ICI / "CNAME", DIST / "CNAME")
     (DIST / ".nojekyll").write_text("")
-    if (ICI / "media").is_dir():   # vidéos du showroom (produites à part)
-        shutil.copytree(ICI / "media", DIST / "media", dirs_exist_ok=True)
+    if (ICI / "media").is_dir():   # vidéos du showroom (produites à part), logos et visuels de jeux (media/jeux)
+        # Sans « visuels_officiels », les logos et visuels de jeux ne partent pas en ligne.
+        exclus = ["*.md"] + ([] if cfg.get("visuels_officiels") else ["jeux"])
+        shutil.copytree(ICI / "media", DIST / "media", dirs_exist_ok=True, ignore=shutil.ignore_patterns(*exclus))
 
     sitemap = []
     for lang in ("fr", "en"):

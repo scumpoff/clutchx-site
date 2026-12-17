@@ -1,26 +1,92 @@
 <!--
-title: Mon compte : ta clé, tes factures, tes commandes
-description: Retrouve ta clé de licence ClutchX, tes factures et tes commandes dans ton espace client Polar. Connexion avec l’e-mail de ton achat et un code à usage unique.
+title: Mon compte : ta clé, ton PC, tes factures
+description: Connecte-toi à ton compte ClutchX pour retrouver ta clé de licence et ton PC, déplacer ta licence vers un nouveau PC, changer ton mot de passe et accéder à tes factures.
 nav: account
 alt: account.html
+js: compte
 -->
 <section class="page-hero">
   <div class="wrap">
     <h1 class="page-h">Mon compte</h1>
-    <p class="lead">Ta clé de licence, tes factures et tes commandes sont dans ton espace client, tenu par Polar, notre revendeur officiel. Pas de mot de passe à retenir : tu te connectes avec l’e-mail de ton achat.</p>
-    <div class="btns">
-      <a class="btn pri lg" href="{{portal_url}}?locale=fr" rel="noopener">{{icon:key}} Ouvrir mon espace client</a>
-      <a class="btn sec lg" href="telecharger.html">{{icon:download}} Télécharger ClutchX</a>
-    </div>
+    <p class="lead">Connecte-toi avec l’e-mail et le mot de passe créés dans ClutchX. Tu y retrouves ta clé et ton PC, tu peux déplacer ta licence vers un nouveau PC et changer ton mot de passe.</p>
   </div>
 </section>
 
 <section class="sec tight">
-  <div class="wrap">
-    <div class="grid g3">
-      <div class="card"><span class="tl">{{icon:mail}}</span><h2 class="h3">Se connecter</h2><p class="muted">Saisis l’e-mail utilisé pour l’achat. Polar t’envoie un code à 6 chiffres, valable 30 minutes. Tu le colles, et c’est tout.</p></div>
-      <div class="card"><span class="tl">{{icon:key}}</span><h2 class="h3">Retrouver ta clé</h2><p class="muted">Ta clé de licence est affichée dans l’espace client, avec un bouton pour la copier. Colle-la dans ClutchX au premier lancement.</p></div>
-      <div class="card"><span class="tl">{{icon:card}}</span><h2 class="h3">Factures et commandes</h2><p class="muted">Tes commandes et tes factures en PDF. Tu peux y indiquer une raison sociale et un numéro de TVA si tu achètes pour une entreprise.</p></div>
+  <div class="narrow compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
+    <p class="muted compte-nojs">Active JavaScript pour te connecter à ton compte. Tes factures restent accessibles dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a>.</p>
+    <p class="muted compte-indispo">L’espace client est momentanément indisponible. Réessaie plus tard, ou écris au <a href="support.html">support</a>.</p>
+
+    <div data-vue="chargement" hidden><p class="muted">Vérification du lien…</p></div>
+
+    <div data-vue="connexion" hidden>
+      <h2 class="h3">Se connecter</h2>
+      <form class="compte-form" data-form="connexion" novalidate>
+        <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required></label>
+        <label class="champ"><span>Mot de passe</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="compte-msg" data-msg role="alert" hidden></p>
+        <div class="btns"><button class="btn pri" type="submit">Se connecter</button><button class="btn sec" type="button" data-aller="oubli">Mot de passe oublié</button></div>
+      </form>
+      <p class="small">Pas encore de compte ? Il se crée dans ClutchX, au premier lancement : tu choisis ton e-mail et ton mot de passe, puis tu saisis ta clé une seule fois.</p>
+    </div>
+
+    <div data-vue="oubli" hidden>
+      <h2 class="h3">Mot de passe oublié</h2>
+      <form class="compte-form" data-form="oubli" novalidate>
+        <p class="muted">Saisis l’e-mail de ton compte. Tu reçois un code à 6 chiffres et un lien, envoyés par support@clutchx.fr.</p>
+        <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required></label>
+        <p class="compte-msg" data-msg role="alert" hidden></p>
+        <div class="btns"><button class="btn pri" type="submit">Recevoir un code</button><button class="btn sec" type="button" data-aller="connexion">Retour</button></div>
+      </form>
+    </div>
+
+    <div data-vue="code" hidden>
+      <h2 class="h3">Nouveau mot de passe</h2>
+      <form class="compte-form" data-form="code" novalidate>
+        <p class="compte-msg" data-msg role="status" hidden></p>
+        <label class="champ"><span>Code reçu par e-mail</span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+        <label class="champ"><span>Nouveau mot de passe</span><input name="password" type="password" autocomplete="new-password" required></label>
+        <p class="small">Au moins 10 caractères, avec au moins une lettre et un chiffre.</p>
+        <div class="btns"><button class="btn pri" type="submit">Changer le mot de passe</button><button class="btn sec" type="button" data-aller="oubli">Renvoyer un code</button></div>
+      </form>
+    </div>
+
+    <div data-vue="nouveau" hidden>
+      <h2 class="h3">Choisis ton nouveau mot de passe</h2>
+      <form class="compte-form" data-form="nouveau" novalidate>
+        <label class="champ"><span>Nouveau mot de passe</span><input name="password" type="password" autocomplete="new-password" required></label>
+        <label class="champ"><span>Confirme-le</span><input name="confirm" type="password" autocomplete="new-password" required></label>
+        <p class="small">Au moins 10 caractères, avec au moins une lettre et un chiffre.</p>
+        <p class="compte-msg" data-msg role="alert" hidden></p>
+        <div class="btns"><button class="btn pri" type="submit">Enregistrer</button></div>
+      </form>
+    </div>
+
+    <div data-vue="espace" hidden>
+      <div class="compte-tete">
+        <h2 class="h3">Ma licence</h2>
+        <p class="small">Connecté avec <strong data-email></strong> · <button class="lien" type="button" data-deconnexion>Se déconnecter</button></p>
+      </div>
+      <p class="compte-msg" data-msg="espace" role="status" hidden></p>
+      <div class="licences" data-licences></div>
+
+      <div class="card compte-bloc">
+        <h2 class="h3">Factures et commandes</h2>
+        <p class="muted">Tes commandes et tes factures en PDF sont dans ton espace client Polar, notre revendeur officiel. Tu t’y connectes avec l’e-mail de ton achat et un code reçu par e-mail.</p>
+        <div class="btns"><a class="btn sec" href="{{portal_url}}?locale=fr" rel="noopener">{{icon:card}} Ouvrir mes factures</a></div>
+      </div>
+
+      <div class="card compte-bloc">
+        <h2 class="h3">Changer de mot de passe</h2>
+        <form class="compte-form" data-form="changer" novalidate>
+          <input type="email" name="username" autocomplete="username" hidden>
+          <label class="champ"><span>Mot de passe actuel</span><input name="current" type="password" autocomplete="current-password" required></label>
+          <label class="champ"><span>Nouveau mot de passe</span><input name="password" type="password" autocomplete="new-password" required></label>
+          <p class="small">Au moins 10 caractères, avec au moins une lettre et un chiffre.</p>
+          <p class="compte-msg" data-msg role="alert" hidden></p>
+          <div class="btns"><button class="btn pri" type="submit">Changer le mot de passe</button></div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -29,11 +95,12 @@ alt: account.html
   <div class="narrow prose">
     <h2 class="rv">Questions fréquentes</h2>
     <div class="faq">
-      <details><summary>Je ne reçois pas le code de connexion</summary><div class="ans"><p>Regarde dans les courriers indésirables, et vérifie que tu utilises bien l’adresse de ton achat. Le code vient de Polar, au nom de ClutchX. Toujours rien après quelques minutes ? Écris-nous depuis la page <a href="support.html">Support</a>.</p></div></details>
-      <details><summary>J’ai acheté avec une autre adresse e-mail</summary><div class="ans"><p>L’espace client est lié à l’adresse saisie lors du paiement. Si tu ne la retrouves plus, contacte le <a href="support.html">support</a> avec ton numéro de commande ou la date d’achat.</p></div></details>
-      <details><summary>Ma clé a fuité, que faire ?</summary><div class="ans"><p>Contacte le <a href="support.html">support</a> sans attendre : on regarde avec toi. Rappel : une licence ClutchX est liée à la carte mère de ton PC, elle ne peut pas servir sur un autre.</p></div></details>
-      <details><summary>J’ai changé de carte mère</summary><div class="ans"><p>La licence suit la carte mère. En cas de panne, on examine chaque cas : passe par le <a href="support.html">support</a>. Voir aussi la page <a href="prix.html">Prix</a>.</p></div></details>
-      <details><summary>Pourquoi un espace chez Polar et pas sur ce site ?</summary><div class="ans"><p>Polar encaisse le paiement, gère la TVA et émet les factures en tant que revendeur. Garder ton compte chez eux évite de créer un mot de passe de plus et de stocker tes données chez nous. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p></div></details>
+      <details><summary>Je n’ai pas encore de compte</summary><div class="ans"><p>Il se crée dans ClutchX, au premier lancement : ton e-mail, un mot de passe, le code de confirmation reçu par e-mail, puis ta clé, saisie une seule fois. Ensuite, l’e-mail et le mot de passe suffisent, même après une réinstallation. Si ta licence était déjà activée avant les comptes, ClutchX te propose de la lier à la mise à jour, sans rien perdre.</p></div></details>
+      <details><summary>J’ai oublié mon mot de passe</summary><div class="ans"><p>Clique sur « Mot de passe oublié » ici ou dans l’app. Tu reçois un code à 6 chiffres et un lien de la part de support@clutchx.fr, valables une heure. Regarde aussi dans les courriers indésirables.</p></div></details>
+      <details><summary>Je change de PC ou de carte mère</summary><div class="ans"><p>Connecte-toi ici et choisis « Déplacer vers un nouveau PC ». L’ancien PC repasse en mode non activé à sa prochaine vérification, et ClutchX y annule ses réglages. Ouvre ensuite ClutchX sur le nouveau PC et connecte-toi : la licence s’y active. Tu peux déplacer ta licence 1 fois par période de 12 mois. Au-delà, écris au <a href="support.html">support</a>.</p></div></details>
+      <details><summary>Où est ma clé ?</summary><div class="ans"><p>Dans « Ma licence », masquée : le bouton « Afficher la clé » la montre en entier. Elle reste aussi sur la page de confirmation de commande et dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a>. Une clé ne se lie qu’à un seul compte.</p></div></details>
+      <details><summary>Ma clé a fuité, que faire ?</summary><div class="ans"><p>Contacte le <a href="support.html">support</a> sans attendre. Une clé déjà liée à ton compte ne peut pas être liée à un autre, et ta licence reste attachée à la carte mère de ton PC.</p></div></details>
+      <details><summary>Comment supprimer mon compte ?</summary><div class="ans"><p>Écris à <a href="mailto:{{contact_email}}">{{contact_email}}</a> depuis l’adresse du compte. On supprime le compte et ses données de connexion. Ta licence reste valable sur ton PC : tu pourras la lier à un nouveau compte depuis ce PC. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></div></details>
     </div>
   </div>
 </section>

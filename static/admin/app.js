@@ -18,6 +18,8 @@
     valid: "Validée", rebind: "Changement de carte mère", invalid: "Refusée : clé invalide",
     other_pc: "Refusée : autre PC", unavailable: "Indécis : Polar ou base injoignable", bad_request: "Requête invalide",
     blocked: "Refusée : révoquée par le staff", polar_404: "Indécis : Polar ne connaît plus cette clé",
+    link: "Liée à un compte client", link_refused: "Liaison refusée (autre compte ou preuve manquante)",
+    moved: "Déplacée par le client (ancien PC désactivé)",
   };
   const ACTIONS = {
     chercher: "Recherche", dossier: "Consultation", revoquer: "Révocation", reactiver: "Réactivation",

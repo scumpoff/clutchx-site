@@ -1,26 +1,92 @@
 <!--
-title: My account: your key, invoices and orders
-description: Find your ClutchX license key, invoices and orders in your Polar customer portal. Sign in with your purchase e-mail and a one-time code.
+title: My account: your key, your PC, your invoices
+description: Sign in to your ClutchX account to find your license key and your PC, move your license to a new PC, change your password and access your invoices.
 nav: account
 alt: compte.html
+js: compte
 -->
 <section class="page-hero">
   <div class="wrap">
     <h1 class="page-h">My account</h1>
-    <p class="lead">Your license key, invoices and orders live in your customer portal, run by Polar, our official reseller. No password to remember: you sign in with your purchase e-mail.</p>
-    <div class="btns">
-      <a class="btn pri lg" href="{{portal_url}}" rel="noopener">{{icon:key}} Open my customer portal</a>
-      <a class="btn sec lg" href="download.html">{{icon:download}} Download ClutchX</a>
-    </div>
+    <p class="lead">Sign in with the e-mail and password you created in ClutchX. You will find your key and your PC, and you can move your license to a new PC and change your password.</p>
   </div>
 </section>
 
 <section class="sec tight">
-  <div class="wrap">
-    <div class="grid g3">
-      <div class="card"><span class="tl">{{icon:mail}}</span><h2 class="h3">Sign in</h2><p class="muted">Enter the e-mail you used to buy. Polar sends you a 6-digit code, valid for 30 minutes. Paste it, and you are in.</p></div>
-      <div class="card"><span class="tl">{{icon:key}}</span><h2 class="h3">Find your key</h2><p class="muted">Your license key is shown in the portal, with a button to copy it. Paste it into ClutchX on first launch.</p></div>
-      <div class="card"><span class="tl">{{icon:card}}</span><h2 class="h3">Invoices and orders</h2><p class="muted">Your orders and PDF invoices. You can add a company name and VAT number if you buy for a business.</p></div>
+  <div class="narrow compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
+    <p class="muted compte-nojs">Turn on JavaScript to sign in to your account. Your invoices remain available in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>.</p>
+    <p class="muted compte-indispo">The account area is temporarily unavailable. Try again later, or contact <a href="support.html">support</a>.</p>
+
+    <div data-vue="chargement" hidden><p class="muted">Checking the link…</p></div>
+
+    <div data-vue="connexion" hidden>
+      <h2 class="h3">Sign in</h2>
+      <form class="compte-form" data-form="connexion" novalidate>
+        <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required></label>
+        <label class="champ"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="compte-msg" data-msg role="alert" hidden></p>
+        <div class="btns"><button class="btn pri" type="submit">Sign in</button><button class="btn sec" type="button" data-aller="oubli">Forgot password</button></div>
+      </form>
+      <p class="small">No account yet? It is created in ClutchX on first launch: you choose your e-mail and password, then enter your key once.</p>
+    </div>
+
+    <div data-vue="oubli" hidden>
+      <h2 class="h3">Forgot password</h2>
+      <form class="compte-form" data-form="oubli" novalidate>
+        <p class="muted">Enter your account e-mail. You will receive a 6-digit code and a link, sent by support@clutchx.fr.</p>
+        <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required></label>
+        <p class="compte-msg" data-msg role="alert" hidden></p>
+        <div class="btns"><button class="btn pri" type="submit">Get a code</button><button class="btn sec" type="button" data-aller="connexion">Back</button></div>
+      </form>
+    </div>
+
+    <div data-vue="code" hidden>
+      <h2 class="h3">New password</h2>
+      <form class="compte-form" data-form="code" novalidate>
+        <p class="compte-msg" data-msg role="status" hidden></p>
+        <label class="champ"><span>Code received by e-mail</span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+        <label class="champ"><span>New password</span><input name="password" type="password" autocomplete="new-password" required></label>
+        <p class="small">At least 10 characters, with at least one letter and one digit.</p>
+        <div class="btns"><button class="btn pri" type="submit">Change password</button><button class="btn sec" type="button" data-aller="oubli">Send a new code</button></div>
+      </form>
+    </div>
+
+    <div data-vue="nouveau" hidden>
+      <h2 class="h3">Choose your new password</h2>
+      <form class="compte-form" data-form="nouveau" novalidate>
+        <label class="champ"><span>New password</span><input name="password" type="password" autocomplete="new-password" required></label>
+        <label class="champ"><span>Confirm it</span><input name="confirm" type="password" autocomplete="new-password" required></label>
+        <p class="small">At least 10 characters, with at least one letter and one digit.</p>
+        <p class="compte-msg" data-msg role="alert" hidden></p>
+        <div class="btns"><button class="btn pri" type="submit">Save</button></div>
+      </form>
+    </div>
+
+    <div data-vue="espace" hidden>
+      <div class="compte-tete">
+        <h2 class="h3">My license</h2>
+        <p class="small">Signed in as <strong data-email></strong> · <button class="lien" type="button" data-deconnexion>Sign out</button></p>
+      </div>
+      <p class="compte-msg" data-msg="espace" role="status" hidden></p>
+      <div class="licences" data-licences></div>
+
+      <div class="card compte-bloc">
+        <h2 class="h3">Invoices and orders</h2>
+        <p class="muted">Your orders and PDF invoices are in your Polar customer portal, our official reseller. You sign in there with your purchase e-mail and a code sent by e-mail.</p>
+        <div class="btns"><a class="btn sec" href="{{portal_url}}" rel="noopener">{{icon:card}} Open my invoices</a></div>
+      </div>
+
+      <div class="card compte-bloc">
+        <h2 class="h3">Change password</h2>
+        <form class="compte-form" data-form="changer" novalidate>
+          <input type="email" name="username" autocomplete="username" hidden>
+          <label class="champ"><span>Current password</span><input name="current" type="password" autocomplete="current-password" required></label>
+          <label class="champ"><span>New password</span><input name="password" type="password" autocomplete="new-password" required></label>
+          <p class="small">At least 10 characters, with at least one letter and one digit.</p>
+          <p class="compte-msg" data-msg role="alert" hidden></p>
+          <div class="btns"><button class="btn pri" type="submit">Change password</button></div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -29,11 +95,12 @@ alt: compte.html
   <div class="narrow prose">
     <h2 class="rv">Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>I do not receive the sign-in code</summary><div class="ans"><p>Check your spam folder and make sure you use the address from your purchase. The code comes from Polar, on behalf of ClutchX. Still nothing after a few minutes? Write to us from the <a href="support.html">Support</a> page.</p></div></details>
-      <details><summary>I bought with another e-mail address</summary><div class="ans"><p>The portal is tied to the address entered at checkout. If you cannot find it, contact <a href="support.html">support</a> with your order number or purchase date.</p></div></details>
-      <details><summary>My key leaked, what now?</summary><div class="ans"><p>Contact <a href="support.html">support</a> right away: we will look into it with you. Reminder: a ClutchX license is tied to your PC’s motherboard and cannot be used on another one.</p></div></details>
-      <details><summary>I changed my motherboard</summary><div class="ans"><p>The license follows the motherboard. If it failed, we look at each case: go through <a href="support.html">support</a>. See also the <a href="pricing.html">Pricing</a> page.</p></div></details>
-      <details><summary>Why a portal at Polar and not on this site?</summary><div class="ans"><p>Polar takes the payment, handles VAT and issues invoices as reseller. Keeping your account with them spares you one more password and keeps your data off our servers. See the <a href="privacy.html">privacy policy</a>.</p></div></details>
+      <details><summary>I don’t have an account yet</summary><div class="ans"><p>It is created in ClutchX on first launch: your e-mail, a password, the confirmation code sent by e-mail, then your key, entered once. After that, your e-mail and password are enough, even after a reinstall. If your license was already activated before accounts existed, ClutchX offers to link it with the update, without losing anything.</p></div></details>
+      <details><summary>I forgot my password</summary><div class="ans"><p>Click “Forgot password” here or in the app. You will receive a 6-digit code and a link from support@clutchx.fr, valid for one hour. Check your spam folder too.</p></div></details>
+      <details><summary>I’m changing my PC or motherboard</summary><div class="ans"><p>Sign in here and choose “Move to a new PC”. The old PC goes back to non-activated mode at its next check, and ClutchX reverts its settings there. Then open ClutchX on the new PC and sign in: the license activates there. You can move your license once per 12-month period. Beyond that, contact <a href="support.html">support</a>.</p></div></details>
+      <details><summary>Where is my key?</summary><div class="ans"><p>In “My license”, masked: the “Show key” button reveals it in full. It is also on the order confirmation page and in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. A key can only be linked to one account.</p></div></details>
+      <details><summary>My key leaked, what should I do?</summary><div class="ans"><p>Contact <a href="support.html">support</a> right away. A key already linked to your account cannot be linked to another one, and your license stays tied to your PC’s motherboard.</p></div></details>
+      <details><summary>How do I delete my account?</summary><div class="ans"><p>Write to <a href="mailto:{{contact_email}}">{{contact_email}}</a> from your account address. We delete the account and its sign-in data. Your license stays valid on your PC: you can link it to a new account from that PC. Details in the <a href="privacy.html">privacy policy</a>.</p></div></details>
     </div>
   </div>
 </section>

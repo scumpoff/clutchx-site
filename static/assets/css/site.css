@@ -824,3 +824,262 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 .logotype{display:inline-flex;align-items:baseline;gap:0.1071em;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:0;white-space:nowrap}
 .logotype .lx{height:0.62em;width:auto;flex:none;display:block}
 /* fin du logotype */
+
+/* ── Espace client (compte.html, en/account.html ; assets/js/compte.js) ──
+   Fond noir, cartes neutres ; le rouge ne sert qu'aux boutons d'action (.btn.pri). Erreurs en #FF5A4E. */
+.compte>*{max-width:620px}
+.compte-nojs{display:none}
+.no-js .compte-nojs{display:block}
+.no-js .compte [data-vue]{display:none!important}
+.compte-indispo{display:none}
+.compte[data-etat=indisponible] .compte-indispo{display:block}
+.compte .h3{margin-bottom:14px}
+.compte-form{margin:0 0 18px}
+.champ{display:block;margin:0 0 16px}
+.champ span{display:block;margin-bottom:6px;font-weight:600;font-size:14.5px;color:var(--ink2)}
+.champ input{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;background:var(--s2);color:var(--ink);border:1px solid var(--ln2);font:400 16px var(--f);clip-path:var(--cut5);transition:border-color .15s}
+.champ input:focus{outline:none;border-color:var(--ink)}
+.compte-msg{margin:0 0 16px;padding:12px 14px;background:var(--s2);color:var(--ink);font-size:15px;box-shadow:inset 3px 0 0 var(--ink3)}
+.compte-msg.err{box-shadow:inset 3px 0 0 var(--bad)}
+.compte-tete{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:8px}
+.compte-tete .h3{margin-bottom:6px}
+.lien{padding:0;background:none;border:0;color:var(--ink);font:inherit;text-decoration:underline;text-decoration-color:rgba(246,246,241,.35);text-underline-offset:3px;cursor:pointer}
+.lien:hover{color:#fff;text-decoration-color:var(--ink)}
+.licences{display:grid;gap:16px;margin-bottom:22px}
+.licence-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:12px}
+.licence-lib{min-width:44px;color:var(--ink3);font-size:14px;font-weight:600}
+.licence-cle{font-size:15px;letter-spacing:.02em}
+.licence-act{display:inline-flex;gap:8px;margin-left:auto}
+.licence-etat{color:var(--ink2)}
+.licence-etat.bad{color:var(--bad)}
+.licence-dep{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}
+.licence-conf{margin-top:12px;padding:14px 16px;background:var(--s3);clip-path:var(--cut5)}
+.licence-conf p{margin:0 0 4px;color:var(--ink2);font-size:15px}
+.compte-bloc{margin-bottom:18px}
+@media (max-width:640px){.licence-act{margin-left:0}}
+
+/* ═══ Jeux (planches V2 validées le 16/12/2026) : bande « Tu joues à quoi ? », collage du héros, fonds de rubriques,
+   traits de lumière, page « Par jeu ». Logos et visuels : site/media/jeux (voir MARQUES.md), affichés seulement
+   si config.json › visuels_officiels vaut true. Logos jamais recolorés ni déformés ; visuels Epic seulement assombris. */
+
+/* ── Bande de jeux, sous l'accroche ── */
+.jeux{margin:clamp(34px,4vw,48px) auto 0;max-width:1180px;text-align:left}
+.jeux-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:14px}
+.jeux-h b{font-size:15px;font-weight:650;color:var(--ink)}
+.jeux-h span{font-size:14px;color:var(--ink3)}
+.jeux-l{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.jeu{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;height:128px;padding:14px 12px 12px;background:rgba(14,14,14,.9);clip-path:var(--cut10);box-shadow:inset 0 0 0 1px var(--ln2);text-decoration:none;color:var(--ink);transition:background .2s,box-shadow .2s}
+.jeu small{font-size:12.5px;color:var(--ink3);font-weight:500;text-align:center}
+.lgo{--lh:40px;display:flex;align-items:center;justify-content:center;height:62px;width:100%}
+/* Hauteur visuelle harmonisée : chaque logo reçoit un coefficient --f (classes .jl-*) calculé sur son vrai dessin (rapport largeur/hauteur
+   et densité d'encre), pour que les logos larges (Overwatch 2, League of Legends) et hauts (Valorant, Apex) paraissent de même taille.
+   Jamais étirés (object-fit), jamais rognés, nets en Retina (SVG, ou PNG à 120 px de haut pour 48 px affichés au plus). */
+.jl{display:block;width:auto;height:calc(var(--lh) * var(--f,1));max-width:100%;object-fit:contain}
+.jl-valorant{--f:1.12}.jl-apex{--f:.94}.jl-lol{--f:.76}.jl-rocketleague{--f:.7}.jl-cs2{--f:.5}.jl-fortnite{--f:.56}.jl-overwatch2{--f:.4}
+/* Logos sans version blanche (Counter-Strike 2, Fortnite) : posés tels quels sur une plaque claire, marge régulière. */
+.lgo.clair .jl{box-sizing:content-box;padding:7px 10px;max-width:calc(100% - 20px);background:#F6F6F1;clip-path:var(--cut5)}
+.nomjeu{display:flex;align-items:center;justify-content:center;height:62px;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff;text-align:center}
+.marques{margin:12px 0 0;font-size:12.5px;color:var(--ink3)}
+
+/* ── Duotone rouge et noir (sauf Epic : seulement assombri) ── */
+.duo{position:absolute;overflow:hidden;background:#000}
+.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(1.25)}
+.duo::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply}
+.duo.epic img{filter:brightness(.55)}
+.duo.epic::after{display:none}
+
+/* ── Héros en collage ── */
+.hx{position:relative;isolation:isolate;overflow:hidden}
+.hx-bg{position:absolute;inset:0 0 auto 0;height:760px;z-index:-1;pointer-events:none}
+.hx-bg .duo{top:0;height:88%;opacity:.95}
+.hx-bg .p1{left:-3%;width:24%;clip-path:polygon(0 0,100% 0,70% 100%,0 100%)}
+.hx-bg .p2{left:15%;width:20%;height:70%;clip-path:polygon(30% 0,100% 0,70% 100%,0 100%);opacity:.7}
+.hx-bg .p3{right:15%;width:20%;height:70%;clip-path:polygon(0 0,70% 0,100% 100%,30% 100%);opacity:.7}
+.hx-bg .p4{right:-3%;width:24%;clip-path:polygon(0 0,100% 0,100% 100%,30% 100%)}
+.hx-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(36% 50% at 50% 38%,rgba(5,5,5,.94) 0%,rgba(5,5,5,.78) 50%,rgba(5,5,5,.1) 82%,rgba(5,5,5,0) 100%),
+  linear-gradient(180deg,rgba(5,5,5,.3),rgba(5,5,5,0) 20%,rgba(5,5,5,0) 55%,var(--bg) 92%)}
+.hx .h1{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.hx .h1 span{color:#fff}
+.hx .lead{color:#D8D8D2}
+.hx .btn.sec{background:rgba(30,30,30,.86)}
+
+/* ── Rubriques sur fond de jeu ── */
+.fond2{position:relative;isolation:isolate;overflow:hidden}
+.fond2>.duo{inset:0;z-index:-1;opacity:.5}
+.fond2>.duo.droite{left:38%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.fond2::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,.25) 22%,rgba(5,5,5,.35) 78%,var(--bg) 100%),
+  linear-gradient(90deg,var(--bg) 0%,rgba(5,5,5,.85) 40%,rgba(5,5,5,.2) 75%,rgba(5,5,5,.55) 100%)}
+.fond2 .never,.fond2 .regle{background:rgba(12,12,12,.9)}
+.fond2 .pb-seg{background:rgba(21,21,21,.92)}
+
+/* ── Traits de lumière rouge et grand X en filigrane ── */
+.rayons{position:relative;isolation:isolate;overflow:hidden}
+.rayons::before{content:"";position:absolute;inset:-10% -5%;z-index:-1;pointer-events:none;background:
+  linear-gradient(118deg,transparent 0 71%,rgba(255,20,56,.85) 71.15%,rgba(255,20,56,.85) 71.32%,transparent 71.5%),
+  linear-gradient(118deg,transparent 0 66%,rgba(255,20,56,.16) 69%,rgba(255,20,56,.26) 71.3%,rgba(255,20,56,.1) 74%,transparent 78%),
+  linear-gradient(62deg,transparent 0 12%,rgba(255,20,56,.55) 12.1%,rgba(255,20,56,.55) 12.24%,transparent 12.4%),
+  linear-gradient(62deg,transparent 0 8%,rgba(255,20,56,.12) 11%,rgba(255,20,56,.18) 12.2%,rgba(255,20,56,.06) 15%,transparent 19%),
+  radial-gradient(40% 60% at 100% 100%,rgba(255,20,56,.14),transparent 70%)}
+.filigrane{position:relative;isolation:isolate;overflow:hidden}
+.filigrane>.grand-x{position:absolute;right:16%;top:50%;z-index:-1;width:760px;aspect-ratio:1;transform:translate(50%,-50%) rotate(-8deg);pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,20,56,.34),rgba(255,20,56,.06));
+  -webkit-mask:url("../img/x.svg") center/contain no-repeat;mask:url("../img/x.svg") center/contain no-repeat}
+.rayons .safe>div,.filigrane .pr-card{position:relative}
+
+/* ── Page « Par jeu » ── */
+.pj-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;list-style:none;padding:0}
+.pj-nav a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;background:var(--s2);color:var(--ink2);font-weight:600;font-size:15px;text-decoration:none;clip-path:var(--btn)}
+.pj-nav a:hover{color:#fff;background:var(--s3)}
+.genre{position:relative;padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--ln)}
+.genre-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,72px);align-items:start}
+.genre .ey{display:flex;margin-bottom:14px}
+.genre h2{font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:-.045em}
+.genre .mal{margin:18px 0 0;font-size:clamp(1.08rem,1.5vw,1.2rem);color:var(--ink)}
+.genre .cause{margin:10px 0 0;color:var(--ink2);font-size:15.5px}
+.genre .logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:26px;list-style:none;padding:0}
+.genre .logos li{display:flex;align-items:center;justify-content:center;padding:10px;background:rgba(17,17,17,.9);clip-path:var(--cut7);box-shadow:inset 0 0 0 1px var(--ln)}
+.genre .logos .lgo,.genre .logos .nomjeu{height:46px}
+.genre .logos .lgo{--lh:30px}
+.genre .logos .nomjeu{font-size:15px}
+.regle{padding:clamp(24px,3vw,34px);background:rgba(17,17,17,.92);clip-path:var(--cut16);box-shadow:inset 0 0 0 1px var(--ln2)}
+.regle h3{font-size:1.15rem;margin-bottom:6px}
+.regle .pk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 18px;font-size:14px;color:var(--ink2)}
+.regle .pk b{white-space:nowrap;display:inline-flex;align-items:center;height:26px;padding:0 10px;background:var(--s4);color:#fff;font-size:13px;font-weight:650;clip-path:var(--cut5)}
+.regle ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ln)}
+.regle li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:13px 0;border-bottom:1px solid var(--ln);font-size:15.5px}
+.regle li span{color:var(--ink)}
+.regle li em{font-style:normal;color:var(--ink3);font-size:13.5px;white-space:nowrap;align-self:center}
+.regle .pas{margin:18px 0 0;padding:14px 16px;background:var(--s1);clip-path:var(--cut10);font-size:14.5px;color:var(--ink2)}
+.regle .pas b{color:var(--ink);font-weight:600}
+.regle .btns{margin-top:22px}
+.tous{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln)}
+.tous>div{padding:28px 26px 0 0}
+.tous>div+div{padding-left:26px;border-left:1px solid var(--ln)}
+.tous h3{font-size:1.1rem;margin-bottom:8px}
+.tous p{margin:0;color:var(--ink2);font-size:15px}
+.pj-marques{margin-top:36px}
+
+@media (max-width:1100px){.jeux-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:960px){
+  .hx-bg .p2,.hx-bg .p3{display:none}
+  .hx-bg .p1,.hx-bg .p4{width:46%;height:46%}
+  .fond2>.duo.droite{left:0;clip-path:none;opacity:.35}
+  .genre-in{grid-template-columns:minmax(0,1fr)}
+  .tous{grid-template-columns:minmax(0,1fr)}
+  .tous>div+div{padding-left:0;border-left:0;border-top:1px solid var(--ln);margin-top:26px}
+}
+@media (max-width:640px){
+  .hx-bg{height:640px}
+  .hx-bg .p1{left:-10%;width:62%;height:62%;opacity:.7}
+  .hx-bg .p4{right:-10%;width:62%;height:62%;opacity:.7}
+  .hx-bg::after{background:linear-gradient(180deg,rgba(5,5,5,.25) 0%,rgba(5,5,5,.78) 32%,rgba(5,5,5,.9) 60%,var(--bg) 100%)}
+  .jeux-l{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-24px;padding-right:24px;scrollbar-width:none}
+  .jeux-l::-webkit-scrollbar{display:none}
+  .jeux-l li{flex:0 0 138px;scroll-snap-align:start}
+  .jeu{height:116px}
+  .lgo{--lh:34px}
+  .regle li{grid-template-columns:minmax(0,1fr)}
+  .regle li em{white-space:normal}
+  .filigrane>.grand-x{width:96vw;right:12%;opacity:.7}
+}
+
+/* ═══ Effets validés le 16/12/2026 (planche design/planches-effets, E1 à E15). Tous les mouvements se coupent
+   avec prefers-reduced-motion ; site.js ne lance ni carrousel, ni parallaxe, ni compteur dans ce cas.
+   Le rouge décoratif (E1, E8, E9, E13, E14, E15) est une entorse validée à la règle du rouge réservé. */
+
+/* E1 · panneaux de jeux autour du titre (.hx-bg, plus haut) ; E7 · parallaxe légère, --par posé par site.js */
+.hx-bg .duo{translate:0 calc(var(--par,0) * var(--k,0) * 1px)}
+.hx-bg .p1,.hx-bg .p4{--k:-.18}.hx-bg .p2,.hx-bg .p3{--k:-.32}
+.hx .ph-shot{translate:0 calc(var(--par,0) * .05px)}
+
+/* E2 · fond de jeu seulement assombri, teinte d'origine (Ton problème) */
+.duo.assombri img{filter:brightness(.42) saturate(.9)}
+.sec.fond2>.duo.assombri{left:34%;clip-path:none;opacity:1}
+
+/* voile de la planche, posé sur l'image (le visuel couvre 34 % → 100 % de la rubrique) */
+.duo.assombri::after{mix-blend-mode:normal;background:
+  linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.55) 33%,rgba(5,5,5,.25) 100%),
+  linear-gradient(180deg,var(--bg) 0%,rgba(5,5,5,0) 18%,rgba(5,5,5,0) 80%,var(--bg) 100%)}
+
+/* E3 · la bande de jeux défile en continu (copies ajoutées par site.js), s'arrête au survol et au clavier */
+.defile{position:relative}
+.js .defile.anime{overflow:hidden;margin:0 -12px;padding:0 12px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.js .defile.anime .jeux-l{display:flex;width:max-content;gap:8px;animation:defile 46s linear infinite}
+.js .defile.anime .jeux-l li{flex:none;width:184px}
+.js .defile.anime:hover .jeux-l,.js .defile.anime:focus-within .jeux-l{animation-play-state:paused}
+@keyframes defile{to{transform:translate3d(calc(-50% - 4px),0,0)}}
+
+/* E4 · bordure qui s'allume au survol (cartes des sections, cartes de jeux) */
+.card.hov,.jeu{transition:box-shadow .25s,background .25s}
+.card.hov:hover,.card.hov:focus-visible,.jeu:hover,.jeu:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,20,56,.9),inset 0 0 34px rgba(255,20,56,.16);background:linear-gradient(180deg,#171214,#0e0e0e)}
+.card.hov:hover .go,.card.hov:focus-visible .go{color:var(--red)}
+
+/* E5 · halo qui suit la souris dans la carte prix (--mx, --my posés par site.js) */
+.pr-card{position:relative;isolation:isolate}
+.pr-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(280px 280px at var(--mx,72%) var(--my,24%),rgba(255,20,56,.2),transparent 70%)}
+.pr-card:hover::before{opacity:1}
+
+/* E6 · capture de l'app inclinée, liseré rouge lumineux, se redresse au survol */
+.hx .ph-shot{perspective:1800px}
+.hx .ph-shot .frame{transform:rotateX(8deg) scale(.97);transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.7,.2,1);
+  filter:drop-shadow(0 0 1px rgba(255,20,56,.9)) drop-shadow(0 0 24px rgba(255,20,56,.3))}
+.hx .ph-shot:hover .frame{transform:rotateX(2deg) scale(.985)}
+.hx .ph-shot::before{background:radial-gradient(50% 50% at 50% 50%,rgba(255,20,56,.16),transparent 70%)}
+
+/* E8 · reflet qui glisse sur les traits de lumière (.rayons, plus haut) */
+.rayons::after{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;z-index:-1;pointer-events:none;
+  background:linear-gradient(118deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);transform:translateX(-66.667%);animation:reflet 7s ease-in-out infinite}
+@keyframes reflet{0%,100%{transform:translateX(-66.667%)}50%{transform:translateX(0)}}
+
+/* E9 · grand X en filigrane : .filigrane>.grand-x, plus haut, seulement dans la rubrique prix */
+
+/* E10 · balayage de lumière sur les boutons d'action rouges */
+.btn.pri{position:relative;overflow:hidden;isolation:isolate}
+.btn.pri::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:translateX(-130%) skewX(-18deg);animation:balaye 4s ease-in-out infinite}
+@keyframes balaye{0%,58%{transform:translateX(-130%) skewX(-18deg)}88%,100%{transform:translateX(330%) skewX(-18deg)}}
+
+/* E11 · chiffres qui roulent comme un compteur (construits par site.js) */
+.stats b .od{display:inline-flex;overflow:hidden;height:1em;line-height:1;margin:0;font-size:inherit;color:inherit}
+.stats b .od-c{display:flex;flex-direction:column;margin:0;font-size:inherit;color:inherit;line-height:1;transform:translateY(calc(var(--d,0) * -1em));transition:transform 1.6s cubic-bezier(.2,.7,.1,1)}
+.stats b .od-c span,.stats b .od>span{display:block;height:1em;line-height:1;margin:0;font-size:inherit;color:inherit}
+
+/* E12 · grain très léger sur toute la page (fixe, sans mélange de calques : rien à recalculer au défilement) */
+body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.05;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* E13 · vraie photo d'ambiance derrière l'appel final (media/ambiance, Unsplash) */
+.end.ambiance{position:relative;isolation:isolate;overflow:hidden}
+.photo-fond{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.photo-fond img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(.5) saturate(1.1)}
+.photo-fond::after{content:"";position:absolute;inset:0;background:radial-gradient(52% 62% at 50% 52%,rgba(5,5,5,.86),rgba(5,5,5,.35) 82%),linear-gradient(180deg,var(--bg),rgba(5,5,5,0) 26%,rgba(5,5,5,0) 74%,var(--bg))}
+
+/* E14 · trait lumineux devant chaque surtitre */
+.ey::before{content:"";flex:none;width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--red));box-shadow:0 0 8px rgba(255,20,56,.7)}
+
+/* E15 · câble lumineux : une impulsion court le long du trait au-dessus des chiffres */
+.cable{position:relative;height:13px;margin:0 0 -7px;overflow:hidden;pointer-events:none}
+.cable::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--ln)}
+.cable::after{content:"";position:absolute;top:6px;left:0;width:26%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);
+  box-shadow:0 0 10px 1px rgba(255,20,56,.75);transform:translateX(-110%);animation:cable 4.6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes cable{to{transform:translateX(400%)}}
+.cable+.stats{border-top-color:transparent}
+
+@media (max-width:960px){
+  .hx .ph-shot .frame{transform:rotateX(4deg) scale(.985)}
+}
+@media (max-width:640px){
+  .js .defile.anime{margin:0 -24px;padding:0 24px}
+  .js .defile.anime .jeux-l li{width:156px}
+  .jeux-l li{flex-basis:150px}
+  .lgo{--lh:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .defile.anime .jeux-l,.rayons::after,.btn.pri::after,.cable::after{animation:none}
+  .rayons::after,.btn.pri::after,.cable::after{display:none}
+  .hx .ph-shot .frame,.stats b .od-c,.card.hov,.jeu,.pr-card::before{transition:none}
+}

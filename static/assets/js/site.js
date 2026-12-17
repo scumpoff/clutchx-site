@@ -218,23 +218,64 @@
     }
 
     // ── Chiffres qui montent une fois visibles ──
+    // ── Effets (planche design/planches-effets) : rien ne bouge si l'utilisateur a demandé moins d'animations ──
+    if (!reduit) {
+      // E3 : la bande de jeux défile en continu. Les copies servent seulement à boucler :
+      // cachées aux lecteurs d'écran et sorties de la navigation au clavier.
+      [].forEach.call(document.querySelectorAll('[data-defile]'), function (d) {
+        var liste = d.querySelector('ul');
+        if (!liste) return;
+        [].slice.call(liste.children).forEach(function (li) {
+          var copie = li.cloneNode(true);
+          copie.setAttribute('aria-hidden', 'true');
+          [].forEach.call(copie.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
+          [].forEach.call(copie.querySelectorAll('img'), function (im) { im.alt = ''; });
+          liste.appendChild(copie);
+        });
+        d.classList.add('anime');
+      });
+
+      // E5 : halo qui suit la souris dans la carte prix (souris seulement, pas au doigt)
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        [].forEach.call(document.querySelectorAll('.pr-card'), function (c) {
+          c.addEventListener('pointermove', function (e) {
+            var r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px');
+            c.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
+          });
+        });
+      }
+
+      // E7 : parallaxe légère du haut de l'accueil, une mise à jour par image au plus (grands écrans à la souris)
+      var hx = document.querySelector('.hx');
+      if (hx && window.matchMedia('(min-width: 961px) and (pointer: fine)').matches) {
+        var prevu = false;
+        var bouger = function () { prevu = false; hx.style.setProperty('--par', Math.min(Math.round(window.scrollY), 1000)); };
+        window.addEventListener('scroll', function () { if (!prevu) { prevu = true; requestAnimationFrame(bouger); } }, { passive: true });
+      }
+    }
+
+    // ── E11 : les chiffres roulent comme un compteur quand la bande apparaît ──
     var chiffres = document.querySelectorAll('.stats b[data-to]');
     if (!reduit && chiffres.length && 'IntersectionObserver' in window) {
+      var colonne = '';
+      for (var n = 0; n <= 9; n++) colonne += '<span>' + n + '</span>';
+      [].forEach.call(chiffres, function (b) {
+        var texte = b.textContent.trim();
+        b.innerHTML = '<span class="vh">' + texte + '</span><span class="od" aria-hidden="true">' + texte.split('').map(function (ch) {
+          return /\d/.test(ch) ? '<span class="od-c" data-v="' + ch + '">' + colonne + '</span>' : '<span>' + ch + '</span>';
+        }).join('') + '</span>';
+      });
       var obs = new IntersectionObserver(function (e) {
         e.forEach(function (x) {
           if (!x.isIntersecting) return;
           obs.unobserve(x.target);
-          var el = x.target, fin = +el.dataset.to, suf = el.dataset.suffix || '', t0 = null;
-          var pas = function (t) {
-            if (!t0) t0 = t;
-            var k = Math.min(1, (t - t0) / 1100);
-            el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : '');
-            if (k < 1) requestAnimationFrame(pas);
-          };
-          requestAnimationFrame(pas);
+          [].forEach.call(x.target.querySelectorAll('.od-c'), function (c, k) {
+            setTimeout(function () { c.style.setProperty('--d', c.getAttribute('data-v')); }, 90 * k);
+          });
         });
       }, { threshold: 0.6 });
-      chiffres.forEach(function (c) { obs.observe(c); });
+      [].forEach.call(chiffres, function (c) { obs.observe(c); });
     }
 
     // ── Désinscription des e-mails : le jeton est dans l'ancre (#j=…), jamais envoyé au site ──
