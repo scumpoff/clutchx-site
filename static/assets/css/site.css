@@ -1084,7 +1084,7 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
   .hx .ph-shot .frame,.stats b .od-c,.card.hov,.jeu,.pr-card::before{transition:none}
 }
 
-/* ═══ Effets supplémentaires validés le 17/12/2026 (planche design/planches-effets, E16 à E21) ═══ */
+/* ═══ Effets supplémentaires validés le 17/12/2026 (planche design/planches-effets, E16 à E20 ; E21, le viseur, retiré à la demande) ═══ */
 /* E16 · le visuel du jeu apparaît, seulement assombri, derrière son logo au survol ou au focus (image chargée au premier survol par site.js) */
 .jeu{isolation:isolate}
 .jeu-fond{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:0;transform:scale(1.06);transition:opacity .35s,transform .6s;pointer-events:none}
@@ -1115,21 +1115,9 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .lu{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--lu,0));
   background:linear-gradient(90deg,var(--red3),var(--red));box-shadow:0 0 10px rgba(255,20,56,.6)}
 
-/* E21 · petit viseur qui suit la souris dans le haut de l'accueil (souris seulement) */
-.vise{position:absolute;left:0;top:0;z-index:3;width:38px;height:38px;margin:-19px 0 0 -19px;pointer-events:none;opacity:0;transition:opacity .2s;
-  border:1.5px solid rgba(255,20,56,.85);border-radius:50%;box-shadow:0 0 12px rgba(255,20,56,.4);transform:translate3d(var(--vx,0),var(--vy,0),0)}
-.vise.on{opacity:1}
-.vise::before,.vise::after{content:"";position:absolute;background:rgba(255,20,56,.9)}
-.vise::before{left:50%;top:-8px;bottom:-8px;width:1.5px;margin-left:-.75px;
-  -webkit-mask:linear-gradient(transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0);
-  mask:linear-gradient(transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0)}
-.vise::after{top:50%;left:-8px;right:-8px;height:1.5px;margin-top:-.75px;
-  -webkit-mask:linear-gradient(90deg,transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0);
-  mask:linear-gradient(90deg,transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0)}
-
 @media (prefers-reduced-motion:reduce){
   .jeu-fond{transition:none;transform:none}
-  .hx .ph-shot .frame.scan::after,.lu,.vise{display:none}
+  .hx .ph-shot .frame.scan::after,.lu{display:none}
   .sec-h .h2.dv{clip-path:none}
   .sec-h .h2.dv.go,.sec-h .h2.dv.go::after{animation:none}
   .sec-h .h2.dv.go::after{display:none}

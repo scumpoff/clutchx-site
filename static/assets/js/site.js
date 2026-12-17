@@ -255,7 +255,7 @@
       }
     }
 
-    // ── Effets supplémentaires E16 à E21 (planche design/planches-effets) : coupés si l'utilisateur a demandé moins d'animations ──
+    // ── Effets supplémentaires E16 à E20 (planche design/planches-effets) : coupés si l'utilisateur a demandé moins d'animations ──
     if (!reduit) {
       var souris = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -335,22 +335,6 @@
         window.addEventListener('scroll', function () { if (!luPrevu) { luPrevu = true; requestAnimationFrame(lire); } }, { passive: true });
         window.addEventListener('resize', lire);
         lire();
-      }
-
-      // E21 : petit viseur qui suit la souris dans le haut de l'accueil (pas au doigt)
-      var haut = document.querySelector('.hx');
-      if (haut && souris) {
-        var vise = document.createElement('span');
-        vise.className = 'vise';
-        vise.setAttribute('aria-hidden', 'true');
-        haut.appendChild(vise);
-        haut.addEventListener('pointermove', function (e) {
-          var r = haut.getBoundingClientRect();
-          vise.style.setProperty('--vx', Math.round(e.clientX - r.left) + 'px');
-          vise.style.setProperty('--vy', Math.round(e.clientY - r.top) + 'px');
-          vise.classList.add('on');
-        });
-        haut.addEventListener('pointerleave', function () { vise.classList.remove('on'); });
       }
     }
 
