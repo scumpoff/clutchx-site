@@ -1127,3 +1127,15 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 
 /* Bouton sous la démo de l’accueil (remplace un style en ligne bloqué par la CSP) */
 .demo-btns{margin-top:22px}
+
+/* ═══ Accueil réordonné le 17/12/2026 : vidéo dans « Comment ça marche », chiffres dans « Dix sections » ═══ */
+/* Bouton « Voir en vidéo » : sans JS, il ouvre le fichier vidéo ; avec JS, la vidéo se lit en place juste en dessous */
+.video-btns{margin-top:clamp(24px,3vw,36px)}
+.video-app{margin-top:20px}
+.video-app[hidden]{display:none}
+/* Chiffres utiles sous l'en-tête de « Dix sections » (E11 : compteur, E15 : câble au-dessus) */
+.chiffres-sec{margin:0 0 clamp(32px,4vw,48px)}
+.stats.s2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:780px}
+@media (max-width:640px){
+  .stats.s2 li:nth-child(2){border-left:1px solid var(--ln);border-top:0;padding-left:16px}
+}

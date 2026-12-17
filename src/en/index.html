@@ -106,6 +106,27 @@ schema: app
       <li><figure class="frame"><img src="../assets/img/app-surveillance-720.jpg" srcset="../assets/img/app-surveillance-720.jpg 720w, ../assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="ClutchX Monitoring page: live load and temperatures." loading="lazy"></figure><h3>You check</h3><p>System latency, temperatures and load are measured live, before and after.</p></li>
       <li><figure class="frame"><img src="../assets/img/app-historique-720.jpg" srcset="../assets/img/app-historique-720.jpg 720w, ../assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 780px" width="1440" height="900" alt="ClutchX History page: every action dated, with its filters." loading="lazy"></figure><h3>You undo if you like</h3><p>Every action is dated in the History, with its Undo button. You can also remove everything at once.</p></li>
     </ol>
+    <div class="btns video-btns"><a class="btn sec" href="../media/showroom-16x9-en.mp4" data-video="video-app" aria-controls="video-app" aria-expanded="false">{{icon:play}} Watch the video</a></div>
+    <div class="showroom video-app" id="video-app" hidden data-src="../media/showroom-16x9-en.mp4" data-src-vertical="../media/showroom-9x16-en.mp4" data-repli="../media/showroom-16x9.mp4" data-repli-vertical="../media/showroom-9x16.mp4">
+      <video preload="none" playsinline data-poster="../assets/img/app-analyse.jpg" aria-label="ClutchX presentation video"></video>
+      <p class="soon" hidden>{{icon:play}} Presentation video coming soon</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rayons" aria-labelledby="t-safe">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="ey">Zero risk for your setup</span>
+      <h2 class="h2" id="t-safe">You can put everything back.</h2>
+      <p class="lead">We show you before-and-after measurements on your PC. No promised FPS. A missing measurement shows as “unavailable”.</p>
+    </div>
+    <div class="safe">
+      <div>{{icon:undo}}<h3>Original state kept</h3><p>Every tweak records the exact value before changing it, and knows how to put it back.</p></div>
+      <div>{{icon:shield}}<h3>Restore point</h3><p>Created automatically before major changes.</p></div>
+      <div>{{icon:gamepad}}<h3>Nothing in your games</h3><p>ClutchX tunes Windows. It injects nothing and doesn’t touch your game files unless you ask.</p></div>
+      <div>{{icon:clock}}<h3>History</h3><p>Every action dated, with its Undo button.</p></div>
+    </div>
   </div>
 </section>
 
@@ -123,23 +144,6 @@ schema: app
   </div>
 </section>
 
-<section class="sec" aria-labelledby="t-video">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">On video</span>
-      <h2 class="h2" id="t-video">ClutchX in two minutes</h2>
-      <p class="lead">The scan, picking a pack, checking and the history: the whole journey, as it appears in the app.</p>
-    </div>
-    <div class="showroom" data-src="../media/showroom-16x9.mp4" data-src-vertical="../media/showroom-9x16.mp4">
-      <img src="../assets/img/app-analyse-720.jpg" srcset="../assets/img/app-analyse-720.jpg 720w, ../assets/img/app-analyse.jpg 1440w" sizes="(max-width: 1240px) 92vw, 1180px" width="1440" height="900" alt="ClutchX scan screen: PC score and items to fix." loading="lazy">
-      <video preload="none" playsinline data-poster="../assets/img/app-analyse.jpg" aria-label="ClutchX presentation video"></video>
-      <p class="soon">{{icon:play}} Presentation video coming soon</p>
-    </div>
-  </div>
-</section>
-
-{{inc:chiffres}}
-
 <section class="sec" aria-labelledby="t-sections">
   <div class="wrap">
     <div class="sec-h">
@@ -147,6 +151,7 @@ schema: app
       <h2 class="h2" id="t-sections">Ten sections, one tool</h2>
       <p class="lead">What you would tweak by hand across ten Windows menus, in one place, and explained.</p>
     </div>
+{{inc:chiffres}}
     <div class="grid g5">
       <a class="card hov" href="features.html#home"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Home</h3><p class="muted">Measured score, latency, temperatures, packs.</p></a>
       <a class="card hov" href="features.html#optimizations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimizations</h3><p class="muted">258 tweaks, graphics card, mouse, audio, display.</p></a>
@@ -158,22 +163,6 @@ schema: app
       <a class="card hov" href="features.html#diagnostics"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostics</h3><p class="muted">Monitoring, DPC latency, stress test, configuration.</p></a>
       <a class="card hov" href="features.html#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Export your selection, import it on another PC.</p></a>
       <a class="card hov" href="features.html#history"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">History</h3><p class="muted">Every action dated, undoable, exportable.</p></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec rayons" aria-labelledby="t-safe">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Zero risk for your setup</span>
-      <h2 class="h2" id="t-safe">You can put everything back.</h2>
-      <p class="lead">We show you before-and-after measurements on your PC. No promised FPS. A missing measurement shows as “unavailable”.</p>
-    </div>
-    <div class="safe">
-      <div>{{icon:undo}}<h3>Original state kept</h3><p>Every tweak records the exact value before changing it, and knows how to put it back.</p></div>
-      <div>{{icon:shield}}<h3>Restore point</h3><p>Created automatically before major changes.</p></div>
-      <div>{{icon:gamepad}}<h3>Nothing in your games</h3><p>ClutchX tunes Windows. It injects nothing and doesn’t touch your game files unless you ask.</p></div>
-      <div>{{icon:clock}}<h3>History</h3><p>Every action dated, with its Undo button.</p></div>
     </div>
   </div>
 </section>

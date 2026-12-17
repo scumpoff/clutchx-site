@@ -401,8 +401,48 @@
       });
     });
 
+    // ── Bouton « Voir en vidéo » (accueil) : la vidéo se lit en place sous le bouton, sans quitter la page.
+    //    Sans JS, le lien ouvre simplement le fichier. Version anglaise : fichier -en, sinon le français (data-repli). ──
+    [].forEach.call(document.querySelectorAll('a[data-video]'), function (btn) {
+      var bloc = document.getElementById(btn.getAttribute('data-video'));
+      var video = bloc && bloc.querySelector('video');
+      if (!video) return;
+      var soon = bloc.querySelector('.soon');
+      var vertical = window.matchMedia('(max-width: 640px) and (orientation: portrait)').matches;
+      var essais = vertical
+        ? [bloc.getAttribute('data-src-vertical'), bloc.getAttribute('data-repli-vertical'), bloc.getAttribute('data-src'), bloc.getAttribute('data-repli')]
+        : [bloc.getAttribute('data-src'), bloc.getAttribute('data-repli')];
+      essais = essais.filter(function (x) { return x; });
+      var pret = false;
+      var montrer = function (ouvert) {
+        bloc.hidden = !ouvert;
+        btn.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      };
+      var charger = function (k) {
+        if (k >= essais.length) { if (soon) soon.hidden = false; return; }
+        fetch(essais[k], { method: 'HEAD' }).then(function (r) {
+          if (!r.ok) throw new Error('absente');
+          if (/9x16/.test(essais[k])) bloc.classList.add('vertical');
+          var affiche = video.getAttribute('data-poster');
+          if (affiche) video.poster = Math.min(window.innerWidth, 1200) * (window.devicePixelRatio || 1) <= 720 ? affiche.replace(/\.jpg$/, '-720.jpg') : affiche;
+          video.setAttribute('src', essais[k]);
+          video.setAttribute('controls', '');
+          pret = true;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { /* lecture refusée par le navigateur : les contrôles restent là */ });
+        }).catch(function () { charger(k + 1); });
+      };
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!bloc.hidden) { video.pause(); montrer(false); return; }
+        montrer(true);
+        if (!pret) charger(0); else video.play();
+        bloc.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    });
+
     // ── Vidéo showroom : chargée seulement si le fichier existe ──
-    document.querySelectorAll('.showroom[data-src]').forEach(function (bloc) {
+    document.querySelectorAll('.showroom[data-src]:not(.video-app)').forEach(function (bloc) {
       var video = bloc.querySelector('video');
       var soon = bloc.querySelector('.soon');
       if (!video) return;
