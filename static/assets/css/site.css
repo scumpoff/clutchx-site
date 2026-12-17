@@ -1083,3 +1083,59 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
   .rayons::after,.btn.pri::after,.cable::after{display:none}
   .hx .ph-shot .frame,.stats b .od-c,.card.hov,.jeu,.pr-card::before{transition:none}
 }
+
+/* ═══ Effets supplémentaires validés le 17/12/2026 (planche design/planches-effets, E16 à E21) ═══ */
+/* E16 · le visuel du jeu apparaît, seulement assombri, derrière son logo au survol ou au focus (image chargée au premier survol par site.js) */
+.jeu{isolation:isolate}
+.jeu-fond{position:absolute;inset:0;z-index:-1;overflow:hidden;opacity:0;transform:scale(1.06);transition:opacity .35s,transform .6s;pointer-events:none}
+.jeu-fond img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.9)}
+.jeu-fond.epic img{filter:brightness(.38)}
+.jeu:hover .jeu-fond.pret,.jeu:focus-visible .jeu-fond.pret{opacity:1;transform:none}
+
+/* E17 · une ligne d'analyse rouge balaie une fois la capture de l'app quand elle apparaît */
+.hx .ph-shot .frame{position:relative}
+.hx .ph-shot .frame.scan::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0 82%,rgba(255,20,56,.12) 94%,rgba(255,20,56,.9) 99.4%,transparent 99.6%);
+  transform:translateY(-100%);animation:scan 2.6s cubic-bezier(.5,0,.5,1) .3s 1 both}
+@keyframes scan{0%{transform:translateY(-100%);opacity:1}82%{opacity:1}100%{transform:translateY(0);opacity:0}}
+
+/* E18 · le titre de rubrique se dévoile une fois, poussé par un trait rouge (classes posées par site.js) */
+.sec-h .h2.dv{position:relative;width:fit-content;clip-path:inset(-12px 100% -12px 0)}
+.sec-h .h2.dv.go{animation:devoile 1s cubic-bezier(.6,0,.2,1) forwards}
+.sec-h .h2.dv.go::after{content:"";position:absolute;top:-4px;bottom:-4px;left:0;width:3px;background:var(--red);box-shadow:0 0 14px rgba(255,20,56,.8);animation:trait 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes devoile{to{clip-path:inset(-12px -12px -12px 0)}}
+@keyframes trait{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+
+/* E19 · la carte survolée s'incline un peu vers la souris, avec un reflet qui la suit (souris seulement) */
+.card.hov.incl{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px);transition:transform .12s,box-shadow .25s,background .25s}
+.card.hov.incl::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(180px 140px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.1),transparent 70%)}
+
+/* E20 · fine barre rouge de lecture sous le menu (pages longues) */
+.lu{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--lu,0));
+  background:linear-gradient(90deg,var(--red3),var(--red));box-shadow:0 0 10px rgba(255,20,56,.6)}
+
+/* E21 · petit viseur qui suit la souris dans le haut de l'accueil (souris seulement) */
+.vise{position:absolute;left:0;top:0;z-index:3;width:38px;height:38px;margin:-19px 0 0 -19px;pointer-events:none;opacity:0;transition:opacity .2s;
+  border:1.5px solid rgba(255,20,56,.85);border-radius:50%;box-shadow:0 0 12px rgba(255,20,56,.4);transform:translate3d(var(--vx,0),var(--vy,0),0)}
+.vise.on{opacity:1}
+.vise::before,.vise::after{content:"";position:absolute;background:rgba(255,20,56,.9)}
+.vise::before{left:50%;top:-8px;bottom:-8px;width:1.5px;margin-left:-.75px;
+  -webkit-mask:linear-gradient(transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0);
+  mask:linear-gradient(transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0)}
+.vise::after{top:50%;left:-8px;right:-8px;height:1.5px;margin-top:-.75px;
+  -webkit-mask:linear-gradient(90deg,transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0);
+  mask:linear-gradient(90deg,transparent 0 8px,#000 8px 14px,transparent 14px calc(100% - 14px),#000 calc(100% - 14px) calc(100% - 8px),transparent 0)}
+
+@media (prefers-reduced-motion:reduce){
+  .jeu-fond{transition:none;transform:none}
+  .hx .ph-shot .frame.scan::after,.lu,.vise{display:none}
+  .sec-h .h2.dv{clip-path:none}
+  .sec-h .h2.dv.go,.sec-h .h2.dv.go::after{animation:none}
+  .sec-h .h2.dv.go::after{display:none}
+  .card.hov.incl{transform:none}
+  .card.hov.incl::after{display:none}
+}
+
+/* Bouton sous la démo de l’accueil (remplace un style en ligne bloqué par la CSP) */
+.demo-btns{margin-top:22px}

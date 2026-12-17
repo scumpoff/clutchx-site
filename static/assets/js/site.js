@@ -255,6 +255,105 @@
       }
     }
 
+    // ── Effets supplémentaires E16 à E21 (planche design/planches-effets) : coupés si l'utilisateur a demandé moins d'animations ──
+    if (!reduit) {
+      var souris = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // E16 : au premier survol (ou focus) d'une carte de jeu, son visuel se charge puis apparaît derrière le logo.
+      // Rien n'est téléchargé tant qu'on ne survole pas : aucun poids en plus sur téléphone.
+      var charger = function (e) {
+        var a = e.target.closest && e.target.closest('.jeu');
+        var f = a && a.querySelector('.jeu-fond[data-src]');
+        if (!f) return;
+        var im = new Image();
+        im.alt = ''; im.decoding = 'async';
+        im.onload = function () { f.classList.add('pret'); };
+        im.src = f.getAttribute('data-src');
+        f.removeAttribute('data-src');
+        f.appendChild(im);
+      };
+      [].forEach.call(document.querySelectorAll('.jeux-l'), function (l) {
+        l.addEventListener('pointerover', charger);
+        l.addEventListener('focusin', charger);
+      });
+
+      // E17 : la ligne d'analyse passe une fois sur la capture de l'app quand elle devient visible
+      var cadre = document.querySelector('.hx .ph-shot .frame');
+      if (cadre && 'IntersectionObserver' in window) {
+        var oc = new IntersectionObserver(function (e) {
+          if (e[0].isIntersecting) { cadre.classList.add('scan'); oc.disconnect(); }
+        }, { threshold: 0.35 });
+        oc.observe(cadre);
+      }
+
+      // E18 : chaque titre de rubrique se dévoile une fois, derrière un trait rouge, quand il arrive à l'écran
+      var titres = document.querySelectorAll('.sec-h .h2');
+      if (titres.length && 'IntersectionObserver' in window) {
+        // on observe le bloc du titre, pas le titre : masqué tant qu'il n'est pas dévoilé, il ne serait jamais « visible »
+        var ot = new IntersectionObserver(function (e) {
+          e.forEach(function (x) {
+            if (!x.isIntersecting) return;
+            var h = x.target.querySelector('.h2.dv'); if (h) h.classList.add('go');
+            ot.unobserve(x.target);
+          });
+        }, { rootMargin: '0px 0px -15% 0px' });
+        [].forEach.call(titres, function (t) {
+          // un titre déjà à l'écran au chargement reste tel quel : on ne cache jamais ce qu'on lit déjà
+          if (t.getBoundingClientRect().top < window.innerHeight) return;
+          t.classList.add('dv'); ot.observe(t.parentNode);
+        });
+      }
+
+      // E19 : la carte survolée s'incline vers la souris (pas au doigt)
+      if (souris) {
+        [].forEach.call(document.querySelectorAll('.card.hov'), function (c) {
+          c.addEventListener('pointermove', function (e) {
+            var r = c.getBoundingClientRect(), kx = (e.clientX - r.left) / r.width, ky = (e.clientY - r.top) / r.height;
+            c.style.setProperty('--ry', ((kx - .5) * 12).toFixed(1) + 'deg');
+            c.style.setProperty('--rx', ((.5 - ky) * 12).toFixed(1) + 'deg');
+            c.style.setProperty('--gx', Math.round(kx * 100) + '%');
+            c.style.setProperty('--gy', Math.round(ky * 100) + '%');
+            c.classList.add('incl');
+          });
+          c.addEventListener('pointerleave', function () { c.classList.remove('incl'); });
+        });
+      }
+
+      // E20 : barre de lecture sous le menu, sur les pages assez longues
+      var tete = document.querySelector('.top');
+      if (tete && document.documentElement.scrollHeight > window.innerHeight * 2) {
+        var barre = document.createElement('div');
+        barre.className = 'lu';
+        barre.setAttribute('aria-hidden', 'true');
+        tete.appendChild(barre);
+        var luPrevu = false;
+        var lire = function () {
+          luPrevu = false;
+          var h = document.documentElement.scrollHeight - window.innerHeight;
+          barre.style.setProperty('--lu', h > 0 ? Math.min(1, window.scrollY / h).toFixed(4) : 0);
+        };
+        window.addEventListener('scroll', function () { if (!luPrevu) { luPrevu = true; requestAnimationFrame(lire); } }, { passive: true });
+        window.addEventListener('resize', lire);
+        lire();
+      }
+
+      // E21 : petit viseur qui suit la souris dans le haut de l'accueil (pas au doigt)
+      var haut = document.querySelector('.hx');
+      if (haut && souris) {
+        var vise = document.createElement('span');
+        vise.className = 'vise';
+        vise.setAttribute('aria-hidden', 'true');
+        haut.appendChild(vise);
+        haut.addEventListener('pointermove', function (e) {
+          var r = haut.getBoundingClientRect();
+          vise.style.setProperty('--vx', Math.round(e.clientX - r.left) + 'px');
+          vise.style.setProperty('--vy', Math.round(e.clientY - r.top) + 'px');
+          vise.classList.add('on');
+        });
+        haut.addEventListener('pointerleave', function () { vise.classList.remove('on'); });
+      }
+    }
+
     // ── E11 : les chiffres roulent comme un compteur quand la bande apparaît ──
     var chiffres = document.querySelectorAll('.stats b[data-to]');
     if (!reduit && chiffres.length && 'IntersectionObserver' in window) {
