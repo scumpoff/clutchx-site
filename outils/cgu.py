@@ -26,6 +26,15 @@ PAGES = {
            "Same text as shown in the app (December 2026 version)."),
 }
 
+# Liens entre les quatre documents légaux, lien vers la page « Informations légales » et titre du sommaire
+# (mise en page commune : assets/css/pages-legal.css, assets/js/pages-legal.js).
+DOCS = {
+    "Fr": ([("cgu.html", "CGU"), ("confidentialite.html", "Confidentialité"), ("mentions-legales.html", "Mentions légales"),
+            ("remboursement.html", "Remboursement")], "Informations légales", "{{r}}legal/", "Documents légaux", "Sommaire"),
+    "En": ([("terms.html", "Terms of Use"), ("privacy.html", "Privacy"), ("legal-notice.html", "Legal notice"),
+            ("refund.html", "Refunds")], "Legal information", "{{r}}en/legal/", "Legal documents", "Contents"),
+}
+
 
 def extraire(bloc: str) -> str:
     m = re.search(r'\["Terms_Full"\]\s*=\s*(.*?);\s*\n\s*\}', bloc, re.S) or re.search(r'\["Terms_Full"\]\s*=\s*(.*?),\s*\n\s*\}', bloc, re.S)
@@ -67,24 +76,36 @@ def main() -> None:
         debut = src.index(f"Dictionary<string, string> {cle} = new()")
         fin = src.index("};", debut)
         texte = extraire(src[debut:fin + 2])
+        docs, k, hub, lib_docs, som = DOCS[cle]
+        nav = "".join(f'<a href="{f}"' + (' aria-current="page"' if f == Path(chemin).name else "") + f'>{l}</a>'
+                      for f, l in docs)
         corps = f"""<!--
 title: {h1}
 description: {desc}
 alt: {alt}
+css: pages-legal
+js: pages-legal
 -->
 <!-- Fichier généré par outils/cgu.py à partir de src/Core/Services/I18n/TermsI18n.cs : ne pas modifier à la main. -->
-<section class="page-hero">
-  <div class="narrow">
+<div class="lg3">
+<section class="page-hero lg3-h">
+  <div class="wrap">
+    <p class="lg3-k"><a href="{hub}">{k}</a></p>
     <h1 class="page-h">{h1}</h1>
     <p class="lead">{intro}</p>
     <p class="updated">{maj}</p>
+    <nav class="lg3-docs" aria-label="{lib_docs}">{nav}</nav>
   </div>
 </section>
-<section class="sec tight">
-  <div class="narrow prose">
+<section class="sec tight lg3-s">
+  <div class="wrap lg3-g">
+    <aside class="lg3-toc" data-lg-toc hidden><p>{som}</p><nav aria-label="{som}"></nav></aside>
+    <div class="prose lg3-corps" data-lg-corps>
 {en_html(texte)}
+    </div>
   </div>
 </section>
+</div>
 """
         (SITE / "src" / chemin).write_text(corps, encoding="utf-8")
         print("Écrit :", chemin)

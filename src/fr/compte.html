@@ -3,17 +3,21 @@ title: Mon compte : ta clé, ton PC, tes factures
 description: Connecte-toi à ton compte ClutchX pour retrouver ta clé de licence et ton PC, déplacer ta licence vers un nouveau PC, changer ton mot de passe et accéder à tes factures.
 nav: account
 alt: account.html
+css: pages-compte
 js: compte
 -->
-<section class="page-hero">
+<div class="cp3">
+<section class="page-hero cp3-h">
   <div class="wrap">
+    <p class="cp3-k">Compte</p>
     <h1 class="page-h">Mon compte</h1>
     <p class="lead">Connecte-toi avec l’e-mail et le mot de passe créés dans ClutchX. Tu y retrouves ta clé et ton PC, tu peux déplacer ta licence vers un nouveau PC et changer ton mot de passe.</p>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
+<section class="sec tight cp3-s">
+  <div class="wrap cp3-g">
+  <div class="compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
     <p class="muted compte-nojs">Active JavaScript pour te connecter à ton compte. Tes factures restent accessibles dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a>.</p>
     <p class="muted compte-indispo">L’espace client est momentanément indisponible. Réessaie plus tard, ou écris au <a href="support.html">support</a>.</p>
 
@@ -88,7 +92,7 @@ js: compte
         </form>
       </div>
 
-      <div class="card compte-bloc">
+      <div class="card compte-bloc cp3-danger">
         <h2 class="h3">Supprimer mon compte</h2>
         <p class="muted">Ton compte et tes données de connexion sont effacés définitivement. Ta licence reste valable sur le PC où elle est activée : pour la gérer de nouveau, crée un compte dans ClutchX sur ce PC, elle s’y lie. Tes commandes et tes factures restent dans ton espace client Polar.</p>
         <div class="btns" data-supprimer-ouvrir><button class="btn sec" type="button">Supprimer mon compte</button></div>
@@ -108,10 +112,7 @@ js: compte
       <p class="muted">Ton compte et tes données de connexion sont effacés. Ta licence reste valable sur ton PC ; pour la gérer de nouveau, crée un compte dans ClutchX sur ce PC.</p>
     </div>
   </div>
-</section>
-
-<section class="sec tight">
-  <div class="narrow prose">
+  <aside class="prose cp3-faq">
     <h2 class="rv">Questions fréquentes</h2>
     <div class="faq">
       <details><summary>Je n’ai pas encore de compte</summary><div class="ans"><p>Il se crée dans ClutchX, au premier lancement : ton e-mail, un mot de passe, le code de confirmation reçu par e-mail, puis ta clé, saisie une seule fois. Ensuite, l’e-mail et le mot de passe suffisent, même après une réinstallation. Si ta licence était déjà activée avant les comptes, ClutchX te propose de la lier à la mise à jour, sans rien perdre.</p></div></details>
@@ -121,5 +122,7 @@ js: compte
       <details><summary>Ma clé a fuité, que faire ?</summary><div class="ans"><p>Contacte le <a href="support.html">support</a> sans attendre. Une clé déjà liée à ton compte ne peut pas être liée à un autre, et ta licence reste attachée à la carte mère de ton PC.</p></div></details>
       <details><summary>Comment supprimer mon compte ?</summary><div class="ans"><p>Connecte-toi ici, puis choisis « Supprimer mon compte » en bas de la page : tu ressaisis ton mot de passe et tu tapes SUPPRIMER. Le compte et ses données de connexion sont effacés aussitôt. Ta licence reste valable sur ton PC : tu pourras la lier à un nouveau compte depuis ce PC. Tes commandes et tes factures restent chez Polar, notre revendeur. Si tu n’as plus accès au compte, écris à <a href="mailto:{{contact_email}}">{{contact_email}}</a> depuis l’adresse du compte. Détails dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></div></details>
     </div>
+  </aside>
   </div>
 </section>
+</div>

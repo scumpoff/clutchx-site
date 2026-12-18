@@ -3,17 +3,21 @@ title: My account: your key, your PC, your invoices
 description: Sign in to your ClutchX account to find your license key and your PC, move your license to a new PC, change your password and access your invoices.
 nav: account
 alt: compte.html
+css: pages-compte
 js: compte
 -->
-<section class="page-hero">
+<div class="cp3">
+<section class="page-hero cp3-h">
   <div class="wrap">
+    <p class="cp3-k">Account</p>
     <h1 class="page-h">My account</h1>
     <p class="lead">Sign in with the e-mail and password you created in ClutchX. You will find your key and your PC, and you can move your license to a new PC and change your password.</p>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
+<section class="sec tight cp3-s">
+  <div class="wrap cp3-g">
+  <div class="compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
     <p class="muted compte-nojs">Turn on JavaScript to sign in to your account. Your invoices remain available in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>.</p>
     <p class="muted compte-indispo">The account area is temporarily unavailable. Try again later, or contact <a href="support.html">support</a>.</p>
 
@@ -88,7 +92,7 @@ js: compte
         </form>
       </div>
 
-      <div class="card compte-bloc">
+      <div class="card compte-bloc cp3-danger">
         <h2 class="h3">Delete my account</h2>
         <p class="muted">Your account and its sign-in data are permanently erased. Your license stays valid on the PC where it is activated: to manage it again, create an account in ClutchX on that PC and it links to it. Your orders and invoices stay in your Polar customer portal.</p>
         <div class="btns" data-supprimer-ouvrir><button class="btn sec" type="button">Delete my account</button></div>
@@ -108,10 +112,7 @@ js: compte
       <p class="muted">Your account and its sign-in data are erased. Your license stays valid on your PC; to manage it again, create an account in ClutchX on that PC.</p>
     </div>
   </div>
-</section>
-
-<section class="sec tight">
-  <div class="narrow prose">
+  <aside class="prose cp3-faq">
     <h2 class="rv">Frequently asked questions</h2>
     <div class="faq">
       <details><summary>I don’t have an account yet</summary><div class="ans"><p>It is created in ClutchX on first launch: your e-mail, a password, the confirmation code sent by e-mail, then your key, entered once. After that, your e-mail and password are enough, even after a reinstall. If your license was already activated before accounts existed, ClutchX offers to link it with the update, without losing anything.</p></div></details>
@@ -121,5 +122,7 @@ js: compte
       <details><summary>My key leaked, what should I do?</summary><div class="ans"><p>Contact <a href="support.html">support</a> right away. A key already linked to your account cannot be linked to another one, and your license stays tied to your PC’s motherboard.</p></div></details>
       <details><summary>How do I delete my account?</summary><div class="ans"><p>Sign in here, then choose “Delete my account” at the bottom of the page: you enter your password again and type DELETE. The account and its sign-in data are erased right away. Your license stays valid on your PC: you can link it to a new account from that PC. Your orders and invoices stay with Polar, our reseller. If you can no longer access the account, write to <a href="mailto:{{contact_email}}">{{contact_email}}</a> from the account address. Details in the <a href="privacy.html">privacy policy</a>.</p></div></details>
     </div>
+  </aside>
   </div>
 </section>
+</div>

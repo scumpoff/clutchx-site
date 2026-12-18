@@ -1,0 +1,36 @@
+/* ═══ Mon compte v3 (compte.html, en/account.html ; assets/js/compte.js)
+   Mise en page seulement : formulaire et suppression inchangés (mêmes data-*). Le rouge reste réservé aux boutons
+   d'action ; la carte de suppression porte le rouge d'erreur #FF5A4E (--bad). Aucun effet lourd. */
+
+.cp3-h{position:relative;border-bottom:1px solid var(--ln);overflow:hidden}
+.cp3-h::before{content:"";position:absolute;inset:-40% auto auto -10%;width:min(720px,80vw);height:480px;background:radial-gradient(closest-side,rgba(255,20,56,.10),transparent);pointer-events:none}
+.cp3-h .wrap{position:relative}
+.cp3-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;font-weight:600;color:var(--red)}
+.cp3-k::before{content:"";width:8px;height:8px;background:var(--red)}
+.cp3-h .lead{max-width:60ch}
+
+.cp3 .cp3-h+.cp3-s{padding-top:clamp(36px,4.4vw,60px)}
+.cp3-g{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+
+/* Connexion, mot de passe oublié, code, nouveau mot de passe, compte supprimé : un panneau façon app */
+.cp3 .compte>*{max-width:none}
+.cp3 .compte>[data-vue]:not([data-vue=espace]){padding:clamp(24px,3vw,36px);background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln2);clip-path:var(--cut16)}
+.cp3 .compte>[data-vue] .h3{margin-bottom:18px}
+.cp3 .compte .btns{margin-top:6px}
+.cp3 .compte .small{color:var(--ink3);font-size:14.5px}
+.cp3 .compte>[data-vue=connexion]>.small{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--ln)}
+.cp3 .champ input{background:var(--bg)}
+.cp3 .compte>.muted{padding:16px 18px;background:var(--s1);box-shadow:inset 3px 0 0 var(--ink3)}
+
+/* Espace connecté : licence et blocs en cartes neutres */
+.cp3 .compte-tete{padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--ln)}
+.cp3 .compte .card{background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln2)}
+.cp3 .licence-cle{padding:4px 8px;background:var(--bg);clip-path:var(--cut5)}
+.cp3 .compte-bloc{margin-bottom:16px}
+.cp3 .compte .card.cp3-danger{box-shadow:inset 0 0 0 1px var(--ln2),inset 0 3px 0 var(--bad)}
+
+/* Questions fréquentes, à droite en grand écran */
+.cp3-faq{font-size:16px}
+.cp3-faq>h2{margin:0 0 6px;font-size:1.3rem}
+@media (min-width:981px){.cp3-faq{position:sticky;top:96px}}
+@media (max-width:980px){.cp3-g{grid-template-columns:minmax(0,1fr)}.cp3-faq{margin-top:12px}}

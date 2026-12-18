@@ -1,0 +1,53 @@
+/* ═══ Pages légales v3 (CGU, confidentialité, mentions légales, remboursement ; FR et EN)
+   Mise en page seulement : texte inchangé (les CGU sont générées par outils/cgu.py).
+   Liens entre les quatre documents, sommaire collant construit par pages-legal.js, colonne de lecture plus étroite.
+   Aucun effet lourd : pas d'animation, seules les couleurs changent au survol. */
+
+.lg3-h{position:relative;border-bottom:1px solid var(--ln);overflow:hidden}
+.lg3-h::before{content:"";position:absolute;inset:-40% auto auto -10%;width:min(720px,80vw);height:480px;background:radial-gradient(closest-side,rgba(255,20,56,.10),transparent);pointer-events:none}
+.lg3-h .wrap{position:relative}
+.lg3-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;font-weight:600;color:var(--red)}
+.lg3-k::before{content:"";width:8px;height:8px;background:var(--red)}
+.lg3-k a{color:inherit;text-decoration:none}
+.lg3-k a:hover{text-decoration:underline;text-underline-offset:3px}
+.lg3-h .page-h{max-width:22ch}
+.lg3-h .lead{max-width:62ch}
+.lg3-docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.lg3-docs a{padding:10px 16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln2);clip-path:var(--cut5);color:var(--ink2);font-size:14.5px;font-weight:550;text-decoration:none;transition:color .15s,background-color .15s}
+.lg3-docs a:hover{color:var(--ink);background:var(--s2)}
+.lg3-docs a[aria-current]{background:rgba(255,20,56,.12);box-shadow:inset 0 0 0 1px rgba(255,20,56,.55);color:var(--ink)}
+
+.lg3 .lg3-h+.lg3-s{padding-top:clamp(36px,4.4vw,60px)}
+.lg3-corps{max-width:70ch;font-size:17px;line-height:1.72}
+.lg3-corps>:first-child{margin-top:0}
+.lg3-corps h2{margin:2.4em 0 .8em;padding-top:1.3em;border-top:1px solid var(--ln);font-size:1.32rem;line-height:1.3;scroll-margin-top:calc(var(--lg-haut,64px) + 24px)}
+.lg3-corps>h2:first-child{padding-top:0;border-top:0}
+.lg3-corps ul{list-style:none;padding-left:0}
+.lg3-corps ul>li{position:relative;padding-left:22px;margin-bottom:.75em}
+.lg3-corps ul>li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;background:var(--red)}
+.lg3-corps ol{padding-left:1.4em}
+.lg3-corps ol>li{margin-bottom:.6em;padding-left:4px}
+.lg3-corps ol>li::marker{color:var(--ink3);font-weight:600}
+.lg3-corps .callout{margin-bottom:1.8em;padding:20px 22px;background:var(--s1);border-left:0;box-shadow:inset 3px 0 0 var(--ink2)}
+.lg3-corps .tbl{margin:0 0 1.6em;background:var(--s1);clip-path:var(--cut10)}
+.lg3-corps .tbl table{margin:0;font-size:15px;line-height:1.55}
+.lg3-corps dl{margin-bottom:1.8em}
+
+/* Sommaire : affiché par pages-legal.js (classe .avec-som), seulement en grand écran */
+.lg3-toc{font-size:14px;line-height:1.45;scrollbar-width:thin;scrollbar-color:var(--s4) transparent}
+.lg3-toc>p{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink3)}
+.lg3-toc nav{display:flex;flex-direction:column}
+.lg3-toc nav a{padding:7px 0 7px 14px;border-left:1px solid var(--ln2);color:var(--ink3);text-decoration:none;transition:color .15s,border-color .15s}
+.lg3-toc nav a:hover{color:var(--ink)}
+.lg3-toc nav a[aria-current]{color:var(--ink);border-left-color:var(--red)}
+@media (min-width:981px){
+  .lg3-g.avec-som{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(40px,5vw,84px);align-items:start}
+  .lg3-g.avec-som .lg3-toc{grid-column:1;grid-row:1;position:sticky;top:calc(var(--lg-haut,64px) + 28px);max-height:calc(100vh - var(--lg-haut,64px) - 56px);overflow-y:auto}
+  .lg3-g.avec-som .lg3-corps{grid-column:2;grid-row:1}
+}
+@media (max-width:980px){.lg3-toc{display:none}}
+@media (max-width:560px){
+  .lg3-docs a{padding:9px 12px;font-size:14px}
+  .lg3-corps{font-size:16.5px}
+}
+@media print{.lg3-docs,.lg3-toc,.lg3-h::before{display:none}}
