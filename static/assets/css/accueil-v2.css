@@ -458,7 +458,8 @@
 .v2 .hero .photo .halo{opacity:.35!important}
 .v2 .jf img{filter:brightness(.45) saturate(.95)!important;opacity:1!important;object-position:30% 20%!important;transform:none!important}
 .v2 .jf::after{background:linear-gradient(90deg,rgba(5,5,5,.88),rgba(5,5,5,.35) 55%,rgba(5,5,5,.6)),linear-gradient(0deg,#050505,transparent 30%)!important}
-.v2 .hero .w{grid-template-columns:minmax(0,460px) minmax(0,1fr)!important;padding:120px 40px 130px!important;max-width:1320px!important}
+.v2 .hero .w{grid-template-columns:minmax(0,460px) minmax(0,1fr)!important;padding:48px 40px 130px!important;max-width:1320px!important}
+@media (max-width:900px){.v2 .hero .w{padding:28px 22px 80px!important}}
 .v2 .scene{position:relative;height:560px;perspective:2000px}
 .v2 .scene .app{position:absolute;left:40px;top:40px;width:820px;max-width:none;transform:rotateY(-16deg) rotateX(5deg);transform-origin:100% 50%;clip-path:var(--cut16);box-shadow:0 60px 90px rgba(0,0,0,.7);outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
 .v2 .fcard{position:absolute;clip-path:var(--cut16);box-shadow:0 30px 60px rgba(0,0,0,.6);outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;z-index:2}
