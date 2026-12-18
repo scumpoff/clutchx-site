@@ -815,7 +815,18 @@
 .v2 .fps::before{left:0;background:linear-gradient(90deg,#050505,transparent)}
 .v2 .fps::after{right:0;background:linear-gradient(-90deg,#050505,transparent)}
 @keyframes fpsdef{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.v2 .fps .rail{animation:none}}
+/* Animations réduites : la bande ne défile pas. Un seul jeu de logos (le second ne sert qu'à boucler le défilement),
+   centré et passé à la ligne au besoin, sans les fondus des bords qui masquaient les logos et la mention des marques. */
+@media (prefers-reduced-motion:reduce){
+  .v2 .fps .rail{animation:none;width:auto;max-width:1200px;margin:0 auto;padding:0 28px;flex-wrap:wrap;justify-content:center;gap:28px 64px}
+  .v2 .fps .rail img:nth-child(n+10){display:none}
+  .v2 .fps::before,.v2 .fps::after{content:none}
+  .v2 .fps .lab.mq{padding:0 22px}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:600px){
+  .v2 .fps .rail{padding:0 22px;gap:22px 30px}
+  .v2 .fps .rail img{height:26px}
+}
 .v2 .at2{background:#050505}
 .v2 .at2 .eti{color:var(--red);font-weight:600}
 .v2 .aA{position:relative;min-height:680px;overflow:hidden;display:flex;align-items:center}
