@@ -85,23 +85,53 @@ def icone(nom: str) -> str:
 
 
 # ── Pages : correspondance FR ↔ EN et menus ──────────────────────────────────
+# Menu : (clé, fichier, libellé) pour un lien, (clé, libellé, [(clés actives, fichier, libellé), …]) pour un sous-menu.
+# Un fichier qui commence par « fr: » vise la page française depuis les pages anglaises (guides pas encore traduits).
 NAV = {
-    "fr": [("features", "fonctionnalites.html", "Fonctionnalités"), ("pricing", "prix.html", "Prix"),
-           ("games", "par-jeu.html", "Par jeu"), ("guides", "guides.html", "Guides"), ("faq", "faq.html", "FAQ"),
-           ("download", "telecharger.html", "Télécharger"), ("account", "compte.html", "Mon compte")],
-    "en": [("features", "features.html", "Features"), ("pricing", "pricing.html", "Pricing"),
-           ("games", "by-game.html", "By game"), ("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
-           ("download", "download.html", "Download"), ("account", "account.html", "My account")],
+    "fr": [("app", "L’app", [("features", "fonctionnalites.html", "Fonctionnalités"), ("trust", "securite.html", "Sécurité et confiance"), ("changelog", "nouveautes.html", "Nouveautés")]),
+           ("guides", "Guides", [("", "guides.html#problemes", "Problèmes"), ("", "guides.html#reglages", "Réglages"),
+                                 ("", "glossaire.html", "Glossaire")]),
+           ("pricing", "prix.html", "Prix"),
+           ("help", "Aide", [("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
+                             ("repairkit", "kit-reparation.html", "Kit de réparation")])],
+    "en": [("app", "The app", [("features", "features.html", "Features"), ("trust", "security.html", "Security and trust"), ("changelog", "changelog.html", "Changelog")]),
+           ("guides", "Guides", [("", "guides.html#problems", "Problems"), ("", "guides.html#settings", "Settings"),
+                                 ("", "fr:glossaire.html", "Glossary (French)")]),
+           ("pricing", "pricing.html", "Pricing"),
+           ("help", "Help", [("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
+                             ("repairkit", "repair-kit.html", "Repair kit")])],
 }
+COMPTE = {"fr": ("account", "compte.html", "Mon compte"), "en": ("account", "account.html", "My account")}
 
 PIED = {
-    "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger"), ("nouveautes.html", "Nouveautés"), ("methode.html", "Notre méthode")]),
-           ("Guides", [("optimiser-pc-gamer.html", "Optimiser son PC gamer"), ("fps-qui-chutent.html", "FPS qui chutent"), ("ping-eleve.html", "Ping élevé"), ("guides.html#reglages", "Réglages Windows"), ("glossaire.html", "Glossaire")]),
-           ("Aide", [("compte.html", "Mon compte"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"), ("reparation.html", "Guide de réparation"), ("kit-reparation.html", "Kit de réparation")]),
-           ("Légal", [("cgu.html", "CGU"), ("mentions-legales.html", "Mentions légales"), ("confidentialite.html", "Confidentialité"), ("remboursement.html", "Remboursement et rétractation")])],
-    "en": [("Product", [("features.html", "Features"), ("pricing.html", "Pricing"), ("download.html", "Download"), ("changelog.html", "Changelog")]),
-           ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"), ("repair.html", "Repair guide"), ("repair-kit.html", "Repair kit")]),
-           ("Legal", [("terms.html", "Terms of Use"), ("legal-notice.html", "Legal notice"), ("privacy.html", "Privacy"), ("refund.html", "Refunds and withdrawal")])],
+    "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("securite.html", "Sécurité et confiance"),
+                        ("comparatif.html", "Comparatif"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger"),
+                        ("essayer.html", "Essayer en ligne"), ("nouveautes.html", "Nouveautés"), ("methode.html", "Notre méthode")]),
+           ("Par jeu", [("par-jeu.html", "Tous les jeux"), ("par-jeu.html#t-fps", "FPS compétitifs"), ("par-jeu.html#t-br", "Battle royale"),
+                        ("par-jeu.html#t-moba", "MOBA"), ("par-jeu.html#t-course", "Course et sport")]),
+           ("Problèmes", [("guides.html", "Tous les guides"), ("optimiser-pc-gamer.html", "Optimiser son PC gamer"), ("augmenter-fps.html", "Augmenter ses FPS"),
+                          ("fps-qui-chutent.html", "FPS qui chutent"), ("saccades-windows-11.html", "Jeu qui saccade"), ("ping-eleve.html", "Ping élevé"),
+                          ("input-lag.html", "Input lag"), ("latence-dpc.html", "Latence DPC"), ("frametime-1-low.html", "Frametime et 1 % low"),
+                          ("glossaire.html", "Glossaire")]),
+           ("Réglages", [("reglage-isolation-noyau.html", "Isolation du noyau"), ("reglage-mode-jeu.html", "Mode jeu"),
+                         ("reglage-planification-gpu.html", "Planification GPU"), ("reglage-hpet.html", "HPET"),
+                         ("reglage-timer-resolution.html", "Timer resolution"), ("reglage-game-bar.html", "Game Bar et Game DVR"),
+                         ("reglage-plan-alimentation.html", "Plan d’alimentation"), ("reglage-services-windows.html", "Services Windows"),
+                         ("reglage-mode-msi.html", "Mode MSI"), ("reglage-xmp-expo.html", "XMP et EXPO")]),
+           ("Aide", [("compte.html", "Mon compte"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"),
+                     ("reparation.html", "Guide de réparation"), ("kit-reparation.html", "Kit de réparation")]),
+           ("Légal", [("cgu.html", "CGU"), ("mentions-legales.html", "Mentions légales"), ("confidentialite.html", "Confidentialité"),
+                      ("remboursement.html", "Remboursement et rétractation")])],
+    "en": [("Product", [("features.html", "Features"), ("security.html", "Security and trust"),
+                        ("comparison.html", "Comparison"), ("pricing.html", "Pricing"), ("download.html", "Download"),
+                        ("try.html", "Try it online"), ("changelog.html", "Changelog")]),
+           ("By game", [("by-game.html", "All games"), ("by-game.html#t-fps", "Competitive FPS"), ("by-game.html#t-br", "Battle royale"),
+                        ("by-game.html#t-moba", "MOBA"), ("by-game.html#t-course", "Racing and sports")]),
+           ("Guides", [("guides.html", "All guides"), ("fr:glossaire.html", "Glossary (French)"), ("fr:methode.html", "Our method (French)")]),
+           ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"),
+                     ("repair.html", "Repair guide"), ("repair-kit.html", "Repair kit")]),
+           ("Legal", [("terms.html", "Terms of Use"), ("legal-notice.html", "Legal notice"), ("privacy.html", "Privacy"),
+                      ("refund.html", "Refunds and withdrawal")])],
 }
 
 TEXTES = {
@@ -368,11 +398,29 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
     titre_complet = titre if nom == "index.html" else f"{titre} · ClutchX"
     desc = meta["description"]
     actif = meta.get("nav", "")
-    nav = "".join(
-        f'<li><a href="{ici}{f}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>'
-        for k, f, lib in NAV[lang])
+    def lien(f: str) -> str:
+        return (r + f[3:]) if f.startswith("fr:") else ici + f
+    fleche = '<svg class="i dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+    elements = []
+    for ent in NAV[lang]:
+        if isinstance(ent[2], list):
+            cle, lib, sous = ent
+            actif_g = cle == actif or any(k and k == actif for k, _, _ in sous)
+            items = "".join(
+                f'<li><a href="{lien(f)}"{" aria-current=page" if k and k == actif else ""}'
+                f'{" hreflang=fr" if f.startswith("fr:") else ""}>{l}</a></li>' for k, f, l in sous)
+            elements.append(
+                f'<li class="dd{" on" if actif_g else ""}"><button class="dd-b" type="button" aria-expanded="false" '
+                f'aria-controls="dd-{cle}">{lib}{fleche}</button><ul class="dd-m" id="dd-{cle}">{items}</ul></li>')
+        else:
+            k, f, lib = ent
+            elements.append(f'<li><a href="{lien(f)}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>')
+    k, f, lib = COMPTE[lang]
+    elements.append(f'<li class="nav-compte"><a href="{ici}{f}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>')
+    nav = "".join(elements)
     pied = "".join(
-        f'<div><h2>{tit}</h2><ul>' + "".join(f'<li><a href="{ici}{f}">{lib}</a></li>' for f, lib in liens) + "</ul></div>"
+        f'<div><h2>{tit}</h2><ul>' + "".join(
+            f'<li><a href="{lien(f)}"{" hreflang=fr" if f.startswith("fr:") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
         for tit, liens in PIED[lang])
     ldjson = ""
     if meta.get("schema") == "app":

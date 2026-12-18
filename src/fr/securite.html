@@ -1,0 +1,47 @@
+<!--
+title: Sécurité et confiance : ce que ClutchX fait de ton PC
+description: Sauvegarde avant chaque changement, retour arrière depuis l’Historique, pas de pilote noyau hors module BIOS, installeur signé, antivirus et remboursement : ce qui est vrai aujourd’hui.
+nav: trust
+alt: security.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{{icon:shield}} ClutchX</span>
+    <h1 class="page-h">Sécurité et confiance</h1>
+    <p class="lead">Un logiciel qui règle Windows touche à des réglages profonds. Voici ce que ClutchX fait avant de changer quoi que ce soit, comment revenir en arrière, et ce qu’il ne fait pas. Pour le détail, chaque point renvoie à la page qui l’explique.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <div class="callout"><strong>Où on en est</strong><p>La première version publique de ClutchX n’est pas encore sortie. Cette page décrit le fonctionnement prévu de l’app, tel qu’il est écrit dans son code. Il reste à le vérifier sur de vrais PC Windows avant la sortie : on ne te promet rien de plus que ce qui est écrit ici.</p></div>
+
+    <h2 id="retour">Revenir en arrière</h2>
+    <ul>
+      <li><strong>Avant chaque changement</strong>, ClutchX sauvegarde l’état exact du réglage qu’il modifie. C’est cette sauvegarde qui sert au retour, pas une valeur écrite en dur.</li>
+      <li><strong>Un point de restauration Windows</strong> est créé avant les changements importants, comme l’application d’un pack.</li>
+      <li><strong>L’Historique</strong> garde chaque action datée : tu annules un réglage, ou tout d’un coup avec Tout retirer.</li>
+    </ul>
+    <p>Le détail est sur la page <a href="methode.html">Notre méthode</a>. Si Windows ne démarre plus ou se comporte mal, le <a href="reparation.html">guide de réparation</a> et le <a href="kit-reparation.html">kit de réparation</a> expliquent comment revenir à un état sain sans l’app.</p>
+
+    <h2 id="protections">Les protections de Windows restent en place</h2>
+    <p>Aucun pack ne coupe les protections de Windows : isolation du noyau, protections contre Spectre, hyperviseur. Ces réglages ne s’appliquent qu’à la main, un par un, avec un avertissement. La page <a href="reglage-isolation-noyau.html">Isolation du noyau</a> explique le compromis.</p>
+
+    <h2 id="pilotes">Pas de pilote noyau, sauf pour le BIOS</h2>
+    <p>Pour mesurer la latence des pilotes et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
+    <p>Le module BIOS est l’exception. Pour lire et écrire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Ce module démarre en mode essai : tu vois chaque changement avant qu’il soit écrit, et une sauvegarde est faite avant chaque écriture. Si tu n’es pas sûr de toi, laisse-le de côté : tout le reste de l’app fonctionne sans lui.</p>
+
+    <h2 id="installeur">Installeur signé, antivirus</h2>
+    <p>L’installeur est servi par ce site et signé par l’éditeur. L’app vérifie la signature de chaque mise à jour avant de l’installer. Ne télécharge jamais ClutchX ailleurs que sur la page <a href="telecharger.html">Télécharger</a>.</p>
+    <p>Comme tout outil qui modifie des réglages système, ClutchX peut être signalé par un antivirus. C’est un faux positif : le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX, sans couper ta protection, et comment signaler l’erreur à l’éditeur.</p>
+
+    <h2 id="donnees">Tes données</h2>
+    <p>Ce site ne dépose aucun cookie et ne contient aucun traceur. Ce que l’app envoie, et pourquoi, est décrit dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+    <h2 id="remboursement">Achat et remboursement</h2>
+    <p>Le paiement est encaissé par Polar, revendeur et marchand de référence. ClutchX est un contenu numérique livré tout de suite : en achetant, tu demandes l’accès immédiat et tu renonces à ton droit de rétractation. Un achat en double par erreur est remboursé, et les garanties légales s’appliquent. Tout est sur la page <a href="remboursement.html">Remboursement et rétractation</a>.</p>
+
+    <h2 id="comparer">Comparer avant d’acheter</h2>
+    <p>Le <a href="comparatif.html">comparatif</a> met ClutchX face aux réglages faits à la main et aux packs de tweaks à télécharger, sans chiffre inventé.</p>
+  </div>
+</section>

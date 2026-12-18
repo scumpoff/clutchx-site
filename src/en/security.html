@@ -1,0 +1,47 @@
+<!--
+title: Security and trust: what ClutchX does to your PC
+description: A backup before every change, undo from the History, no kernel driver outside the BIOS module, a signed installer, antivirus and refunds: what is true today.
+nav: trust
+alt: securite.html
+-->
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">{{icon:shield}} ClutchX</span>
+    <h1 class="page-h">Security and trust</h1>
+    <p class="lead">Software that tunes Windows touches deep settings. Here is what ClutchX does before it changes anything, how to go back, and what it does not do. Each point links to the page that explains it.</p>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="narrow prose">
+    <div class="callout"><strong>Where we stand</strong><p>The first public version of ClutchX is not out yet. This page describes how the app is designed to work, as written in its code. It still has to be checked on real Windows PCs before release: we promise nothing beyond what is written here.</p></div>
+
+    <h2 id="undo">Going back</h2>
+    <ul>
+      <li><strong>Before every change</strong>, ClutchX saves the exact state of the setting it modifies. That backup is what undo restores, not a hard-coded value.</li>
+      <li><strong>A Windows restore point</strong> is created before major changes, such as applying a pack.</li>
+      <li><strong>The History</strong> keeps every dated action: undo one setting, or everything at once with Remove all.</li>
+    </ul>
+    <p>The details are on <a href="{{fr:methode.html}}" hreflang="fr">Our method (French)</a>. If Windows no longer starts or misbehaves, the <a href="repair.html">repair guide</a> and the <a href="repair-kit.html">repair kit</a> explain how to get back to a healthy state without the app.</p>
+
+    <h2 id="protections">Windows protections stay on</h2>
+    <p>No pack turns off Windows protections: core isolation, Spectre mitigations, hypervisor. Those settings are only applied by hand, one at a time, with a warning.</p>
+
+    <h2 id="drivers">No kernel driver, except for the BIOS</h2>
+    <p>To measure driver latency and graphics card temperature, ClutchX reads Windows counters, without installing a kernel driver.</p>
+    <p>The BIOS module is the exception. To read and write settings on an AMI motherboard, it uses SCEWIN, AMI’s tool, which loads its own driver (<code>amifldrv64.sys</code>). This module starts in trial mode: you see every change before it is written, and a backup is made before each write. If you are not sure, leave it aside: the rest of the app works without it.</p>
+
+    <h2 id="installer">Signed installer, antivirus</h2>
+    <p>The installer is served by this site and signed by the publisher. The app checks the signature of every update before installing it. Only download ClutchX from the <a href="download.html">Download</a> page.</p>
+    <p>Like any tool that changes system settings, ClutchX can be flagged by an antivirus. It is a false positive: the <a href="antivirus.html">antivirus guide</a> explains how to allow only the ClutchX folder, without turning off your protection, and how to report the mistake to the vendor.</p>
+
+    <h2 id="data">Your data</h2>
+    <p>This site sets no cookies and contains no trackers. What the app sends, and why, is described in the <a href="privacy.html">privacy policy</a>.</p>
+
+    <h2 id="refund">Purchase and refunds</h2>
+    <p>Payment is collected by Polar, reseller and merchant of record. ClutchX is digital content delivered right away: by buying, you ask for immediate access and give up your right of withdrawal. An accidental double purchase is refunded, and legal warranties apply. Everything is on the <a href="refund.html">Refunds and withdrawal</a> page.</p>
+
+    <h2 id="compare">Compare before you buy</h2>
+    <p>The <a href="comparison.html">comparison</a> puts ClutchX next to tuning by hand and downloadable tweak packs, with no made-up numbers.</p>
+  </div>
+</section>

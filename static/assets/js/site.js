@@ -31,6 +31,47 @@
       });
     }
 
+    // ── Sous-menus du menu principal : clic, toucher, clavier (Échap, flèches), survol par le CSS ──
+    var dds = [].slice.call(document.querySelectorAll('.nav .dd'));
+    function fermerDd(sauf) {
+      dds.forEach(function (d) {
+        if (d !== sauf && d.classList.contains('open')) {
+          d.classList.remove('open');
+          d.querySelector('.dd-b').setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+    dds.forEach(function (d) {
+      var b = d.querySelector('.dd-b');
+      b.addEventListener('click', function () {
+        var ouvert = d.classList.toggle('open');
+        b.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+        fermerDd(d);
+      });
+      d.addEventListener('keydown', function (e) {
+        var liens = [].slice.call(d.querySelectorAll('.dd-m a'));
+        var i = liens.indexOf(document.activeElement);
+        if (e.key === 'Escape' && d.classList.contains('open')) {
+          e.stopPropagation();
+          fermerDd(null);
+          b.focus();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (!d.classList.contains('open')) { d.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+          (liens[i + 1] || liens[0]).focus();
+        } else if (e.key === 'ArrowUp' && i >= 0) {
+          e.preventDefault();
+          (i > 0 ? liens[i - 1] : b).focus();
+        }
+      });
+      d.addEventListener('focusout', function (e) {
+        if (!d.contains(e.relatedTarget) && window.innerWidth > 960) fermerDd(null);
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.nav .dd')) fermerDd(null);
+    });
+
     // ── Apparition au défilement ──
     var aMontrer = document.querySelectorAll('.rv');
     if (!reduit && 'IntersectionObserver' in window) {
