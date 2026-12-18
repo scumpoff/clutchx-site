@@ -1,0 +1,88 @@
+<!--
+title: Increase FPS in Valorant: settings, latency and ping
+description: Increase FPS in Valorant and cut latency: the settings Riot recommends, multithreaded rendering, in-game stats, ping, packet loss and Vanguard requirements.
+nav: games
+alt: fps-valorant.html
+schema: article
+crumb: jeux
+published: 2026-12-18
+updated: 2026-12-18
+-->
+<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
+<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
+<div class="v2 fiche">
+<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/valorant-960.jpg" srcset="{{r}}media/jeux/fonds/valorant-960.jpg 960w, {{r}}media/jeux/fonds/valorant.jpg 1920w" sizes="100vw" alt=""><!--fin--><i class="grain"></i></div><div class="w">
+  <div class="texte">
+    <span class="tag"><i></i>Tactical shooter · Riot Games</span>
+    <h1>Valorant: more FPS,<br><em>less latency.</em></h1>
+    <p class="sub">Valorant runs on modest PCs, but a duel is won by milliseconds. Here are the settings Riot recommends, how to read the game’s stats and what Windows can still add, without touching what Vanguard requires.</p>
+    <div class="cta"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
+    <div class="meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></div>
+  </div>
+  <div class="fj-carte">
+    <!--si visuels_officiels--><span class="lgo"><img class="jl jl-valorant" src="{{r}}media/jeux/logos/valorant.svg" alt="Valorant" width="1035" height="697" decoding="async"></span><!--sinon--><span class="nomjeu">Valorant</span><!--fin-->
+    <h2>The essentials</h2>
+    <ul class="fj-cle"><li>Multithreaded rendering<b>On, from 8 logical cores</b></li><li>Effects to turn off<b>Clarity, bloom, shadows</b></li><li>Display mode<b>Fullscreen</b></li><li>Counters<b>Video › Stats</b></li><li>Memory integrity<b>Leave it on</b></li></ul>
+    <small>Based on Riot Games’ help pages, read on 18 December 2026.</small>
+  </div>
+</div></section>
+
+<section class="bloc" id="reglages" aria-labelledby="t-reglages">
+  <div class="tete"><div><span class="eti"><b>01</b>In the game</span><h2 id="t-reglages">The settings<br><em>that really matter.</em></h2></div><p>Riot publishes the list of settings to lower when FPS fall short. The first four use the game’s own names; Reflex and the FPS limit are described by what they do.</p></div>
+  <div class="rg-grille"><div class="rg rv"><small>Settings › Video › Graphics Quality</small><h3>Multithreaded Rendering</h3><span class="val">On, if your PC can handle it</span><p>Spreads rendering across several CPU cores. Riot reserves it for PCs with at least 8 GB of RAM, 2 GB of video memory and 8 logical cores.</p></div><div class="rg rv"><small>Settings › Video › Graphics Quality</small><h3>Improve Clarity and Experimental Sharpening</h3><span class="val">Off</span><p>Two effects Riot recommends turning off to gain FPS.</p></div><div class="rg rv"><small>Settings › Video › Graphics Quality</small><h3>Bloom, Distortion, Cast Shadows</h3><span class="val">Off</span><p>The rest of Riot’s list. The picture is a little flatter, the rendering lighter.</p></div><div class="rg rv"><small>Settings › Video › General</small><h3>Display Mode</h3><span class="val">Fullscreen</span><p>The mode Riot recommends when you are after performance.</p></div><div class="rg rv"><small>Video settings</small><h3>NVIDIA Reflex</h3><span class="val">On, if your card supports it</span><p>Valorant includes Reflex. It empties the graphics card’s queue when it runs flat out, which cuts the delay between your click and the screen.</p></div><div class="rg rv"><small>Video settings</small><h3>FPS limit</h3><span class="val">Depends on your monitor</span><p>A limit your PC holds at all times makes frame times more even. With Reflex on, it matters less for latency.</p></div></div>
+</section>
+
+<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="tete"><div><span class="eti"><b>02</b>Measure</span><h2 id="t-mesurer">Measure before<br><em>you change.</em></h2></div><p>Without a starting figure there is no way to know whether a setting helps. Valorant has what you need to measure.</p></div>
+  <ol class="pas rv"><li><b>Show the stats</b>In <span class="ui">Settings</span> › <span class="ui">Video</span> › <span class="ui">Stats</span>, show FPS, network latency and packet loss, as text or graphs. Riot recommends those graphs to see whether the CPU or the graphics card is the limit.</li><li><b>Replay the same scene</b>The Range, the same path, the same duration. Note the FPS and above all how steady they are, not just the peak.</li><li><b>Change one thing at a time</b>One setting, one measurement. If you see no difference, keep the simpler option.</li></ol>
+</section>
+
+<section class="bloc" id="windows" aria-labelledby="t-windows">
+  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Windows and driver,<br><em>without breaking Vanguard.</em></h2></div></div>
+  <div class="txt rv"><ul>
+<li><strong>Up-to-date graphics driver</strong>, from NVIDIA, AMD or Intel. Riot notes the latest drivers may need a recent version of Windows 10.</li>
+<li><strong>High-performance power mode</strong>, and a laptop plugged in.</li>
+<li><strong>Background apps closed</strong>, especially those that download or upload during the match.</li>
+<li><strong>Windows Game Mode</strong> left on, as it is by default.</li>
+</ul></div>
+  <div class="fj-note"><b>Don’t do this for Valorant:</b> turn off memory integrity, virtualisation, TPM or Secure Boot. On Windows 11, Riot requires TPM 2.0 and Secure Boot, and Vanguard may require memory integrity depending on the PC: without it, the “VAN: RESTRICTION: 5” error blocks the launch.</div>
+</section>
+
+<section class="bloc" id="reseau" aria-labelledby="t-reseau">
+  <div class="tete"><div><span class="eti"><b>04</b>Network</span><h2 id="t-reseau">Ping and packet loss:<br><em>start with the cable.</em></h2></div></div>
+  <div class="txt rv"><p>For a player in Europe, Valorant picks the best server in the EU zone, which has servers in Paris, Frankfurt, London, Madrid, Stockholm, Warsaw, Istanbul and Bahrain. Solo or as party leader, you can change server within the zone, not the zone itself.</p>
+<ul>
+<li>Go wired if you can. According to Riot, a good connection has packet loss close to zero.</li>
+<li>Restart your router and stop downloads, uploads and streaming during the match.</li>
+<li>Riot mentions a network buffering option that makes the game less demanding on an unstable connection.</li>
+<li>If the problem stays, check the server status at <a href="https://status.riotgames.com" rel="noopener">status.riotgames.com</a>, then contact your internet provider with a trace (tracert).</li>
+</ul></div>
+</section>
+
+<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">What ClutchX changes,<br><em>and what it doesn’t.</em></h2></div><p>ClutchX tunes Windows, not Valorant: it injects nothing into the game and touches neither its files nor its settings.</p></div>
+  <div class="cx rv">
+    <div class="tuile"><small>Most useful here: Latency pack</small><h3>What ClutchX handles</h3><ul><li>No acceleration: the mouse follows your hand 1:1.<em>Mouse</em></li><li>0.5 ms timer while ClutchX is open.<em>Timers</em></li><li>Windows “Games” task set to the High category.<em>Scheduler</em></li><li>No power saving on the network card.<em>Network</em></li><li>Driver latency (DPC) and ping measured before and after the pack.<em>Measure</em></li></ul></div>
+    <div class="tuile non"><small>Stays in the game or at home</small><h3>What it doesn’t handle</h3><ul><li>The graphics settings, Reflex and the game’s FPS limit.</li><li>The server you play on and the quality of your connection.</li><li>Memory integrity, TPM and Secure Boot: no pack touches them, and the manual setting that turns memory integrity off warns that Vanguard may require it.</li></ul><div class="btns"><a class="btn sec" href="features.html">Features</a><a class="btn sec" href="../methode.html" hreflang="fr">Our method (in French)</a></div></div>
+  </div>
+</section>
+
+<section class="bloc" id="faq" aria-labelledby="t-faq">
+  <div class="faq">
+    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Frequently asked<br><em>questions.</em></h2><p>Short answers, based on Riot’s help pages.</p></div>
+    <div class="qs"><details><summary>Is Valorant limited by the CPU or the graphics card?<i></i></summary><div><p>It depends on the PC. Riot gives no general answer: it recommends watching the graphs in <span class="ui">Settings</span> › <span class="ui">Video</span> › <span class="ui">Stats</span> during a match to see which one is the limit.</p></div></details><details><summary>Should I turn off memory integrity to gain FPS?<i></i></summary><div><p>Not for Valorant. Vanguard may require it depending on your PC; without it, the game may refuse to launch with the VAN: RESTRICTION: 5 error.</p></div></details><details><summary>Is multithreaded rendering for everyone?<i></i></summary><div><p>No. Riot reserves it for PCs with at least 8 GB of RAM, 2 GB of video memory and 8 logical cores. Below that, leave it off.</p></div></details><details><summary>What hardware for 144 FPS?<i></i></summary><div><p>Riot lists an Intel i5-9400F or an AMD Ryzen 5 2600X, with a GTX 1050 Ti, a Radeon R7 370 or an Intel Arc A310. These are Riot’s guidelines, not a guarantee for your PC.</p></div></details></div>
+  </div>
+  <div class="autres">
+    <p class="sources">Sources: <a href="https://support.riotgames.com/en-us/valorant/support-tools/minimum-recommended-pc-specs" rel="noopener">System requirements (Riot)</a> · <a href="https://support.riotgames.com/en-us/valorant/support-tools/multithreaded-rendering" rel="noopener">Multithreaded rendering (Riot)</a> · <a href="https://support.riotgames.com/en-us/riot/performance/optimize-graphics-settings-for-better-fps-windows-and-mac" rel="noopener">Optimize graphics settings (Riot)</a> · <a href="https://support.riotgames.com/en-us/valorant/support-tools/server-select" rel="noopener">Server select (Riot)</a> · <a href="https://playvalorant.com/en-us/news/game-updates/valorant-game-and-network-instability-basics" rel="noopener">Game and network instability (Riot)</a> · <a href="https://support.riotgames.com/riot/performance/vanguard-security-requirements" rel="noopener">Vanguard security requirements (Riot)</a> · <a href="https://support.riotgames.com/en-us/riot/penalties/error-van-restriction-5" rel="noopener">VAN: RESTRICTION: 5 error (Riot)</a></p>
+    <p class="sources">Other games:</p>
+    <div class="gar"><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-warzone.html">Warzone</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></div>
+    <p class="marques-fj">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+  </div>
+</section>
+
+<!-- Action block: page-specific heading, shared buttons (_partiels/<langue>/action-boutons.html, where the waitlist will plug in). -->
+<section class="bloc" aria-labelledby="t-action">
+  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/valorant-960.jpg" srcset="{{r}}media/jeux/fonds/valorant-960.jpg 960w, {{r}}media/jeux/fonds/valorant.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="fj-action rv"><span class="eti"><b>07</b>Take action</span><h2 id="t-action">Tune your FPS in Valorant<br><em>with ClutchX.</em></h2><p>Valorant’s settings stay in Valorant. ClutchX takes care of Windows, measures before and after, and undoes everything in one click. Look around the demo first, nothing to install.</p>{{inc:action-boutons}}</div>
+</section>
+</div>

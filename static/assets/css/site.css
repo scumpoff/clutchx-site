@@ -968,6 +968,23 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 .tous h3{font-size:1.1rem;margin-bottom:8px}
 .tous p{margin:0;color:var(--ink2);font-size:15px}
 .pj-marques{margin-top:36px}
+/* Hub « Par jeu » et fiches par jeu (pages fps-*.html, 18/12/2026). Visuels seulement assombris, jamais recolorés. */
+.pj-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.pj-carte{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:220px;height:100%;padding:22px 20px 20px;background:rgba(14,14,14,.94);clip-path:var(--cut10);box-shadow:inset 0 0 0 1px var(--ln2);color:var(--ink);text-decoration:none;overflow:hidden;transition:box-shadow .25s}
+.pj-carte:hover,.pj-carte:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,20,56,.9),inset 0 0 34px rgba(255,20,56,.16)}
+.pj-fond{position:absolute;inset:0;z-index:-1}
+.pj-fond img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.3)}
+.pj-carte .lgo{justify-content:flex-start;height:56px;--lh:34px}
+.pj-carte .nomjeu{justify-content:flex-start;height:56px;font-size:1.2rem}
+.pj-carte b{display:block;font-size:1.08rem;letter-spacing:-.02em}
+.pj-carte small{display:block;margin-top:4px;color:var(--ink2);font-size:14px}
+.pj-carte .arr{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-size:14px;font-weight:600}
+.pj-carte .arr .i{width:16px;height:16px}
+.jl-cod{--f:.46}
+.fiche-lgo{display:inline-flex;align-items:center;margin-bottom:18px;padding:10px 16px;background:rgba(17,17,17,.92);clip-path:var(--cut7);box-shadow:inset 0 0 0 1px var(--ln)}
+.fiche-lgo .lgo{height:46px;width:auto;--lh:30px}
+.pj-autres{margin-top:28px;color:var(--ink2);font-size:15px}
+@media (prefers-reduced-motion:reduce){.pj-carte{transition:none}}
 
 @media (max-width:1100px){.jeux-l{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:960px){

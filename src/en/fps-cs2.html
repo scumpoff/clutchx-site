@@ -1,0 +1,88 @@
+<!--
+title: CS2 FPS optimization: settings, latency and network
+description: FPS optimization in Counter-Strike 2: FPS limit, NVIDIA Reflex, telemetry, packet-loss buffering and launch options to avoid. What actually works.
+nav: games
+alt: fps-cs2.html
+schema: article
+crumb: jeux
+published: 2026-12-18
+updated: 2026-12-18
+-->
+<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
+<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
+<div class="v2 fiche">
+<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="100vw" alt=""><!--fin--><i class="grain"></i></div><div class="w">
+  <div class="texte">
+    <span class="tag"><i></i>Tactical shooter · Valve</span>
+    <h1>Counter-Strike 2: steady FPS,<br><em>latency at its lowest.</em></h1>
+    <p class="sub">In CS2, consistency matters more than the peak figure. Here are the game settings that count, Valve’s counters to measure with, and the launch options copied everywhere that do nothing or turn off a protection.</p>
+    <div class="cta"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
+    <div class="meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></div>
+  </div>
+  <div class="fj-carte">
+    <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-cs2" src="{{r}}media/jeux/logos/cs2.svg" alt="Counter-Strike 2" width="556" height="114" decoding="async"></span><!--sinon--><span class="nomjeu">Counter-Strike 2</span><!--fin-->
+    <h2>The essentials</h2>
+    <ul class="fj-cle"><li>FPS limit<b>Maximum FPS In Game</b></li><li>NVIDIA Reflex<b>Enabled</b></li><li>Counters<b>Game › Telemetry</b></li><li>Packet loss<b>Buffering, if needed</b></li><li>Trusted Mode<b>Leave it on</b></li></ul>
+    <small>Labels from the game’s English version, based on Valve and NVIDIA.</small>
+  </div>
+</div></section>
+
+<section class="bloc" id="reglages" aria-labelledby="t-reglages">
+  <div class="tete"><div><span class="eti"><b>01</b>In the game</span><h2 id="t-reglages">The settings<br><em>that count in CS2.</em></h2></div><p>The labels are those of the English version, the one Valve documents best.</p></div>
+  <div class="rg-grille"><div class="rg rv"><small>Settings › Video › Advanced Video</small><h3>NVIDIA Reflex Low Latency</h3><span class="val">Enabled</span><p>Shortens the graphics card’s queue. According to NVIDIA, “Enabled + Boost” uses a bit more power and costs a few FPS: for those who put latency first.</p></div><div class="rg rv"><small>Settings › Video › Frame Pacing</small><h3>Maximum FPS In Game</h3><span class="val">Depends on your PC</span><p>Added in June 2024 and linked to the fps_max command. A limit your PC holds at all times makes frame times more even.</p></div><div class="rg rv"><small>Settings › Video › Frame Pacing</small><h3>Maximum FPS In Menus</h3><span class="val">Low</span><p>Caps FPS in menus, where they serve no purpose: the graphics card works less between matches.</p></div><div class="rg rv"><small>Settings › Game</small><h3>Buffering to smooth over packet loss / jitter</h3><span class="val">None, unless you lose packets</span><p>Smooths packet loss and jitter, but adds latency. Only move to 1 or 2 ticks if your connection really loses packets.</p></div><div class="rg rv"><small>Steam launch options</small><h3>-tickrate and -high</h3><span class="val">Don’t add them</span><p>According to Valve’s developer wiki, CS2 runs at 64 tick with sub-tick and -tickrate does nothing; the effect of -high is unconfirmed. Test an unknown option on its own, or leave it out.</p></div><div class="rg rv"><small>Steam launch options</small><h3>-allow_third_party_software</h3><span class="val">Never to play</span><p>Turns off Trusted Mode, which blocks third-party software that interacts with the game. It is not an optimization.</p></div></div>
+</section>
+
+<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="tete"><div><span class="eti"><b>02</b>Measure</span><h2 id="t-mesurer">Measure with<br><em>Valve’s telemetry.</em></h2></div><p>CS2 shows everything you need to judge a setting: frame time, FPS, ping and network quality.</p></div>
+  <ol class="pas rv"><li><b>Turn on telemetry</b>In <span class="ui">Settings</span> › <span class="ui">Game</span> › <span class="ui">Telemetry</span>, show frame time in milliseconds, average FPS, ping and network quality.</li><li><b>Read loss correctly</b>Since November 2024, the loss shown is the rate of missed ticks: a packet lost or arriving too late. The detailed view shows raw loss and jitter.</li><li><b>Compare on the same scene</b>A demo or a practice map, several runs, one change at a time.</li></ol>
+</section>
+
+<section class="bloc" id="windows" aria-labelledby="t-windows">
+  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Windows and driver,<br><em>no miracle recipe.</em></h2></div></div>
+  <div class="txt rv"><ul>
+<li><strong>Up-to-date graphics driver</strong>, from your card maker’s website.</li>
+<li><strong>Overlays and capture software</strong> you don’t use: close them, each one takes CPU time.</li>
+<li><strong>High-performance power mode</strong>, and a laptop plugged in.</li>
+<li><strong>Micro-stutters</strong> despite good FPS: look for a driver that holds the CPU, measured as DPC latency.</li>
+</ul>
+<p>The VAC anti-cheat detects installed cheats, and Trusted Mode blocks third-party files that interact with the game. An optimization tool has no reason to touch the game itself.</p></div>
+  
+</section>
+
+<section class="bloc" id="reseau" aria-labelledby="t-reseau">
+  <div class="tete"><div><span class="eti"><b>04</b>Network</span><h2 id="t-reseau">Network:<br><em>stability first.</em></h2></div></div>
+  <div class="txt rv"><p>Valve does not publish its server list by country. What you can tune is on your side:</p>
+<ul>
+<li>A wired connection rather than Wi-Fi.</li>
+<li>No downloads, uploads or streaming during the match, Steam updates included.</li>
+<li>If telemetry shows regular loss, try one tick of buffering, then look for the cause: Wi-Fi, router, cable.</li>
+</ul></div>
+</section>
+
+<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">What ClutchX changes,<br><em>and what it doesn’t.</em></h2></div><p>ClutchX tunes Windows, not CS2: it injects nothing into the game, and Trusted Mode stays on.</p></div>
+  <div class="cx rv">
+    <div class="tuile"><small>Most useful here: Latency pack</small><h3>What ClutchX handles</h3><ul><li>No acceleration: the mouse follows your hand 1:1.<em>Mouse</em></li><li>0.5 ms timer while ClutchX is open.<em>Timers</em></li><li>Windows “Games” task set to the High category.<em>Scheduler</em></li><li>No power saving on the network card.<em>Network</em></li><li>Driver latency (DPC) and ping measured before and after the pack.<em>Measure</em></li></ul></div>
+    <div class="tuile non"><small>Stays in the game or at home</small><h3>What it doesn’t handle</h3><ul><li>CS2’s video settings, Reflex and launch options.</li><li>The match server and the quality of your connection.</li><li>The game itself: nothing is injected, no game file is changed.</li></ul><div class="btns"><a class="btn sec" href="features.html">Features</a><a class="btn sec" href="../methode.html" hreflang="fr">Our method (in French)</a></div></div>
+  </div>
+</section>
+
+<section class="bloc" id="faq" aria-labelledby="t-faq">
+  <div class="faq">
+    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Frequently asked<br><em>questions.</em></h2><p>Short answers, based on Valve and NVIDIA.</p></div>
+    <div class="qs"><details><summary>Which launch options should I use in CS2?<i></i></summary><div><p>As few as possible. Valve’s developer wiki says -tickrate does nothing in CS2 and the effect of -high is unconfirmed. And -allow_third_party_software turns off Trusted Mode: avoid it.</p></div></details><details><summary>Is fps_max 0 a good idea?<i></i></summary><div><p>fps_max 0 removes the limit. With Reflex on, that works. Without Reflex, when the graphics card runs at 100%, a limit a little below what your PC holds often lowers latency.</p></div></details><details><summary>What does the loss in telemetry mean?<i></i></summary><div><p>Since November 2024, it is the rate of missed ticks: a packet lost or arriving too late for its tick. The detailed view also gives raw loss and jitter.</p></div></details><details><summary>What are CS2’s minimum requirements?<i></i></summary><div><p>Valve lists Windows 10, a 4-thread CPU (Intel Core i5 750 or better), 8 GB of RAM and a DirectX 11 graphics card with 1 GB of memory. Valve publishes no recommended specs.</p></div></details></div>
+  </div>
+  <div class="autres">
+    <p class="sources">Sources: <a href="https://help.steampowered.com/en/wizard/HelpWithGameTechnicalIssue?appid=730" rel="noopener">CS2 requirements and technical help (Steam)</a> · <a href="https://help.steampowered.com/faqs/view/5E6F-5B36-5485-F6B9" rel="noopener">Telemetry and buffering (Steam)</a> · <a href="https://help.steampowered.com/faqs/view/09A0-4879-4353-EF95" rel="noopener">Trusted Mode (Steam)</a> · <a href="https://help.steampowered.com/faqs/view/571A-97DA-70E9-FF74" rel="noopener">VAC (Steam)</a> · <a href="https://www.nvidia.com/en-us/geforce/news/counter-strike-2-released-featuring-nvidia-reflex" rel="noopener">NVIDIA Reflex in CS2 (NVIDIA)</a> · <a href="https://developer.valvesoftware.com/wiki/Command_line_options_(Source_2)" rel="noopener">Source 2 launch options (Valve wiki)</a></p>
+    <p class="sources">Other games:</p>
+    <div class="gar"><a href="fps-valorant.html">Valorant</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-warzone.html">Warzone</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></div>
+    <p class="marques-fj">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+  </div>
+</section>
+
+<!-- Action block: page-specific heading, shared buttons (_partiels/<langue>/action-boutons.html, where the waitlist will plug in). -->
+<section class="bloc" aria-labelledby="t-action">
+  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="fj-action rv"><span class="eti"><b>07</b>Take action</span><h2 id="t-action">Tune Windows for CS2<br><em>with ClutchX.</em></h2><p>CS2’s settings stay in CS2. ClutchX takes care of Windows, measures driver latency and ping before and after, and undoes everything in one click. Look around the demo first.</p>{{inc:action-boutons}}</div>
+</section>
+</div>

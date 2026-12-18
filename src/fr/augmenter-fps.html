@@ -1,19 +1,19 @@
 <!--
-title: Augmenter ses FPS sur PC : ce qui marche vraiment
-description: Augmenter ses FPS sur PC sans fausse promesse : réglages graphiques, DLSS, FSR, XeSS, pilotes, XMP/EXPO, Resizable BAR. Et ce qui ne sert à rien.
+title: Augmenter ses FPS sur PC : l’optimisation FPS qui marche
+description: Augmenter ses FPS et booster ton PC sans fausse promesse : réglages graphiques, DLSS, FSR, XeSS, pilotes, XMP/EXPO. Ce qui marche et ce qui ne sert à rien.
 nav: guides
 noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 -->
 <section class="page-hero">
   <div class="wrap">
     <span class="kicker">{{icon:bolt}} Guide · Les bases</span>
     <h1 class="page-h">Augmenter ses FPS sur PC : ce qui marche, et ce qui ne sert à rien</h1>
     <p class="lead">Pour augmenter ses FPS sur PC, les leviers qui pèsent vraiment sont dans le jeu lui-même : les réglages graphiques, la résolution et la mise à l’échelle (DLSS, FSR, XeSS). Viennent ensuite le pilote, la RAM et l’alimentation. Les réglages de Windows jouent surtout sur la régularité et la réactivité, rarement sur le nombre moyen d’images.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 13 min de lecture</p>
+    <p class="updated">Mis à jour le 18 décembre 2026 · 13 min de lecture</p>
   </div>
 </section>
 
@@ -129,6 +129,11 @@ updated: 2026-12-16
       </ul>
     </div>
 
+    <h2 class="rv" id="par-jeu">L’optimisation FPS jeu par jeu</h2>
+    <div>
+      <p>Les principes de cette page valent pour tous les jeux, mais chaque jeu a ses propres réglages qui coûtent cher, son compteur de FPS et ses pièges (shaders, processeur, limite de FPS). Nos fiches par jeu les détaillent : <a href="fps-valorant.html">Valorant</a>, <a href="fps-cs2.html">Counter-Strike 2</a>, <a href="fps-fortnite.html">Fortnite</a>, <a href="fps-warzone.html">Call of Duty: Warzone</a> et <a href="fps-lol.html">League of Legends</a>. Toutes sont rassemblées sur la page <a href="par-jeu.html">Par jeu</a>.</p>
+    </div>
+
     <h2 class="rv" id="boosters">Pourquoi les « boosters » de FPS promettent trop</h2>
     <div>
       <p>Un logiciel qui annonce « +30 % de FPS » ne peut pas le savoir : le gain dépend entièrement de ce qui limite ton PC. Si ta carte graphique tourne déjà à 99 % dans ton jeu, aucun réglage de Windows ne la rendra plus puissante. Le gain possible se limite alors à ce que Windows prenait en trop, souvent presque rien sur un PC propre.</p>
@@ -178,8 +183,19 @@ updated: 2026-12-16
       <li><a href="frametime-1-low.html">Frametime et 1 % low</a></li>
       <li><a href="input-lag.html">Réduire l’input lag</a></li>
       <li><a href="reglage-planification-gpu.html">La planification GPU accélérée par le matériel</a></li>
+      <li><a href="logiciel-optimisation-pc-gamer.html">Choisir un logiciel d’optimisation PC gamer</a></li>
+      <li>Les fiches par jeu : <a href="fps-valorant.html">Valorant</a>, <a href="fps-cs2.html">Counter-Strike 2</a>, <a href="fps-fortnite.html">Fortnite</a>, <a href="fps-warzone.html">Warzone</a> et <a href="fps-lol.html">League of Legends</a></li>
     </ul>
   </div>
 </section>
 
-{{inc:cta-article}}
+<!-- Bloc d’action : le titre et le texte sont propres à la page, les boutons viennent de _partiels/fr/action-boutons.html (liste d’attente à brancher là). -->
+<section class="sec tight" aria-labelledby="t-action">
+  <div class="narrow">
+    <div class="band">
+      <h2 class="h2" id="t-action">Règle Windows pour tes FPS avec ClutchX</h2>
+      <p>ClutchX regroupe les réglages Windows de cette page, explique chacun en une phrase et garde l’état d’origine de ton PC. Il ne touche pas aux réglages graphiques de tes jeux et ne promet aucun gain chiffré : tu mesures avant et après.</p>
+      {{inc:action-boutons}}
+    </div>
+  </div>
+</section>

@@ -1,19 +1,19 @@
 <!--
 title: Réduire l’input lag sur PC : toute la chaîne
-description: Réduire l’input lag sur PC, maillon par maillon : souris, limite de FPS, V-Sync, Reflex, Anti-Lag, écran. Ce qui marche, ce qui ne sert à rien, comment mesurer.
+description: Réduire l’input lag sur PC, maillon par maillon : souris, manette, limite de FPS, V-Sync, Reflex, Anti-Lag, écran. Ce qui marche et comment le mesurer.
 nav: guides
 noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 -->
 <section class="page-hero">
   <div class="wrap">
     <span class="kicker">{{icon:clock}} Guide · Diagnostic</span>
     <h1 class="page-h">Réduire l’input lag sur PC, maillon par maillon</h1>
     <p class="lead">Pour réduire l’input lag sur PC, il faut d’abord savoir où il se cache : entre ton clic et le pixel qui change, il y a la souris, le jeu, le processeur, la carte graphique et l’écran. Le plus gros gain vient presque toujours de la file d’attente de la carte graphique et de la synchronisation, pas d’un réglage caché de Windows.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 10 min de lecture</p>
+    <p class="updated">Mis à jour le 18 décembre 2026 · 10 min de lecture</p>
   </div>
 </section>
 
@@ -85,6 +85,16 @@ updated: 2026-12-16
       <p>Le <a href="reglage-mode-jeu.html">mode jeu de Windows</a> est une autre chose : il donne la priorité au jeu face aux tâches de fond. Il ne touche pas à l’écran.</p>
     </div>
 
+    <h2 class="rv" id="manette">Réduire l’input lag d’une manette sur PC</h2>
+    <div>
+      <p>Une manette suit la même chaîne qu’une souris, avec deux points à surveiller en plus : la liaison et l’énergie.</p>
+      <ul>
+        <li><strong>La liaison.</strong> Le câble USB ou le récepteur sans fil fourni par le fabricant sont en général plus réguliers que le Bluetooth. Branche le câble ou le récepteur directement sur le PC, plutôt que sur un hub ou une rallonge.</li>
+        <li><strong>L’énergie.</strong> Windows peut mettre en veille un port USB ou un périphérique pour économiser de l’énergie. Sur certains PC, ça se traduit par une manette qui décroche une seconde. Le réglage se trouve dans le <span class="ui">Gestionnaire de périphériques</span> (onglet <span class="ui">Gestion de l’alimentation</span> du périphérique) et dans les options avancées du plan d’alimentation (<span class="ui">Paramètres USB</span> › <span class="ui">Paramètre de suspension sélective USB</span>).</li>
+        <li><strong>Le reste de la chaîne</strong> ne change pas : limite de FPS, Reflex ou Anti-Lag, V-Sync et mode jeu de l’écran comptent autant qu’à la souris.</li>
+      </ul>
+    </div>
+
     <h2 class="rv" id="windows">Les réglages de Windows réduisent-ils l’input lag ?</h2>
     <div>
       <p>Un peu, et surtout de façon indirecte. Windows ajoute peu de délai sur un PC sain. Ce qui aide vraiment : empêcher un pilote de voler du temps au processeur (<a href="latence-dpc.html">latence DPC</a>), éviter que les ports USB se mettent en veille, et ne pas laisser l’enregistrement en arrière-plan de la Xbox Game Bar tourner pour rien (<a href="reglage-game-bar.html">Game Bar</a>). Les réglages de minuterie (<a href="reglage-timer-resolution.html">timer resolution</a>, <a href="reglage-hpet.html">HPET</a>) font beaucoup parler mais leur effet sur l’input lag est faible et dépend du jeu : vois chaque page pour le détail honnête.</p>
@@ -122,7 +132,8 @@ updated: 2026-12-16
         <li>sur la page <span class="ui">Périphériques</span> : désactivation de l’accélération de la souris, suspension sélective USB coupée pour les hubs et les périphériques, et réduction des files d’attente souris et clavier, dont la description indique franchement que le gain n’est pas démontré ;</li>
         <li>dans la carte graphique : import d’un profil pilote faible latence pour NVIDIA, et l’Anti-Lag au niveau du pilote pour AMD (réglage expert, redémarrage requis) ;</li>
         <li>le mode jeu de Windows, l’arrêt de l’enregistrement en arrière-plan de la Game Bar, et le <a href="reglage-mode-msi.html">mode MSI</a> de la carte graphique (expert) ;</li>
-        <li>la page <span class="ui">Latence DPC</span>, qui mesure en direct le temps processeur pris par les pilotes, avec une mesure avant et après.</li>
+        <li>la page <span class="ui">Latence DPC</span>, qui mesure en direct le temps processeur pris par les pilotes, avec une mesure avant et après ;</li>
+        <li>sur la page <span class="ui">Manette</span> : le Boost manette, qui coupe les économies d’énergie de toutes les manettes branchées et à venir, et se retire en remettant les réglages d’origine de chaque manette.</li>
       </ul>
       <p>ClutchX ne règle pas le Reflex d’un jeu, ni la V-Sync, ni le menu de ton écran. Chaque réglage qu’il applique est sauvegardé avant d’être changé et s’annule depuis l’Historique ; un point de restauration est créé avant les changements importants.</p>
     </div>
@@ -138,6 +149,7 @@ updated: 2026-12-16
     <h2 class="rv">À lire aussi</h2>
     <ul>
       <li><a href="frametime-1-low.html">FPS 1 % low et frametime : mesurer la fluidité</a></li>
+      <li>Les fiches par jeu : <a href="fps-valorant.html">Valorant</a>, <a href="fps-cs2.html">Counter-Strike 2</a>, <a href="fps-fortnite.html">Fortnite</a>, <a href="fps-warzone.html">Warzone</a> et <a href="fps-lol.html">League of Legends</a></li>
       <li><a href="latence-dpc.html">Latence DPC : lire LatencyMon sous Windows 11</a></li>
       <li><a href="ping-eleve.html">Ping élevé : les vraies causes</a></li>
       <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer, dans le bon ordre</a></li>
@@ -146,4 +158,13 @@ updated: 2026-12-16
   </div>
 </section>
 
-{{inc:cta-article}}
+<!-- Bloc d’action : le titre et le texte sont propres à la page, les boutons viennent de _partiels/fr/action-boutons.html (liste d’attente à brancher là). -->
+<section class="sec tight" aria-labelledby="t-action">
+  <div class="narrow">
+    <div class="band">
+      <h2 class="h2" id="t-action">Réduis la latence côté Windows avec ClutchX</h2>
+      <p>Accélération de la souris, veille USB, Boost manette, latence des pilotes mesurée avant et après : ClutchX regroupe les réglages de la chaîne côté PC et garde l’état d’origine de chacun. Le Reflex et la V-Sync restent dans ton jeu.</p>
+      {{inc:action-boutons}}
+    </div>
+  </div>
+</section>

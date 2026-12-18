@@ -1,19 +1,19 @@
 <!--
-title: Chute de FPS en jeu : pourquoi et quoi faire
-description: Chute de FPS ou FPS instables en jeu ? Trouve la cause (chaleur, processeur, VRAM, tâches de fond, shaders, pilotes) et applique la bonne solution.
+title: Chute de FPS et drops de FPS en jeu : causes et solutions
+description: Chute de FPS, drops de FPS ou FPS instables en jeu ? Trouve la cause (chaleur, processeur, VRAM, tâches de fond, shaders, pilotes) et la bonne solution.
 nav: guides
 noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 -->
 <section class="page-hero">
   <div class="wrap">
     <span class="kicker">{{icon:pulse}} Guide · Les bases</span>
     <h1 class="page-h">Chute de FPS : pourquoi tes FPS chutent en jeu, et comment y remédier</h1>
     <p class="lead">Une chute de FPS a presque toujours une cause précise : une puce qui chauffe et se bride, un processeur ou une carte graphique saturé, une mémoire pleine, une tâche de fond, ou un jeu qui compile ses shaders. Le plus important est d’identifier la tienne avant de changer quoi que ce soit. Ce guide te montre comment, cause par cause.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 13 min de lecture</p>
+    <p class="updated">Mis à jour le 18 décembre 2026 · 13 min de lecture</p>
   </div>
 </section>
 
@@ -26,7 +26,7 @@ updated: 2026-12-16
       <li>Une chute apparue du jour au lendemain : regarde ce qui a changé (pilote, mise à jour de Windows ou du jeu, nouveau logiciel).</li>
     </ul></div>
 
-    <h2 class="rv" id="definitions">Chute de FPS, saccades, FPS instables : de quoi parle-t-on ?</h2>
+    <h2 class="rv" id="definitions">Chute de FPS, drop de FPS, saccades : de quoi parle-t-on ?</h2>
     <div>
       <p>Le nombre de FPS (images par seconde) affiché par un compteur est une moyenne. Il peut cacher des choses très différentes :</p>
       <ul>
@@ -34,6 +34,7 @@ updated: 2026-12-16
         <li><strong>Des FPS instables</strong> : le chiffre fait le yo-yo en permanence, même dans une scène calme. Souvent une limite de FPS absente, une tâche de fond ou un problème d’alimentation du processeur.</li>
         <li><strong>Des saccades</strong> (ou « stutters ») : la moyenne reste haute, mais certaines images mettent beaucoup plus de temps à arriver. Le compteur de FPS les voit mal ; il faut regarder le <a href="frametime-1-low.html">frametime et les 1 % low</a>. On les traite en détail dans <a href="saccades-windows-11.html">le guide des saccades sous Windows 11</a>.</li>
       </ul>
+      <p>« Drop de FPS » et « chute de FPS » désignent la même chose : l’anglicisme vient de <em>FPS drop</em>. Les causes et les solutions de cette page valent pour les deux.</p>
       <p>Note aussi le <strong>moment</strong> où ça arrive : dès le lancement, après dix minutes, seulement dans certaines zones, seulement en ligne, seulement depuis hier. C’est l’indice le plus précieux.</p>
     </div>
 
@@ -187,8 +188,18 @@ updated: 2026-12-16
       <li><a href="augmenter-fps.html">Augmenter ses FPS sur PC</a></li>
       <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer : le guide complet</a></li>
       <li><a href="latence-dpc.html">Latence DPC : la trouver et la corriger</a></li>
+      <li>Les fiches par jeu : <a href="fps-valorant.html">Valorant</a>, <a href="fps-cs2.html">Counter-Strike 2</a>, <a href="fps-fortnite.html">Fortnite</a>, <a href="fps-warzone.html">Warzone</a> et <a href="fps-lol.html">League of Legends</a></li>
     </ul>
   </div>
 </section>
 
-{{inc:cta-article}}
+<!-- Bloc d’action : le titre et le texte sont propres à la page, les boutons viennent de _partiels/fr/action-boutons.html (liste d’attente à brancher là). -->
+<section class="sec tight" aria-labelledby="t-action">
+  <div class="narrow">
+    <div class="band">
+      <h2 class="h2" id="t-action">Trouve la cause de tes drops de FPS avec ClutchX</h2>
+      <p>La Surveillance te dit si tu es limité par le processeur ou la carte graphique, la page Latence DPC repère le pilote qui bloque, et chaque réglage s’annule en un clic. Aucun gain de FPS promis : tu vérifies sur ton PC.</p>
+      {{inc:action-boutons}}
+    </div>
+  </div>
+</section>

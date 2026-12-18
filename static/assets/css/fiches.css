@@ -1,0 +1,101 @@
+/* Fiches par jeu (fps-*.html) et hub « Par jeu » (18/12/2026).
+   Se charge APRÈS accueil-v2.css et n’ajoute que ce qui manque : tout le reste (hero, .jf, .tag, .tete, .eti, .btn,
+   .tuile, .puces2, .gar, .qs, .faq) vient de l’accueil. Visuels de jeux seulement assombris ; ceux d’Epic (Fortnite)
+   jamais recolorés (classe .epic). Aucune animation ici en dehors de l’apparition .rv de site.js. */
+
+/* Hero : texte à gauche, carte du jeu à droite */
+.v2.fiche .hero .w{max-width:1200px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;padding:72px 28px 96px}
+.v2.fiche .texte{max-width:600px}
+.v2.fiche h1{font-size:clamp(38px,4.4vw,60px);text-wrap:balance}
+.v2.fiche h1 em{font-style:normal;color:var(--ink3)}
+.v2.fiche .hero .cta{flex-wrap:wrap}
+.v2 .jf img.epic{filter:brightness(.45)!important}
+.v2.fiche .meta{flex-direction:row;flex-wrap:wrap;gap:10px 22px}
+
+.v2 .fj-carte{position:relative;background:rgba(16,16,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);clip-path:var(--cut16);box-shadow:inset 0 0 0 1px var(--ln2);padding:28px}
+.v2 .fj-carte .lgo{justify-content:flex-start;height:58px;--lh:38px;margin-bottom:6px}
+.v2 .fj-carte .nomjeu{justify-content:flex-start;height:58px;font-size:26px}
+.v2 .fj-carte h2{font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink2);margin:18px 0 8px}
+.v2 .fj-cle{list-style:none;border-top:1px solid var(--ln)}
+.v2 .fj-cle li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14.5px;color:var(--ink2)}
+.v2 .fj-cle li b{color:var(--ink);font-weight:600;text-align:right}
+.v2 .fj-carte small{display:block;margin-top:14px;font-size:12.5px;color:var(--ink3)}
+
+/* Blocs de contenu */
+.v2.fiche .bloc{padding:96px 28px}
+.v2.fiche .bloc+.bloc{border-top:1px solid var(--ln)}
+.v2 .txt{max-width:70ch}
+.v2 .txt p,.v2 .txt li{font-size:16px;line-height:1.65;color:var(--ink2)}
+.v2 .txt p+p,.v2 .txt p+ul,.v2 .txt ul+p{margin-top:14px}
+.v2 .txt ul{list-style:none;display:grid;gap:10px}
+.v2 .txt li{position:relative;padding-left:18px}
+.v2 .txt li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--ink3)}
+.v2 .txt strong,.v2 .rg strong{color:var(--ink);font-weight:600}
+.v2.fiche .txt a,.v2.fiche .rg a,.v2.fiche .qs a,.v2 .fj-note a,.v2 .sources a,.v2 .pas a{color:var(--ink);border-bottom:1px solid var(--ln2)}
+.v2.fiche .txt a:hover,.v2.fiche .rg a:hover,.v2.fiche .qs a:hover{border-bottom-color:var(--ink)}
+.v2 .ui{display:inline;padding:1px 6px;background:var(--s3);color:var(--ink);font-size:.92em;white-space:nowrap}
+
+/* Cartes de réglages */
+.v2 .rg-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v2 .rg{display:flex;flex-direction:column;gap:10px;padding:24px;background:rgba(16,16,16,.86);clip-path:var(--cut16);box-shadow:inset 0 0 0 1px var(--ln);transition:box-shadow .25s}
+.v2 .rg:hover{box-shadow:inset 0 0 0 1px var(--ln2)}
+.v2 .rg small{font-size:12.5px;color:var(--ink3)}
+.v2 .rg h3{font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.v2 .rg .val{align-self:flex-start;font-size:13px;font-weight:600;color:var(--ink);background:var(--s3);padding:6px 10px;clip-path:var(--cut5)}
+.v2 .rg p{font-size:14.5px;line-height:1.55;color:var(--ink2)}
+
+/* Étapes numérotées */
+.v2 .pas{list-style:none;counter-reset:pas;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.v2 .pas li{counter-increment:pas;position:relative;padding:26px 24px 24px;background:var(--s1);clip-path:var(--cut10);font-size:15px;line-height:1.55;color:var(--ink2)}
+.v2 .pas li::before{content:counter(pas,decimal-leading-zero);display:block;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--red)}
+.v2 .pas li b{display:block;margin-bottom:6px;color:var(--ink);font-size:16px;font-weight:600}
+
+/* Ce que ClutchX fait, ce qu’il ne fait pas */
+.v2 .cx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.v2 .cx .tuile{gap:14px}
+.v2 .cx ul{list-style:none;border-top:1px solid var(--ln)}
+.v2 .cx li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--ln);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.v2 .cx li em{font-style:normal;font-size:12.5px;color:var(--ink3);white-space:nowrap}
+.v2 .cx .non li{color:var(--ink2)}
+.v2 .cx .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+
+.v2 .fj-note{margin-top:22px;max-width:78ch;padding:18px 22px;background:rgba(242,179,61,.06);box-shadow:inset 2px 0 0 #F2B33D;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.v2 .fj-note b{color:var(--ink)}
+.v2.fiche .qs details>div{padding:0 40px 24px 2px;max-width:64ch}
+.v2.fiche .qs details>div p{padding:0}
+.v2 .sources{margin-top:28px;font-size:13px;line-height:1.7;color:var(--ink3);max-width:90ch}
+.v2 .autres .gar{margin-top:0}
+.v2 .marques-fj{margin-top:26px;font-size:12.5px;color:var(--ink3)}
+
+/* Hub : cartes de jeux dans l’allure de l’accueil */
+.v2 .pj-cartes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.v2 .pj-fond img{filter:brightness(.2)}
+.v2 .pj-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.1),rgba(5,5,5,.75))}
+@media (max-width:900px){.v2 .pj-cartes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.v2 .pj-cartes{grid-template-columns:1fr}.v2 .pj-carte{min-height:180px}}
+
+@media (max-width:900px){
+  .v2.fiche .hero .w{grid-template-columns:1fr!important;gap:36px;padding:48px 22px 72px!important}
+  .v2 .rg-grille{grid-template-columns:1fr 1fr}
+  .v2 .pas,.v2 .cx{grid-template-columns:1fr}
+  .v2.fiche .bloc{padding:72px 22px}
+}
+@media (max-width:640px){
+  .v2 .rg-grille{grid-template-columns:1fr}
+  .v2.fiche .qs details>div{padding-right:4px}
+}
+@media (prefers-reduced-motion:reduce){.v2 .rg{transition:none}}
+/* .v2 * remet marges et retraits à zéro : on redonne aux cartes du hub leurs espacements */
+.v2 .pj-carte{padding:22px 20px 20px}
+.v2 .pj-carte small{margin-top:4px}
+.v2 .pj-autres{margin-top:28px;font-size:15px;line-height:1.6;color:var(--ink2)}
+.v2 .pj-autres a{color:var(--ink);border-bottom:1px solid var(--ln2)}
+/* Bloc d’action de fin de page (boutons : _partiels/<langue>/action-boutons.html) */
+.v2 .fj-action{max-width:760px;margin:0 auto;text-align:center}
+.v2 .fj-action h2{margin-bottom:16px}
+.v2 .fj-action p{font-size:16px;line-height:1.6;color:var(--ink2);max-width:58ch;margin:0 auto}
+.v2 .action-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.band .action-btns{margin-top:22px}
+
+/* FAQ des fiches : la flèche générale .faq de site.css laisse la place à la croix de l’accueil */
+.v2 .qs summary::after{content:none;display:none}

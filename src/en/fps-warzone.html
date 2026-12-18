@@ -1,0 +1,88 @@
+<!--
+title: Warzone PC: increase FPS and fix FPS drops
+description: Warzone on PC: shader preloading, recommended drivers, conflicting software, TPM and Secure Boot, wired connection. The settings that actually help.
+nav: games
+alt: fps-warzone.html
+schema: article
+crumb: jeux
+published: 2026-12-18
+updated: 2026-12-18
+-->
+<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
+<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
+<div class="v2 fiche">
+<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-warzone.jpg" alt=""><!--fin--><i class="grain"></i></div><div class="w">
+  <div class="texte">
+    <span class="tag"><i></i>Battle royale · Activision</span>
+    <h1>Warzone on PC: fewer drops,<br><em>more consistency.</em></h1>
+    <p class="sub">Warzone is heavy, and sensitive to its shader cache, drivers and the software running alongside it. Here is what Activision documents, what you tune in the game and what Windows can still add.</p>
+    <div class="cta"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
+    <div class="meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></div>
+  </div>
+  <div class="fj-carte">
+    <!--si visuels_officiels--><span class="lgo"><img class="jl jl-cod" src="{{r}}media/jeux/logos/cod.png" alt="Call of Duty" width="900" height="160" decoding="async"></span><!--sinon--><span class="nomjeu">Warzone</span><!--fin-->
+    <h2>The essentials</h2>
+    <ul class="fj-cle"><li>Shaders<b>Preload finished</b></li><li>Driver<b>Recommended version</b></li><li>TPM 2.0 and Secure Boot<b>Required</b></li><li>Connection<b>Wired</b></li><li>Software alongside<b>As little as possible</b></li></ul>
+    <small>Based on Activision support, read on 18 December 2026.</small>
+  </div>
+</div></section>
+
+<section class="bloc" id="reglages" aria-labelledby="t-reglages">
+  <div class="tete"><div><span class="eti"><b>01</b>In the game</span><h2 id="t-reglages">The settings<br><em>that prevent drops.</em></h2></div><p>Call of Duty menus change from one season to the next: we describe what each setting does rather than a path that would soon be wrong.</p></div>
+  <div class="rg-grille"><div class="rg rv"><small>At first launch</small><h3>Shader preloading</h3><span class="val">Let it finish</span><p>Activision asks you to let it complete before playing: leaving the main menu interrupts it and can cause performance problems.</p></div><div class="rg rv"><small>Graphics settings</small><h3>Upscaling (DLSS, FSR)</h3><span class="val">If FPS fall short</span><p>Renders at a lower resolution, then scales the picture up. NVIDIA and Activision announce DLSS 4 and FSR 4 in recent Call of Duty games. Frame generation raises displayed FPS but adds a little latency.</p></div><div class="rg rv"><small>Graphics settings</small><h3>NVIDIA Reflex</h3><span class="val">On</span><p>Present in recent Call of Duty games according to NVIDIA. It shortens the graphics card’s queue when it runs flat out.</p></div><div class="rg rv"><small>Graphics settings</small><h3>FPS limit</h3><span class="val">A little below what you hold</span><p>A steady limit avoids hitches when the load varies. With a G-Sync or FreeSync monitor, set it a few frames below its refresh rate.</p></div><div class="rg rv"><small>Graphics settings</small><h3>Share of video memory used</h3><span class="val">Keep some headroom</span><p>When video memory overflows, drops follow. Keep some headroom, especially with 8 GB or less.</p></div><div class="rg rv"><small>Requirements</small><h3>DirectX 12 and AVX</h3><span class="val">Required</span><p>Warzone requires DirectX 12 and a CPU with AVX instructions. With an Intel Arc card, Resizable BAR is mandatory.</p></div></div>
+</section>
+
+<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="tete"><div><span class="eti"><b>02</b>Measure</span><h2 id="t-mesurer">Measure after<br><em>the shaders.</em></h2></div><p>Before shader preloading is done, the figures mean nothing. Measure afterwards, always the same way.</p></div>
+  <ol class="pas rv"><li><b>Turn on the counters</b>FPS, server latency, packet loss. Activision does not document this menu: the gaming press places it in the interface settings, Telemetry section.</li><li><b>Wait for the preload to finish</b>Take your measurements once the shaders are ready, and again after a game or driver update.</li><li><b>One change at a time</b>Same mode, same area, several matches.</li></ol>
+</section>
+
+<section class="bloc" id="windows" aria-labelledby="t-windows">
+  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Windows and driver:<br><em>what Activision asks.</em></h2></div></div>
+  <div class="txt rv"><ul>
+<li><strong>Graphics driver</strong>: Activision lists the versions it recommends for NVIDIA, AMD and Intel on <a href="https://support.activision.com/warzone-2/articles/warzone-2-pc-troubleshooting" rel="noopener">its troubleshooting page</a>. For stability on NVIDIA, it also recommends the latest version of Windows 11.</li>
+<li><strong>Conflicting software</strong>: Activision mentions monitoring, overclocking and hardware tuning software to turn off if the game crashes or lags, and recommends excluding the whole game folder from antivirus scans.</li>
+<li><strong>ASLR</strong>: if you turned this Windows protection off, turn it back on. Activision lists it among the causes of a game that won’t start.</li>
+<li><strong>High-performance power mode</strong>, and a laptop plugged in.</li>
+</ul></div>
+  <div class="fj-note"><b>Required:</b> TPM 2.0 and Secure Boot. Without them, Activision blocks all of Warzone’s online modes. You need a BIOS in UEFI mode, a GPT disk and Windows 10 22H2 or later. Never turn either off to “optimize”.</div>
+</section>
+
+<section class="bloc" id="reseau" aria-labelledby="t-reseau">
+  <div class="tete"><div><span class="eti"><b>04</b>Network</span><h2 id="t-reseau">Network:<br><em>wired, and nothing alongside.</em></h2></div></div>
+  <div class="txt rv"><p>Activision does not publish where its servers are. Its connection advice:</p>
+<ul>
+<li>Check the online services status first on <a href="https://support.activision.com/onlineservices" rel="noopener">Activision’s page</a>.</li>
+<li>Use a wired Ethernet connection, which Activision “strongly recommends”.</li>
+<li>Restart the router, and avoid streaming and downloads during the match.</li>
+<li>If connecting stays difficult: try UPnP, then port forwarding, with <a href="https://support.activision.com/articles/ports-used-for-call-of-duty-games" rel="noopener">the official port list</a>.</li>
+</ul></div>
+</section>
+
+<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">What ClutchX changes,<br><em>and what it doesn’t.</em></h2></div><p>ClutchX tunes Windows, not Warzone: it injects nothing into the game and touches neither its files nor its settings.</p></div>
+  <div class="cx rv">
+    <div class="tuile"><small>Most useful here: Stability pack</small><h3>What ClutchX handles</h3><ul><li>Driver latency (DPC) measured, faulty driver named.<em>Diagnosis</em></li><li>Fixes flicker and stutter on affected PCs.<em>Display (MPO)</em></li><li>No automatic disk cleanup in the background.<em>Background</em></li><li>Limits Windows Update automatic restarts.<em>Background</em></li><li>Ping measured to Activision, DNS servers tested and compared.<em>Network</em></li></ul></div>
+    <div class="tuile non"><small>Stays in the game or at home</small><h3>What it doesn’t handle</h3><ul><li>The game’s graphics settings and shader preloading.</li><li>The match server and the quality of your connection.</li><li>TPM, Secure Boot and ASLR: no pack touches them.</li></ul><div class="btns"><a class="btn sec" href="features.html">Features</a><a class="btn sec" href="../methode.html" hreflang="fr">Our method (in French)</a></div></div>
+  </div>
+</section>
+
+<section class="bloc" id="faq" aria-labelledby="t-faq">
+  <div class="faq">
+    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Frequently asked<br><em>questions.</em></h2><p>Short answers, based on Activision support.</p></div>
+    <div class="qs"><details><summary>Why does Warzone lag after an update?<i></i></summary><div><p>Often because of shaders: let the preload finish in the main menu before starting a match, as Activision asks. Also check that your driver matches the recommended version.</p></div></details><details><summary>Warzone blocks online modes: what should I do?<i></i></summary><div><p>Check TPM 2.0 and Secure Boot, both required for Warzone. Activision offers a checking tool, the Secure Attestation Wizard, on its dedicated page.</p></div></details><details><summary>Should I close monitoring software?<i></i></summary><div><p>If the game crashes or lags, yes: Activision lists monitoring, overclocking and hardware tuning software among known conflicts.</p></div></details><details><summary>Does frame generation make the game more responsive?<i></i></summary><div><p>No. It raises displayed FPS but adds a little latency. For responsiveness, rely on Reflex and a steady FPS limit instead.</p></div></details></div>
+  </div>
+  <div class="autres">
+    <p class="sources">Sources: <a href="https://support.activision.com/warzone-2/articles/pc-system-requirements-for-warzone-2" rel="noopener">System requirements (Activision)</a> · <a href="https://support.activision.com/warzone-2/articles/warzone-2-pc-troubleshooting" rel="noopener">Warzone PC troubleshooting (Activision)</a> · <a href="https://support.activision.com/articles/trusted-platform-module-and-secure-boot" rel="noopener">TPM 2.0 and Secure Boot (Activision)</a> · <a href="https://support.activision.com/articles/ports-used-for-call-of-duty-games" rel="noopener">Ports used (Activision)</a> · <a href="https://nvidia.com/en-us/geforce/news/call-of-duty-black-ops-7-geforce-game-ready-driver" rel="noopener">NVIDIA and Call of Duty (NVIDIA)</a></p>
+    <p class="sources">Other games:</p>
+    <div class="gar"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></div>
+    <p class="marques-fj">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+  </div>
+</section>
+
+<!-- Action block: page-specific heading, shared buttons (_partiels/<langue>/action-boutons.html, where the waitlist will plug in). -->
+<section class="bloc" aria-labelledby="t-action">
+  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-warzone.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="fj-action rv"><span class="eti"><b>07</b>Take action</span><h2 id="t-action">Tune Windows for Warzone<br><em>with ClutchX.</em></h2><p>Warzone’s settings stay in Warzone. ClutchX takes care of Windows, spots the driver that holds things up, measures before and after, and undoes everything in one click. Look around the demo first.</p>{{inc:action-boutons}}</div>
+</section>
+</div>

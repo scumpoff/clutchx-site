@@ -107,8 +107,8 @@ PIED = {
     "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("securite.html", "Sécurité et confiance"),
                         ("comparatif.html", "Comparatif"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger"),
                         ("essayer.html", "Essayer en ligne"), ("nouveautes.html", "Nouveautés"), ("methode.html", "Notre méthode")]),
-           ("Par jeu", [("par-jeu.html", "Tous les jeux"), ("par-jeu.html#t-fps", "FPS compétitifs"), ("par-jeu.html#t-br", "Battle royale"),
-                        ("par-jeu.html#t-moba", "MOBA"), ("par-jeu.html#t-course", "Course et sport")]),
+           ("Par jeu", [("par-jeu.html", "Tous les jeux"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
+                        ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
            ("Problèmes", [("guides.html", "Tous les guides"), ("optimiser-pc-gamer.html", "Optimiser son PC gamer"), ("augmenter-fps.html", "Augmenter ses FPS"),
                           ("fps-qui-chutent.html", "FPS qui chutent"), ("saccades-windows-11.html", "Jeu qui saccade"), ("ping-eleve.html", "Ping élevé"),
                           ("input-lag.html", "Input lag"), ("latence-dpc.html", "Latence DPC"), ("frametime-1-low.html", "Frametime et 1 % low"),
@@ -125,8 +125,8 @@ PIED = {
     "en": [("Product", [("features.html", "Features"), ("security.html", "Security and trust"),
                         ("comparison.html", "Comparison"), ("pricing.html", "Pricing"), ("download.html", "Download"),
                         ("try.html", "Try it online"), ("changelog.html", "Changelog")]),
-           ("By game", [("by-game.html", "All games"), ("by-game.html#t-fps", "Competitive FPS"), ("by-game.html#t-br", "Battle royale"),
-                        ("by-game.html#t-moba", "MOBA"), ("by-game.html#t-course", "Racing and sports")]),
+           ("By game", [("by-game.html", "All games"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
+                        ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
            ("Guides", [("guides.html", "All guides"), ("fr:glossaire.html", "Glossary (French)"), ("fr:methode.html", "Our method (French)")]),
            ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"),
                      ("repair.html", "Repair guide"), ("repair-kit.html", "Repair kit")]),
@@ -150,7 +150,8 @@ TEXTES = {
 LOCALE = {"fr": "fr_FR", "en": "en_US"}
 
 # Rubriques des articles (meta « crumb: guides ») : fichier du sommaire et libellé
-RUBRIQUES = {"guides": {"fr": ("guides.html", "Guides")}}
+RUBRIQUES = {"guides": {"fr": ("guides.html", "Guides")},
+             "jeux": {"fr": ("par-jeu.html", "Par jeu"), "en": ("by-game.html", "By game")}}
 
 
 def lire_config() -> dict:
