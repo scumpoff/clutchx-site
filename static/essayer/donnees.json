@@ -1387,7 +1387,7 @@
     {
       "id": "net_tcp1323_window",
       "nom": {
-        "fr": "Fenêtre TCP & window scaling optimisées",
+        "fr": "Fenêtre TCP et window scaling optimisés",
         "en": "Optimized TCP window & scaling"
       },
       "court": {
@@ -1431,7 +1431,7 @@
     {
       "id": "net_default_ttl",
       "nom": {
-        "fr": "TTL par défaut à 64",
+        "fr": "TTL par défaut propre (64)",
         "en": "Default TTL at 64"
       },
       "court": {
@@ -2113,7 +2113,7 @@
     {
       "id": "gpu_nv_max_perf",
       "nom": {
-        "fr": "NVIDIA — PowerMizer au niveau maximal",
+        "fr": "NVIDIA — préférer la performance max",
         "en": "NVIDIA — PowerMizer at maximum level"
       },
       "court": {
@@ -4049,7 +4049,7 @@
     {
       "id": "adv_nic_jumbo_off",
       "nom": {
-        "fr": "Forcer les trames standard (désactiver Jumbo)",
+        "fr": "Forcer les trames standard",
         "en": "Force standard frames (disable Jumbo)"
       },
       "court": {
@@ -4093,7 +4093,7 @@
     {
       "id": "adv_nic_arp_ns_offload_off",
       "nom": {
-        "fr": "Désactiver les offloads ARP/NS d’énergie",
+        "fr": "Désactiver les offloads ARP / NS d’énergie",
         "en": "Disable power ARP/NS offloads"
       },
       "court": {
@@ -4115,7 +4115,7 @@
     {
       "id": "adv_nic_priority_vlan_off",
       "nom": {
-        "fr": "Désactiver le marquage priorité/VLAN",
+        "fr": "Désactiver le marquage priorité / VLAN",
         "en": "Disable priority/VLAN tagging"
       },
       "court": {
@@ -5061,7 +5061,7 @@
     {
       "id": "net_tcp_retrans_low",
       "nom": {
-        "fr": "Détecter plus vite une connexion perdue (TCP)",
+        "fr": "Détecter plus vite une connexion perdue",
         "en": "Detect a dropped connection faster (TCP)"
       },
       "court": {
@@ -6396,8 +6396,8 @@
       "en": "No optimization recommended · last scan {0}"
     },
     "RHome_Analyzed": {
-      "fr": "dernière analyse {0}",
-      "en": "last scan {0}"
+      "fr": "analysé {0}",
+      "en": "scanned {0}"
     },
     "RHome_ChipActive": {
       "fr": "Actif",
@@ -6604,8 +6604,8 @@
       "en": "Memory"
     },
     "RHome_RamOf": {
-      "fr": "utilisés sur {0} {1}",
-      "en": "used of {0} {1}"
+      "fr": "sur {0} {1}",
+      "en": "of {0} {1}"
     },
     "RHome_Range10m": {
       "fr": "10 min",
