@@ -876,3 +876,12 @@
 .v2 .btn.off{white-space:normal;text-align:center;justify-content:center;line-height:1.3;cursor:default}
 .v2 .aA .f2{right:-10px!important;top:310px!important}
 .v2 .fps .lab.mq{margin:30px 0 0;font-size:11px;color:#5a5a5a}
+/* Hero sous 900 px : une seule colonne. Une règle !important plus haut imposait deux colonnes à toutes les
+   largeurs, ce qui serrait le texte et faisait déborder le bouton d’achat fermé sur téléphone. */
+@media (max-width:900px){
+  .v2 .hero .w{grid-template-columns:minmax(0,1fr)!important;padding:28px 22px 80px!important;gap:44px}
+}
+@media (max-width:600px){
+  .v2 .hero .cta{flex-wrap:wrap}
+  .v2 .hero .cta .btn{flex:1 1 100%;padding:12px 20px}
+}
