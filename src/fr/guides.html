@@ -3,23 +3,23 @@ title: Guides PC gamer : FPS, latence, ping et réglages Windows
 description: Guides clairs et honnêtes pour optimiser ton PC gamer : FPS qui chutent, saccades, ping élevé, input lag, latence DPC, et ce que vaut chaque réglage Windows. Cherche ou filtre par problème et par réglage.
 nav: guides
 alt: guides.html
-css: pages-guides
-js: pages-guides
+css: motion, pages-guides
+js: motion, pages-guides
 -->
 <div class="gh">
 
 <section class="gh-h" aria-labelledby="t-guides">
   <div class="gd-w">
-    <span class="gd-k">Guides</span>
-    <h1 id="t-guides">Ton problème.<br><em>Sa réponse.</em></h1>
-    <p class="gh-lead">Comprendre ce qui freine tes jeux avant de toucher à quoi que ce soit, puis savoir ce que vaut vraiment chaque réglage Windows. Sans promesse de FPS, avec à chaque fois la façon de revenir en arrière.</p>
-    <div class="gh-srch" role="search">
+    <span class="gd-k" data-apparition>Guides</span>
+    <h1 id="t-guides" data-titre="nu">Ton problème.<br><em>Sa réponse.</em></h1>
+    <p class="gh-lead" data-apparition data-delai="150">Comprendre ce qui freine tes jeux avant de toucher à quoi que ce soit, puis savoir ce que vaut vraiment chaque réglage Windows. Sans promesse de FPS, avec à chaque fois la façon de revenir en arrière.</p>
+    <div class="gh-srch" role="search" data-apparition data-delai="250">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <label class="vh" for="gh-q">Chercher un guide</label>
       <input id="gh-q" type="search" placeholder="FPS qui chutent, ping, saccades, HPET…" autocomplete="off" spellcheck="false">
       <kbd aria-hidden="true">/</kbd>
     </div>
-    <div class="gh-flt" role="group" aria-label="Filtrer les guides">
+    <div class="gh-flt" data-apparition data-delai="320" role="group" aria-label="Filtrer les guides">
       <button type="button" data-gh-f="tout" id="tous" data-ancre="tous" aria-pressed="true">Tout</button>
       <button type="button" data-gh-f="pb" id="problemes" data-ancre="problemes" aria-pressed="false">Problèmes</button>
       <button type="button" data-gh-f="rg" id="reglages" data-ancre="reglages" aria-pressed="false">Réglages</button>
@@ -29,7 +29,7 @@ js: pages-guides
 </section>
 
 <section class="gd-w" aria-label="Tous les guides">
-  <div class="gh-g">
+  <div class="gh-g" data-cascade="60">
     <a class="gh-big" href="fps-qui-chutent.html" data-gh-t="pb" data-k="fps chutent chute baisse drop performances freeze temperature goulot"><img src="{{r}}assets/img/app-surveillance-720.jpg" alt="" width="720" height="450"><span class="gd-chip r">Problème</span><b>FPS qui chutent</b><small>Trouver la cause d’un drop de FPS : température, goulot, tâches de fond, pilotes.</small></a>
     <a class="gh-wide" href="optimiser-pc-gamer.html" data-gh-t="pb" data-k="optimiser pc gamer performances guide complet windows"><img src="{{r}}assets/img/app-accueil-720.jpg" alt="" width="720" height="450"><span class="gd-chip r">Le guide complet</span><b>Optimiser son PC gamer</b><small>Dans l’ordre : ce qui compte vraiment, ce qui ne sert à rien.</small></a>
     <a href="saccades-windows-11.html" data-gh-t="pb" data-k="saccades stutter micro freeze accroche windows 11"><img src="{{r}}assets/img/app-gpu-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Jeu qui saccade</b><small>Saccades et micro-freezes sous Windows 11 : diagnostiquer avant de corriger.</small></a>
@@ -56,7 +56,7 @@ js: pages-guides
   </div>
 </section>
 
-<section class="gd-act" aria-labelledby="t-action">
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Les 258 réglages, expliqués dans l’app.</h2>

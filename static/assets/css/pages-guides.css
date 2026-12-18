@@ -1,6 +1,6 @@
 /* ClutchX · gabarit des guides et hub Guides (maquette v3 validée le 18/12/2026, revue UX « 5 pages et blog v3 »).
    Portée : .gd (guide) et .gh (hub). Les effets viennent de motion.css / motion.js (onglets, sommaire, apparitions,
-   fonds) ; le hub, sans motion.js, filtre avec pages-guides.js. Pas de style en ligne (CSP).
+   fonds) ; le hub charge aussi motion.js (apparitions, cascade) et filtre avec pages-guides.js. Pas de style en ligne (CSP).
    Rien ne bouge sous prefers-reduced-motion. */
 .gd,.gh{--gd-ln:rgba(255,255,255,.08);--gd-ln2:rgba(255,255,255,.14);position:relative;overflow-x:clip}
 .gd p,.gh p{margin:0}
