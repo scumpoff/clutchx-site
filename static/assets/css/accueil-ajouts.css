@@ -1,0 +1,16 @@
+/* Accueil : blocs ajoutés (FAQ en dernier).
+   Ajouts seulement : aucune règle d’accueil-v2.css n’est modifiée. Reprend ses variables et ses blocs .faq / .qs.
+   Plus un correctif téléphone du bloc Réseau existant (cartes DNS qui débordaient). */
+
+/* ── FAQ : site.css ajoute un chevron aux .faq ; on garde seulement le + d’accueil-v2 ── */
+.v2 .ajout-faq .faq summary::after{content:none}
+
+@media (max-width:820px){
+  .v2 .ajout-faq .faq{grid-template-columns:1fr;gap:28px}
+  .v2 .ajout-faq .faq .gauche{position:static}
+}
+
+/* Bloc Réseau, téléphone seulement : les trois cartes DNS débordaient à droite ; on les empile */
+@media (max-width:600px){
+  .v2 .at2 .aD .score{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
+}
