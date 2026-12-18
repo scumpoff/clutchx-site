@@ -7,85 +7,167 @@ schema: article
 crumb: jeux
 published: 2026-12-18
 updated: 2026-12-18
+css: motion, pages-jeux
+js: motion, pages-jeux
 -->
-<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
-<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
-<div class="v2 fiche">
-<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/lol-960.jpg" srcset="{{r}}media/jeux/fonds/lol-960.jpg 960w, {{r}}media/jeux/fonds/lol.jpg 1920w" sizes="100vw" alt=""><!--fin--><i class="grain"></i></div><div class="w">
-  <div class="texte">
-    <span class="tag"><i></i>MOBA · Riot Games</span>
-    <h1>League of Legends : des FPS stables,<br><em>un ping lisible.</em></h1>
-    <p class="sub">LoL tourne sur presque tous les PC, mais les chutes de FPS en teamfight et les pics de ping restent fréquents. Selon Riot, le jeu dépend surtout du processeur : voici les réglages qui comptent, comment lire ton ping et ce que Windows peut encore apporter.</p>
-    <div class="cta"><a class="btn pri lg" href="#reglages">Voir les réglages</a><a class="btn sec lg" href="essayer.html">Essaie ClutchX</a></div>
-    <div class="meta"><span>Mis à jour le 18 décembre 2026</span><span>Sources : aide officielle de l’éditeur</span><span>Aucun gain chiffré promis</span></div>
+<div class="v3 j3">
+<section class="j3-h" aria-labelledby="t-h">
+  <div class="j3-vis" aria-hidden="true"><!--si visuels_officiels--><img class="mx-lent" src="{{r}}media/jeux/fonds/lol-960.jpg" srcset="{{r}}media/jeux/fonds/lol-960.jpg 960w, {{r}}media/jeux/fonds/lol.jpg 1920w" sizes="100vw" alt="" decoding="async"><!--fin--></div>
+  <div class="wrap j3-in">
+    <div class="j3-txt" data-apparition>
+      <span class="v3-k">MOBA · Riot Games</span>
+      <h1 id="t-h">League of Legends : des FPS stables,<br><em>un ping lisible.</em></h1>
+      <p class="j3-p">Selon Riot, LoL dépend surtout du processeur. Voici quoi régler, et comment lire ton ping.</p>
+      <div class="btns"><a class="btn pri lg" href="#reglages">Voir les réglages</a><a class="btn sec lg" href="essayer.html">Essaie ClutchX</a></div>
+      <p class="j3-meta"><span>Mis à jour le 18 décembre 2026</span><span>Sources : aide officielle de l’éditeur</span><span>Aucun gain chiffré promis</span></p>
+    </div>
+    <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
+      <!--si visuels_officiels--><span class="lgo"><img class="jl jl-lol" src="{{r}}media/jeux/logos/lol.svg" alt="League of Legends" width="600" height="229" decoding="async"></span><!--fin-->
+      <h2 id="t-ess">L’essentiel</h2>
+      <ul><li>Images/sec max<b>Limite stable</b></li><li>Synchro verticale<b>Désactivée</b></li><li>Ping et IPS<b>Ctrl + F</b></li><li>Serveurs EUW<b>Amsterdam</b></li><li>Connexion<b>Filaire, sans VPN</b></li></ul>
+      <small>D’après les pages d’aide de Riot Games, lues le 18 décembre 2026.</small>
+    </aside>
   </div>
-  <div class="fj-carte">
-    <!--si visuels_officiels--><span class="lgo"><img class="jl jl-lol" src="{{r}}media/jeux/logos/lol.svg" alt="League of Legends" width="600" height="229" decoding="async"></span><!--sinon--><span class="nomjeu">League of Legends</span><!--fin-->
-    <h2>L’essentiel</h2>
-    <ul class="fj-cle"><li>Images/sec max<b>Une limite stable</b></li><li>Synchro verticale<b>Désactivée</b></li><li>Ping et IPS<b>Ctrl + F</b></li><li>Serveurs EUW<b>Amsterdam</b></li><li>Connexion<b>Filaire, sans VPN</b></li></ul>
-    <small>D’après les pages d’aide et le blog technique de Riot Games.</small>
-  </div>
-</div></section>
-
-<section class="bloc" id="reglages" aria-labelledby="t-reglages">
-  <div class="tete"><div><span class="eti"><b>01</b>Dans le jeu</span><h2 id="t-reglages">Les réglages<br><em>qui stabilisent LoL.</em></h2></div><p>Les noms sont ceux du jeu en français, dans Échap › Vidéo. Riot conseille de baisser les réglages progressivement : un cran à la fois.</p></div>
-  <div class="rg-grille"><div class="rg rv"><small>Échap › Vidéo</small><h3>Images/sec max</h3><span class="val">Une limite stable</span><p>La limite d’images. Une valeur que ton PC tient en permanence évite les chutes brutales quand l’action s’emballe.</p></div><div class="rg rv"><small>Échap › Vidéo</small><h3>Attendre la synchro verticale</h3><span class="val">Désactivé</span><p>La synchronisation verticale ajoute du retard. Avec un écran G-Sync ou FreeSync, une limite d’images juste sous la fréquence de l’écran fait mieux.</p></div><div class="rg rv"><small>Échap › Vidéo</small><h3>Ombres</h3><span class="val">Désactivées ou basses</span><p>Parmi les réglages que Riot propose de baisser quand les IPS manquent.</p></div><div class="rg rv"><small>Échap › Vidéo</small><h3>Qualité des effets et de l’environnement</h3><span class="val">Un cran plus bas</span><p>Baisse-les un cran à la fois et regarde l’effet sur les IPS, comme Riot le conseille.</p></div><div class="rg rv"><small>Échap › Interface</small><h3>Animations de l’ATH</h3><span class="val">Réduites</span><p>Riot cite aussi certaines options de l’interface, comme les animations de l’ATH, parmi celles qui allègent le rendu.</p></div><div class="rg rv"><small>Logiciel du pilote graphique</small><h3>Profil de LoL</h3><span class="val">Sans réglage forcé</span><p>Riot signale qu’un profil du logiciel de la carte graphique peut écraser les réglages du jeu. Remets-le par défaut si les IPS chutent sans raison.</p></div></div>
+  <div class="j3-xf mx-flotte" aria-hidden="true"><i>✓</i><div><b>Pack Latence prêt</b><small>point de restauration avant</small></div></div>
 </section>
+<p class="j3-bandeau"><span class="wrap"><span><b>ClutchX règle Windows, pas le jeu.</b> Rien d’injecté, tout est annulable.</span></span></p>
 
-<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
-  <div class="tete"><div><span class="eti"><b>02</b>Mesurer</span><h2 id="t-mesurer">Mesurer avant<br><em>de changer.</em></h2></div><p>LoL affiche ses IPS et ton ping d’un raccourci. Note aussi le moment où ça chute : c’est souvent l’indice le plus utile.</p></div>
-  <ol class="pas rv"><li><b>Affiche ping et IPS</b>Ctrl + F en partie. Pour changer le raccourci : <span class="ui">Options</span> › <span class="ui">Raccourcis</span> › <span class="ui">Affichage</span> › <span class="ui">Afficher/Masquer IPS</span>.</li><li><b>Repère le moment</b>En teamfight, dès le lancement, après dix minutes ? Le moment dit souvent la cause : voir <a href="fps-qui-chutent.html">FPS qui chutent</a>.</li><li><b>Démarrage minimal si besoin</b>Riot conseille un démarrage minimal de Windows pour voir si un logiciel en arrière-plan fait chuter les IPS.</li></ol>
-</section>
-
-<section class="bloc" id="windows" aria-labelledby="t-windows">
-  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Le processeur d’abord,<br><em>puis Windows.</em></h2></div></div>
-  <div class="txt rv"><p>En 2019, les ingénieurs de Riot écrivaient que le jeu est limité par le processeur : la carte graphique pèse peu sur le temps d’image. Ce qui aide :</p>
-<ul>
-<li><strong>Pilote graphique à jour</strong> : c’est la première étape du dépannage de Riot.</li>
-<li><strong>Mode d’alimentation performant</strong>, et PC portable sur secteur. <a href="reglage-plan-alimentation.html">Quel plan choisir</a>.</li>
-<li><strong>Logiciels en arrière-plan fermés</strong>, ceux qui prennent du processeur comme ceux qui prennent la connexion.</li>
-<li><strong>Un processeur qui ne chauffe pas trop</strong> : un processeur bridé par la chaleur fait chuter les IPS. Voir <a href="fps-qui-chutent.html#temperature">température et bridage</a>.</li>
-</ul></div>
-  <div class="fj-note"><b>Vanguard :</b> l’anti-triche de LoL démarre avec Windows, et sous Windows 11 le TPM 2.0 doit être activé. Vanguard peut aussi exiger le Secure Boot et l’intégrité de la mémoire selon le PC. Ne coupe aucune de ces protections pour gagner des FPS.</div>
-</section>
-
-<section class="bloc" id="reseau" aria-labelledby="t-reseau">
-  <div class="tete"><div><span class="eti"><b>04</b>Réseau</span><h2 id="t-reseau">Ping :<br><em>ce que Riot conseille.</em></h2></div></div>
-  <div class="txt rv"><p>D’après le blog technique de Riot (2021), les serveurs de l’Europe de l’Ouest sont à Amsterdam. Les conseils de Riot pour un ping stable :</p>
-<ul>
-<li>Connexion filaire (Ethernet) recommandée.</li>
-<li>Pas de VPN ni de proxy pour jouer.</li>
-<li>Limiter ce qui consomme la connexion pendant la partie : streaming, téléchargements, torrents.</li>
-<li>Pilote de la carte réseau à jour, et partage des mises à jour Windows entre PC désactivé (Optimisation de la distribution).</li>
-<li>Vérifier l’état des serveurs sur <a href="https://status.riotgames.com" rel="noopener">status.riotgames.com</a>.</li>
-</ul>
-<p>Toutes les causes et les tests : <a href="ping-eleve.html">ping élevé ou instable</a>.</p></div>
-</section>
-
-<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
-  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">Ce que ClutchX change,<br><em>et ce qu’il ne change pas.</em></h2></div><p>ClutchX règle Windows, pas LoL : il n’injecte rien dans le jeu et ne touche ni à ses fichiers ni à ses réglages.</p></div>
-  <div class="cx rv">
-    <div class="tuile"><small>Le plus utile ici : pack Latence</small><h3>Ce que ClutchX règle</h3><ul><li>Plus d’économie d’énergie sur la carte réseau.<em>Carte réseau</em></li><li>Plus de bridage réseau pendant le multimédia.<em>Réseau</em></li><li>Ping mesuré vers Riot, DNS testés et comparés.<em>Réseau</em></li><li>Timer à 0,5 ms tant que ClutchX est ouvert.<em>Minuteries</em></li><li>Latence des pilotes (DPC) et ping mesurés avant et après le pack.<em>Mesure</em></li></ul></div>
-    <div class="tuile non"><small>Reste dans le jeu ou chez toi</small><h3>Ce qu’il ne règle pas</h3><ul><li>Les réglages vidéo et la limite d’images de LoL.</li><li>La distance jusqu’au serveur : un pic qui vient du Wi-Fi ou de la box se règle chez toi.</li><li>Vanguard, le TPM et l’intégrité de la mémoire : aucun pack n’y touche.</li></ul><div class="btns"><a class="btn sec" href="fonctionnalites.html">Les fonctionnalités</a><a class="btn sec" href="methode.html">Notre méthode</a></div></div>
+<section class="v3-sec" id="reglages" aria-labelledby="t-reglages">
+  <div class="wrap">
+    <span class="v3-k">Deux endroits</span>
+    <h2 id="t-reglages" data-titre>Le jeu d’un côté, <em>Windows de l’autre.</em></h2>
+    <div class="j3-cote">
+      <div class="j3-col" data-apparition>
+        <h3>Dans League of Legends</h3><p class="j3-q">Toi, dans les menus du jeu</p>
+        <ul class="j3-rg">
+          <li><div><b>Images/sec max</b><small>Échap › Vidéo</small><p>Pas de chute brutale en teamfight.</p></div><span class="v3-chip r">Limite stable</span></li>
+          <li><div><b>Attendre la synchro verticale</b><small>Échap › Vidéo</small><p>Ajoute du retard.</p></div><span class="v3-chip">Désactivé</span></li>
+          <li><div><b>Ombres</b><small>Échap › Vidéo</small><p>Dans la liste de Riot.</p></div><span class="v3-chip">Désactivées ou basses</span></li>
+          <li><div><b>Effets et environnement</b><small>Échap › Vidéo</small><p>Un cran à la fois, comme Riot le conseille.</p></div><span class="v3-chip">Un cran plus bas</span></li>
+          <li><div><b>Animations de l’ATH</b><small>Échap › Interface</small><p>Allègent le rendu.</p></div><span class="v3-chip">Réduites</span></li>
+          <li><div><b>Profil LoL</b><small>Logiciel du pilote</small><p>Un profil peut écraser les réglages du jeu.</p></div><span class="v3-chip">Sans réglage forcé</span></li>
+        </ul>
+      </div>
+      <div class="j3-plus" aria-hidden="true">+</div>
+      <div class="j3-col" data-apparition data-delai="120">
+        <h3>Dans Windows</h3><p class="j3-q">Coche au fur et à mesure</p>
+        <ul class="j3-rg j3-sw" data-liste-windows>
+          <li><label><span><b>Pilote graphique à jour</b><small>Depuis le site de NVIDIA, AMD ou Intel</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Mode d’alimentation performant</b><small>Portable sur secteur · <a href="reglage-plan-alimentation.html">quel plan choisir</a></small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Logiciels en arrière-plan fermés</b><small>Surtout ceux qui téléchargent</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Processeur qui ne chauffe pas trop</b><small>LoL dépend surtout de lui</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+        </ul>
+        <p class="j3-compte"><span data-compte data-modele="{n} sur {t} cochés" aria-live="polite">0 sur 4 cochés</span><span class="j3-ok" data-fait hidden>Windows est prêt.</span></p>
+        <div class="v3-alerte"><i aria-hidden="true">!</i><p><b>À savoir :</b> Vanguard démarre avec Windows et le TPM 2.0 est exigé sous Windows 11. Ne le coupe pas.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="bloc" id="faq" aria-labelledby="t-faq">
-  <div class="faq">
-    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Questions<br><em>fréquentes.</em></h2><p>Les réponses courtes, d’après les pages d’aide de Riot.</p></div>
-    <div class="qs"><details><summary>Pourquoi mes FPS chutent en teamfight ?<i></i></summary><div><p>Selon Riot, le jeu est limité par le processeur : quand l’action s’emballe, c’est lui qui suit ou non. Baisse les effets un cran, fixe une limite d’images stable et ferme ce qui tourne en arrière-plan.</p></div></details><details><summary>Ctrl + F n’affiche rien, pourquoi ?<i></i></summary><div><p>Le raccourci a peut-être été changé. Vérifie-le dans <span class="ui">Options</span> › <span class="ui">Raccourcis</span> › <span class="ui">Affichage</span> › <span class="ui">Afficher/Masquer IPS</span>.</p></div></details><details><summary>Un VPN peut-il baisser mon ping sur LoL ?<i></i></summary><div><p>Riot déconseille de jouer via un VPN ou un proxy. Un VPN ajoute un détour : il n’aide que dans de rares cas de mauvais routage chez ton fournisseur d’accès.</p></div></details><details><summary>LoL marche-t-il encore sous Windows 10 ?<i></i></summary><div><p>Oui, à partir de la build 19041. Sous Windows 11, le TPM 2.0 doit être activé. Depuis le patch 25.21, le jeu exige aussi une carte graphique compatible DirectX 11 (niveau 11_0).</p></div></details></div>
-  </div>
-  <div class="autres">
-    <p class="sources">Sources : <a href="https://support.riotgames.com/en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends" rel="noopener">Configuration requise (Riot, en anglais)</a> · <a href="https://support.riotgames.com/fr-fr/riot/performance/optimize-graphics-settings-for-better-fps-windows-and-mac" rel="noopener">Optimiser les graphismes (Riot)</a> · <a href="https://support.riotgames.com/fr-fr/league-of-legends/performance/low-frame-rate-fps-troubleshooting" rel="noopener">Dépannage des IPS (Riot)</a> · <a href="https://support.riotgames.com/fr-fr/league-of-legends/gameplay/smart-ping" rel="noopener">Ping et Ctrl + F (Riot)</a> · <a href="https://support.riotgames.com/ms-my/league-of-legends/connectivity/basic-connections-troubleshooting-guide" rel="noopener">Dépannage de la connexion (Riot, en anglais)</a> · <a href="https://www.riotgames.com/en/news/leveling-networking-multi-game-future" rel="noopener">Serveurs de jeu (blog technique de Riot, 2021, en anglais)</a> · <a href="https://www.riotgames.com/en/news/down-rabbit-hole-performance-monitoring" rel="noopener">Jeu limité par le processeur (blog technique de Riot, 2019, en anglais)</a> · <a href="https://support.riotgames.com/league-of-legends/performance/riot-vanguard-faq-league-of-legends" rel="noopener">FAQ Vanguard (Riot, en anglais)</a></p>
-    <p class="sources">Les autres fiches :</p>
-    <div class="gar"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-warzone.html">Warzone</a><a href="par-jeu.html">Tous les jeux</a></div>
-    <p class="marques-fj">Marques, logos et visuels appartenant à leurs propriétaires respectifs. ClutchX n’est affilié à aucun éditeur et ne modifie ni les fichiers ni les réglages des jeux.</p>
+<section class="v3-sec s" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="wrap">
+    <span class="v3-k">Mesurer</span>
+    <h2 id="t-mesurer" data-titre>Mesurer avant <em>de changer.</em></h2>
+    <ol class="j3-pas" data-cascade="110">
+      <li><b>Affiche ping et IPS</b>Ctrl + F en partie.</li>
+      <li><b>Note quand ça chute</b>Teamfight, lancement, après 10 minutes.</li>
+      <li><b>Isole la cause</b>Démarrage minimal de Windows si besoin. Les causes : <a href="fps-qui-chutent.html">FPS qui chutent</a>.</li>
+    </ol>
   </div>
 </section>
 
-<!-- Bloc d’action : titre propre à la page, boutons partagés (_partiels/<langue>/action-boutons.html, liste d’attente à brancher là). -->
-<section class="bloc" aria-labelledby="t-action">
-  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/lol-960.jpg" srcset="{{r}}media/jeux/fonds/lol-960.jpg 960w, {{r}}media/jeux/fonds/lol.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"><!--fin--></div>
-  <div class="fj-action rv"><span class="eti"><b>07</b>Passer à l’action</span><h2 id="t-action">Stabilise tes FPS sur LoL<br><em>avec ClutchX.</em></h2><p>Les réglages de LoL restent dans LoL. ClutchX s’occupe de Windows et de ta carte réseau, mesure le ping et la latence des pilotes avant et après, et annule tout en un clic. Regarde d’abord dans la démo.</p>{{inc:action-boutons}}</div>
+<section class="v3-sec" id="reseau" aria-labelledby="t-reseau">
+  <div class="wrap">
+    <span class="v3-k">Réseau</span>
+    <h2 id="t-reseau" data-titre>Ping et pertes : <em>d’abord le câble.</em></h2>
+    <div class="j3-res">
+      <div class="j3-gros" data-apparition="zoom"><strong>EUW</strong><span>à Amsterdam</span><small>Serveurs de jeu, d’après Riot (2021). Toutes les causes : <a href="ping-eleve.html">ping élevé</a>.</small></div>
+      <ul class="j3-puces" data-cascade="90">
+        <li><b>Ethernet</b> recommandé.</li>
+        <li>Pas de VPN ni de proxy.</li>
+        <li>Pas de streaming ni de torrent pendant la partie.</li>
+        <li>Optimisation de la distribution désactivée.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="v3-sec s" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="wrap">
+    <div class="j3-pk">
+      <div>
+        <span class="v3-k">Le pack conseillé</span>
+        <h2 id="t-clutchx" data-titre>Latence <em>d’abord.</em></h2>
+        <p class="v3-lead">Un clic, un point de restauration avant, tout annulable depuis l’Historique. ClutchX n’injecte rien dans League of Legends et ne touche ni à ses fichiers ni à ses réglages.</p>
+        <div class="mx-carte mx-app mx-packs" data-app="packs" data-actif="latence" data-cadence="900" role="group" aria-label="Carte Pack de l’app (exemple)">
+          <h3>Pack</h3>
+          <div class="mx-pk mx-on" data-pack="latence"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><b>Latence</b><small>actif · redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
+          <div class="mx-pk" data-pack="stabilite"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Stabilité</b><small>redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
+          <div class="mx-pk" data-pack="performance"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 6.3L21 12l-6.4 2.7L12 21l-2.6-6.3L3 12l6.4-2.7z"/></svg></span><div><b>Performance</b><small>redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
+          <p>Un seul pack actif · point de restauration avant chaque changement.</p>
+          <span class="mx-ex">exemple</span>
+        </div>
+      </div>
+      <div class="j3-cartes">
+        <div class="mx-carte mx-app mx-pack" data-app="pack" id="j3-pack" data-texte-pret="Prêt · {n} réglages" data-texte-fin="Appliqué · {n} réglages · point de restauration créé">
+          <div class="mx-ch"><span class="mx-tl mx-rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><b>Ce que règle le pack Latence</b><span class="mx-chip" data-pack-chip data-avant="Basculer" data-apres="Actif">Actif</span></div>
+          <ul>
+            <li class="mx-on"><span class="mx-ck"></span>Économie d’énergie de la carte réseau coupée</li>
+            <li class="mx-on"><span class="mx-ck"></span>Bridage réseau multimédia coupé</li>
+            <li class="mx-on"><span class="mx-ck"></span>Ping vers Riot et DNS testés</li>
+            <li class="mx-on"><span class="mx-ck"></span>Timer à 0,5 ms tant que ClutchX est ouvert</li>
+          </ul>
+          <div class="mx-barre"><i></i></div>
+          <div class="mx-pack-pied"><span data-etat aria-live="polite">Appliqué · 4 réglages · point de restauration créé</span><span class="mx-ex">exemple</span></div>
+          <div class="mx-toast mx-toast-bas" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Pack appliqué</b><small>Annulable dans l’Historique</small></div><i class="mx-toast-temps"></i></div>
+        </div>
+        <p class="j3-rejouer"><button class="btn sec sm" type="button" data-rejouer="#j3-pack">Appliquer le pack</button><span class="v3-ex">démo</span><span>Ping vers Riot et latence des pilotes (DPC) mesurés avant et après.</span></p>
+        <div class="j3-non">
+          <h3>Ce qu’il ne règle pas</h3>
+          <ul><li>Les réglages vidéo du jeu.</li><li>La distance au serveur.</li><li>Vanguard, TPM, intégrité de la mémoire.</li></ul>
+          <div class="btns"><a class="btn sec sm" href="fonctionnalites.html">Les fonctionnalités</a><a class="btn sec sm" href="methode.html">Notre méthode</a></div>
+        </div>
+      </div>
+    </div>
+    <figure class="j3-ov">
+      <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/lol-960.jpg" srcset="{{r}}media/jeux/fonds/lol-960.jpg 960w, {{r}}media/jeux/fonds/lol.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
+      <figcaption data-apparition><b>Pendant la partie</b>Le mode jeu de ClutchX affiche ping, charge et températures au-dessus du jeu. Ctrl + Maj + F pour le masquer. Aucun compteur d’IPS : l’app n’en mesure pas.<br><span class="v3-ex">valeurs d’exemple</span></figcaption>
+      <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Fenêtre du mode jeu (exemple)">
+        <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Mode jeu</b><span class="mx-ov-live">En direct</span><span class="mx-ov-ag">Agrandir</span></div>
+        <div class="mx-ov-ping"><strong data-direct-v="34" data-ecart="3" data-periode="2">34</strong><span>ms · ping</span></div>
+        <div class="mx-ov-g">
+          <div><small>Processeur</small><strong data-direct-v="63" data-ecart="7" data-suffixe=" %">63 %</strong></div>
+          <div><small>Carte graphique</small><strong data-direct-v="47" data-ecart="3" data-suffixe=" %">47 %</strong></div>
+          <div><small>Temp. processeur</small><strong data-direct-v="61" data-ecart="2" data-suffixe=" °C">61 °C</strong></div>
+          <div><small>Temp. carte graphique</small><strong data-direct-v="72" data-ecart="2" data-suffixe=" °C">72 °C</strong></div>
+        </div>
+        <p class="mx-ov-k">Ctrl + Maj + F pour masquer · reste au-dessus du jeu</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="v3-sec" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="j3-faq">
+      <div><span class="v3-k">Questions</span><h2 id="t-faq" data-titre>Questions <em>fréquentes.</em></h2><p class="v3-lead">Les réponses courtes, d’après les pages d’aide de Riot.</p></div>
+      <div>
+        <details class="mx-faq"><summary>Les FPS chutent en teamfight ?</summary><p>Le jeu est limité par le processeur : effets un cran plus bas et une limite stable.</p></details>
+        <details class="mx-faq"><summary>Ctrl + F n’affiche rien ?</summary><p>Vérifie le raccourci dans Options › Raccourcis › Affichage.</p></details>
+        <details class="mx-faq"><summary>Un VPN baisse-t-il le ping ?</summary><p>Riot le déconseille : c’est un détour.</p></details>
+      </div>
+    </div>
+    <p class="j3-src">Sources : <a href="https://support.riotgames.com/en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends" rel="noopener">Configuration requise (Riot, en anglais)</a> · <a href="https://support.riotgames.com/fr-fr/riot/performance/optimize-graphics-settings-for-better-fps-windows-and-mac" rel="noopener">Optimiser les graphismes (Riot)</a> · <a href="https://support.riotgames.com/fr-fr/league-of-legends/performance/low-frame-rate-fps-troubleshooting" rel="noopener">Dépannage des IPS (Riot)</a> · <a href="https://support.riotgames.com/fr-fr/league-of-legends/gameplay/smart-ping" rel="noopener">Ping et Ctrl + F (Riot)</a> · <a href="https://support.riotgames.com/ms-my/league-of-legends/connectivity/basic-connections-troubleshooting-guide" rel="noopener">Dépannage de la connexion (Riot, en anglais)</a> · <a href="https://www.riotgames.com/en/news/leveling-networking-multi-game-future" rel="noopener">Serveurs de jeu (blog technique de Riot, 2021, en anglais)</a> · <a href="https://www.riotgames.com/en/news/down-rabbit-hole-performance-monitoring" rel="noopener">Jeu limité par le processeur (blog technique de Riot, 2019, en anglais)</a> · <a href="https://support.riotgames.com/league-of-legends/performance/riot-vanguard-faq-league-of-legends" rel="noopener">FAQ Vanguard (Riot, en anglais)</a></p>
+    <nav class="j3-autres" aria-label="Les autres fiches"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-warzone.html">Warzone</a><a href="par-jeu.html">Tous les jeux</a></nav>
+    <p class="j3-marques">Marques, logos et visuels appartenant à leurs propriétaires respectifs. ClutchX n’est affilié à aucun éditeur et ne modifie ni les fichiers ni les réglages des jeux.</p>
+  </div>
+</section>
+
+<section class="v3-act" aria-labelledby="t-action">
+  <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/lol-960.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="wrap">
+    <div data-apparition><h2 id="t-action">Stabilise tes FPS sur LoL <em>avec ClutchX.</em></h2><p>Le jeu garde ses réglages. ClutchX règle Windows, mesure, annule en un clic.</p></div>
+    {{inc:action-boutons}}
+  </div>
 </section>
 </div>

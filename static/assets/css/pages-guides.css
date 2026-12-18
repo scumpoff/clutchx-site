@@ -18,6 +18,56 @@
 .gd-lead{color:var(--ink2);font-size:17.5px;line-height:1.55;margin-top:20px!important;max-width:580px}
 .gd-meta{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:18px!important;font-size:13.5px;color:var(--ink3)}
 
+/* visuel de haut de page tiré de ClutchMotion (A1 à A11), propre au sujet de chaque guide ou fiche */
+.gd-vis{display:grid;gap:12px;min-width:0}
+.gd-vis>.mx-carte{width:100%;max-width:560px;justify-self:center}
+.gd-vis-note{font-size:12px;color:var(--ink3);max-width:560px;justify-self:center;width:100%}
+.gd-h h1.gd-long{font-size:clamp(32px,3.6vw,50px);line-height:1.02}
+.gd-tweaks .mx-tws{grid-template-columns:minmax(0,1fr)}
+.gd-tweaks .mx-tw p{white-space:normal}
+.gd-tweaks .mx-pt h3{font-size:26px}
+.gd-xmp .mx-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gd-xmp .mx-stats strong{font-size:34px}
+.gd-vis .mx-act{min-height:0}
+.gd-histo-t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.gd-histo-t b{font-size:17px}
+.gd-histo-t>span{font-size:12.5px;color:var(--ink3)}
+.gd-vis>.gd-histo{padding:18px 20px 30px}
+.gd-lot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gd-lot .mx-btn{min-height:40px;font-size:13.5px;padding:0 16px}
+.gd-ovw{position:relative;display:grid;place-items:center;padding:clamp(28px,4vw,48px) 20px 40px;background:radial-gradient(70% 80% at 50% 40%,rgba(255,20,56,.16),transparent 70%),#0b0b0b;clip-path:var(--cut16);outline:1px solid var(--gd-ln2);outline-offset:-1px;max-width:560px;width:100%;justify-self:center}
+.gd-ft-l{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin:10px 0!important}
+.gd-ft-l i{flex:none;width:14px;height:3px;background:var(--red)}
+.gd-ft-l i.gd-ft-g{background:#8E8E87}
+.gd-ft .mx-courbe{height:120px}
+.gd-fig{margin:0;max-width:640px;justify-self:center;width:100%}
+.gd-fig img{width:100%;height:auto;clip-path:var(--cut16);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.gd-fig figcaption{font-size:12px;color:var(--ink3);margin-top:10px}
+@media (min-width:901px){.gd .mx-som{max-height:calc(100vh - 120px);overflow-y:auto;scrollbar-width:thin}}
+
+/* glossaire : version légère du gabarit (index des lettres, termes en cartes, appel discret) */
+.gd-h-leger{padding-bottom:clamp(36px,5vw,56px)}
+.gd-abc{justify-self:end;width:100%;max-width:460px;padding:20px;background:#0e0e0e;clip-path:var(--cut16);outline:1px solid var(--gd-ln2);outline-offset:-1px}
+.gd-abc>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.gd-abc a{display:grid;place-items:center;height:44px;background:#161616;clip-path:var(--cut5);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .2s,color .2s}
+.gd-abc a:hover,.gd-abc a:focus-visible{background:var(--red);color:#fff}
+.gd-gl{max-width:1040px;padding-bottom:clamp(48px,6vw,72px)}
+.gd-gl>.gd-call{margin:0 0 22px}
+.gd-gl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.gd-gl-g>div{padding:18px 20px;background:#101010;clip-path:var(--cut10);scroll-margin-top:96px}
+.gd-gl-g>div:target{background:#1a0a0e;box-shadow:inset 2px 0 0 var(--red)}
+.gd-gl-g dt{font-size:17px;font-weight:700;color:var(--ink);margin:0 0 6px}
+.gd-gl-g dd{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+.gd-gl-g dd a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+.gd-gl-l{display:block;margin-top:8px;font-size:13.5px}
+.gd-gl-l a::after{content:" ›";color:var(--red)}
+.gd-gl-h{font-size:24px;margin:40px 0 14px}
+.gd-act.gd-act-leger{padding:clamp(32px,4vw,44px) 0;background:#0a0a0a}
+.gd-act.gd-act-leger h2{font-size:clamp(22px,2.4vw,28px)}
+@media (max-width:900px){.gd-abc{justify-self:stretch;max-width:none}.gd-gl-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.gd-vis .mx-ch{flex-wrap:wrap;row-gap:10px}.gd-vis .mx-seg span{white-space:nowrap}.gd-vis>.mx-carte{padding:18px}.gd-vis .mx-pt h3{font-size:22px}}
+@media (max-width:640px){.gd-abc>div{grid-template-columns:repeat(6,minmax(0,1fr))}.gd-abc a{height:40px;font-size:15px}}
+
 /* chaîne cliquable (guides de latence) : onglets Motion, panneaux en fondu (.mx-vues) */
 .gd-chn{background:#0e0e0e;clip-path:var(--cut16);outline:1px solid var(--gd-ln2);outline-offset:-1px;padding:20px}
 .gd-chn-hd{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--ink3);margin-bottom:14px}
@@ -74,8 +124,10 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
 .gd-faq{margin-top:6px}
 .gd-faq p{font-size:15.5px}
 .gd-lies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
-.gd-lies a{display:flex;flex-direction:column;gap:6px;min-height:104px;padding:16px 18px;background:#101010;clip-path:var(--cut10);text-decoration:none;color:var(--ink);transition:background-color .25s}
-.gd-lies a:hover{background:#181818}
+.gd-lies>a,.gd-lies>div{display:flex;flex-direction:column;gap:6px;min-height:104px;padding:16px 18px;background:#101010;clip-path:var(--cut10);text-decoration:none;color:var(--ink);transition:background-color .25s}
+.gd-lies>a:hover{background:#181818}
+.gd-lies>div b{font-weight:500}
+.gd-lies>div a{color:var(--ink);font-weight:650}
 .gd-lies small{font-size:12.5px;color:var(--ink3)}
 .gd-lies b{font-size:15.5px;line-height:1.3}
 

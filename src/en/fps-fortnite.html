@@ -7,84 +7,167 @@ schema: article
 crumb: jeux
 published: 2026-12-18
 updated: 2026-12-18
+css: motion, pages-jeux
+js: motion, pages-jeux
 -->
-<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
-<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
-<div class="v2 fiche">
-<section class="hero"><div class="jf"><!--si visuels_officiels--><img class="epic" src="{{r}}media/jeux/fonds/fortnite-960.jpg" srcset="{{r}}media/jeux/fonds/fortnite-960.jpg 960w, {{r}}media/jeux/fonds/fortnite.jpg 1920w" sizes="100vw" alt=""><!--fin--><i class="grain"></i></div><div class="w">
-  <div class="texte">
-    <span class="tag"><i></i>Battle royale · Epic Games</span>
-    <h1>Fortnite on PC: more FPS,<br><em>less delay.</em></h1>
-    <p class="sub">Performance mode, FPS limit, Reflex, DirectX 12 shaders and network: the settings Epic documents for a smooth, responsive Fortnite, and what Windows can still add.</p>
-    <div class="cta"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
-    <div class="meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></div>
+<div class="v3 j3">
+<section class="j3-h" aria-labelledby="t-h">
+  <div class="j3-vis" aria-hidden="true"><!--si visuels_officiels--><img class="mx-lent" src="{{r}}media/jeux/fonds/fortnite-960.jpg" srcset="{{r}}media/jeux/fonds/fortnite-960.jpg 960w, {{r}}media/jeux/fonds/fortnite.jpg 1920w" sizes="100vw" alt="" decoding="async"><!--fin--></div>
+  <div class="wrap j3-in">
+    <div class="j3-txt" data-apparition>
+      <span class="v3-k">Battle royale · Epic Games</span>
+      <h1 id="t-h">Fortnite on PC: more FPS,<br><em>less delay.</em></h1>
+      <p class="j3-p">Performance mode, FPS limit, Reflex, shaders and network: the settings Epic documents.</p>
+      <div class="btns"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
+      <p class="j3-meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></p>
+    </div>
+    <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
+      <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-fortnite" src="{{r}}media/jeux/logos/fortnite.svg" alt="Fortnite" width="1581" height="441" decoding="async"></span><!--fin-->
+      <h2 id="t-ess">The essentials</h2>
+      <ul><li>Rendering mode<b>Performance</b></li><li>Vsync<b>Off</b></li><li>Reflex<b>On + Boost</b></li><li>Ping<b>Net debug stats</b></li><li>Connection<b>Wired, QoS</b></li></ul>
+      <small>Based on Epic Games’ help pages, read on 18 December 2026.</small>
+    </aside>
   </div>
-  <div class="fj-carte">
-    <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-fortnite" src="{{r}}media/jeux/logos/fortnite.svg" alt="Fortnite" width="1581" height="441" decoding="async"></span><!--sinon--><span class="nomjeu">Fortnite</span><!--fin-->
-    <h2>The essentials</h2>
-    <ul class="fj-cle"><li>Rendering mode<b>Performance</b></li><li>Vertical sync<b>Off</b></li><li>NVIDIA Reflex<b>On + Boost</b></li><li>Ping and loss<b>Net debug stats</b></li><li>Connection<b>Wired, QoS</b></li></ul>
-    <small>Based on Epic Games’ help pages and blog, read on 18 December 2026.</small>
-  </div>
-</div></section>
-
-<section class="bloc" id="reglages" aria-labelledby="t-reglages">
-  <div class="tete"><div><span class="eti"><b>01</b>In the game</span><h2 id="t-reglages">The settings<br><em>Epic recommends.</em></h2></div><p>Found in Settings › Video. The values are those Epic gives for competitive play; labels may differ slightly between game languages.</p></div>
-  <div class="rg-grille"><div class="rg rv"><small>Settings › Video › Display</small><h3>Rendering Mode</h3><span class="val">Performance</span><p>Full label: “Performance - Lower Graphical Fidelity”. It turns off most rendering features to lighten the load on the CPU and graphics card. Restart Fortnite after applying it.</p></div><div class="rg rv"><small>Settings › Video › Display</small><h3>Vertical Sync</h3><span class="val">Off</span><p>It adds delay, and must be off to set the FPS limit.</p></div><div class="rg rv"><small>Settings › Video › Display</small><h3>Frame Rate Limit</h3><span class="val">Unlimited</span><p>The FPS limit, up to 360 in the game. Epic recommends Unlimited for competitive play, or your monitor’s refresh rate if the picture tears.</p></div><div class="rg rv"><small>Settings › Video › Advanced Graphics</small><h3>NVIDIA Reflex Low Latency</h3><span class="val">On + Boost</span><p>NVIDIA cards only. That is the value Epic gives for competitive play; Boost keeps the card at high clock and uses more power.</p></div><div class="rg rv"><small>Settings › Video › Graphics Quality</small><h3>View Distance, Textures, Meshes</h3><span class="val">Near, Low, Low</span><p>The values Epic gives for Performance mode in competitive play, with 3D Resolution at 100%.</p></div><div class="rg rv"><small>Settings › Video › Display</small><h3>Window Mode</h3><span class="val">Fullscreen</span><p>The mode Epic recommends for competitive play.</p></div></div>
+  <div class="j3-xf mx-flotte" aria-hidden="true"><i>✓</i><div><b>Stability pack ready</b><small>restore point first</small></div></div>
 </section>
+<p class="j3-bandeau"><span class="wrap"><span><b>ClutchX tunes Windows, not the game.</b> Nothing injected, everything can be undone.</span></span></p>
 
-<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
-  <div class="tete"><div><span class="eti"><b>02</b>Measure</span><h2 id="t-mesurer">Measure before<br><em>you change.</em></h2></div><p>Fortnite shows its FPS, ping and packet loss. Turn them on before touching anything.</p></div>
-  <ol class="pas rv"><li><b>Show FPS</b><span class="ui">Settings</span> › <span class="ui">Video</span> › <span class="ui">Advanced Graphics</span>, then Show FPS.</li><li><b>Show ping and loss</b><span class="ui">Settings</span> › <span class="ui">Game UI</span> › <span class="ui">HUD</span>, then Net Debug Stats. They appear top left; the word “Disabled” may show without affecting the game.</li><li><b>Compare in a match</b>In the lobby, FPS are capped at 60 or 120: measure in a match, in the same mode and area, one change at a time.</li></ol>
-</section>
-
-<section class="bloc" id="windows" aria-labelledby="t-windows">
-  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Windows and driver:<br><em>what Epic recommends.</em></h2></div></div>
-  <div class="txt rv"><ul>
-<li><strong>Up-to-date graphics driver</strong> and a performance-oriented power mode.</li>
-<li><strong>Laptop or two graphics cards</strong>: force the high-performance card for Fortnite, in the NVIDIA Control Panel or Radeon settings, as Epic explains.</li>
-<li><strong>Background apps closed</strong> and a PC that doesn’t overheat.</li>
-<li><strong>NVIDIA Control Panel</strong>: Epic mentions low latency mode and the “Prefer maximum performance” power management mode.</li>
-</ul>
-<p><strong>Stutter in DirectX 12?</strong> Epic explains it: the game sometimes recompiles its shaders without pausing. Its fix: clear the driver’s shader cache, NVIDIA’s or AMD’s DXCache folder in %LocalAppData%. The next match may still stutter while everything recompiles.</p></div>
-  <div class="fj-note"><b>Anti-cheat:</b> Easy Anti-Cheat is required to play, and Epic requires TPM 2.0 and Secure Boot for some tournaments. Don’t turn either off to gain FPS.</div>
-</section>
-
-<section class="bloc" id="reseau" aria-labelledby="t-reseau">
-  <div class="tete"><div><span class="eti"><b>04</b>Network</span><h2 id="t-reseau">Latency and ping:<br><em>Epic’s advice.</em></h2></div></div>
-  <div class="txt rv"><p>A matchmaking region can include several sub-regions: Europe, for example, includes France, Germany and the UK. You can prefer a sub-region in <span class="ui">Settings</span> › <span class="ui">Game</span> › <span class="ui">Language and Region</span>, at the cost of sometimes longer queues.</p>
-<ul>
-<li>Wired Ethernet connection.</li>
-<li>No downloads, uploads or streaming during the match. According to Epic, uploads are the most disruptive.</li>
-<li>Your router’s QoS or gaming mode if it has one (“QoS”, “Smart Queue”, “Gaming Mode”), and up-to-date firmware.</li>
-<li>Packet loss: Epic expects 0%. Steadily above about 1%, there is a problem to track down.</li>
-<li>To test the route to a region, Epic gives addresses such as ping-fr.ds.on.epicgames.com. The game uses UDP and the ping test ICMP: the result is only a guide.</li>
-</ul></div>
-</section>
-
-<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
-  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">What ClutchX changes,<br><em>and what it doesn’t.</em></h2></div><p>ClutchX tunes Windows, not Fortnite: it injects nothing into the game and touches neither its files nor its settings.</p></div>
-  <div class="cx rv">
-    <div class="tuile"><small>Most useful here: Stability pack</small><h3>What ClutchX handles</h3><ul><li>Driver latency (DPC) measured, faulty driver named.<em>Diagnosis</em></li><li>Fixes flicker and stutter on affected PCs.<em>Display (MPO)</em></li><li>NVIDIA card at full clock, warmer when idle.<em>Graphics card</em></li><li>Limits Windows Update automatic restarts.<em>Background</em></li><li>Ping measured to Epic, DNS servers tested and compared.<em>Network</em></li></ul></div>
-    <div class="tuile non"><small>Stays in the game or at home</small><h3>What it doesn’t handle</h3><ul><li>Fortnite’s video settings, rendering mode and Reflex.</li><li>Shader compilation: the first match after an update may still hitch.</li><li>Easy Anti-Cheat, TPM and Secure Boot: no pack touches them.</li></ul><div class="btns"><a class="btn sec" href="features.html">Features</a><a class="btn sec" href="../methode.html" hreflang="fr">Our method (in French)</a></div></div>
+<section class="v3-sec" id="reglages" aria-labelledby="t-reglages">
+  <div class="wrap">
+    <span class="v3-k">Two places</span>
+    <h2 id="t-reglages" data-titre>The game on one side, <em>Windows on the other.</em></h2>
+    <div class="j3-cote">
+      <div class="j3-col" data-apparition>
+        <h3>In Fortnite</h3><p class="j3-q">You, in the game’s menus</p>
+        <ul class="j3-rg">
+          <li><div><b>Rendering Mode</b><small>Video › Display</small><p>Turns off most effects. Restarts the game.</p></div><span class="v3-chip r">Performance</span></li>
+          <li><div><b>Vsync</b><small>Video › Display</small><p>Adds delay, blocks the FPS limit.</p></div><span class="v3-chip">Off</span></li>
+          <li><div><b>Frame Rate Limit</b><small>Video › Display</small><p>Up to 360. Tearing: your screen’s refresh rate.</p></div><span class="v3-chip">Unlimited</span></li>
+          <li><div><b>NVIDIA Reflex Low Latency</b><small>Video › Advanced Graphics</small><p>The value Epic gives for competitive play.</p></div><span class="v3-chip r">On + Boost</span></li>
+          <li><div><b>View Distance, Textures, Meshes</b><small>Video › Graphics Quality</small><p>Epic’s values, 3D resolution at 100%.</p></div><span class="v3-chip">Near, Low, Low</span></li>
+          <li><div><b>Window Mode</b><small>Video › Display</small><p>Recommended by Epic for competitive play.</p></div><span class="v3-chip">Fullscreen</span></li>
+        </ul>
+      </div>
+      <div class="j3-plus" aria-hidden="true">+</div>
+      <div class="j3-col" data-apparition data-delai="120">
+        <h3>In Windows</h3><p class="j3-q">Tick them off as you go</p>
+        <ul class="j3-rg j3-sw" data-liste-windows>
+          <li><label><span><b>Up-to-date driver, performance mode</b><small>Graphics driver and power plan</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Laptop: high-performance graphics card</b><small>Forced for Fortnite on a laptop with two cards</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>DirectX 12 stutter: DXCache cleared</b><small>Shaders are then rebuilt</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>No overheating, apps closed</b><small>Before you start a match</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+        </ul>
+        <p class="j3-compte"><span data-compte data-modele="{n} of {t} ticked" aria-live="polite">0 of 4 ticked</span><span class="j3-ok" data-fait hidden>Windows is ready.</span></p>
+        <div class="v3-alerte"><i aria-hidden="true">!</i><p><b>Don’t:</b> turn off Easy Anti-Cheat, TPM or Secure Boot. Easy Anti-Cheat is required, TPM and Secure Boot are required for some tournaments.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="bloc" id="faq" aria-labelledby="t-faq">
-  <div class="faq">
-    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Frequently asked<br><em>questions.</em></h2><p>Short answers, based on Epic Games’ help pages.</p></div>
-    <div class="qs"><details><summary>Why does Fortnite stutter in DirectX 12?<i></i></summary><div><p>According to Epic, the game sometimes recompiles its shaders without pausing. Clear your driver’s DXCache folder (NVIDIA or AMD) in %LocalAppData%, then allow one match for everything to recompile.</p></div></details><details><summary>DirectX 11 is gone from Rendering Mode, is that normal?<i></i></summary><div><p>Yes. Epic removed it in update 40.10. DirectX 12 and Performance mode remain.</p></div></details><details><summary>Is delay the same as ping?<i></i></summary><div><p>Not only. Ping is the delay to the server. The delay between your click and the screen is input lag, which Reflex and a sensible FPS limit reduce.</p></div></details><details><summary>My settings reset at every launch<i></i></summary><div><p>Epic points to a read-only GameUserSettings.ini file in %LocalAppData%\FortniteGame\Saved\Config\WindowsClient. Untick “Read-only” in its properties.</p></div></details></div>
-  </div>
-  <div class="autres">
-    <p class="sources">Sources: <a href="https://www.epicgames.com/help/fortnite-battle-royale-c-34254770/a20197720" rel="noopener">Performance mode (Epic)</a> · <a href="https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" rel="noopener">Best settings for competitive play (Epic Games Store)</a> · <a href="https://www.epicgames.com/help/c-202300000001636/c-202300000001719/how-do-i-adjust-my-fps-in-fortnite-if-it-is-locked-or-capped-a202300000010554" rel="noopener">FPS limit (Epic)</a> · <a href="https://www.epicgames.com/help/c-34254770/c-38015632/a26749910" rel="noopener">Smoothness issues (Epic)</a> · <a href="https://www.epicgames.com/help/c-34254770/c-38015632/fortnite-est-tres-saccade-et-a-de-mauvaises-performances-avec-directx-12-a11302262" rel="noopener">DirectX 12 stutter (Epic)</a> · <a href="https://www.epicgames.com/help/c-34254770/c-38015632/depannage-de-la-latence-dans-fortnite-a22355516" rel="noopener">Latency troubleshooting (Epic)</a> · <a href="https://www.epicgames.com/help/fortnite-battle-royale-c-202300000001636/competitive-c-202300000001722/why-do-i-need-to-enable-tpm-and-secure-boot-on-a-windows-pc-a202300000014544" rel="noopener">TPM and Secure Boot in tournaments (Epic)</a></p>
-    <p class="sources">Other games:</p>
-    <div class="gar"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-warzone.html">Warzone</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></div>
-    <p class="marques-fj">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+<section class="v3-sec s" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="wrap">
+    <span class="v3-k">Measure</span>
+    <h2 id="t-mesurer" data-titre>Measure before <em>you change.</em></h2>
+    <ol class="j3-pas" data-cascade="110">
+      <li><b>Show FPS</b>Advanced Graphics › Show FPS.</li>
+      <li><b>Show the network</b>Game UI › HUD › Net Debug Stats.</li>
+      <li><b>Measure in a match</b>The lobby is capped at 60 or 120 FPS.</li>
+    </ol>
   </div>
 </section>
 
-<!-- Action block: page-specific heading, shared buttons (_partiels/<langue>/action-boutons.html, where the waitlist will plug in). -->
-<section class="bloc" aria-labelledby="t-action">
-  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img class="epic" src="{{r}}media/jeux/fonds/fortnite-960.jpg" srcset="{{r}}media/jeux/fonds/fortnite-960.jpg 960w, {{r}}media/jeux/fonds/fortnite.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"><!--fin--></div>
-  <div class="fj-action rv"><span class="eti"><b>07</b>Take action</span><h2 id="t-action">Tune Windows for Fortnite<br><em>with ClutchX.</em></h2><p>Fortnite’s settings stay in Fortnite. ClutchX takes care of Windows, measures before and after, and undoes everything in one click. Look around the demo first, nothing to install.</p>{{inc:action-boutons}}</div>
+<section class="v3-sec" id="reseau" aria-labelledby="t-reseau">
+  <div class="wrap">
+    <span class="v3-k">Network</span>
+    <h2 id="t-reseau" data-titre>Ping and loss: <em>start with the cable.</em></h2>
+    <div class="j3-res">
+      <div class="j3-gros" data-apparition="zoom"><strong>0%</strong><span>packet loss expected by Epic</span><small>Above about 1%, it’s a problem.</small></div>
+      <ul class="j3-puces" data-cascade="90">
+        <li><b>Wired</b> Ethernet.</li>
+        <li>No uploads during the match: the worst, according to Epic.</li>
+        <li>Router QoS or gaming mode.</li>
+        <li>Test to France: <code>ping-fr.ds.on.epicgames.com</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="v3-sec s" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="wrap">
+    <div class="j3-pk">
+      <div>
+        <span class="v3-k">The recommended pack</span>
+        <h2 id="t-clutchx" data-titre>Stability <em>first.</em></h2>
+        <p class="v3-lead">One click, a restore point first, everything undoable from History. ClutchX injects nothing into Fortnite and touches neither its files nor its settings.</p>
+        <div class="mx-carte mx-app mx-packs" data-app="packs" data-actif="stabilite" data-cadence="900" role="group" aria-label="Pack card from the app (example)">
+          <h3>Pack</h3>
+          <div class="mx-pk" data-pack="latence"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><b>Latency</b><small>restart</small></div><span class="mx-pk-actif"><span class="mx-chip">Active</span><span class="mx-pk-r" title="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Switch</span></div>
+          <div class="mx-pk mx-on" data-pack="stabilite"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Stability</b><small>active · restart</small></div><span class="mx-pk-actif"><span class="mx-chip">Active</span><span class="mx-pk-r" title="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Switch</span></div>
+          <div class="mx-pk" data-pack="performance"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 6.3L21 12l-6.4 2.7L12 21l-2.6-6.3L3 12l6.4-2.7z"/></svg></span><div><b>Performance</b><small>restart</small></div><span class="mx-pk-actif"><span class="mx-chip">Active</span><span class="mx-pk-r" title="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Switch</span></div>
+          <p>One pack active at a time · restore point before every change.</p>
+          <span class="mx-ex">example</span>
+        </div>
+      </div>
+      <div class="j3-cartes">
+        <div class="mx-carte mx-app mx-pack" data-app="pack" id="j3-pack" data-texte-pret="Ready · {n} settings" data-texte-cours="Applying {i} of {n}" data-texte-fin="Applied · {n} settings · restore point created">
+          <div class="mx-ch"><span class="mx-tl mx-rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b>What the Stability pack tunes</b><span class="mx-chip" data-pack-chip data-avant="Switch" data-apres="Active">Active</span></div>
+          <ul>
+            <li class="mx-on"><span class="mx-ck"></span>Faulty driver named (DPC latency)</li>
+            <li class="mx-on"><span class="mx-ck"></span>MPO fixed if your PC is affected</li>
+            <li class="mx-on"><span class="mx-ck"></span>NVIDIA card at full clock</li>
+            <li class="mx-on"><span class="mx-ck"></span>Windows Update restarts limited</li>
+          </ul>
+          <div class="mx-barre"><i></i></div>
+          <div class="mx-pack-pied"><span data-etat aria-live="polite">Applied · 4 settings · restore point created</span><span class="mx-ex">example</span></div>
+          <div class="mx-toast mx-toast-bas" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Pack applied</b><small>Undo it in History</small></div><i class="mx-toast-temps"></i></div>
+        </div>
+        <p class="j3-rejouer"><button class="btn sec sm" type="button" data-rejouer="#j3-pack">Apply the pack</button><span class="v3-ex">demo</span><span>Driver latency (DPC) measured before and after.</span></p>
+        <div class="j3-non">
+          <h3>What it doesn’t handle</h3>
+          <ul><li>The game’s video settings.</li><li>Shader compilation.</li><li>Easy Anti-Cheat, TPM, Secure Boot.</li></ul>
+          <div class="btns"><a class="btn sec sm" href="features.html">Features</a><a class="btn sec sm" href="security.html">Our method</a></div>
+        </div>
+      </div>
+    </div>
+    <figure class="j3-ov">
+      <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" srcset="{{r}}media/jeux/fonds/fortnite-960.jpg 960w, {{r}}media/jeux/fonds/fortnite.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
+      <figcaption data-apparition><b>During the match</b>ClutchX game mode shows ping, load and temperatures over the game. Ctrl + Shift + F to hide it. No FPS counter: the app doesn’t measure FPS.<br><span class="v3-ex">example values</span></figcaption>
+      <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Game mode window (example)">
+        <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Game mode</b><span class="mx-ov-live">Live</span><span class="mx-ov-ag">Expand</span></div>
+        <div class="mx-ov-ping"><strong data-direct-v="27" data-ecart="3" data-periode="2">27</strong><span>ms · ping</span></div>
+        <div class="mx-ov-g">
+          <div><small>CPU</small><strong data-direct-v="38" data-ecart="7" data-suffixe=" %">38 %</strong></div>
+          <div><small>Graphics card</small><strong data-direct-v="92" data-ecart="3" data-suffixe=" %">92 %</strong></div>
+          <div><small>CPU temp.</small><strong data-direct-v="61" data-ecart="2" data-suffixe=" °C">61 °C</strong></div>
+          <div><small>GPU temp.</small><strong data-direct-v="72" data-ecart="2" data-suffixe=" °C">72 °C</strong></div>
+        </div>
+        <p class="mx-ov-k">Ctrl + Shift + F to hide · stays over the game</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="v3-sec" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="j3-faq">
+      <div><span class="v3-k">Questions</span><h2 id="t-faq" data-titre>Frequently asked <em>questions.</em></h2><p class="v3-lead">Short answers, based on Epic’s help pages.</p></div>
+      <div>
+        <details class="mx-faq"><summary>Stutter in DirectX 12?</summary><p>Shaders are rebuilt in game: clear DXCache, then play one match.</p></details>
+        <details class="mx-faq"><summary>Is DirectX 11 gone?</summary><p>Yes: it was removed in update 40.10.</p></details>
+        <details class="mx-faq"><summary>Is delay the same as ping?</summary><p>No: the delay between your click and the screen is input lag.</p></details>
+      </div>
+    </div>
+    <p class="j3-src">Sources: <a href="https://www.epicgames.com/help/fortnite-battle-royale-c-34254770/a20197720" rel="noopener">Performance mode (Epic)</a> · <a href="https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026" rel="noopener">Best settings for competitive play (Epic Games Store)</a> · <a href="https://www.epicgames.com/help/c-202300000001636/c-202300000001719/how-do-i-adjust-my-fps-in-fortnite-if-it-is-locked-or-capped-a202300000010554" rel="noopener">FPS limit (Epic)</a> · <a href="https://www.epicgames.com/help/c-34254770/c-38015632/a26749910" rel="noopener">Smoothness issues (Epic)</a> · <a href="https://www.epicgames.com/help/c-34254770/c-38015632/fortnite-est-tres-saccade-et-a-de-mauvaises-performances-avec-directx-12-a11302262" rel="noopener">DirectX 12 stutter (Epic)</a> · <a href="https://www.epicgames.com/help/c-34254770/c-38015632/depannage-de-la-latence-dans-fortnite-a22355516" rel="noopener">Latency troubleshooting (Epic)</a> · <a href="https://www.epicgames.com/help/fortnite-battle-royale-c-202300000001636/competitive-c-202300000001722/why-do-i-need-to-enable-tpm-and-secure-boot-on-a-windows-pc-a202300000014544" rel="noopener">TPM and Secure Boot in tournaments (Epic)</a></p>
+    <nav class="j3-autres" aria-label="The other guides"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-warzone.html">Warzone</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></nav>
+    <p class="j3-marques">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+  </div>
+</section>
+
+<section class="v3-act" aria-labelledby="t-action">
+  <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="wrap">
+    <div data-apparition><h2 id="t-action">Tune Windows for Fortnite <em>with ClutchX.</em></h2><p>The game keeps its settings. ClutchX tunes Windows, measures, and undoes it all in one click.</p></div>
+    {{inc:action-boutons}}
+  </div>
 </section>
 </div>

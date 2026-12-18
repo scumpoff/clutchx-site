@@ -7,143 +7,86 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:list}} Glossaire</span>
-    <h1 class="page-h">Glossaire du PC gamer : FPS, latence, DPC…</h1>
-    <p class="lead">Les mots qu’on croise dès qu’on cherche à rendre un PC de jeu plus fluide, expliqués en deux ou trois phrases, sans jargon. Chaque définition renvoie vers le guide qui approfondit le sujet.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 38 termes</p>
+<div class="gd gd-glo">
+
+<section class="gd-h gd-h-leger" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Glossaire</span>
+      <h1 id="t-guide" data-titre="nu">Glossaire du PC gamer : <em>FPS, latence, DPC…</em></h1>
+      <p class="gd-lead" data-apparition data-delai="150">Les mots qu’on croise dès qu’on cherche à rendre un PC de jeu plus fluide, expliqués en deux ou trois phrases, sans jargon. Chaque définition renvoie vers le guide qui approfondit le sujet.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>38 termes</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <nav class="gd-abc" data-apparition="droite" data-delai="200" aria-label="Aller à une lettre">
+      <p class="gd-som-t">Aller à une lettre</p>
+      <div><a href="#un-pourcent-low">1 %</a><a href="#bufferbloat">B</a><a href="#cpu-gpu-bound">C</a><a href="#dlss-fsr-xess">D</a><a href="#fps">F</a><a href="#game-bar">G</a><a href="#hags">H</a><a href="#input-lag">I</a><a href="#jitter">J</a><a href="#latence-systeme">L</a><a href="#mmcss">M</a><a href="#overclocking">O</a><a href="#packet-loss">P</a><a href="#reflex-anti-lag">R</a><a href="#shader">S</a><a href="#throttling">T</a><a href="#vbs-hvci">V</a><a href="#xmp-expo">X</a></div>
+    </nav>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>Comment lire ce glossaire</strong><p>Les termes sont classés par ordre alphabétique. Quand un réglage est surtout situationnel, risqué ou d’effet incertain, la définition le dit. Pour le reste, suis le lien : les guides détaillent la méthode et les précautions.</p></div>
+<div class="gd-w gd-gl">
+  <div class="gd-call" data-apparition><i aria-hidden="true">✓</i><div><b>Comment lire ce glossaire</b><p>Les termes sont classés par ordre alphabétique. Quand un réglage est surtout situationnel, risqué ou d’effet incertain, la définition le dit. Pour le reste, suis le lien : les guides détaillent la méthode et les précautions.</p></div></div>
+  <h2 class="vh" id="termes">Les termes</h2>
+  <dl class="gd-gl-g">
+      <div id="un-pourcent-low"><dt>1 % low</dt><dd>Les FPS correspondant au 1 % des images les plus lentes d’une session. Ce chiffre montre les accrocs que la moyenne cache. Attention, les outils ne le calculent pas tous de la même façon : compare toujours avec le même outil. <span class="gd-gl-l"><a href="frametime-1-low.html">FPS 1 % low et frametime</a></span></dd></div>
+      <div id="bufferbloat"><dt>Bufferbloat</dt><dd>Latence qui s’envole quand ta connexion est saturée (un téléchargement, une mise en ligne de vidéo), parce que la box ou le routeur gardent trop de paquets en file d’attente. Ton ping passe de bon à mauvais dès que quelqu’un utilise la connexion. <span class="gd-gl-l"><a href="ping-eleve.html">Ping élevé</a></span></dd></div>
+      <div id="cpu-gpu-bound"><dt>CPU bound / GPU bound</dt><dd>On dit qu’un jeu est <em>CPU bound</em> quand le processeur limite les FPS, et <em>GPU bound</em> quand c’est la carte graphique. Indice simple : si les FPS plafonnent alors que la carte graphique est loin de sa pleine utilisation, le processeur est probablement le frein. Ça décide quels réglages valent la peine. <span class="gd-gl-l"><a href="augmenter-fps.html">Augmenter ses FPS</a></span></dd></div>
+      <div id="c-states"><dt>C-states</dt><dd>États de repos du processeur. Plus l’état est profond, plus le processeur économise d’énergie, mais plus il met de temps à se réveiller. Les désactiver dans le BIOS augmente la consommation et la chaleur, pour un gain souvent difficile à mesurer en jeu. <span class="gd-gl-l"><a href="reglage-plan-alimentation.html">Plan d’alimentation</a></span></dd></div>
+      <div id="dlss-fsr-xess"><dt>DLSS / FSR / XeSS</dt><dd>Technologies de mise à l’échelle de NVIDIA, AMD et Intel : le jeu calcule l’image dans une définition plus basse, puis la reconstruit pour ton écran. Plus de FPS, avec une qualité proche selon le mode choisi. Leur option de génération d’images ajoute des images intercalées mais aussi de la latence. <span class="gd-gl-l"><a href="augmenter-fps.html">Augmenter ses FPS</a></span></dd></div>
+      <div id="dns"><dt>DNS</dt><dd>L’annuaire d’internet : il traduit un nom (par exemple un site) en adresse IP. Changer de DNS peut accélérer l’ouverture des sites ou contourner un DNS en panne, mais ne change pas ton ping en partie : une fois connecté au serveur, le DNS n’intervient plus. <span class="gd-gl-l"><a href="ping-eleve.html">Ping élevé</a></span></dd></div>
+      <div id="dpc"><dt>DPC</dt><dd><em>Deferred Procedure Call</em>, appel de procédure différé. La partie « longue » du travail d’un pilote après une interruption, exécutée avant les programmes. Si un pilote y passe trop de temps, le son craque et l’image saccade : c’est la « latence DPC ». <span class="gd-gl-l"><a href="latence-dpc.html">Latence DPC et LatencyMon</a></span></dd></div>
+      <div id="fps"><dt>FPS</dt><dd><em>Frames per second</em>, images par seconde. Le nombre d’images que ton PC produit chaque seconde. Utile mais incomplet : une moyenne élevée peut cacher des saccades. <span class="gd-gl-l"><a href="augmenter-fps.html">Augmenter ses FPS</a></span></dd></div>
+      <div id="frametime"><dt>Frametime</dt><dd>Le temps entre deux images, en millisecondes. 60 FPS réguliers, c’est 16,7 ms par image. Un graphique de frametime plat signifie un jeu fluide ; des pics signifient des accrocs. <span class="gd-gl-l"><a href="frametime-1-low.html">FPS 1 % low et frametime</a></span></dd></div>
+      <div id="game-bar"><dt>Game Bar</dt><dd>La Xbox Game Bar de Windows (touche Windows + G) : overlay, captures, widgets. Son enregistrement en arrière-plan garde des ressources occupées pour pouvoir capturer les dernières secondes de jeu ; le couper est utile si tu ne t’en sers pas. <span class="gd-gl-l"><a href="reglage-game-bar.html">Game Bar</a></span></dd></div>
+      <div id="vrr"><dt>G-Sync / FreeSync (VRR)</dt><dd>Fréquence de rafraîchissement variable : l’écran attend chaque image au lieu de l’imposer à un rythme fixe. Plus de déchirures sans l’attente de la V-Sync, tant que tes FPS restent dans la plage de l’écran. <span class="gd-gl-l"><a href="input-lag.html#vsync">V-Sync, G-Sync, FreeSync</a></span></dd></div>
+      <div id="hags"><dt>HAGS</dt><dd>Planification GPU accélérée par le matériel : la carte graphique gère elle-même une partie de sa file de travail. Disponible depuis Windows 10 version 2004, nécessaire pour la génération d’images DLSS. Effet sur les FPS variable selon les jeux et les pilotes. <span class="gd-gl-l"><a href="reglage-planification-gpu.html">Planification GPU</a></span></dd></div>
+      <div id="hpet"><dt>HPET</dt><dd><em>High Precision Event Timer</em>, une horloge matérielle de la carte mère. Windows utilise en général une autre source de temps par défaut ; forcer le HPET peut coûter un peu plus cher au processeur. Un réglage dont on parle beaucoup, à l’effet souvent minime. <span class="gd-gl-l"><a href="reglage-hpet.html">HPET</a></span></dd></div>
+      <div id="input-lag"><dt>Input lag</dt><dd>Le délai entre ton action (clic, touche, mouvement) et son effet à l’écran. Il s’additionne entre la souris, le jeu, la carte graphique et l’écran. Le ping n’en fait pas partie. <span class="gd-gl-l"><a href="input-lag.html">Réduire l’input lag</a></span></dd></div>
+      <div id="isr"><dt>ISR</dt><dd><em>Interrupt Service Routine</em>, la routine qu’un pilote exécute immédiatement quand son matériel déclenche une interruption. Elle doit être très courte et confie le reste à un DPC. <span class="gd-gl-l"><a href="latence-dpc.html#definition">DPC et ISR</a></span></dd></div>
+      <div id="jitter"><dt>Jitter</dt><dd>La variation de ton ping d’un instant à l’autre. Un ping stable un peu plus haut est souvent plus agréable qu’un ping bas qui oscille beaucoup : le jeu a du mal à compenser les écarts. <span class="gd-gl-l"><a href="ping-eleve.html">Ping élevé</a></span></dd></div>
+      <div id="latence-systeme"><dt>Latence système</dt><dd>Terme employé par NVIDIA pour le délai total entre le clic et le changement à l’écran, matériel compris. Dans ClutchX, la carte « Latence système » de l’Accueil affiche un autre indicateur : le temps processeur pris par les pilotes (DPC). <span class="gd-gl-l"><a href="input-lag.html#chaine">La chaîne de latence</a></span></dd></div>
+      <div id="latencymon"><dt>LatencyMon</dt><dd>Logiciel de Resplendence qui mesure les temps d’exécution des ISR et des DPC et désigne les pilotes qui prennent le plus de temps. Son verdict vise l’audio en temps réel : un résultat rouge sans symptôme n’impose rien. <span class="gd-gl-l"><a href="latence-dpc.html#latencymon">Utiliser LatencyMon</a></span></dd></div>
+      <div id="mmcss"><dt>MMCSS</dt><dd><em>Multimedia Class Scheduler Service</em>, le service Windows qui donne la priorité aux tâches multimédia déclarées (audio, lecture, jeux) selon des profils du registre, décrits par <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service" rel="noopener">Microsoft</a>. Selon cette même documentation, certaines valeurs souvent modifiées par des guides, comme « GPU Priority », ne sont pas utilisées.</dd></div>
+      <div id="mode-jeu"><dt>Mode jeu</dt><dd>Option de Windows qui donne la priorité au jeu au premier plan et reporte certaines tâches de fond, comme des installations de mises à jour. Activé par défaut sur Windows 11. À ne pas confondre avec le mode jeu de ton écran ou de ta télé. <span class="gd-gl-l"><a href="reglage-mode-jeu.html">Mode jeu</a></span></dd></div>
+      <div id="mode-msi"><dt>Mode MSI</dt><dd><em>Message Signaled Interrupts</em> : une façon pour un périphérique de signaler ses interruptions par un message plutôt que par une ligne physique partagée. Déjà actif par défaut sur beaucoup de matériel récent ; le forcer est un réglage d’expert. <span class="gd-gl-l"><a href="reglage-mode-msi.html">Mode MSI</a></span></dd></div>
+      <div id="overclocking"><dt>Overclocking</dt><dd>Faire tourner un composant au-delà de ses fréquences d’origine. Gain réel possible, mais aussi instabilité, chaleur et risque pour la garantie. Le profil XMP ou EXPO de la mémoire en est une forme encadrée par le fabricant. <span class="gd-gl-l"><a href="reglage-xmp-expo.html">XMP et EXPO</a></span></dd></div>
+      <div id="overlay"><dt>Overlay</dt><dd>Affichage superposé au jeu : compteur de FPS, graphique de frametime, discussion. Pratique pour mesurer, mais chaque overlay consomme un peu, et plusieurs en même temps peuvent se gêner. <span class="gd-gl-l"><a href="frametime-1-low.html#outils">Outils de mesure</a></span></dd></div>
+      <div id="packet-loss"><dt>Packet loss</dt><dd>Perte de paquets : une partie des données envoyées au serveur ou reçues de lui n’arrive jamais. Résultat : joueurs qui se téléportent, tirs qui ne comptent pas. Souvent lié au Wi-Fi ou à la ligne. <span class="gd-gl-l"><a href="ping-eleve.html">Ping élevé</a></span></dd></div>
+      <div id="ping"><dt>Ping</dt><dd>Le temps d’aller-retour entre ton PC et le serveur du jeu, en millisecondes. Il dépend surtout de la distance, de ta connexion et du réseau de ton fournisseur, très peu de Windows. <span class="gd-gl-l"><a href="ping-eleve.html">Ping élevé</a></span></dd></div>
+      <div id="plan-alimentation"><dt>Plan d’alimentation</dt><dd>Le profil Windows qui décide comment le processeur monte et descend en fréquence et quand il se repose. Un plan plus performant réagit plus vite mais consomme plus, ce qui compte beaucoup sur un portable. <span class="gd-gl-l"><a href="reglage-plan-alimentation.html">Plan d’alimentation</a></span></dd></div>
+      <div id="point-restauration"><dt>Point de restauration</dt><dd>Une photographie du registre, des pilotes et des fichiers système, que Windows peut remettre en place plus tard sans toucher à tes fichiers personnels. À créer avant tout changement important. <span class="gd-gl-l"><a href="reparation.html">Guide de réparation</a></span></dd></div>
+      <div id="polling-rate"><dt>Polling rate</dt><dd>Le nombre de fois par seconde où la souris ou le clavier envoie son état au PC : 1 000 Hz signifie un envoi toutes les millisecondes. Le passage de 125 à 1 000 Hz se ressent ; au-delà, le gain est faible et certains jeux réagissent mal. <span class="gd-gl-l"><a href="input-lag.html#souris">Polling rate</a></span></dd></div>
+      <div id="reflex-anti-lag"><dt>Reflex / Anti-Lag</dt><dd>Technologies de NVIDIA et d’AMD qui empêchent les images de s’accumuler en file d’attente devant la carte graphique. C’est l’un des moyens les plus efficaces de réduire l’input lag quand la carte tourne à fond, à condition que le jeu les propose. <span class="gd-gl-l"><a href="input-lag.html#reflex">Reflex et Anti-Lag</a></span></dd></div>
+      <div id="resizable-bar"><dt>Resizable BAR</dt><dd>Option qui permet au processeur d’accéder à toute la mémoire de la carte graphique d’un seul tenant, au lieu de petites fenêtres. S’active dans le BIOS avec du matériel compatible. Effet variable selon le jeu, parfois nul. <span class="gd-gl-l"><a href="optimiser-pc-gamer.html">Optimiser un PC gamer</a></span></dd></div>
+      <div id="shader"><dt>Shader</dt><dd>Petit programme exécuté par la carte graphique pour dessiner les effets. Beaucoup de jeux les compilent la première fois qu’ils en ont besoin, ce qui crée des saccades au début ou après une mise à jour du pilote. <span class="gd-gl-l"><a href="saccades-windows-11.html">Saccades sous Windows 11</a></span></dd></div>
+      <div id="stuttering"><dt>Stuttering</dt><dd>Saccades : des images qui arrivent en retard et créent des accrocs visibles, même avec beaucoup de FPS. Se voit très bien sur un graphique de frametime. <span class="gd-gl-l"><a href="saccades-windows-11.html">Saccades sous Windows 11</a></span></dd></div>
+      <div id="throttling"><dt>Throttling</dt><dd>Bridage : le processeur ou la carte graphique baissent leur fréquence d’eux-mêmes quand ils sont trop chauds ou atteignent leur limite de puissance. Les FPS chutent après quelques minutes de jeu. <span class="gd-gl-l"><a href="fps-qui-chutent.html">FPS qui chutent</a></span></dd></div>
+      <div id="timer-resolution"><dt>Timer resolution</dt><dd>La précision de l’horloge que Windows utilise pour réveiller les programmes. Un programme peut demander une horloge plus fine ; depuis Windows 10 version 2004, cette demande ne vaut en principe que pour lui. Effet en jeu souvent faible et dépendant du jeu. <span class="gd-gl-l"><a href="reglage-timer-resolution.html">Timer resolution</a></span></dd></div>
+      <div id="vbs-hvci"><dt>VBS / HVCI (intégrité de la mémoire)</dt><dd>Protections de Windows qui isolent une partie du système grâce à la virtualisation. L’intégrité de la mémoire (HVCI) empêche du code malveillant de s’insérer dans le noyau. Elles peuvent coûter des performances dans certains jeux ; les couper réduit réellement ta protection. <span class="gd-gl-l"><a href="reglage-isolation-noyau.html">Isolation du noyau</a></span></dd></div>
+      <div id="vram"><dt>VRAM</dt><dd>La mémoire de la carte graphique, qui stocke textures et données de l’image. Quand un jeu en demande plus que la carte n’en a, les données débordent vers la mémoire du PC, bien plus lente : saccades et chutes de FPS. <span class="gd-gl-l"><a href="fps-qui-chutent.html">FPS qui chutent</a></span></dd></div>
+      <div id="v-sync"><dt>V-Sync</dt><dd>Synchronisation verticale : chaque image attend le prochain rafraîchissement de l’écran. Supprime les déchirures mais ajoute de la latence, surtout quand les FPS atteignent la fréquence de l’écran. <span class="gd-gl-l"><a href="input-lag.html#vsync">V-Sync et VRR</a></span></dd></div>
+      <div id="xmp-expo"><dt>XMP / EXPO</dt><dd>Profils enregistrés dans les barrettes de mémoire (XMP chez Intel, EXPO chez AMD) qui règlent la RAM à la vitesse vendue sur la boîte. Sans eux, la mémoire tourne souvent plus lentement. S’activent dans le BIOS ; à désactiver si le PC devient instable. <span class="gd-gl-l"><a href="reglage-xmp-expo.html">XMP et EXPO</a></span></dd></div>
+  </dl>
 
-    <dl>
-      <dt id="un-pourcent-low">1 % low</dt>
-      <dd>Les FPS correspondant au 1 % des images les plus lentes d’une session. Ce chiffre montre les accrocs que la moyenne cache. Attention, les outils ne le calculent pas tous de la même façon : compare toujours avec le même outil. <a href="frametime-1-low.html">FPS 1 % low et frametime</a></dd>
+  <h2 id="a-lire" class="gd-gl-h">À lire aussi</h2>
+  <div class="gd-lies">
+      <a href="guides.html"><small>Guides</small><b>Tous les guides</b></a>
+      <a href="optimiser-pc-gamer.html"><small>Guide · Les bases</small><b>Optimiser un PC gamer, dans le bon ordre</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Notre méthode : ce qu’on teste, ce qu’on ne promet pas</b></a>
+  </div>
+</div>
 
-      <dt id="bufferbloat">Bufferbloat</dt>
-      <dd>Latence qui s’envole quand ta connexion est saturée (un téléchargement, une mise en ligne de vidéo), parce que la box ou le routeur gardent trop de paquets en file d’attente. Ton ping passe de bon à mauvais dès que quelqu’un utilise la connexion. <a href="ping-eleve.html">Ping élevé</a></dd>
-
-      <dt id="cpu-gpu-bound">CPU bound / GPU bound</dt>
-      <dd>On dit qu’un jeu est <em>CPU bound</em> quand le processeur limite les FPS, et <em>GPU bound</em> quand c’est la carte graphique. Indice simple : si les FPS plafonnent alors que la carte graphique est loin de sa pleine utilisation, le processeur est probablement le frein. Ça décide quels réglages valent la peine. <a href="augmenter-fps.html">Augmenter ses FPS</a></dd>
-
-      <dt id="c-states">C-states</dt>
-      <dd>États de repos du processeur. Plus l’état est profond, plus le processeur économise d’énergie, mais plus il met de temps à se réveiller. Les désactiver dans le BIOS augmente la consommation et la chaleur, pour un gain souvent difficile à mesurer en jeu. <a href="reglage-plan-alimentation.html">Plan d’alimentation</a></dd>
-
-      <dt id="dlss-fsr-xess">DLSS / FSR / XeSS</dt>
-      <dd>Technologies de mise à l’échelle de NVIDIA, AMD et Intel : le jeu calcule l’image dans une définition plus basse, puis la reconstruit pour ton écran. Plus de FPS, avec une qualité proche selon le mode choisi. Leur option de génération d’images ajoute des images intercalées mais aussi de la latence. <a href="augmenter-fps.html">Augmenter ses FPS</a></dd>
-
-      <dt id="dns">DNS</dt>
-      <dd>L’annuaire d’internet : il traduit un nom (par exemple un site) en adresse IP. Changer de DNS peut accélérer l’ouverture des sites ou contourner un DNS en panne, mais ne change pas ton ping en partie : une fois connecté au serveur, le DNS n’intervient plus. <a href="ping-eleve.html">Ping élevé</a></dd>
-
-      <dt id="dpc">DPC</dt>
-      <dd><em>Deferred Procedure Call</em>, appel de procédure différé. La partie « longue » du travail d’un pilote après une interruption, exécutée avant les programmes. Si un pilote y passe trop de temps, le son craque et l’image saccade : c’est la « latence DPC ». <a href="latence-dpc.html">Latence DPC et LatencyMon</a></dd>
-
-      <dt id="fps">FPS</dt>
-      <dd><em>Frames per second</em>, images par seconde. Le nombre d’images que ton PC produit chaque seconde. Utile mais incomplet : une moyenne élevée peut cacher des saccades. <a href="augmenter-fps.html">Augmenter ses FPS</a></dd>
-
-      <dt id="frametime">Frametime</dt>
-      <dd>Le temps entre deux images, en millisecondes. 60 FPS réguliers, c’est 16,7 ms par image. Un graphique de frametime plat signifie un jeu fluide ; des pics signifient des accrocs. <a href="frametime-1-low.html">FPS 1 % low et frametime</a></dd>
-
-      <dt id="game-bar">Game Bar</dt>
-      <dd>La Xbox Game Bar de Windows (touche Windows + G) : overlay, captures, widgets. Son enregistrement en arrière-plan garde des ressources occupées pour pouvoir capturer les dernières secondes de jeu ; le couper est utile si tu ne t’en sers pas. <a href="reglage-game-bar.html">Game Bar</a></dd>
-
-      <dt id="vrr">G-Sync / FreeSync (VRR)</dt>
-      <dd>Fréquence de rafraîchissement variable : l’écran attend chaque image au lieu de l’imposer à un rythme fixe. Plus de déchirures sans l’attente de la V-Sync, tant que tes FPS restent dans la plage de l’écran. <a href="input-lag.html#vsync">V-Sync, G-Sync, FreeSync</a></dd>
-
-      <dt id="hags">HAGS</dt>
-      <dd>Planification GPU accélérée par le matériel : la carte graphique gère elle-même une partie de sa file de travail. Disponible depuis Windows 10 version 2004, nécessaire pour la génération d’images DLSS. Effet sur les FPS variable selon les jeux et les pilotes. <a href="reglage-planification-gpu.html">Planification GPU</a></dd>
-
-      <dt id="hpet">HPET</dt>
-      <dd><em>High Precision Event Timer</em>, une horloge matérielle de la carte mère. Windows utilise en général une autre source de temps par défaut ; forcer le HPET peut coûter un peu plus cher au processeur. Un réglage dont on parle beaucoup, à l’effet souvent minime. <a href="reglage-hpet.html">HPET</a></dd>
-
-      <dt id="input-lag">Input lag</dt>
-      <dd>Le délai entre ton action (clic, touche, mouvement) et son effet à l’écran. Il s’additionne entre la souris, le jeu, la carte graphique et l’écran. Le ping n’en fait pas partie. <a href="input-lag.html">Réduire l’input lag</a></dd>
-
-      <dt id="isr">ISR</dt>
-      <dd><em>Interrupt Service Routine</em>, la routine qu’un pilote exécute immédiatement quand son matériel déclenche une interruption. Elle doit être très courte et confie le reste à un DPC. <a href="latence-dpc.html#definition">DPC et ISR</a></dd>
-
-      <dt id="jitter">Jitter</dt>
-      <dd>La variation de ton ping d’un instant à l’autre. Un ping stable un peu plus haut est souvent plus agréable qu’un ping bas qui oscille beaucoup : le jeu a du mal à compenser les écarts. <a href="ping-eleve.html">Ping élevé</a></dd>
-
-      <dt id="latence-systeme">Latence système</dt>
-      <dd>Terme employé par NVIDIA pour le délai total entre le clic et le changement à l’écran, matériel compris. Dans ClutchX, la carte « Latence système » de l’Accueil affiche un autre indicateur : le temps processeur pris par les pilotes (DPC). <a href="input-lag.html#chaine">La chaîne de latence</a></dd>
-
-      <dt id="latencymon">LatencyMon</dt>
-      <dd>Logiciel de Resplendence qui mesure les temps d’exécution des ISR et des DPC et désigne les pilotes qui prennent le plus de temps. Son verdict vise l’audio en temps réel : un résultat rouge sans symptôme n’impose rien. <a href="latence-dpc.html#latencymon">Utiliser LatencyMon</a></dd>
-
-      <dt id="mmcss">MMCSS</dt>
-      <dd><em>Multimedia Class Scheduler Service</em>, le service Windows qui donne la priorité aux tâches multimédia déclarées (audio, lecture, jeux) selon des profils du registre, décrits par <a href="https://learn.microsoft.com/en-us/windows/win32/procthread/multimedia-class-scheduler-service" rel="noopener">Microsoft</a>. Selon cette même documentation, certaines valeurs souvent modifiées par des guides, comme « GPU Priority », ne sont pas utilisées.</dd>
-
-      <dt id="mode-jeu">Mode jeu</dt>
-      <dd>Option de Windows qui donne la priorité au jeu au premier plan et reporte certaines tâches de fond, comme des installations de mises à jour. Activé par défaut sur Windows 11. À ne pas confondre avec le mode jeu de ton écran ou de ta télé. <a href="reglage-mode-jeu.html">Mode jeu</a></dd>
-
-      <dt id="mode-msi">Mode MSI</dt>
-      <dd><em>Message Signaled Interrupts</em> : une façon pour un périphérique de signaler ses interruptions par un message plutôt que par une ligne physique partagée. Déjà actif par défaut sur beaucoup de matériel récent ; le forcer est un réglage d’expert. <a href="reglage-mode-msi.html">Mode MSI</a></dd>
-
-      <dt id="overclocking">Overclocking</dt>
-      <dd>Faire tourner un composant au-delà de ses fréquences d’origine. Gain réel possible, mais aussi instabilité, chaleur et risque pour la garantie. Le profil XMP ou EXPO de la mémoire en est une forme encadrée par le fabricant. <a href="reglage-xmp-expo.html">XMP et EXPO</a></dd>
-
-      <dt id="overlay">Overlay</dt>
-      <dd>Affichage superposé au jeu : compteur de FPS, graphique de frametime, discussion. Pratique pour mesurer, mais chaque overlay consomme un peu, et plusieurs en même temps peuvent se gêner. <a href="frametime-1-low.html#outils">Outils de mesure</a></dd>
-
-      <dt id="packet-loss">Packet loss</dt>
-      <dd>Perte de paquets : une partie des données envoyées au serveur ou reçues de lui n’arrive jamais. Résultat : joueurs qui se téléportent, tirs qui ne comptent pas. Souvent lié au Wi-Fi ou à la ligne. <a href="ping-eleve.html">Ping élevé</a></dd>
-
-      <dt id="ping">Ping</dt>
-      <dd>Le temps d’aller-retour entre ton PC et le serveur du jeu, en millisecondes. Il dépend surtout de la distance, de ta connexion et du réseau de ton fournisseur, très peu de Windows. <a href="ping-eleve.html">Ping élevé</a></dd>
-
-      <dt id="plan-alimentation">Plan d’alimentation</dt>
-      <dd>Le profil Windows qui décide comment le processeur monte et descend en fréquence et quand il se repose. Un plan plus performant réagit plus vite mais consomme plus, ce qui compte beaucoup sur un portable. <a href="reglage-plan-alimentation.html">Plan d’alimentation</a></dd>
-
-      <dt id="point-restauration">Point de restauration</dt>
-      <dd>Une photographie du registre, des pilotes et des fichiers système, que Windows peut remettre en place plus tard sans toucher à tes fichiers personnels. À créer avant tout changement important. <a href="reparation.html">Guide de réparation</a></dd>
-
-      <dt id="polling-rate">Polling rate</dt>
-      <dd>Le nombre de fois par seconde où la souris ou le clavier envoie son état au PC : 1 000 Hz signifie un envoi toutes les millisecondes. Le passage de 125 à 1 000 Hz se ressent ; au-delà, le gain est faible et certains jeux réagissent mal. <a href="input-lag.html#souris">Polling rate</a></dd>
-
-      <dt id="reflex-anti-lag">Reflex / Anti-Lag</dt>
-      <dd>Technologies de NVIDIA et d’AMD qui empêchent les images de s’accumuler en file d’attente devant la carte graphique. C’est l’un des moyens les plus efficaces de réduire l’input lag quand la carte tourne à fond, à condition que le jeu les propose. <a href="input-lag.html#reflex">Reflex et Anti-Lag</a></dd>
-
-      <dt id="resizable-bar">Resizable BAR</dt>
-      <dd>Option qui permet au processeur d’accéder à toute la mémoire de la carte graphique d’un seul tenant, au lieu de petites fenêtres. S’active dans le BIOS avec du matériel compatible. Effet variable selon le jeu, parfois nul. <a href="optimiser-pc-gamer.html">Optimiser un PC gamer</a></dd>
-
-      <dt id="shader">Shader</dt>
-      <dd>Petit programme exécuté par la carte graphique pour dessiner les effets. Beaucoup de jeux les compilent la première fois qu’ils en ont besoin, ce qui crée des saccades au début ou après une mise à jour du pilote. <a href="saccades-windows-11.html">Saccades sous Windows 11</a></dd>
-
-      <dt id="stuttering">Stuttering</dt>
-      <dd>Saccades : des images qui arrivent en retard et créent des accrocs visibles, même avec beaucoup de FPS. Se voit très bien sur un graphique de frametime. <a href="saccades-windows-11.html">Saccades sous Windows 11</a></dd>
-
-      <dt id="throttling">Throttling</dt>
-      <dd>Bridage : le processeur ou la carte graphique baissent leur fréquence d’eux-mêmes quand ils sont trop chauds ou atteignent leur limite de puissance. Les FPS chutent après quelques minutes de jeu. <a href="fps-qui-chutent.html">FPS qui chutent</a></dd>
-
-      <dt id="timer-resolution">Timer resolution</dt>
-      <dd>La précision de l’horloge que Windows utilise pour réveiller les programmes. Un programme peut demander une horloge plus fine ; depuis Windows 10 version 2004, cette demande ne vaut en principe que pour lui. Effet en jeu souvent faible et dépendant du jeu. <a href="reglage-timer-resolution.html">Timer resolution</a></dd>
-
-      <dt id="vbs-hvci">VBS / HVCI (intégrité de la mémoire)</dt>
-      <dd>Protections de Windows qui isolent une partie du système grâce à la virtualisation. L’intégrité de la mémoire (HVCI) empêche du code malveillant de s’insérer dans le noyau. Elles peuvent coûter des performances dans certains jeux ; les couper réduit réellement ta protection. <a href="reglage-isolation-noyau.html">Isolation du noyau</a></dd>
-
-      <dt id="vram">VRAM</dt>
-      <dd>La mémoire de la carte graphique, qui stocke textures et données de l’image. Quand un jeu en demande plus que la carte n’en a, les données débordent vers la mémoire du PC, bien plus lente : saccades et chutes de FPS. <a href="fps-qui-chutent.html">FPS qui chutent</a></dd>
-
-      <dt id="v-sync">V-Sync</dt>
-      <dd>Synchronisation verticale : chaque image attend le prochain rafraîchissement de l’écran. Supprime les déchirures mais ajoute de la latence, surtout quand les FPS atteignent la fréquence de l’écran. <a href="input-lag.html#vsync">V-Sync et VRR</a></dd>
-
-      <dt id="xmp-expo">XMP / EXPO</dt>
-      <dd>Profils enregistrés dans les barrettes de mémoire (XMP chez Intel, EXPO chez AMD) qui règlent la RAM à la vitesse vendue sur la boîte. Sans eux, la mémoire tourne souvent plus lentement. S’activent dans le BIOS ; à désactiver si le PC devient instable. <a href="reglage-xmp-expo.html">XMP et EXPO</a></dd>
-    </dl>
-
-    <h2 class="rv">À lire aussi</h2>
-    <ul>
-      <li><a href="guides.html">Tous les guides</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer, dans le bon ordre</a></li>
-      <li><a href="methode.html">Notre méthode : ce qu’on teste, ce qu’on ne promet pas</a></li>
-    </ul>
+<section class="gd-act gd-act-leger" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

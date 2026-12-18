@@ -7,108 +7,129 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:cog}} Réglage Windows</span>
-    <h1 class="page-h">Désactiver des services Windows pour jouer : lesquels sans risque, lesquels jamais</h1>
-    <p class="lead">Désactiver des services Windows pour jouer fait partie des conseils les plus répandus, et des plus surestimés. Un service arrêté libère surtout un peu de mémoire et d’activité en arrière-plan, rarement des FPS. Certains services peuvent être coupés sans souci si tu n’utilises pas la fonction ; d’autres cassent Windows Update, le son, le réseau ou la sécurité.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 9 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Désactiver des services Windows pour jouer : <em>lesquels sans risque, lesquels jamais</em></h1>
+      <p class="gd-lead" data-apparition data-delai="150">Désactiver des services Windows pour jouer fait partie des conseils les plus répandus, et des plus surestimés. Un service arrêté libère surtout un peu de mémoire et d’activité en arrière-plan, rarement des FPS. Certains services peuvent être coupés sans souci si tu n’utilises pas la fonction ; d’autres cassent Windows Update, le son, le réseau ou la sécurité.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>9 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <figure class="gd-fig">
+        <img src="{{r}}assets/img/app-services-720.jpg" srcset="{{r}}assets/img/app-services-720.jpg 720w, {{r}}assets/img/app-services.jpg 1440w" sizes="(max-width:900px) 92vw, 640px" alt="Écran Services de ClutchX : services désactivés, en cours et inutiles encore actifs, puis la liste Sans risque" width="720" height="450" fetchpriority="high">
+        <figcaption>Système › Services, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>La plupart des services Windows dorment en attendant qu’on les appelle. Les arrêter ne change presque rien aux FPS.</li><li>Les candidats raisonnables : télémétrie, fax, cartes hors connexion, mode démo, rapports d’erreurs, registre à distance, à condition de ne pas utiliser la fonction.</li><li>À ne jamais couper sans raison précise : Windows Update, pare-feu, antivirus, audio, réseau, Plug and Play, Wi-Fi ou Bluetooth si tu t’en sers.</li><li>Préfère <span class="ui">Manuel</span> à <span class="ui">Désactivé</span> quand tu doutes : le service ne démarre plus tout seul, mais reste disponible si une application en a besoin.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Côté FPS</span><b>Presque rien à gagner</b><p>La plupart des services dorment en attendant qu’on les appelle.</p></div>
+    <div><span class="gd-chip">Candidats raisonnables</span><b>Si tu n’utilises pas la fonction</b><p>Télémétrie, fax, cartes hors connexion, mode démo, rapports d’erreurs, registre à distance.</p></div>
+    <div><span class="gd-chip a">Jamais sans raison</span><b>Update, pare-feu, audio, réseau</b><p>Ni l’antivirus, ni Plug and Play, ni le Wi-Fi ou le Bluetooth si tu t’en sers. Dans le doute, Manuel.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, un service Windows ?</h2>
-    <div>
-      <p>Un service est un programme sans fenêtre qui tourne en arrière-plan : il gère l’impression, les mises à jour, le son, le réseau, la recherche de fichiers, l’antivirus… Chaque service a un <strong>type de démarrage</strong> :</p>
-      <div class="tbl"><table><thead><tr><th>Type</th><th>Ce qu’il fait</th></tr></thead><tbody>
-        <tr><td>Automatique</td><td>Démarre avec Windows.</td></tr>
-        <tr><td>Automatique (début différé)</td><td>Démarre un peu après l’ouverture de session.</td></tr>
-        <tr><td>Manuel</td><td>Ne démarre que si un programme ou Windows le demande. Beaucoup de services sont déjà dans ce cas.</td></tr>
-        <tr><td>Désactivé</td><td>Ne peut plus démarrer du tout, même si une application en a besoin.</td></tr>
-      </tbody></table></div>
-      <p>Ce détail est essentiel : un service en <strong>Manuel</strong> qui n’est pas en cours d’exécution ne consomme déjà rien. Le passer en Désactivé ne fait rien gagner, mais peut faire échouer une fonction qui en aurait besoin plus tard.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#effet">L’effet réel</a><a href="#liste">Lesquels toucher</a><a href="#risques">Les risques</a><a href="#activer">Modifier un service</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p>Un service au repos occupe un peu de mémoire et presque pas de processeur. Sur un PC avec 16 Go de mémoire ou plus, en arrêter une dizaine ne libère pas de quoi changer ce que tu vois en jeu. Les cas où le gain est concret :</p>
-      <ul>
-        <li><strong>un service qui travaille vraiment pendant le jeu</strong>, par exemple l’indexation de la recherche Windows qui parcourt un gros disque, ou une synchronisation ;</li>
-        <li><strong>un PC avec peu de mémoire</strong> (8 Go ou moins), où chaque centaine de Mo compte ;</li>
-        <li><strong>la confidentialité</strong> : couper la télémétrie est un choix légitime, même sans effet sur les FPS.</li>
-      </ul>
-      <p>Pour le reste, les listes « 50 services à désactiver » relèvent surtout du placebo, avec un vrai risque de casser quelque chose des semaines plus tard, quand plus personne ne se souvient du réglage. Si tu cherches la cause de <a href="fps-qui-chutent.html">FPS qui chutent</a> ou de <a href="saccades-windows-11.html">saccades</a>, les services sont rarement en cause.</p>
-    </div>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, un service Windows ?</h2>
+    <p>Un service est un programme sans fenêtre qui tourne en arrière-plan : il gère l’impression, les mises à jour, le son, le réseau, la recherche de fichiers, l’antivirus… Chaque service a un <strong>type de démarrage</strong> :</p>
+    <div class="tbl"><table><thead><tr><th>Type</th><th>Ce qu’il fait</th></tr></thead><tbody>
+      <tr><td>Automatique</td><td>Démarre avec Windows.</td></tr>
+      <tr><td>Automatique (début différé)</td><td>Démarre un peu après l’ouverture de session.</td></tr>
+      <tr><td>Manuel</td><td>Ne démarre que si un programme ou Windows le demande. Beaucoup de services sont déjà dans ce cas.</td></tr>
+      <tr><td>Désactivé</td><td>Ne peut plus démarrer du tout, même si une application en a besoin.</td></tr>
+    </tbody></table></div>
+    <p>Ce détail est essentiel : un service en <strong>Manuel</strong> qui n’est pas en cours d’exécution ne consomme déjà rien. Le passer en Désactivé ne fait rien gagner, mais peut faire échouer une fonction qui en aurait besoin plus tard.</p>
 
-    <h2 class="rv" id="liste">Lesquels sont sans risque, lesquels ne pas toucher</h2>
-    <div>
-      <p>Microsoft publie, pour Windows Server avec l’expérience bureau, une liste de services classés « peut être désactivé » ou « ne pas désactiver » (<a href="https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server" rel="noopener">recommandations de Microsoft sur les services système</a>). Elle vise les serveurs, pas les PC de jeu, mais elle donne une idée de la prudence nécessaire. Notre classement pour un PC de jeu à la maison :</p>
-      <div class="tbl"><table><thead><tr><th>Catégorie</th><th>Exemples</th><th>Condition</th></tr></thead><tbody>
-        <tr><td>Sans risque</td><td>Télémétrie (DiagTrack), Fax, Gestionnaire de cartes téléchargées, Mode démonstration magasin, Registre à distance, Service Windows Insider, Rapports d’erreurs Windows</td><td>Tu n’utilises pas la fonction</td></tr>
-        <tr><td>Selon ton usage</td><td>Recherche Windows (indexation), SysMain, Géolocalisation, Téléphonie, Partage de connexion</td><td>Tu sais ce que tu perds (recherche plus lente, appli Cartes sans position…)</td></tr>
-        <tr><td>Avec prudence</td><td>Spouleur d’impression, Clavier tactile, Biométrie (Windows Hello), services Xbox, Bluetooth</td><td>Seulement si tu n’as ni imprimante, ni écran tactile, ni Windows Hello, ni manette Xbox, ni Game Pass, ni appareil Bluetooth</td></tr>
-        <tr><td>Ne pas toucher</td><td>Windows Update, Optimisation de la distribution, pare-feu, antivirus Microsoft Defender, Centre de sécurité, audio Windows, client DHCP et DNS, Plug and Play, Wi-Fi si tu es en Wi-Fi</td><td>Ils font fonctionner Windows, le réseau ou la sécurité</td></tr>
-      </tbody></table></div>
-    </div>
-
-    <div class="callout warn"><strong>Attention</strong><p>Désactiver Windows Update bloque les correctifs de sécurité. Couper l’Optimisation de la distribution peut bloquer les téléchargements de Windows Update et du Microsoft Store, donc aussi des jeux Game Pass. Désactiver le pare-feu ou l’antivirus sans solution de remplacement laisse ton PC exposé. Aucune de ces options ne fait gagner de FPS.</p></div>
-
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <ul>
-        <li><strong>Fonction cassée plus tard</strong> : imprimante qui ne répond plus, manette non détectée, Windows Hello qui ne marche plus, recherche vide. Le lien avec le service coupé n’est pas évident.</li>
-        <li><strong>Dépendances</strong> : certains services en appellent d’autres. En couper un peut en bloquer plusieurs.</li>
-        <li><strong>Mises à jour</strong> : une mise à jour majeure de Windows peut remettre des services à leur état par défaut, ou au contraire échouer si un service requis est désactivé.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="activer">Comment modifier un service</h2>
-    <div>
-      <ol>
-        <li>Touche Windows + R, tape <code>services.msc</code>, Entrée.</li>
-        <li>Double-clique sur le service. Note son <span class="ui">Type de démarrage</span> actuel avant de toucher à quoi que ce soit.</li>
-        <li>Choisis <span class="ui">Manuel</span> (recommandé) ou <span class="ui">Désactivé</span>, puis <span class="ui">Appliquer</span>. Le bouton <span class="ui">Arrêter</span> stoppe le service tout de suite.</li>
-      </ol>
-      <p>En ligne de commande, dans un terminal administrateur : <code>sc config NomDuService start= demand</code> pour Manuel, <code>sc config NomDuService start= disabled</code> pour Désactivé. L’espace après <code>start=</code> est obligatoire. Le nom du service est celui affiché dans ses propriétés (par exemple <code>DiagTrack</code>), pas le nom long.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Remets le type de démarrage que tu avais noté et clique sur <span class="ui">Démarrer</span>. Si tu ne l’as pas noté, la page de Microsoft citée plus haut donne le type par défaut de nombreux services. En cas de gros souci (Windows Update ou réseau cassé), un point de restauration créé avant les changements remet les services comme avant : voir le <a href="reparation.html">guide de réparation</a>.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX a une page dédiée : <span class="ui">Système</span> › <span class="ui">Services</span>. Les services y sont classés en trois groupes : <strong>Sans risque</strong>, <strong>Modéré</strong> (« utiles selon ton usage ») et <strong>Sensible</strong> (sécurité et connexion). Seuls les services présents sur ton PC s’affichent, chacun avec une phrase qui explique à quoi il sert.</p>
-      <ul>
-        <li>Un bouton propose de désactiver d’un coup les services <strong>sans risque</strong> encore actifs au démarrage ; tu peux décocher ceux que tu veux garder.</li>
-        <li>Pour un service <strong>sensible</strong> (pare-feu, antivirus, Wi-Fi, Bluetooth, Xbox, impression…), ClutchX affiche un avertissement et demande de cocher une case avant d’agir.</li>
-        <li>Avant chaque changement, ClutchX enregistre le type de démarrage d’origine. Le remettre en marche restaure exactement cet état.</li>
-      </ul>
-      <p>Point important : ClutchX passe les services en <strong>Désactivé</strong>, pas en Manuel. C’est sans conséquence pour les services sans risque, mais c’est une raison de plus de bien lire l’avertissement des services sensibles. Le pack <strong>Stabilité</strong> désactive aussi quelques services (télémétrie, recherche Windows, SysMain, rapports d’erreurs, cartes hors connexion, registre à distance, suivi des liens distribués, utilisation des données) ; tu peux les décocher dans l’aperçu du pack. La page Services ne propose ni Windows Update ni l’Optimisation de la distribution.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Désactiver des services augmente-t-il les FPS ?</summary><div class="ans"><p>Presque jamais de façon visible. L’effet se limite à un peu de mémoire et d’activité en arrière-plan en moins. C’est utile sur un PC avec peu de mémoire, beaucoup moins sur un PC récent.</p></div></details>
-      <details><summary>Faut-il désactiver SysMain (SuperFetch) sur un SSD ?</summary><div class="ans"><p>Ce n’est pas obligatoire. SysMain précharge des applications en mémoire. Sur un SSD rapide l’intérêt est moindre, mais le couper n’apporte rien de garanti en jeu. Teste si ton disque travaille beaucoup au démarrage.</p></div></details>
-      <details><summary>Manuel ou Désactivé, que choisir ?</summary><div class="ans"><p>Manuel quand tu doutes : le service ne démarre plus de lui-même mais reste disponible. Désactivé seulement pour un service dont tu es sûr de ne jamais avoir besoin.</p></div></details>
-      <details><summary>Un « debloat » qui coupe tout est-il une bonne idée ?</summary><div class="ans"><p>Non. Les scripts qui désactivent des dizaines de services d’un coup cassent souvent des fonctions sans gain mesurable, et sont difficiles à annuler sans sauvegarde de l’état d’origine.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p>Un service au repos occupe un peu de mémoire et presque pas de processeur. Sur un PC avec 16 Go de mémoire ou plus, en arrêter une dizaine ne libère pas de quoi changer ce que tu vois en jeu. Les cas où le gain est concret :</p>
     <ul>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer sans casser Windows</a></li>
-      <li><a href="reglage-game-bar.html">Xbox Game Bar et Game DVR</a></li>
-      <li><a href="fps-qui-chutent.html">FPS qui chutent</a></li>
-      <li><a href="antivirus.html">Guide antivirus</a></li>
-      <li><a href="methode.html">Notre méthode de mesure</a></li>
+      <li><strong>un service qui travaille vraiment pendant le jeu</strong>, par exemple l’indexation de la recherche Windows qui parcourt un gros disque, ou une synchronisation ;</li>
+      <li><strong>un PC avec peu de mémoire</strong> (8 Go ou moins), où chaque centaine de Mo compte ;</li>
+      <li><strong>la confidentialité</strong> : couper la télémétrie est un choix légitime, même sans effet sur les FPS.</li>
     </ul>
+    <p>Pour le reste, les listes « 50 services à désactiver » relèvent surtout du placebo, avec un vrai risque de casser quelque chose des semaines plus tard, quand plus personne ne se souvient du réglage. Si tu cherches la cause de <a href="fps-qui-chutent.html">FPS qui chutent</a> ou de <a href="saccades-windows-11.html">saccades</a>, les services sont rarement en cause.</p>
+
+    <h2 id="liste">Lesquels sont sans risque, lesquels ne pas toucher</h2>
+    <p>Microsoft publie, pour Windows Server avec l’expérience bureau, une liste de services classés « peut être désactivé » ou « ne pas désactiver » (<a href="https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server" rel="noopener">recommandations de Microsoft sur les services système</a>). Elle vise les serveurs, pas les PC de jeu, mais elle donne une idée de la prudence nécessaire. Notre classement pour un PC de jeu à la maison :</p>
+    <div class="tbl"><table><thead><tr><th>Catégorie</th><th>Exemples</th><th>Condition</th></tr></thead><tbody>
+      <tr><td>Sans risque</td><td>Télémétrie (DiagTrack), Fax, Gestionnaire de cartes téléchargées, Mode démonstration magasin, Registre à distance, Service Windows Insider, Rapports d’erreurs Windows</td><td>Tu n’utilises pas la fonction</td></tr>
+      <tr><td>Selon ton usage</td><td>Recherche Windows (indexation), SysMain, Géolocalisation, Téléphonie, Partage de connexion</td><td>Tu sais ce que tu perds (recherche plus lente, appli Cartes sans position…)</td></tr>
+      <tr><td>Avec prudence</td><td>Spouleur d’impression, Clavier tactile, Biométrie (Windows Hello), services Xbox, Bluetooth</td><td>Seulement si tu n’as ni imprimante, ni écran tactile, ni Windows Hello, ni manette Xbox, ni Game Pass, ni appareil Bluetooth</td></tr>
+      <tr><td>Ne pas toucher</td><td>Windows Update, Optimisation de la distribution, pare-feu, antivirus Microsoft Defender, Centre de sécurité, audio Windows, client DHCP et DNS, Plug and Play, Wi-Fi si tu es en Wi-Fi</td><td>Ils font fonctionner Windows, le réseau ou la sécurité</td></tr>
+    </tbody></table></div>
+
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>Attention</b><p>Désactiver Windows Update bloque les correctifs de sécurité. Couper l’Optimisation de la distribution peut bloquer les téléchargements de Windows Update et du Microsoft Store, donc aussi des jeux Game Pass. Désactiver le pare-feu ou l’antivirus sans solution de remplacement laisse ton PC exposé. Aucune de ces options ne fait gagner de FPS.</p></div></div>
+
+    <h2 id="risques">Les risques</h2>
+    <ul>
+      <li><strong>Fonction cassée plus tard</strong> : imprimante qui ne répond plus, manette non détectée, Windows Hello qui ne marche plus, recherche vide. Le lien avec le service coupé n’est pas évident.</li>
+      <li><strong>Dépendances</strong> : certains services en appellent d’autres. En couper un peut en bloquer plusieurs.</li>
+      <li><strong>Mises à jour</strong> : une mise à jour majeure de Windows peut remettre des services à leur état par défaut, ou au contraire échouer si un service requis est désactivé.</li>
+    </ul>
+
+    <h2 id="activer">Comment modifier un service</h2>
+    <ol>
+      <li>Touche Windows + R, tape <code>services.msc</code>, Entrée.</li>
+      <li>Double-clique sur le service. Note son <span class="ui">Type de démarrage</span> actuel avant de toucher à quoi que ce soit.</li>
+      <li>Choisis <span class="ui">Manuel</span> (recommandé) ou <span class="ui">Désactivé</span>, puis <span class="ui">Appliquer</span>. Le bouton <span class="ui">Arrêter</span> stoppe le service tout de suite.</li>
+    </ol>
+    <p>En ligne de commande, dans un terminal administrateur : <code>sc config NomDuService start= demand</code> pour Manuel, <code>sc config NomDuService start= disabled</code> pour Désactivé. L’espace après <code>start=</code> est obligatoire. Le nom du service est celui affiché dans ses propriétés (par exemple <code>DiagTrack</code>), pas le nom long.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Remets le type de démarrage que tu avais noté et clique sur <span class="ui">Démarrer</span>. Si tu ne l’as pas noté, la page de Microsoft citée plus haut donne le type par défaut de nombreux services. En cas de gros souci (Windows Update ou réseau cassé), un point de restauration créé avant les changements remet les services comme avant : voir le <a href="reparation.html">guide de réparation</a>.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX a une page dédiée : <span class="ui">Système</span> › <span class="ui">Services</span>. Les services y sont classés en trois groupes : <strong>Sans risque</strong>, <strong>Modéré</strong> (« utiles selon ton usage ») et <strong>Sensible</strong> (sécurité et connexion). Seuls les services présents sur ton PC s’affichent, chacun avec une phrase qui explique à quoi il sert.</p>
+    <ul>
+      <li>Un bouton propose de désactiver d’un coup les services <strong>sans risque</strong> encore actifs au démarrage ; tu peux décocher ceux que tu veux garder.</li>
+      <li>Pour un service <strong>sensible</strong> (pare-feu, antivirus, Wi-Fi, Bluetooth, Xbox, impression…), ClutchX affiche un avertissement et demande de cocher une case avant d’agir.</li>
+      <li>Avant chaque changement, ClutchX enregistre le type de démarrage d’origine. Le remettre en marche restaure exactement cet état.</li>
+    </ul>
+    <p>Point important : ClutchX passe les services en <strong>Désactivé</strong>, pas en Manuel. C’est sans conséquence pour les services sans risque, mais c’est une raison de plus de bien lire l’avertissement des services sensibles. Le pack <strong>Stabilité</strong> désactive aussi quelques services (télémétrie, recherche Windows, SysMain, rapports d’erreurs, cartes hors connexion, registre à distance, suivi des liens distribués, utilisation des données) ; tu peux les décocher dans l’aperçu du pack. La page Services ne propose ni Windows Update ni l’Optimisation de la distribution.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Désactiver des services augmente-t-il les FPS ?</summary><p>Presque jamais de façon visible. L’effet se limite à un peu de mémoire et d’activité en arrière-plan en moins. C’est utile sur un PC avec peu de mémoire, beaucoup moins sur un PC récent.</p></details>
+      <details class="mx-faq"><summary>Faut-il désactiver SysMain (SuperFetch) sur un SSD ?</summary><p>Ce n’est pas obligatoire. SysMain précharge des applications en mémoire. Sur un SSD rapide l’intérêt est moindre, mais le couper n’apporte rien de garanti en jeu. Teste si ton disque travaille beaucoup au démarrage.</p></details>
+      <details class="mx-faq"><summary>Manuel ou Désactivé, que choisir ?</summary><p>Manuel quand tu doutes : le service ne démarre plus de lui-même mais reste disponible. Désactivé seulement pour un service dont tu es sûr de ne jamais avoir besoin.</p></details>
+      <details class="mx-faq"><summary>Un « debloat » qui coupe tout est-il une bonne idée ?</summary><p>Non. Les scripts qui désactivent des dizaines de services d’un coup cassent souvent des fonctions sans gain mesurable, et sont difficiles à annuler sans sauvegarde de l’état d’origine.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer sans casser Windows</b></a>
+      <a href="reglage-game-bar.html"><small>À lire</small><b>Xbox Game Bar et Game DVR</b></a>
+      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent</b></a>
+      <a href="antivirus.html"><small>Aide</small><b>Guide antivirus</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Notre méthode de mesure</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

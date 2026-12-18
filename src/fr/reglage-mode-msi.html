@@ -7,106 +7,138 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:chip}} Réglage Windows</span>
-    <h1 class="page-h">Mode MSI pour carte graphique : à quoi ça sert, et faut-il l’activer ?</h1>
-    <p class="lead">Le mode MSI pour carte graphique change la façon dont la carte prévient le processeur qu’elle a besoin de lui. C’est un mécanisme moderne, souvent déjà activé par le pilote. Le forcer à la main n’a d’intérêt que s’il ne l’est pas, et une erreur peut mener à un écran noir au démarrage. À manier avec méthode.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 7 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Mode MSI pour carte graphique : <em>à quoi ça sert</em>, et faut-il l’activer ?</h1>
+      <p class="gd-lead" data-apparition data-delai="150">Le mode MSI pour carte graphique change la façon dont la carte prévient le processeur qu’elle a besoin de lui. C’est un mécanisme moderne, souvent déjà activé par le pilote. Le forcer à la main n’a d’intérêt que s’il ne l’est pas, et une erreur peut mener à un écran noir au démarrage. À manier avec méthode.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>7 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Carte graphique</p></div>
+        <div class="mx-tws">
+          <div class="mx-tw"><div><b>Mode MSI pour le GPU (interruptions)</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Packs Latence, Performance · confirmation et point de restauration</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
+        </div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <div class="mx-carte mx-app gd-histo" data-app="historique" role="group" aria-label="Historique de l’app (exemple)">
+        <div class="gd-histo-t"><b>Historique</b><span>essaie Annuler</span></div>
+        <div class="mx-histo">
+          <div class="mx-hl"><div class="mx-r"><time>21:04</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Mode MSI pour le GPU</b><span data-alt="Revenu à la valeur d’origine">Carte graphique · Désactivé → Activé</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+        </div>
+        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
+        <span class="mx-ex">exemple</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>Les interruptions MSI remplacent les anciennes interruptions par ligne : le périphérique écrit un message en mémoire au lieu d’utiliser une broche partagée.</li><li>Microsoft prévoit que c’est le pilote qui active MSI lors de son installation. Beaucoup de pilotes graphiques récents le font déjà.</li><li>Si MSI est déjà actif, le forcer ne change rien. S’il ne l’est pas, l’activer peut réduire des problèmes de partage d’interruption, mais l’effet sur les FPS n’est pas garanti.</li><li>En cas d’écran noir, le mode sans échec permet de remettre la valeur d’origine.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Le principe</span><b>Un message, pas une broche</b><p>Le périphérique écrit un message en mémoire au lieu d’utiliser une ligne d’interruption partagée.</p></div>
+    <div><span class="gd-chip">Souvent déjà fait</span><b>Le pilote l’active</b><p>Microsoft prévoit que le pilote active MSI. Si c’est déjà le cas, le forcer ne change rien.</p></div>
+    <div><span class="gd-chip a">En cas d’écran noir</span><b>Le mode sans échec</b><p>Il permet de remettre la valeur d’origine. L’effet sur les FPS n’est pas garanti.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, le mode MSI ?</h2>
-    <div>
-      <p>Quand un périphérique (carte graphique, carte réseau, contrôleur USB) a besoin du processeur, il déclenche une <strong>interruption</strong>. Historiquement, cela passait par une ligne physique, parfois partagée entre plusieurs appareils : le processeur devait alors demander à chacun qui l’avait appelé.</p>
-      <p>Les <strong>interruptions signalées par message</strong> (<em>Message Signaled Interrupts</em>, MSI), introduites avec PCI 2.2, fonctionnent autrement : le périphérique écrit une valeur à une adresse mémoire précise pour déclencher l’interruption. Pas de ligne partagée, et une extension, MSI-X, permet à un même appareil d’utiliser de nombreux messages distincts. Microsoft le décrit dans son <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-message-signaled-interrupts" rel="noopener">introduction aux interruptions MSI</a>.</p>
-      <p>Point clé : selon Microsoft, c’est le <strong>fichier d’installation du pilote</strong> qui doit activer MSI, en écrivant la valeur <code>MSISupported</code> à 1 dans le registre de l’appareil (<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/enabling-message-signaled-interrupts-in-the-registry" rel="noopener">activer MSI dans le registre</a>). Si le fabricant ne l’a pas fait, c’est soit un oubli, soit un choix.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#effet">L’effet réel</a><a href="#verifier">Est-il déjà actif ?</a><a href="#risques">Les risques</a><a href="#activer">Activer ou désactiver</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p>Le mode MSI ne rend pas la carte graphique plus puissante. Il peut, dans certains cas, rendre la prise en charge de ses interruptions plus directe et éviter qu’elle partage une ligne avec un autre appareil. Concrètement :</p>
-      <ul>
-        <li><strong>MSI déjà actif</strong> (cas fréquent avec les pilotes graphiques récents) : forcer la valeur ne change strictement rien.</li>
-        <li><strong>MSI inactif et ligne partagée</strong> avec un autre appareil : l’activer peut réduire des problèmes de <a href="latence-dpc.html">latence DPC</a> ou de micro-saccades. C’est le seul cas où un effet est plausible.</li>
-        <li><strong>FPS moyens</strong> : nous n’avons trouvé aucune source sérieuse qui démontre un gain général de FPS. Les témoignages de joueurs existent, mais rarement avec une mesure propre.</li>
-      </ul>
-      <p>Si tu veux vérifier un effet, mesure la latence DPC et le <a href="frametime-1-low.html">frametime</a> avant et après, avec la <a href="methode.html">méthode du site</a>.</p>
-    </div>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, le mode MSI ?</h2>
+    <p>Quand un périphérique (carte graphique, carte réseau, contrôleur USB) a besoin du processeur, il déclenche une <strong>interruption</strong>. Historiquement, cela passait par une ligne physique, parfois partagée entre plusieurs appareils : le processeur devait alors demander à chacun qui l’avait appelé.</p>
+    <p>Les <strong>interruptions signalées par message</strong> (<em>Message Signaled Interrupts</em>, MSI), introduites avec PCI 2.2, fonctionnent autrement : le périphérique écrit une valeur à une adresse mémoire précise pour déclencher l’interruption. Pas de ligne partagée, et une extension, MSI-X, permet à un même appareil d’utiliser de nombreux messages distincts. Microsoft le décrit dans son <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-message-signaled-interrupts" rel="noopener">introduction aux interruptions MSI</a>.</p>
+    <p>Point clé : selon Microsoft, c’est le <strong>fichier d’installation du pilote</strong> qui doit activer MSI, en écrivant la valeur <code>MSISupported</code> à 1 dans le registre de l’appareil (<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/enabling-message-signaled-interrupts-in-the-registry" rel="noopener">activer MSI dans le registre</a>). Si le fabricant ne l’a pas fait, c’est soit un oubli, soit un choix.</p>
 
-    <h2 class="rv" id="verifier">Comment savoir si MSI est déjà actif</h2>
-    <div>
-      <ol>
-        <li>Ouvre le <span class="ui">Gestionnaire de périphériques</span> (clic droit sur le bouton Démarrer).</li>
-        <li>Menu <span class="ui">Affichage</span> › <span class="ui">Ressources par type</span>.</li>
-        <li>Déplie <span class="ui">Demande d’interruption (IRQ)</span> et cherche ta carte graphique. En général, un numéro d’IRQ négatif indique une interruption de type MSI ; un petit numéro positif partagé avec d’autres appareils indique le mode par ligne.</li>
-      </ol>
-      <p>Tu peux aussi regarder directement la valeur <code>MSISupported</code> dans le registre de l’appareil (chemin ci-dessous).</p>
-    </div>
-
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <ul>
-        <li><strong>Écran noir ou plantage au démarrage</strong> : si le périphérique ou son pilote gère mal MSI, Windows peut ne plus afficher d’image ou planter. C’est rare avec les cartes graphiques récentes, mais c’est le risque principal.</li>
-        <li><strong>Réinitialisation par le pilote</strong> : une mise à jour du pilote graphique réinstalle l’appareil et peut remettre la valeur d’origine. Le réglage manuel est donc à refaire, ou au contraire s’efface tout seul.</li>
-        <li><strong>Outils tiers</strong> : l’utilitaire souvent cité (« MSI Utility » ou « MSI mode utility ») est un outil communautaire, sans lien avec NVIDIA, AMD, Intel ou Microsoft, ni avec le fabricant MSI. Il modifie les mêmes valeurs de registre ; il permet aussi de régler une priorité d’interruption, un réglage encore moins documenté. Si tu l’utilises, note les valeurs d’origine.</li>
-      </ul>
-    </div>
-
-    <div class="callout warn"><strong>Avant de commencer</strong><p>Crée un point de restauration et vérifie que tu sais démarrer en mode sans échec (étapes plus bas). Ne modifie qu’un appareil à la fois, et jamais le contrôleur de stockage qui porte Windows sans savoir ce que tu fais.</p></div>
-
-    <h2 class="rv" id="activer">Comment activer ou désactiver le mode MSI</h2>
-    <div>
-      <ol>
-        <li>Dans le <span class="ui">Gestionnaire de périphériques</span>, ouvre les propriétés de ta carte graphique, onglet <span class="ui">Détails</span>, propriété <span class="ui">Chemin d’accès d’instance de périphérique</span>. Note la valeur (elle commence par <code>PCI\VEN_</code>).</li>
-        <li>Ouvre <code>regedit</code> et va dans <code>HKLM\SYSTEM\CurrentControlSet\Enum\PCI\</code>, puis dans le sous-dossier qui correspond à ce chemin.</li>
-        <li>Descends dans <code>Device Parameters\Interrupt Management\MessageSignaledInterruptProperties</code>. Crée la clé si elle n’existe pas.</li>
-        <li>Note la valeur actuelle de <code>MSISupported</code> (ou son absence), puis mets-la à <code>1</code> (DWORD) pour activer, <code>0</code> pour désactiver.</li>
-        <li>Redémarre.</li>
-      </ol>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière, même avec un écran noir</h2>
-    <div>
-      <p>Si Windows démarre : remets <code>MSISupported</code> à sa valeur d’origine (ou supprime-la si elle n’existait pas), puis redémarre.</p>
-      <p>Si l’écran reste noir :</p>
-      <ol>
-        <li>Force l’arrêt du PC trois fois de suite pendant le démarrage pour ouvrir l’environnement de récupération.</li>
-        <li><span class="ui">Dépannage</span> › <span class="ui">Options avancées</span> › <span class="ui">Paramètres</span> › <span class="ui">Redémarrer</span>, puis choisis <span class="ui">Activer le mode sans échec</span> (touche 4).</li>
-        <li>En mode sans échec, Windows utilise un pilote d’affichage de base : remets la valeur d’origine dans <code>regedit</code> et redémarre normalement.</li>
-        <li>Sinon, utilise <span class="ui">Restauration du système</span> depuis le même menu.</li>
-      </ol>
-      <p>Le <a href="reparation.html">guide de réparation</a> détaille ces étapes.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX propose <strong>« Mode MSI pour le GPU (interruptions) »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>. Il écrit <code>MSISupported</code> à 1 pour chaque appareil de la classe « carte graphique » trouvé sur le bus PCI, après avoir enregistré la valeur d’origine de chacun. Le réglage n’est annoncé comme réussi que si au moins une carte a bien reçu la valeur. Il est classé <strong>Impact moyen</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</p>
-      <p>Pour être clair : « Impact moyen » est le classement interne de l’app. Si ton pilote active déjà MSI, ce réglage ne change rien. Comme tout réglage expert, il demande une confirmation et crée un point de restauration. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet les valeurs d’origine ; en cas d’écran noir, la méthode du mode sans échec ci-dessus permet ensuite d’annuler depuis ClutchX. ClutchX ne règle pas le nombre de messages ni la priorité d’interruption.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Le mode MSI augmente-t-il les FPS ?</summary><div class="ans"><p>Pas de façon démontrée. Son intérêt possible porte sur la régularité et la latence des interruptions, et seulement si MSI n’était pas déjà actif.</p></div></details>
-      <details><summary>Faut-il le refaire après chaque mise à jour du pilote ?</summary><div class="ans"><p>Parfois. La réinstallation du pilote peut remettre la valeur par défaut. Vérifie avec le Gestionnaire de périphériques après une mise à jour.</p></div></details>
-      <details><summary>Et pour la carte réseau ou les contrôleurs USB ?</summary><div class="ans"><p>Le principe est le même, mais le risque aussi. Une carte réseau ou un contrôleur mal pris en charge peut cesser de fonctionner. Ne modifie qu’un appareil à la fois.</p></div></details>
-      <details><summary>« MSI » a-t-il un rapport avec la marque MSI ?</summary><div class="ans"><p>Aucun. Ici, MSI veut dire <em>Message Signaled Interrupts</em>, un mécanisme de la norme PCI.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p>Le mode MSI ne rend pas la carte graphique plus puissante. Il peut, dans certains cas, rendre la prise en charge de ses interruptions plus directe et éviter qu’elle partage une ligne avec un autre appareil. Concrètement :</p>
     <ul>
-      <li><a href="latence-dpc.html">Latence DPC : trouver le pilote qui fait saccader</a></li>
-      <li><a href="reglage-planification-gpu.html">Planification GPU (HAGS)</a></li>
-      <li><a href="input-lag.html">Réduire l’input lag</a></li>
-      <li><a href="reparation.html">Guide de réparation</a></li>
-      <li><a href="glossaire.html">Glossaire</a></li>
+      <li><strong>MSI déjà actif</strong> (cas fréquent avec les pilotes graphiques récents) : forcer la valeur ne change strictement rien.</li>
+      <li><strong>MSI inactif et ligne partagée</strong> avec un autre appareil : l’activer peut réduire des problèmes de <a href="latence-dpc.html">latence DPC</a> ou de micro-saccades. C’est le seul cas où un effet est plausible.</li>
+      <li><strong>FPS moyens</strong> : nous n’avons trouvé aucune source sérieuse qui démontre un gain général de FPS. Les témoignages de joueurs existent, mais rarement avec une mesure propre.</li>
     </ul>
+    <p>Si tu veux vérifier un effet, mesure la latence DPC et le <a href="frametime-1-low.html">frametime</a> avant et après, avec la <a href="methode.html">méthode du site</a>.</p>
+
+    <h2 id="verifier">Comment savoir si MSI est déjà actif</h2>
+    <ol>
+      <li>Ouvre le <span class="ui">Gestionnaire de périphériques</span> (clic droit sur le bouton Démarrer).</li>
+      <li>Menu <span class="ui">Affichage</span> › <span class="ui">Ressources par type</span>.</li>
+      <li>Déplie <span class="ui">Demande d’interruption (IRQ)</span> et cherche ta carte graphique. En général, un numéro d’IRQ négatif indique une interruption de type MSI ; un petit numéro positif partagé avec d’autres appareils indique le mode par ligne.</li>
+    </ol>
+    <p>Tu peux aussi regarder directement la valeur <code>MSISupported</code> dans le registre de l’appareil (chemin ci-dessous).</p>
+
+    <h2 id="risques">Les risques</h2>
+    <ul>
+      <li><strong>Écran noir ou plantage au démarrage</strong> : si le périphérique ou son pilote gère mal MSI, Windows peut ne plus afficher d’image ou planter. C’est rare avec les cartes graphiques récentes, mais c’est le risque principal.</li>
+      <li><strong>Réinitialisation par le pilote</strong> : une mise à jour du pilote graphique réinstalle l’appareil et peut remettre la valeur d’origine. Le réglage manuel est donc à refaire, ou au contraire s’efface tout seul.</li>
+      <li><strong>Outils tiers</strong> : l’utilitaire souvent cité (« MSI Utility » ou « MSI mode utility ») est un outil communautaire, sans lien avec NVIDIA, AMD, Intel ou Microsoft, ni avec le fabricant MSI. Il modifie les mêmes valeurs de registre ; il permet aussi de régler une priorité d’interruption, un réglage encore moins documenté. Si tu l’utilises, note les valeurs d’origine.</li>
+    </ul>
+
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>Avant de commencer</b><p>Crée un point de restauration et vérifie que tu sais démarrer en mode sans échec (étapes plus bas). Ne modifie qu’un appareil à la fois, et jamais le contrôleur de stockage qui porte Windows sans savoir ce que tu fais.</p></div></div>
+
+    <h2 id="activer">Comment activer ou désactiver le mode MSI</h2>
+    <ol>
+      <li>Dans le <span class="ui">Gestionnaire de périphériques</span>, ouvre les propriétés de ta carte graphique, onglet <span class="ui">Détails</span>, propriété <span class="ui">Chemin d’accès d’instance de périphérique</span>. Note la valeur (elle commence par <code>PCI\VEN_</code>).</li>
+      <li>Ouvre <code>regedit</code> et va dans <code>HKLM\SYSTEM\CurrentControlSet\Enum\PCI\</code>, puis dans le sous-dossier qui correspond à ce chemin.</li>
+      <li>Descends dans <code>Device Parameters\Interrupt Management\MessageSignaledInterruptProperties</code>. Crée la clé si elle n’existe pas.</li>
+      <li>Note la valeur actuelle de <code>MSISupported</code> (ou son absence), puis mets-la à <code>1</code> (DWORD) pour activer, <code>0</code> pour désactiver.</li>
+      <li>Redémarre.</li>
+    </ol>
+
+    <h2 id="revenir">Comment revenir en arrière, même avec un écran noir</h2>
+    <p>Si Windows démarre : remets <code>MSISupported</code> à sa valeur d’origine (ou supprime-la si elle n’existait pas), puis redémarre.</p>
+    <p>Si l’écran reste noir :</p>
+    <ol>
+      <li>Force l’arrêt du PC trois fois de suite pendant le démarrage pour ouvrir l’environnement de récupération.</li>
+      <li><span class="ui">Dépannage</span> › <span class="ui">Options avancées</span> › <span class="ui">Paramètres</span> › <span class="ui">Redémarrer</span>, puis choisis <span class="ui">Activer le mode sans échec</span> (touche 4).</li>
+      <li>En mode sans échec, Windows utilise un pilote d’affichage de base : remets la valeur d’origine dans <code>regedit</code> et redémarre normalement.</li>
+      <li>Sinon, utilise <span class="ui">Restauration du système</span> depuis le même menu.</li>
+    </ol>
+    <p>Le <a href="reparation.html">guide de réparation</a> détaille ces étapes.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX propose <strong>« Mode MSI pour le GPU (interruptions) »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>. Il écrit <code>MSISupported</code> à 1 pour chaque appareil de la classe « carte graphique » trouvé sur le bus PCI, après avoir enregistré la valeur d’origine de chacun. Le réglage n’est annoncé comme réussi que si au moins une carte a bien reçu la valeur. Il est classé <strong>Impact moyen</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</p>
+    <p>Pour être clair : « Impact moyen » est le classement interne de l’app. Si ton pilote active déjà MSI, ce réglage ne change rien. Comme tout réglage expert, il demande une confirmation et crée un point de restauration. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet les valeurs d’origine ; en cas d’écran noir, la méthode du mode sans échec ci-dessus permet ensuite d’annuler depuis ClutchX. ClutchX ne règle pas le nombre de messages ni la priorité d’interruption.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Le mode MSI augmente-t-il les FPS ?</summary><p>Pas de façon démontrée. Son intérêt possible porte sur la régularité et la latence des interruptions, et seulement si MSI n’était pas déjà actif.</p></details>
+      <details class="mx-faq"><summary>Faut-il le refaire après chaque mise à jour du pilote ?</summary><p>Parfois. La réinstallation du pilote peut remettre la valeur par défaut. Vérifie avec le Gestionnaire de périphériques après une mise à jour.</p></details>
+      <details class="mx-faq"><summary>Et pour la carte réseau ou les contrôleurs USB ?</summary><p>Le principe est le même, mais le risque aussi. Une carte réseau ou un contrôleur mal pris en charge peut cesser de fonctionner. Ne modifie qu’un appareil à la fois.</p></details>
+      <details class="mx-faq"><summary>« MSI » a-t-il un rapport avec la marque MSI ?</summary><p>Aucun. Ici, MSI veut dire <em>Message Signaled Interrupts</em>, un mécanisme de la norme PCI.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC : trouver le pilote qui fait saccader</b></a>
+      <a href="reglage-planification-gpu.html"><small>Réglage Windows</small><b>Planification GPU (HAGS)</b></a>
+      <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
+      <a href="reparation.html"><small>Kit de réparation</small><b>Guide de réparation</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

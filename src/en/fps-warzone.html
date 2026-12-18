@@ -7,82 +7,166 @@ schema: article
 crumb: jeux
 published: 2026-12-18
 updated: 2026-12-18
+css: motion, pages-jeux
+js: motion, pages-jeux
 -->
-<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
-<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
-<div class="v2 fiche">
-<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-warzone-960.jpg" srcset="{{r}}media/jeux/fonds/cod-warzone-960.jpg 960w, {{r}}media/jeux/fonds/cod-warzone.jpg 1920w" sizes="100vw" alt=""><!--fin--><i class="grain"></i></div><div class="w">
-  <div class="texte">
-    <span class="tag"><i></i>Battle royale · Activision</span>
-    <h1>Warzone on PC: fewer drops,<br><em>more consistency.</em></h1>
-    <p class="sub">Warzone is heavy, and sensitive to its shader cache, drivers and the software running alongside it. Here is what Activision documents, what you tune in the game and what Windows can still add.</p>
-    <div class="cta"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
-    <div class="meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></div>
+<div class="v3 j3">
+<section class="j3-h" aria-labelledby="t-h">
+  <div class="j3-vis" aria-hidden="true"><!--si visuels_officiels--><img class="mx-lent" src="{{r}}media/jeux/fonds/cod-warzone-960.jpg" srcset="{{r}}media/jeux/fonds/cod-warzone-960.jpg 960w, {{r}}media/jeux/fonds/cod-warzone.jpg 1920w" sizes="100vw" alt="" decoding="async"><!--fin--></div>
+  <div class="wrap j3-in">
+    <div class="j3-txt" data-apparition>
+      <span class="v3-k">Battle royale · Activision</span>
+      <h1 id="t-h">Warzone on PC: fewer drops,<br><em>steadier frames.</em></h1>
+      <p class="j3-p">Shaders, drivers, conflicting software: what Activision documents, in short.</p>
+      <div class="btns"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
+      <p class="j3-meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></p>
+    </div>
+    <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
+      <!--si visuels_officiels--><span class="lgo"><img class="jl jl-cod" src="{{r}}media/jeux/logos/cod.png" alt="Call of Duty" width="900" height="160" decoding="async"></span><!--fin-->
+      <h2 id="t-ess">The essentials</h2>
+      <ul><li>Shaders<b>Preload finished</b></li><li>Driver<b>Recommended version</b></li><li>TPM 2.0 and Secure Boot<b>Required</b></li><li>Connection<b>Wired</b></li><li>Software alongside<b>As little as possible</b></li></ul>
+      <small>Based on Activision’s help pages, read on 18 December 2026.</small>
+    </aside>
   </div>
-  <div class="fj-carte">
-    <!--si visuels_officiels--><span class="lgo"><img class="jl jl-cod" src="{{r}}media/jeux/logos/cod.png" alt="Call of Duty" width="900" height="160" decoding="async"></span><!--sinon--><span class="nomjeu">Warzone</span><!--fin-->
-    <h2>The essentials</h2>
-    <ul class="fj-cle"><li>Shaders<b>Preload finished</b></li><li>Driver<b>Recommended version</b></li><li>TPM 2.0 and Secure Boot<b>Required</b></li><li>Connection<b>Wired</b></li><li>Software alongside<b>As little as possible</b></li></ul>
-    <small>Based on Activision support, read on 18 December 2026.</small>
-  </div>
-</div></section>
-
-<section class="bloc" id="reglages" aria-labelledby="t-reglages">
-  <div class="tete"><div><span class="eti"><b>01</b>In the game</span><h2 id="t-reglages">The settings<br><em>that prevent drops.</em></h2></div><p>Call of Duty menus change from one season to the next: we describe what each setting does rather than a path that would soon be wrong.</p></div>
-  <div class="rg-grille"><div class="rg rv"><small>At first launch</small><h3>Shader preloading</h3><span class="val">Let it finish</span><p>Activision asks you to let it complete before playing: leaving the main menu interrupts it and can cause performance problems.</p></div><div class="rg rv"><small>Graphics settings</small><h3>Upscaling (DLSS, FSR)</h3><span class="val">If FPS fall short</span><p>Renders at a lower resolution, then scales the picture up. NVIDIA and Activision announce DLSS 4 and FSR 4 in recent Call of Duty games. Frame generation raises displayed FPS but adds a little latency.</p></div><div class="rg rv"><small>Graphics settings</small><h3>NVIDIA Reflex</h3><span class="val">On</span><p>Present in recent Call of Duty games according to NVIDIA. It shortens the graphics card’s queue when it runs flat out.</p></div><div class="rg rv"><small>Graphics settings</small><h3>FPS limit</h3><span class="val">A little below what you hold</span><p>A steady limit avoids hitches when the load varies. With a G-Sync or FreeSync monitor, set it a few frames below its refresh rate.</p></div><div class="rg rv"><small>Graphics settings</small><h3>Share of video memory used</h3><span class="val">Keep some headroom</span><p>When video memory overflows, drops follow. Keep some headroom, especially with 8 GB or less.</p></div><div class="rg rv"><small>Requirements</small><h3>DirectX 12 and AVX</h3><span class="val">Required</span><p>Warzone requires DirectX 12 and a CPU with AVX instructions. With an Intel Arc card, Resizable BAR is mandatory.</p></div></div>
+  <div class="j3-xf mx-flotte" aria-hidden="true"><i>✓</i><div><b>Stability pack ready</b><small>restore point first</small></div></div>
 </section>
+<p class="j3-bandeau"><span class="wrap"><span><b>ClutchX tunes Windows, not the game.</b> Nothing injected, everything can be undone.</span></span></p>
 
-<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
-  <div class="tete"><div><span class="eti"><b>02</b>Measure</span><h2 id="t-mesurer">Measure after<br><em>the shaders.</em></h2></div><p>Before shader preloading is done, the figures mean nothing. Measure afterwards, always the same way.</p></div>
-  <ol class="pas rv"><li><b>Turn on the counters</b>FPS, server latency, packet loss. Activision does not document this menu: the gaming press places it in the interface settings, Telemetry section.</li><li><b>Wait for the preload to finish</b>Take your measurements once the shaders are ready, and again after a game or driver update.</li><li><b>One change at a time</b>Same mode, same area, several matches.</li></ol>
-</section>
-
-<section class="bloc" id="windows" aria-labelledby="t-windows">
-  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Windows and driver:<br><em>what Activision asks.</em></h2></div></div>
-  <div class="txt rv"><ul>
-<li><strong>Graphics driver</strong>: Activision lists the versions it recommends for NVIDIA, AMD and Intel on <a href="https://support.activision.com/warzone-2/articles/warzone-2-pc-troubleshooting" rel="noopener">its troubleshooting page</a>. For stability on NVIDIA, it also recommends the latest version of Windows 11.</li>
-<li><strong>Conflicting software</strong>: Activision mentions monitoring, overclocking and hardware tuning software to turn off if the game crashes or lags, and recommends excluding the whole game folder from antivirus scans.</li>
-<li><strong>ASLR</strong>: if you turned this Windows protection off, turn it back on. Activision lists it among the causes of a game that won’t start.</li>
-<li><strong>High-performance power mode</strong>, and a laptop plugged in.</li>
-</ul></div>
-  <div class="fj-note"><b>Required:</b> TPM 2.0 and Secure Boot. Without them, Activision blocks all of Warzone’s online modes. You need a BIOS in UEFI mode, a GPT disk and Windows 10 22H2 or later. Never turn either off to “optimize”.</div>
-</section>
-
-<section class="bloc" id="reseau" aria-labelledby="t-reseau">
-  <div class="tete"><div><span class="eti"><b>04</b>Network</span><h2 id="t-reseau">Network:<br><em>wired, and nothing alongside.</em></h2></div></div>
-  <div class="txt rv"><p>Activision does not publish where its servers are. Its connection advice:</p>
-<ul>
-<li>Check the online services status first on <a href="https://support.activision.com/onlineservices" rel="noopener">Activision’s page</a>.</li>
-<li>Use a wired Ethernet connection, which Activision “strongly recommends”.</li>
-<li>Restart the router, and avoid streaming and downloads during the match.</li>
-<li>If connecting stays difficult: try UPnP, then port forwarding, with <a href="https://support.activision.com/articles/ports-used-for-call-of-duty-games" rel="noopener">the official port list</a>.</li>
-</ul></div>
-</section>
-
-<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
-  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">What ClutchX changes,<br><em>and what it doesn’t.</em></h2></div><p>ClutchX tunes Windows, not Warzone: it injects nothing into the game and touches neither its files nor its settings.</p></div>
-  <div class="cx rv">
-    <div class="tuile"><small>Most useful here: Stability pack</small><h3>What ClutchX handles</h3><ul><li>Driver latency (DPC) measured, faulty driver named.<em>Diagnosis</em></li><li>Fixes flicker and stutter on affected PCs.<em>Display (MPO)</em></li><li>No automatic disk cleanup in the background.<em>Background</em></li><li>Limits Windows Update automatic restarts.<em>Background</em></li><li>Ping measured to Activision, DNS servers tested and compared.<em>Network</em></li></ul></div>
-    <div class="tuile non"><small>Stays in the game or at home</small><h3>What it doesn’t handle</h3><ul><li>The game’s graphics settings and shader preloading.</li><li>The match server and the quality of your connection.</li><li>TPM, Secure Boot and ASLR: no pack touches them.</li></ul><div class="btns"><a class="btn sec" href="features.html">Features</a><a class="btn sec" href="../methode.html" hreflang="fr">Our method (in French)</a></div></div>
+<section class="v3-sec" id="reglages" aria-labelledby="t-reglages">
+  <div class="wrap">
+    <span class="v3-k">Two places</span>
+    <h2 id="t-reglages" data-titre>The game on one side, <em>Windows on the other.</em></h2>
+    <div class="j3-cote">
+      <div class="j3-col" data-apparition>
+        <h3>In Warzone</h3><p class="j3-q">Described by what they do: menus change every season</p>
+        <ul class="j3-rg">
+          <li><div><b>Shader preloading</b><small>First launch</small><p>Leaving the main menu interrupts it.</p></div><span class="v3-chip r">Let it finish</span></li>
+          <li><div><b>Upscaling (DLSS, FSR)</b><small>Graphics</small><p>Lower render, upscaled image.</p></div><span class="v3-chip">If FPS fall short</span></li>
+          <li><div><b>NVIDIA Reflex</b><small>Graphics</small><p>Shorter GPU queue.</p></div><span class="v3-chip r">On</span></li>
+          <li><div><b>FPS limit</b><small>Graphics</small><p>Avoids hitches.</p></div><span class="v3-chip">Just below your max</span></li>
+          <li><div><b>Video memory used</b><small>Graphics</small><p>Full memory = drops.</p></div><span class="v3-chip">Keep some headroom</span></li>
+          <li><div><b>DirectX 12 and AVX</b><small>Requirements</small><p>Intel Arc: Resizable BAR required.</p></div><span class="v3-chip a">Required</span></li>
+        </ul>
+      </div>
+      <div class="j3-plus" aria-hidden="true">+</div>
+      <div class="j3-col" data-apparition data-delai="120">
+        <h3>In Windows</h3><p class="j3-q">Tick them off as you go</p>
+        <ul class="j3-rg j3-sw" data-liste-windows>
+          <li><label><span><b>Driver at the recommended version</b><small>The one Activision lists</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Overclocking and monitoring tools closed</b><small>If the game crashes</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Game folder excluded from the antivirus</b><small>The game folder only</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>ASLR turned back on</b><small>If you had turned it off</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+        </ul>
+        <p class="j3-compte"><span data-compte data-modele="{n} of {t} ticked" aria-live="polite">0 of 4 ticked</span><span class="j3-ok" data-fait hidden>Windows is ready.</span></p>
+        <div class="v3-alerte"><i aria-hidden="true">!</i><p><b>Don’t:</b> turn off TPM 2.0 or Secure Boot. They are required, or online modes stop working.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="bloc" id="faq" aria-labelledby="t-faq">
-  <div class="faq">
-    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Frequently asked<br><em>questions.</em></h2><p>Short answers, based on Activision support.</p></div>
-    <div class="qs"><details><summary>Why does Warzone lag after an update?<i></i></summary><div><p>Often because of shaders: let the preload finish in the main menu before starting a match, as Activision asks. Also check that your driver matches the recommended version.</p></div></details><details><summary>Warzone blocks online modes: what should I do?<i></i></summary><div><p>Check TPM 2.0 and Secure Boot, both required for Warzone. Activision offers a checking tool, the Secure Attestation Wizard, on its dedicated page.</p></div></details><details><summary>Should I close monitoring software?<i></i></summary><div><p>If the game crashes or lags, yes: Activision lists monitoring, overclocking and hardware tuning software among known conflicts.</p></div></details><details><summary>Does frame generation make the game more responsive?<i></i></summary><div><p>No. It raises displayed FPS but adds a little latency. For responsiveness, rely on Reflex and a steady FPS limit instead.</p></div></details></div>
-  </div>
-  <div class="autres">
-    <p class="sources">Sources: <a href="https://support.activision.com/warzone-2/articles/pc-system-requirements-for-warzone-2" rel="noopener">System requirements (Activision)</a> · <a href="https://support.activision.com/warzone-2/articles/warzone-2-pc-troubleshooting" rel="noopener">Warzone PC troubleshooting (Activision)</a> · <a href="https://support.activision.com/articles/trusted-platform-module-and-secure-boot" rel="noopener">TPM 2.0 and Secure Boot (Activision)</a> · <a href="https://support.activision.com/articles/ports-used-for-call-of-duty-games" rel="noopener">Ports used (Activision)</a> · <a href="https://nvidia.com/en-us/geforce/news/call-of-duty-black-ops-7-geforce-game-ready-driver" rel="noopener">NVIDIA and Call of Duty (NVIDIA)</a></p>
-    <p class="sources">Other games:</p>
-    <div class="gar"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></div>
-    <p class="marques-fj">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+<section class="v3-sec s" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="wrap">
+    <span class="v3-k">Measure</span>
+    <h2 id="t-mesurer" data-titre>Measure before <em>you change.</em></h2>
+    <ol class="j3-pas" data-cascade="110">
+      <li><b>Wait for the shaders</b>Let the preload finish before measuring.</li>
+      <li><b>Turn on the counters</b>In-game counters (FPS, server latency, loss). Menu described by the press, not by Activision.</li>
+      <li><b>Compare like for like</b>Same mode, same area, several matches.</li>
+    </ol>
   </div>
 </section>
 
-<!-- Action block: page-specific heading, shared buttons (_partiels/<langue>/action-boutons.html, where the waitlist will plug in). -->
-<section class="bloc" aria-labelledby="t-action">
-  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-warzone-960.jpg" srcset="{{r}}media/jeux/fonds/cod-warzone-960.jpg 960w, {{r}}media/jeux/fonds/cod-warzone.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"><!--fin--></div>
-  <div class="fj-action rv"><span class="eti"><b>07</b>Take action</span><h2 id="t-action">Tune Windows for Warzone<br><em>with ClutchX.</em></h2><p>Warzone’s settings stay in Warzone. ClutchX takes care of Windows, spots the driver that holds things up, measures before and after, and undoes everything in one click. Look around the demo first.</p>{{inc:action-boutons}}</div>
+<section class="v3-sec" id="reseau" aria-labelledby="t-reseau">
+  <div class="wrap">
+    <span class="v3-k">Network</span>
+    <h2 id="t-reseau" data-titre>Ping and loss: <em>start with the cable.</em></h2>
+    <div class="j3-res">
+      <div class="j3-gros mot" data-apparition="zoom"><strong>Ethernet</strong><span>“strongly recommended”</span><small>According to Activision.</small></div>
+      <ul class="j3-puces" data-cascade="90">
+        <li>Service status first.</li>
+        <li>Router restarted, no streaming.</li>
+        <li>UPnP, then the official port forwarding.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="v3-sec s" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="wrap">
+    <div class="j3-pk">
+      <div>
+        <span class="v3-k">The recommended pack</span>
+        <h2 id="t-clutchx" data-titre>Stability <em>first.</em></h2>
+        <p class="v3-lead">One click, a restore point first, everything undoable from History. ClutchX injects nothing into Warzone and touches neither its files nor its settings.</p>
+        <div class="mx-carte mx-app mx-packs" data-app="packs" data-actif="stabilite" data-cadence="900" role="group" aria-label="Pack card from the app (example)">
+          <h3>Pack</h3>
+          <div class="mx-pk" data-pack="latence"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><b>Latency</b><small>restart</small></div><span class="mx-pk-actif"><span class="mx-chip">Active</span><span class="mx-pk-r" title="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Switch</span></div>
+          <div class="mx-pk mx-on" data-pack="stabilite"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Stability</b><small>active · restart</small></div><span class="mx-pk-actif"><span class="mx-chip">Active</span><span class="mx-pk-r" title="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Switch</span></div>
+          <div class="mx-pk" data-pack="performance"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 6.3L21 12l-6.4 2.7L12 21l-2.6-6.3L3 12l6.4-2.7z"/></svg></span><div><b>Performance</b><small>restart</small></div><span class="mx-pk-actif"><span class="mx-chip">Active</span><span class="mx-pk-r" title="Restore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Switch</span></div>
+          <p>One pack active at a time · restore point before every change.</p>
+          <span class="mx-ex">example</span>
+        </div>
+      </div>
+      <div class="j3-cartes">
+        <div class="mx-carte mx-app mx-pack" data-app="pack" id="j3-pack" data-texte-pret="Ready · {n} settings" data-texte-cours="Applying {i} of {n}" data-texte-fin="Applied · {n} settings · restore point created">
+          <div class="mx-ch"><span class="mx-tl mx-rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><b>What the Stability pack tunes</b><span class="mx-chip" data-pack-chip data-avant="Switch" data-apres="Active">Active</span></div>
+          <ul>
+            <li class="mx-on"><span class="mx-ck"></span>Faulty driver named (DPC latency)</li>
+            <li class="mx-on"><span class="mx-ck"></span>MPO fixed if your PC is affected</li>
+            <li class="mx-on"><span class="mx-ck"></span>Automatic disk cleanup off</li>
+            <li class="mx-on"><span class="mx-ck"></span>Windows Update restarts limited</li>
+          </ul>
+          <div class="mx-barre"><i></i></div>
+          <div class="mx-pack-pied"><span data-etat aria-live="polite">Applied · 4 settings · restore point created</span><span class="mx-ex">example</span></div>
+          <div class="mx-toast mx-toast-bas" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Pack applied</b><small>Undo it in History</small></div><i class="mx-toast-temps"></i></div>
+        </div>
+        <p class="j3-rejouer"><button class="btn sec sm" type="button" data-rejouer="#j3-pack">Apply the pack</button><span class="v3-ex">demo</span><span>Driver latency (DPC) measured before and after.</span></p>
+        <div class="j3-non">
+          <h3>What it doesn’t handle</h3>
+          <ul><li>Graphics settings and shaders.</li><li>The server.</li><li>TPM, Secure Boot, ASLR.</li></ul>
+          <div class="btns"><a class="btn sec sm" href="features.html">Features</a><a class="btn sec sm" href="security.html">Our method</a></div>
+        </div>
+      </div>
+    </div>
+    <figure class="j3-ov">
+      <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-warzone-960.jpg" srcset="{{r}}media/jeux/fonds/cod-warzone-960.jpg 960w, {{r}}media/jeux/fonds/cod-warzone.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
+      <figcaption data-apparition><b>During the match</b>ClutchX game mode shows ping, load and temperatures over the game. Ctrl + Shift + F to hide it. No FPS counter: the app doesn’t measure FPS.<br><span class="v3-ex">example values</span></figcaption>
+      <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Game mode window (example)">
+        <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Game mode</b><span class="mx-ov-live">Live</span><span class="mx-ov-ag">Expand</span></div>
+        <div class="mx-ov-ping"><strong data-direct-v="31" data-ecart="3" data-periode="2">31</strong><span>ms · ping</span></div>
+        <div class="mx-ov-g">
+          <div><small>CPU</small><strong data-direct-v="52" data-ecart="7" data-suffixe=" %">52 %</strong></div>
+          <div><small>Graphics card</small><strong data-direct-v="94" data-ecart="3" data-suffixe=" %">94 %</strong></div>
+          <div><small>CPU temp.</small><strong data-direct-v="61" data-ecart="2" data-suffixe=" °C">61 °C</strong></div>
+          <div><small>GPU temp.</small><strong data-direct-v="72" data-ecart="2" data-suffixe=" °C">72 °C</strong></div>
+        </div>
+        <p class="mx-ov-k">Ctrl + Shift + F to hide · stays over the game</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="v3-sec" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="j3-faq">
+      <div><span class="v3-k">Questions</span><h2 id="t-faq" data-titre>Frequently asked <em>questions.</em></h2><p class="v3-lead">Short answers, based on Activision’s help pages.</p></div>
+      <div>
+        <details class="mx-faq"><summary>Lagging after an update?</summary><p>Let the shader preload finish, then check the driver version.</p></details>
+        <details class="mx-faq"><summary>Online modes blocked?</summary><p>Check TPM 2.0 and Secure Boot with Activision’s Secure Attestation Wizard.</p></details>
+        <details class="mx-faq"><summary>Does frame generation make it more responsive?</summary><p>No: more FPS on screen, but a little more latency.</p></details>
+      </div>
+    </div>
+    <p class="j3-src">Sources: <a href="https://support.activision.com/warzone-2/articles/pc-system-requirements-for-warzone-2" rel="noopener">System requirements (Activision)</a> · <a href="https://support.activision.com/warzone-2/articles/warzone-2-pc-troubleshooting" rel="noopener">Warzone PC troubleshooting (Activision)</a> · <a href="https://support.activision.com/articles/trusted-platform-module-and-secure-boot" rel="noopener">TPM 2.0 and Secure Boot (Activision)</a> · <a href="https://support.activision.com/articles/ports-used-for-call-of-duty-games" rel="noopener">Ports used (Activision)</a> · <a href="https://nvidia.com/en-us/geforce/news/call-of-duty-black-ops-7-geforce-game-ready-driver" rel="noopener">NVIDIA and Call of Duty (NVIDIA)</a></p>
+    <nav class="j3-autres" aria-label="The other guides"><a href="fps-valorant.html">Valorant</a><a href="fps-cs2.html">Counter-Strike 2</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-lol.html">League of Legends</a><a href="by-game.html">All games</a></nav>
+    <p class="j3-marques">Trademarks, logos and artwork belong to their respective owners. ClutchX is not affiliated with any publisher and changes neither the games’ files nor their settings.</p>
+  </div>
+</section>
+
+<section class="v3-act" aria-labelledby="t-action">
+  <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-mw3-960.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="wrap">
+    <div data-apparition><h2 id="t-action">Tune Windows for Warzone <em>with ClutchX.</em></h2><p>The game keeps its settings. ClutchX tunes Windows, measures, and undoes it all in one click.</p></div>
+    {{inc:action-boutons}}
+  </div>
 </section>
 </div>

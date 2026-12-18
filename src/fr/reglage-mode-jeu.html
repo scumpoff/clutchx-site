@@ -7,88 +7,122 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:gamepad}} Réglage Windows</span>
-    <h1 class="page-h">Mode jeu de Windows 11 : faut-il l’activer ou le désactiver ?</h1>
-    <p class="lead">Le mode jeu de Windows 11 : activer ou pas ? Laisse-le activé, c’est d’ailleurs le réglage par défaut. Il ne transforme pas un PC, mais il donne la priorité au jeu au premier plan et empêche Windows Update de s’inviter pendant ta partie. Le couper n’a de sens que pour tester un problème précis.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 6 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Mode jeu de Windows 11 : <em>faut-il l’activer ou le désactiver ?</em></h1>
+      <p class="gd-lead" data-apparition data-delai="150">Le mode jeu de Windows 11 : activer ou pas ? Laisse-le activé, c’est d’ailleurs le réglage par défaut. Il ne transforme pas un PC, mais il donne la priorité au jeu au premier plan et empêche Windows Update de s’inviter pendant ta partie. Le couper n’a de sens que pour tester un problème précis.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>6 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Jeu &amp; capture</p></div>
+        <div class="mx-tws">
+          <div class="mx-tw"><div><b>Activer le Mode Jeu de Windows</b><span class="mx-imps"><span class="mx-imp">Impact léger</span></span><p>Packs Stabilité, Performance · sans redémarrage</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
+        </div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <div class="mx-carte mx-app gd-histo" data-app="historique" role="group" aria-label="Historique de l’app (exemple)">
+        <div class="gd-histo-t"><b>Historique</b><span>essaie Annuler</span></div>
+        <div class="mx-histo">
+          <div class="mx-hl"><div class="mx-r"><time>21:04</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Activer le Mode Jeu de Windows</b><span data-alt="Revenu à la valeur d’origine">Jeu &amp; capture · Désactivé → Activé</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+        </div>
+        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
+        <span class="mx-ex">exemple</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>Le mode jeu est activé par défaut sous Windows 10 et 11.</li><li>Il donne au jeu au premier plan un accès prioritaire au processeur et à la carte graphique, et retarde les installations de pilotes et les demandes de redémarrage de Windows Update.</li><li>Le gain dépend de ce qui tourne en arrière-plan : sur un PC propre, il est faible ; sur un PC chargé, il aide à garder une fréquence d’images plus régulière.</li><li>Le désactiver ne fait pas gagner de FPS. Fais-le seulement pour diagnostiquer un souci avec un jeu ou un logiciel de streaming.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Par défaut</span><b>Déjà activé</b><p>Sous Windows 10 et 11, le mode jeu est actif dès le départ.</p></div>
+    <div><span class="gd-chip">Ce qu’il fait</span><b>Priorité au jeu</b><p>Accès prioritaire au processeur et à la carte graphique, installations de pilotes et redémarrages retardés.</p></div>
+    <div><span class="gd-chip a">À ne pas faire</span><b>Le couper pour des FPS</b><p>Ça ne fait rien gagner. Coupe-le seulement pour diagnostiquer un souci de jeu ou de streaming.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, le mode jeu de Windows ?</h2>
-    <div>
-      <p>Le mode jeu (<em>Game Mode</em>) est une fonction de Windows qui se déclenche toute seule quand il reconnaît un jeu au premier plan. Dans sa documentation pour développeurs, Microsoft explique qu’il accorde au jeu un accès exclusif ou prioritaire à des ressources matérielles, pour qu’il atteigne plus régulièrement ses objectifs de performance (<a href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/gamemode/game-mode-portal" rel="noopener">documentation Microsoft sur Game Mode</a>). La même page précise un point important : le gain est directement lié au nombre et au poids des autres activités qui tournent sur la machine.</p>
-      <p>Côté utilisateur, la page d’aide Xbox indique que le mode jeu empêche Windows Update d’installer des pilotes et d’afficher des notifications de redémarrage pendant que tu joues, et qu’il aide à obtenir une fréquence d’images plus stable selon le jeu et le PC (<a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/use-game-mode-gaming-on-pc" rel="noopener">Utiliser le mode jeu sur PC</a>).</p>
-      <p>Il ne touche ni à la fréquence de ton processeur, ni aux pilotes, ni au registre de façon durable : il agit seulement pendant que le jeu a le focus.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#effet">L’effet réel</a><a href="#risques">Les risques</a><a href="#activer">Activer ou désactiver</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p>Le mode jeu ne crée pas de puissance. Il répartit mieux celle que tu as quand plusieurs programmes se la disputent. Concrètement :</p>
-      <ul>
-        <li><strong>PC propre, peu de logiciels en fond</strong> : l’effet est difficile à mesurer. Ce n’est pas un placebo, mais il n’y a presque rien à arbitrer.</li>
-        <li><strong>PC chargé</strong> (navigateur avec beaucoup d’onglets, Discord, logiciels de marque, synchronisation de fichiers) : le mode jeu limite la concurrence pendant la partie, ce qui peut réduire les petites chutes ponctuelles.</li>
-        <li><strong>Mises à jour</strong> : le report des installations de pilotes et des redémarrages évite une baisse de performance ou une fenêtre surgie au mauvais moment. C’est souvent l’effet le plus concret.</li>
-      </ul>
-      <p>À l’époque des premières versions sous Windows 10, certains joueurs ont signalé des saccades avec le mode jeu activé dans quelques titres. Nous n’avons pas trouvé de source officielle récente confirmant un problème général sous Windows 11. Si tu as un doute sur un jeu précis, le plus simple est de comparer les deux réglages avec la <a href="methode.html">méthode de mesure</a>, en regardant les <a href="frametime-1-low.html">1 % low</a> plutôt que la moyenne.</p>
-    </div>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, le mode jeu de Windows ?</h2>
+    <p>Le mode jeu (<em>Game Mode</em>) est une fonction de Windows qui se déclenche toute seule quand il reconnaît un jeu au premier plan. Dans sa documentation pour développeurs, Microsoft explique qu’il accorde au jeu un accès exclusif ou prioritaire à des ressources matérielles, pour qu’il atteigne plus régulièrement ses objectifs de performance (<a href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/gamemode/game-mode-portal" rel="noopener">documentation Microsoft sur Game Mode</a>). La même page précise un point important : le gain est directement lié au nombre et au poids des autres activités qui tournent sur la machine.</p>
+    <p>Côté utilisateur, la page d’aide Xbox indique que le mode jeu empêche Windows Update d’installer des pilotes et d’afficher des notifications de redémarrage pendant que tu joues, et qu’il aide à obtenir une fréquence d’images plus stable selon le jeu et le PC (<a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/use-game-mode-gaming-on-pc" rel="noopener">Utiliser le mode jeu sur PC</a>).</p>
+    <p>Il ne touche ni à la fréquence de ton processeur, ni aux pilotes, ni au registre de façon durable : il agit seulement pendant que le jeu a le focus.</p>
 
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <p>Le mode jeu est un réglage sans danger : il se désactive instantanément, sans redémarrage, et ne laisse aucune trace. Les deux seuls effets secondaires connus sont mineurs :</p>
-      <ul>
-        <li><strong>Logiciels en arrière-plan moins prioritaires</strong> : un encodage vidéo, une diffusion en direct avec un logiciel lourd ou un rendu lancé à côté du jeu peuvent ralentir un peu, puisque le jeu passe devant.</li>
-        <li><strong>Mises à jour retardées</strong> : un pilote installé par Windows Update attendra la fin de ta session. C’est voulu, mais pense à laisser ton PC faire ses mises à jour de temps en temps.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="activer">Comment activer ou désactiver le mode jeu</h2>
-    <div>
-      <ol>
-        <li>Ouvre <span class="ui">Paramètres</span> (touche Windows + I).</li>
-        <li>Va dans <span class="ui">Jeux</span> › <span class="ui">Mode jeu</span>.</li>
-        <li>Bascule l’interrupteur <span class="ui">Mode jeu</span>. L’effet est immédiat, aucun redémarrage n’est nécessaire.</li>
-      </ol>
-      <p>Si la rubrique n’apparaît pas, ouvre la Xbox Game Bar (touche Windows + G), clique sur l’engrenage des paramètres : l’option se trouve aussi dans l’onglet général sur certaines versions.</p>
-      <p>Pour les curieux, le réglage correspond à la valeur <code>AutoGameModeEnabled</code> de la clé <code>HKCU\Software\Microsoft\GameBar</code> (1 = activé). Passe plutôt par les Paramètres : c’est plus simple et sans risque d’erreur.</p>
-    </div>
-
-    <div class="callout"><strong>Le mode jeu n’est pas la Game Bar</strong><p>On confond souvent les deux. Tu peux laisser le mode jeu activé et couper l’enregistrement en arrière-plan de la Game Bar, qui lui consomme réellement des ressources. Voir <a href="reglage-game-bar.html">Xbox Game Bar et Game DVR</a>.</p></div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Retourne dans <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Mode jeu</span> et remets l’interrupteur dans sa position d’origine. Il n’y a rien d’autre à restaurer.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX propose le réglage <strong>« Activer le Mode Jeu de Windows »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Jeu &amp; capture</span>. Il écrit les valeurs <code>AutoGameModeEnabled</code> et <code>AllowAutoGameMode</code> à 1 pour ton compte utilisateur. Il est classé <strong>Impact léger</strong>, non expert, <strong>sans redémarrage</strong>, et il fait partie des packs <strong>Stabilité</strong> et <strong>Performance</strong>.</p>
-      <p>ClutchX sert donc à s’assurer que le mode jeu est bien actif, par exemple s’il a été coupé par un autre logiciel ou un ancien guide. Il ne propose <strong>pas</strong> de le désactiver, faute de raison valable de le faire de façon permanente. Comme pour tous les réglages, l’état d’origine est sauvegardé : <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet les valeurs telles qu’elles étaient.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Le mode jeu augmente-t-il les FPS ?</summary><div class="ans"><p>Rarement de façon visible sur la moyenne. Son intérêt est surtout la régularité quand d’autres programmes tournent, et l’absence de mises à jour en pleine partie.</p></div></details>
-      <details><summary>Faut-il désactiver le mode jeu pour streamer ?</summary><div class="ans"><p>Pas forcément. Si ton logiciel de diffusion encode avec la carte graphique, le mode jeu gêne peu. Si tu encodes avec le processeur et que le stream saccade, essaie de le couper et compare.</p></div></details>
-      <details><summary>Le mode jeu marche-t-il avec tous les jeux ?</summary><div class="ans"><p>Microsoft indique qu’il fonctionne par défaut pour la plupart des jeux Windows, sans action de ta part ni du développeur. Windows doit seulement reconnaître le programme comme un jeu.</p></div></details>
-      <details><summary>Mode jeu et plan d’alimentation, c’est pareil ?</summary><div class="ans"><p>Non. Le mode jeu gère les priorités entre programmes ; le plan d’alimentation gère la fréquence et la mise en veille du processeur. Voir <a href="reglage-plan-alimentation.html">le guide du plan d’alimentation</a>.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p>Le mode jeu ne crée pas de puissance. Il répartit mieux celle que tu as quand plusieurs programmes se la disputent. Concrètement :</p>
     <ul>
-      <li><a href="reglage-game-bar.html">Xbox Game Bar et Game DVR : désactiver pour gagner des FPS ?</a></li>
-      <li><a href="reglage-services-windows.html">Désactiver des services Windows pour jouer</a></li>
-      <li><a href="fps-qui-chutent.html">FPS qui chutent : les causes à vérifier</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer</a></li>
-      <li><a href="glossaire.html">Glossaire</a></li>
+      <li><strong>PC propre, peu de logiciels en fond</strong> : l’effet est difficile à mesurer. Ce n’est pas un placebo, mais il n’y a presque rien à arbitrer.</li>
+      <li><strong>PC chargé</strong> (navigateur avec beaucoup d’onglets, Discord, logiciels de marque, synchronisation de fichiers) : le mode jeu limite la concurrence pendant la partie, ce qui peut réduire les petites chutes ponctuelles.</li>
+      <li><strong>Mises à jour</strong> : le report des installations de pilotes et des redémarrages évite une baisse de performance ou une fenêtre surgie au mauvais moment. C’est souvent l’effet le plus concret.</li>
     </ul>
+    <p>À l’époque des premières versions sous Windows 10, certains joueurs ont signalé des saccades avec le mode jeu activé dans quelques titres. Nous n’avons pas trouvé de source officielle récente confirmant un problème général sous Windows 11. Si tu as un doute sur un jeu précis, le plus simple est de comparer les deux réglages avec la <a href="methode.html">méthode de mesure</a>, en regardant les <a href="frametime-1-low.html">1 % low</a> plutôt que la moyenne.</p>
+
+    <h2 id="risques">Les risques</h2>
+    <p>Le mode jeu est un réglage sans danger : il se désactive instantanément, sans redémarrage, et ne laisse aucune trace. Les deux seuls effets secondaires connus sont mineurs :</p>
+    <ul>
+      <li><strong>Logiciels en arrière-plan moins prioritaires</strong> : un encodage vidéo, une diffusion en direct avec un logiciel lourd ou un rendu lancé à côté du jeu peuvent ralentir un peu, puisque le jeu passe devant.</li>
+      <li><strong>Mises à jour retardées</strong> : un pilote installé par Windows Update attendra la fin de ta session. C’est voulu, mais pense à laisser ton PC faire ses mises à jour de temps en temps.</li>
+    </ul>
+
+    <h2 id="activer">Comment activer ou désactiver le mode jeu</h2>
+    <ol>
+      <li>Ouvre <span class="ui">Paramètres</span> (touche Windows + I).</li>
+      <li>Va dans <span class="ui">Jeux</span> › <span class="ui">Mode jeu</span>.</li>
+      <li>Bascule l’interrupteur <span class="ui">Mode jeu</span>. L’effet est immédiat, aucun redémarrage n’est nécessaire.</li>
+    </ol>
+    <p>Si la rubrique n’apparaît pas, ouvre la Xbox Game Bar (touche Windows + G), clique sur l’engrenage des paramètres : l’option se trouve aussi dans l’onglet général sur certaines versions.</p>
+    <p>Pour les curieux, le réglage correspond à la valeur <code>AutoGameModeEnabled</code> de la clé <code>HKCU\Software\Microsoft\GameBar</code> (1 = activé). Passe plutôt par les Paramètres : c’est plus simple et sans risque d’erreur.</p>
+
+    <div class="gd-call" data-apparition><i aria-hidden="true">✓</i><div><b>Le mode jeu n’est pas la Game Bar</b><p>On confond souvent les deux. Tu peux laisser le mode jeu activé et couper l’enregistrement en arrière-plan de la Game Bar, qui lui consomme réellement des ressources. Voir <a href="reglage-game-bar.html">Xbox Game Bar et Game DVR</a>.</p></div></div>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Retourne dans <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Mode jeu</span> et remets l’interrupteur dans sa position d’origine. Il n’y a rien d’autre à restaurer.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX propose le réglage <strong>« Activer le Mode Jeu de Windows »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Jeu &amp; capture</span>. Il écrit les valeurs <code>AutoGameModeEnabled</code> et <code>AllowAutoGameMode</code> à 1 pour ton compte utilisateur. Il est classé <strong>Impact léger</strong>, non expert, <strong>sans redémarrage</strong>, et il fait partie des packs <strong>Stabilité</strong> et <strong>Performance</strong>.</p>
+    <p>ClutchX sert donc à s’assurer que le mode jeu est bien actif, par exemple s’il a été coupé par un autre logiciel ou un ancien guide. Il ne propose <strong>pas</strong> de le désactiver, faute de raison valable de le faire de façon permanente. Comme pour tous les réglages, l’état d’origine est sauvegardé : <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet les valeurs telles qu’elles étaient.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Le mode jeu augmente-t-il les FPS ?</summary><p>Rarement de façon visible sur la moyenne. Son intérêt est surtout la régularité quand d’autres programmes tournent, et l’absence de mises à jour en pleine partie.</p></details>
+      <details class="mx-faq"><summary>Faut-il désactiver le mode jeu pour streamer ?</summary><p>Pas forcément. Si ton logiciel de diffusion encode avec la carte graphique, le mode jeu gêne peu. Si tu encodes avec le processeur et que le stream saccade, essaie de le couper et compare.</p></details>
+      <details class="mx-faq"><summary>Le mode jeu marche-t-il avec tous les jeux ?</summary><p>Microsoft indique qu’il fonctionne par défaut pour la plupart des jeux Windows, sans action de ta part ni du développeur. Windows doit seulement reconnaître le programme comme un jeu.</p></details>
+      <details class="mx-faq"><summary>Mode jeu et plan d’alimentation, c’est pareil ?</summary><p>Non. Le mode jeu gère les priorités entre programmes ; le plan d’alimentation gère la fréquence et la mise en veille du processeur. Voir <a href="reglage-plan-alimentation.html">le guide du plan d’alimentation</a>.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="reglage-game-bar.html"><small>À lire</small><b>Xbox Game Bar et Game DVR : désactiver pour gagner des FPS ?</b></a>
+      <a href="reglage-services-windows.html"><small>Réglage Windows</small><b>Désactiver des services Windows pour jouer</b></a>
+      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent : les causes à vérifier</b></a>
+      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

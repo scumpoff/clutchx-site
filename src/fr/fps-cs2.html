@@ -7,83 +7,167 @@ schema: article
 crumb: jeux
 published: 2026-12-18
 updated: 2026-12-18
+css: motion, pages-jeux
+js: motion, pages-jeux
 -->
-<link rel="stylesheet" href="{{r}}assets/css/accueil-v2.css">
-<link rel="stylesheet" href="{{r}}assets/css/fiches.css">
-<div class="v2 fiche">
-<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="100vw" alt=""><!--fin--><i class="grain"></i></div><div class="w">
-  <div class="texte">
-    <span class="tag"><i></i>FPS tactique · Valve</span>
-    <h1>Counter-Strike 2 : des FPS stables,<br><em>une latence au plus bas.</em></h1>
-    <p class="sub">Dans CS2, la régularité compte plus que le chiffre maximal. Voici les réglages du jeu qui comptent, les compteurs de Valve pour mesurer, et les options de lancement copiées partout qui ne servent à rien ou coupent une protection.</p>
-    <div class="cta"><a class="btn pri lg" href="#reglages">Voir les réglages</a><a class="btn sec lg" href="essayer.html">Essaie ClutchX</a></div>
-    <div class="meta"><span>Mis à jour le 18 décembre 2026</span><span>Sources : aide officielle de l’éditeur</span><span>Aucun gain chiffré promis</span></div>
+<div class="v3 j3">
+<section class="j3-h" aria-labelledby="t-h">
+  <div class="j3-vis" aria-hidden="true"><!--si visuels_officiels--><img class="mx-lent" src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="100vw" alt="" decoding="async"><!--fin--></div>
+  <div class="wrap j3-in">
+    <div class="j3-txt" data-apparition>
+      <span class="v3-k">FPS tactique · Valve</span>
+      <h1 id="t-h">Counter-Strike 2 : des FPS stables,<br><em>une latence au plus bas.</em></h1>
+      <p class="j3-p">Les réglages qui comptent, la télémétrie de Valve, et les options de lancement à oublier.</p>
+      <div class="btns"><a class="btn pri lg" href="#reglages">Voir les réglages</a><a class="btn sec lg" href="essayer.html">Essaie ClutchX</a></div>
+      <p class="j3-meta"><span>Mis à jour le 18 décembre 2026</span><span>Sources : aide officielle de l’éditeur</span><span>Aucun gain chiffré promis</span></p>
+    </div>
+    <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
+      <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-cs2" src="{{r}}media/jeux/logos/cs2.svg" alt="Counter-Strike 2" width="556" height="114" decoding="async"></span><!--fin-->
+      <h2 id="t-ess">L’essentiel</h2>
+      <ul><li>Limite d’IPS<b>Maximum FPS In Game</b></li><li>Reflex<b>Enabled</b></li><li>Compteurs<b>Game › Telemetry</b></li><li>Perte de paquets<b>Buffering si besoin</b></li><li>Mode de confiance<b>Laisser actif</b></li></ul>
+      <small>D’après Valve (aide Steam, non relue en entier) et NVIDIA.</small>
+    </aside>
   </div>
-  <div class="fj-carte">
-    <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-cs2" src="{{r}}media/jeux/logos/cs2.svg" alt="Counter-Strike 2" width="556" height="114" decoding="async"></span><!--sinon--><span class="nomjeu">Counter-Strike 2</span><!--fin-->
-    <h2>L’essentiel</h2>
-    <ul class="fj-cle"><li>Limite d’IPS<b>Maximum FPS In Game</b></li><li>NVIDIA Reflex<b>Enabled</b></li><li>Compteurs<b>Game › Telemetry</b></li><li>Perte de paquets<b>Buffering, si besoin</b></li><li>Mode de confiance<b>À laisser actif</b></li></ul>
-    <small>Libellés de la version anglaise du jeu, d’après Valve et NVIDIA.</small>
-  </div>
-</div></section>
-
-<section class="bloc" id="reglages" aria-labelledby="t-reglages">
-  <div class="tete"><div><span class="eti"><b>01</b>Dans le jeu</span><h2 id="t-reglages">Les réglages<br><em>qui comptent dans CS2.</em></h2></div><p>Les libellés sont ceux de la version anglaise, la plus documentée par Valve. La version française suit les mêmes menus.</p></div>
-  <div class="rg-grille"><div class="rg rv"><small>Settings › Video › Advanced Video</small><h3>NVIDIA Reflex Low Latency</h3><span class="val">Enabled</span><p>Réduit la file d’attente de la carte graphique. Selon NVIDIA, « Enabled + Boost » consomme un peu plus et coûte quelques IPS : à réserver à qui privilégie la latence.</p></div><div class="rg rv"><small>Settings › Video › Frame Pacing</small><h3>Maximum FPS In Game</h3><span class="val">Selon ton PC</span><p>Ajouté en juin 2024 et relié à la commande fps_max. Une limite que ton PC tient en permanence rend le temps d’image plus régulier.</p></div><div class="rg rv"><small>Settings › Video › Frame Pacing</small><h3>Maximum FPS In Menus</h3><span class="val">Bas</span><p>Limite les IPS dans les menus, où elles ne servent à rien : la carte graphique travaille moins entre deux parties.</p></div><div class="rg rv"><small>Settings › Game</small><h3>Buffering to smooth over packet loss / jitter</h3><span class="val">Aucun, sauf pertes</span><p>Lisse la perte de paquets et la gigue, mais ajoute de la latence. Ne passe à 1 ou 2 ticks que si ta connexion perd vraiment des paquets.</p></div><div class="rg rv"><small>Options de lancement Steam</small><h3>-tickrate et -high</h3><span class="val">À ne pas ajouter</span><p>Selon le wiki développeur de Valve, CS2 tourne à 64 ticks avec sous-ticks et -tickrate ne fait rien ; l’effet de -high n’est pas confirmé. Une option inconnue se teste seule, ou ne se met pas.</p></div><div class="rg rv"><small>Options de lancement Steam</small><h3>-allow_third_party_software</h3><span class="val">Jamais pour jouer</span><p>Désactive le mode de confiance, qui bloque les logiciels tiers qui interagissent avec le jeu. Ce n’est pas une optimisation.</p></div></div>
+  <div class="j3-xf mx-flotte" aria-hidden="true"><i>✓</i><div><b>Pack Latence prêt</b><small>point de restauration avant</small></div></div>
 </section>
+<p class="j3-bandeau"><span class="wrap"><span><b>ClutchX règle Windows, pas le jeu.</b> Rien d’injecté, tout est annulable.</span></span></p>
 
-<section class="bloc" id="mesurer" aria-labelledby="t-mesurer">
-  <div class="tete"><div><span class="eti"><b>02</b>Mesurer</span><h2 id="t-mesurer">Mesurer avec<br><em>la télémétrie de Valve.</em></h2></div><p>CS2 affiche lui-même tout ce qu’il faut pour juger un réglage : temps d’image, IPS, ping et qualité du réseau.</p></div>
-  <ol class="pas rv"><li><b>Active la télémétrie</b>Dans <span class="ui">Settings</span> › <span class="ui">Game</span> › <span class="ui">Telemetry</span>, affiche le temps d’image en millisecondes, les IPS moyennes, le ping et la qualité du réseau.</li><li><b>Lis bien la perte</b>Depuis novembre 2024, la perte affichée correspond aux ticks manqués : paquet perdu ou arrivé trop tard. L’affichage détaillé montre la perte et la gigue brutes.</li><li><b>Compare sur une même scène</b>Une démo ou une carte d’entraînement, plusieurs passes, une seule modification à la fois. La méthode : <a href="frametime-1-low.html">frametime et 1 % low</a>.</li></ol>
-</section>
-
-<section class="bloc" id="windows" aria-labelledby="t-windows">
-  <div class="tete"><div><span class="eti"><b>03</b>Windows</span><h2 id="t-windows">Windows et pilote,<br><em>sans recette miracle.</em></h2></div></div>
-  <div class="txt rv"><ul>
-<li><strong>Pilote graphique à jour</strong>, depuis le site du fabricant de ta carte.</li>
-<li><strong>Surcouches et logiciels de capture</strong> que tu n’utilises pas : ferme-les, chacun prend du temps processeur.</li>
-<li><strong>Mode d’alimentation performant</strong>, et PC portable sur secteur. <a href="reglage-plan-alimentation.html">Quel plan choisir</a>.</li>
-<li><strong>Micro-saccades</strong> malgré de bons IPS : cherche un pilote qui bloque le processeur avec la <a href="latence-dpc.html">latence DPC</a>.</li>
-</ul>
-<p>Le système anti-triche VAC détecte les triches installées, et le mode de confiance bloque les fichiers tiers qui interagissent avec le jeu. Un outil d’optimisation n’a aucune raison de toucher au jeu lui-même.</p></div>
-  
-</section>
-
-<section class="bloc" id="reseau" aria-labelledby="t-reseau">
-  <div class="tete"><div><span class="eti"><b>04</b>Réseau</span><h2 id="t-reseau">Réseau :<br><em>la stabilité avant tout.</em></h2></div></div>
-  <div class="txt rv"><p>Valve ne publie pas la liste de ses serveurs par pays. Ce que tu peux régler est de ton côté :</p>
-<ul>
-<li>Connexion filaire plutôt que Wi-Fi.</li>
-<li>Pas de téléchargement, d’envoi ni de streaming pendant la partie, y compris les mises à jour Steam.</li>
-<li>Si la télémétrie montre des pertes régulières, essaie la mise en mémoire tampon d’un tick, puis cherche la cause : Wi-Fi, box, câble.</li>
-</ul>
-<p>Toutes les causes et les tests : <a href="ping-eleve.html">ping élevé ou instable</a>.</p></div>
-</section>
-
-<section class="bloc" id="clutchx" aria-labelledby="t-clutchx">
-  <div class="tete"><div><span class="eti"><b>05</b>ClutchX</span><h2 id="t-clutchx">Ce que ClutchX change,<br><em>et ce qu’il ne change pas.</em></h2></div><p>ClutchX règle Windows, pas CS2 : il n’injecte rien dans le jeu, et le mode de confiance reste actif.</p></div>
-  <div class="cx rv">
-    <div class="tuile"><small>Le plus utile ici : pack Latence</small><h3>Ce que ClutchX règle</h3><ul><li>Plus d’accélération : la souris suit ta main 1:1.<em>Souris</em></li><li>Timer à 0,5 ms tant que ClutchX est ouvert.<em>Minuteries</em></li><li>Tâche « Jeux » de Windows en catégorie haute.<em>Ordonnanceur</em></li><li>Plus d’économie d’énergie sur la carte réseau.<em>Réseau</em></li><li>Latence des pilotes (DPC) et ping mesurés avant et après le pack.<em>Mesure</em></li></ul></div>
-    <div class="tuile non"><small>Reste dans le jeu ou chez toi</small><h3>Ce qu’il ne règle pas</h3><ul><li>Les réglages vidéo, Reflex et les options de lancement de CS2.</li><li>Le serveur de la partie et la qualité de ta connexion.</li><li>Le jeu lui-même : rien n’est injecté, aucun fichier du jeu n’est modifié.</li></ul><div class="btns"><a class="btn sec" href="fonctionnalites.html">Les fonctionnalités</a><a class="btn sec" href="methode.html">Notre méthode</a></div></div>
+<section class="v3-sec" id="reglages" aria-labelledby="t-reglages">
+  <div class="wrap">
+    <span class="v3-k">Deux endroits</span>
+    <h2 id="t-reglages" data-titre>Le jeu d’un côté, <em>Windows de l’autre.</em></h2>
+    <div class="j3-cote">
+      <div class="j3-col" data-apparition>
+        <h3>Dans Counter-Strike 2</h3><p class="j3-q">Toi, dans les menus du jeu (libellés anglais)</p>
+        <ul class="j3-rg">
+          <li><div><b>NVIDIA Reflex Low Latency</b><small>Video › Advanced Video</small><p>Moins de file d’attente GPU. Boost : plus de conso.</p></div><span class="v3-chip r">Enabled</span></li>
+          <li><div><b>Maximum FPS In Game</b><small>Video › Frame Pacing</small><p>Relié à fps_max. Limite tenue = images régulières.</p></div><span class="v3-chip">Selon ton PC</span></li>
+          <li><div><b>Maximum FPS In Menus</b><small>Video › Frame Pacing</small><p>Le GPU souffle entre deux parties.</p></div><span class="v3-chip">Bas</span></li>
+          <li><div><b>Buffering (packet loss / jitter)</b><small>Game</small><p>Lisse les pertes mais ajoute de la latence.</p></div><span class="v3-chip">Aucun</span></li>
+          <li><div><b>-tickrate, -high</b><small>Options de lancement Steam</small><p>CS2 est à 64 ticks avec sous-ticks : -tickrate ne fait rien.</p></div><span class="v3-chip a">À ne pas mettre</span></li>
+          <li><div><b>-allow_third_party_software</b><small>Options de lancement Steam</small><p>Coupe le mode de confiance. Pas une optimisation.</p></div><span class="v3-chip a">Jamais</span></li>
+        </ul>
+      </div>
+      <div class="j3-plus" aria-hidden="true">+</div>
+      <div class="j3-col" data-apparition data-delai="120">
+        <h3>Dans Windows</h3><p class="j3-q">Coche au fur et à mesure</p>
+        <ul class="j3-rg j3-sw" data-liste-windows>
+          <li><label><span><b>Pilote graphique à jour</b><small>Depuis le site de NVIDIA, AMD ou Intel</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Surcouches inutiles fermées</b><small>Celles que tu n’utilises pas en partie</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Mode d’alimentation performant</b><small>Portable sur secteur · <a href="reglage-plan-alimentation.html">quel plan choisir</a></small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Micro-saccades : pilote fautif cherché</b><small>La latence DPC · <a href="latence-dpc.html">le guide</a></small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+        </ul>
+        <p class="j3-compte"><span data-compte data-modele="{n} sur {t} cochés" aria-live="polite">0 sur 4 cochés</span><span class="j3-ok" data-fait hidden>Windows est prêt.</span></p>
+        <div class="v3-alerte"><i aria-hidden="true">!</i><p><b>À ne pas faire :</b> couper le mode de confiance. Rien ne doit s’injecter dans le jeu.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="bloc" id="faq" aria-labelledby="t-faq">
-  <div class="faq">
-    <div class="gauche"><span class="eti"><b>06</b>Questions</span><h2 id="t-faq">Questions<br><em>fréquentes.</em></h2><p>Les réponses courtes, d’après Valve et NVIDIA.</p></div>
-    <div class="qs"><details><summary>Quelles options de lancement mettre dans CS2 ?<i></i></summary><div><p>Le moins possible. Le wiki développeur de Valve indique que -tickrate ne fait rien dans CS2 et que l’effet de -high n’est pas confirmé. Et -allow_third_party_software désactive le mode de confiance : à éviter.</p></div></details><details><summary>fps_max 0, bonne idée ?<i></i></summary><div><p>fps_max 0 retire la limite. Avec Reflex actif, c’est possible. Sans Reflex, quand la carte graphique tourne à 100 %, une limite un peu sous ce que ton PC tient réduit souvent la latence : voir <a href="input-lag.html">réduire l’input lag</a>.</p></div></details><details><summary>Que veut dire la perte affichée dans la télémétrie ?<i></i></summary><div><p>Depuis novembre 2024, c’est le taux de ticks manqués : un paquet perdu ou arrivé trop tard pour le tick. L’affichage détaillé donne aussi la perte et la gigue brutes.</p></div></details><details><summary>Quelle configuration minimale pour CS2 ?<i></i></summary><div><p>Valve indique Windows 10, un processeur à 4 threads (Intel Core i5 750 ou mieux), 8 Go de RAM et une carte graphique compatible DirectX 11 avec 1 Go de mémoire. Valve ne publie pas de configuration recommandée.</p></div></details></div>
-  </div>
-  <div class="autres">
-    <p class="sources">Sources : <a href="https://help.steampowered.com/en/wizard/HelpWithGameTechnicalIssue?appid=730" rel="noopener">Configuration et aide technique CS2 (Steam, en anglais)</a> · <a href="https://help.steampowered.com/faqs/view/5E6F-5B36-5485-F6B9" rel="noopener">Télémétrie et mise en mémoire tampon (Steam, en anglais)</a> · <a href="https://help.steampowered.com/faqs/view/09A0-4879-4353-EF95" rel="noopener">Mode de confiance (Steam, en anglais)</a> · <a href="https://help.steampowered.com/faqs/view/571A-97DA-70E9-FF74" rel="noopener">VAC (Steam, en anglais)</a> · <a href="https://www.nvidia.com/en-us/geforce/news/counter-strike-2-released-featuring-nvidia-reflex" rel="noopener">NVIDIA Reflex dans CS2 (NVIDIA, en anglais)</a> · <a href="https://developer.valvesoftware.com/wiki/Command_line_options_(Source_2)" rel="noopener">Options de lancement Source 2 (wiki Valve, en anglais)</a></p>
-    <p class="sources">Les autres fiches :</p>
-    <div class="gar"><a href="fps-valorant.html">Valorant</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-warzone.html">Warzone</a><a href="fps-lol.html">League of Legends</a><a href="par-jeu.html">Tous les jeux</a></div>
-    <p class="marques-fj">Marques, logos et visuels appartenant à leurs propriétaires respectifs. ClutchX n’est affilié à aucun éditeur et ne modifie ni les fichiers ni les réglages des jeux.</p>
+<section class="v3-sec s" id="mesurer" aria-labelledby="t-mesurer">
+  <div class="wrap">
+    <span class="v3-k">Mesurer</span>
+    <h2 id="t-mesurer" data-titre>Mesurer avant <em>de changer.</em></h2>
+    <ol class="j3-pas" data-cascade="110">
+      <li><b>Ouvre la télémétrie</b>Game › Telemetry : temps d’image, IPS, ping, réseau.</li>
+      <li><b>Lis bien les pertes</b>La perte affichée = ticks manqués (depuis novembre 2024).</li>
+      <li><b>Rejoue la même démo</b>Plusieurs passes, une modification à la fois. La méthode : <a href="frametime-1-low.html">frametime et 1 % low</a>.</li>
+    </ol>
   </div>
 </section>
 
-<!-- Bloc d’action : titre propre à la page, boutons partagés (_partiels/<langue>/action-boutons.html, liste d’attente à brancher là). -->
-<section class="bloc" aria-labelledby="t-action">
-  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"><!--fin--></div>
-  <div class="fj-action rv"><span class="eti"><b>07</b>Passer à l’action</span><h2 id="t-action">Règle Windows pour CS2<br><em>avec ClutchX.</em></h2><p>Les réglages de CS2 restent dans CS2. ClutchX s’occupe de Windows, mesure la latence des pilotes et le ping avant et après, et annule tout en un clic. Regarde d’abord dans la démo.</p>{{inc:action-boutons}}</div>
+<section class="v3-sec" id="reseau" aria-labelledby="t-reseau">
+  <div class="wrap">
+    <span class="v3-k">Réseau</span>
+    <h2 id="t-reseau" data-titre>Ping et pertes : <em>d’abord le câble.</em></h2>
+    <div class="j3-res">
+      <div class="j3-gros" data-apparition="zoom"><strong data-compteur="64">64</strong><span>ticks par seconde</span><small>Avec sous-ticks, d’après le wiki développeur de Valve (communautaire).</small></div>
+      <ul class="j3-puces" data-cascade="90">
+        <li><b>Filaire</b> plutôt que Wi-Fi.</li>
+        <li>Rien ne télécharge pendant la partie, Steam compris.</li>
+        <li>Pertes régulières : 1 tick de buffering, puis chercher la cause.</li>
+        <li>Toutes les causes : <a href="ping-eleve.html">ping élevé</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="v3-sec s" id="clutchx" aria-labelledby="t-clutchx">
+  <div class="wrap">
+    <div class="j3-pk">
+      <div>
+        <span class="v3-k">Le pack conseillé</span>
+        <h2 id="t-clutchx" data-titre>Latence <em>d’abord.</em></h2>
+        <p class="v3-lead">Un clic, un point de restauration avant, tout annulable depuis l’Historique. ClutchX n’injecte rien dans Counter-Strike 2 et ne touche ni à ses fichiers ni à ses réglages.</p>
+        <div class="mx-carte mx-app mx-packs" data-app="packs" data-actif="latence" data-cadence="900" role="group" aria-label="Carte Pack de l’app (exemple)">
+          <h3>Pack</h3>
+          <div class="mx-pk mx-on" data-pack="latence"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><b>Latence</b><small>actif · redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
+          <div class="mx-pk" data-pack="stabilite"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Stabilité</b><small>redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
+          <div class="mx-pk" data-pack="performance"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 6.3L21 12l-6.4 2.7L12 21l-2.6-6.3L3 12l6.4-2.7z"/></svg></span><div><b>Performance</b><small>redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
+          <p>Un seul pack actif · point de restauration avant chaque changement.</p>
+          <span class="mx-ex">exemple</span>
+        </div>
+      </div>
+      <div class="j3-cartes">
+        <div class="mx-carte mx-app mx-pack" data-app="pack" id="j3-pack" data-texte-pret="Prêt · {n} réglages" data-texte-fin="Appliqué · {n} réglages · point de restauration créé">
+          <div class="mx-ch"><span class="mx-tl mx-rouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><b>Ce que règle le pack Latence</b><span class="mx-chip" data-pack-chip data-avant="Basculer" data-apres="Actif">Actif</span></div>
+          <ul>
+            <li class="mx-on"><span class="mx-ck"></span>Accélération de la souris coupée</li>
+            <li class="mx-on"><span class="mx-ck"></span>Timer à 0,5 ms tant que ClutchX est ouvert</li>
+            <li class="mx-on"><span class="mx-ck"></span>Tâche « Jeux » de Windows en priorité haute</li>
+            <li class="mx-on"><span class="mx-ck"></span>Économie d’énergie de la carte réseau coupée</li>
+          </ul>
+          <div class="mx-barre"><i></i></div>
+          <div class="mx-pack-pied"><span data-etat aria-live="polite">Appliqué · 4 réglages · point de restauration créé</span><span class="mx-ex">exemple</span></div>
+          <div class="mx-toast mx-toast-bas" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Pack appliqué</b><small>Annulable dans l’Historique</small></div><i class="mx-toast-temps"></i></div>
+        </div>
+        <p class="j3-rejouer"><button class="btn sec sm" type="button" data-rejouer="#j3-pack">Appliquer le pack</button><span class="v3-ex">démo</span><span>Latence des pilotes (DPC) et ping mesurés avant et après.</span></p>
+        <div class="j3-non">
+          <h3>Ce qu’il ne règle pas</h3>
+          <ul><li>Les réglages du jeu et les options de lancement.</li><li>Le serveur.</li><li>Le jeu lui-même.</li></ul>
+          <div class="btns"><a class="btn sec sm" href="fonctionnalites.html">Les fonctionnalités</a><a class="btn sec sm" href="methode.html">Notre méthode</a></div>
+        </div>
+      </div>
+    </div>
+    <figure class="j3-ov">
+      <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
+      <figcaption data-apparition><b>Pendant la partie</b>Le mode jeu de ClutchX affiche ping, charge et températures au-dessus du jeu. Ctrl + Maj + F pour le masquer. Aucun compteur d’IPS : l’app n’en mesure pas.<br><span class="v3-ex">valeurs d’exemple</span></figcaption>
+      <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Fenêtre du mode jeu (exemple)">
+        <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Mode jeu</b><span class="mx-ov-live">En direct</span><span class="mx-ov-ag">Agrandir</span></div>
+        <div class="mx-ov-ping"><strong data-direct-v="22" data-ecart="3" data-periode="2">22</strong><span>ms · ping</span></div>
+        <div class="mx-ov-g">
+          <div><small>Processeur</small><strong data-direct-v="41" data-ecart="7" data-suffixe=" %">41 %</strong></div>
+          <div><small>Carte graphique</small><strong data-direct-v="88" data-ecart="3" data-suffixe=" %">88 %</strong></div>
+          <div><small>Temp. processeur</small><strong data-direct-v="61" data-ecart="2" data-suffixe=" °C">61 °C</strong></div>
+          <div><small>Temp. carte graphique</small><strong data-direct-v="72" data-ecart="2" data-suffixe=" °C">72 °C</strong></div>
+        </div>
+        <p class="mx-ov-k">Ctrl + Maj + F pour masquer · reste au-dessus du jeu</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="v3-sec" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="j3-faq">
+      <div><span class="v3-k">Questions</span><h2 id="t-faq" data-titre>Questions <em>fréquentes.</em></h2><p class="v3-lead">Les réponses courtes, d’après Valve (aide Steam, non relue en entier) et NVIDIA.</p></div>
+      <div>
+        <details class="mx-faq"><summary>Quelles options de lancement mettre ?</summary><p>Le moins possible. -tickrate ne fait rien, -allow_third_party_software coupe le mode de confiance.</p></details>
+        <details class="mx-faq"><summary>fps_max 0, bonne idée ?</summary><p>Possible avec Reflex. Sans Reflex, une limite un peu sous ton maximum réduit souvent la latence.</p></details>
+        <details class="mx-faq"><summary>Quelle configuration minimale ?</summary><p>Valve : Windows 10, 4 threads, 8 Go de RAM, carte DirectX 11 avec 1 Go.</p></details>
+      </div>
+    </div>
+    <p class="j3-src">Sources : <a href="https://help.steampowered.com/en/wizard/HelpWithGameTechnicalIssue?appid=730" rel="noopener">Configuration et aide technique CS2 (Steam, en anglais)</a> · <a href="https://help.steampowered.com/faqs/view/5E6F-5B36-5485-F6B9" rel="noopener">Télémétrie et mise en mémoire tampon (Steam, en anglais)</a> · <a href="https://help.steampowered.com/faqs/view/09A0-4879-4353-EF95" rel="noopener">Mode de confiance (Steam, en anglais)</a> · <a href="https://help.steampowered.com/faqs/view/571A-97DA-70E9-FF74" rel="noopener">VAC (Steam, en anglais)</a> · <a href="https://www.nvidia.com/en-us/geforce/news/counter-strike-2-released-featuring-nvidia-reflex" rel="noopener">NVIDIA Reflex dans CS2 (NVIDIA, en anglais)</a> · <a href="https://developer.valvesoftware.com/wiki/Command_line_options_(Source_2)" rel="noopener">Options de lancement Source 2 (wiki Valve, en anglais)</a></p>
+    <nav class="j3-autres" aria-label="Les autres fiches"><a href="fps-valorant.html">Valorant</a><a href="fps-fortnite.html">Fortnite</a><a href="fps-warzone.html">Warzone</a><a href="fps-lol.html">League of Legends</a><a href="par-jeu.html">Tous les jeux</a></nav>
+    <p class="j3-marques">Marques, logos et visuels appartenant à leurs propriétaires respectifs. ClutchX n’est affilié à aucun éditeur et ne modifie ni les fichiers ni les réglages des jeux.</p>
+  </div>
+</section>
+
+<section class="v3-act" aria-labelledby="t-action">
+  <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
+  <div class="wrap">
+    <div data-apparition><h2 id="t-action">Règle Windows pour CS2 <em>avec ClutchX.</em></h2><p>Le jeu garde ses réglages. ClutchX règle Windows, mesure, annule en un clic.</p></div>
+    {{inc:action-boutons}}
+  </div>
 </section>
 </div>

@@ -186,8 +186,8 @@ MOIS = {"fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
                "October", "November", "December"]}
 
 JOURNAL_VIDE = {
-    "fr": 'Aucune version publiée pour l’instant. La première arrivera au lancement : rejoins le <a href="{d}" rel="noopener">Discord</a> pour être prévenu.',
-    "en": 'No version published yet. The first one will arrive at launch: join the <a href="{d}" rel="noopener">Discord</a> to hear about it.',
+    "fr": 'Aucune version publiée pour l’instant. La première arrivera au lancement : <a href="/obtenir/#attente">laisse ton e-mail</a>, on te prévient à la sortie. Tu peux aussi suivre le <a href="{d}" rel="noopener">Discord</a>.',
+    "en": 'No version published yet. The first one will arrive at launch: <a href="/en/get/#waitlist">leave your e-mail</a> and we will tell you when it is out. You can also follow the <a href="{d}" rel="noopener">Discord</a>.',
 }
 
 
@@ -776,6 +776,7 @@ def corps_rubrique(r: dict, chemin: str) -> str:
 #   lies: autre-article, /guides/input-lag/   articles ou pages liés (sinon : derniers de la catégorie)
 #   cta: essayer | obtenir | guides            bloc d'appel à l'action (sinon : celui de la catégorie)
 #   brouillon: 1                hors liste, hors flux RSS, hors plan du site, noindex, bandeau visible
+#   une: 1                      article à la une, choisi à la main (le plus récent qui l'a, sinon aucun)
 #   alt: adresse de l'article jumeau dans l'autre langue (sans alt : article sans traduction)
 BLOG = {
     "fr": {"chemin": "blog/", "titre": "Blog", "h1": "Blog",
@@ -787,7 +788,8 @@ BLOG = {
            "lecture": "{n} min de lecture", "maj": "mis à jour le {d}", "sommaire": "Sommaire",
            "lies": "À lire aussi", "brouillon": "Brouillon : cet article n’est pas publié. Il n’apparaît ni dans la liste du blog, ni dans le flux, ni dans le plan du site.",
            "rss": "Flux RSS du blog ClutchX", "note": "À noter", "astuce": "Astuce", "attention": "Attention",
-           "lire": "Lire l’article"},
+           "lire": "Lire l’article", "une": "À la une", "h1_v3": "Ce qu’on mesure.<br>Ce qu’on change.",
+           "chapo_k": "Blog", "lies_k": "À lire aussi", "voir_guides": "Voir les guides"},
     "en": {"chemin": "en/blog/", "titre": "Blog", "h1": "Blog",
            "description": "In-depth articles and ClutchX news: what changes in the app, how we build it, and what we learn along the way.",
            "lead": "In-depth articles and app news. For a quick answer to a specific problem, see the guides.",
@@ -797,7 +799,8 @@ BLOG = {
            "lecture": "{n} min read", "maj": "updated {d}", "sommaire": "Contents",
            "lies": "Read next", "brouillon": "Draft: this article is not published. It is not in the blog list, the feed or the sitemap.",
            "rss": "ClutchX blog RSS feed", "note": "Note", "astuce": "Tip", "attention": "Warning",
-           "lire": "Read the article"},
+           "lire": "Read the article", "une": "Featured", "h1_v3": "What we measure.<br>What we change.",
+           "chapo_k": "Blog", "lies_k": "Read next", "voir_guides": "See the guides"},
 }
 # Appels à l'action en fin d'article : (titre, texte, [(libellé, lien, classe)])
 CTA = {
@@ -989,21 +992,35 @@ def pied_avec_blog(lang: str) -> list:
     return colonnes
 
 
-def couverture(a: dict, classe: str) -> str:
+def couverture(a: dict, classe: str, grande: bool = False) -> str:
+    """Couverture tirée de l'app (métadonnée « couverture »), avec sa version -720 si elle existe."""
     m, b = a["meta"], BLOG[a["lang"]]
     cat = html.escape(b["categories"][m["categorie"]])
     if m.get("couverture"):
-        return (f'<div class="{classe}"><img src="{html.escape(m["couverture"], quote=True)}" '
-                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy"></div>')
+        src = m["couverture"]
+        petit = re.sub(r"\.jpg$", "-720.jpg", src)
+        srcset = ""
+        if petit != src and (ICI / "static" / petit.lstrip("/")).exists():
+            srcset = f' srcset="{html.escape(petit, quote=True)} 720w, {html.escape(src, quote=True)} 1440w" sizes="{"(max-width: 900px) 100vw, 1240px" if grande else "(max-width: 900px) 100vw, 420px"}"'
+            src = src if grande else petit
+        return (f'<div class="{classe}"><img src="{html.escape(src, quote=True)}"{srcset} '
+                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy" decoding="async"></div>')
     return f'<div class="{classe} vide" aria-hidden="true"><span>{cat}</span></div>'
 
 
-def carte_article(a: dict) -> str:
+def carte_article(a: dict, une: bool = False) -> str:
     m, b = a["meta"], BLOG[a["lang"]]
-    return (f'<a class="art-carte" href="{adresse(a["chemin"])}" data-cat="{m["categorie"]}">{couverture(a, "art-carte-img")}'
-            f'<span class="art-carte-t"><small>{html.escape(b["categories"][m["categorie"]])} · {date_longue(m["date"], a["lang"])}'
-            f' · {b["lecture"].format(n=a["minutes"])}</small><b>{html.escape(m.get("h1", m["title"]))}</b>'
-            f'<span>{html.escape(m["description"])}</span></span></a>')
+    cat = html.escape(b["categories"][m["categorie"]])
+    mt = f'<span>{date_longue(m["date"], a["lang"])}</span><span>{b["lecture"].format(n=a["minutes"])}</span>'
+    titre = html.escape(m.get("h1", m["title"]))
+    if une:
+        return (f'<a class="b3-une" href="{adresse(a["chemin"])}" data-cat="{m["categorie"]}">{couverture(a, "b3-cv", True)}'
+                f'<div class="b3-tx"><span class="b3-chips"><span class="b3-chip r">{b["une"]}</span><span class="b3-chip">{cat}</span></span>'
+                f'<h2>{titre}</h2><span class="b3-d">{html.escape(m["description"])}</span><span class="b3-mt">{mt}</span>'
+                f'<span class="b3-lire">{b["lire"]} <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>')
+    return (f'<a class="b3-carte" href="{adresse(a["chemin"])}" data-cat="{m["categorie"]}"><div class="b3-cvw">{couverture(a, "b3-cv")}'
+            f'<span class="b3-chip">{cat}</span></div><div class="b3-tx"><h2>{titre}</h2>'
+            f'<span class="b3-d">{html.escape(m["description"])}</span><span class="b3-mt">{mt}</span></div></a>')
 
 
 def articles_lies(a: dict) -> list:
@@ -1036,38 +1053,41 @@ def corps_article(a: dict) -> str:
     quand = date_longue(m["date"], lang)
     if m.get("updated") and m["updated"] != m["date"]:
         quand += " · " + b["maj"].format(d=date_longue(m["updated"], lang))
-    bandeau = f'<p class="art-brouillon" role="note">{b["brouillon"]}</p>' if a["brouillon"] else ""
+    bandeau = f'<p class="b3-brouillon" role="note"><span class="wrap">{b["brouillon"]}</span></p>' if a["brouillon"] else ""
     sommaire = ""
     if a["titres"]:
         items = "".join(f'<li class="n{n}"><a href="#{i}">{html.escape(t)}</a></li>' for n, i, t in a["titres"] if n <= 3)
-        sommaire = (f'<aside class="art-toc"><nav aria-label="{b["sommaire"]}"><p>{b["sommaire"]}</p>'
-                    f'<ol>{items}</ol></nav></aside>')
+        sommaire = f'<nav aria-label="{b["sommaire"]}"><p>{b["sommaire"]}</p><ol>{items}</ol></nav>'
+    lien_action, libelle_action = ACTION[lang][0], ACTION[lang][2]
     titre_cta, texte_cta, boutons = CTA[lang][m.get("cta") or CTA_CATEGORIE.get(m["categorie"], "essayer")]
-    btns = "".join(f'<a class="btn {c}" href="{l}">{html.escape(t)}</a>' for t, l, c in boutons)
+    btns = "".join(f'<a class="btn {c} lg" href="{l}">{html.escape(t)}</a>' for t, l, c in boutons)
     lies = articles_lies(a)
     bloc_lies = ""
     if lies:
-        cartes = "".join(f'<a class="tuile" href="{adresse(c)}"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>'
+        cartes = "".join(f'<a class="b3-lie" href="{adresse(c)}"><span class="b3-chip">{b["lies_k"]}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>'
                          for t, d, c in lies)
-        bloc_lies = f'<section class="art-lies" aria-labelledby="lies-t"><h2 id="lies-t">{b["lies"]}</h2><div class="art-lies-g">{cartes}</div></section>'
-    return f"""<div class="v2 art">
-{bandeau}<header class="art-tete">
-  <span class="tag"><i></i>{html.escape(b["categories"][m["categorie"]])}</span>
-  <h1>{html.escape(m.get("h1", m["title"]))}</h1>
-  {f'<p class="sub">{html.escape(m["chapo"])}</p>' if m.get("chapo") else ""}
-  <p class="art-meta"><time datetime="{m["date"]}">{quand}</time> · {b["lecture"].format(n=a["minutes"])}</p>
-  {couverture(a, "art-couv")}
+        bloc_lies = (f'<section class="b3-lies" aria-labelledby="lies-t"><div class="wrap"><span class="v3-k">{b["lies_k"]}</span>'
+                     f'<h2 id="lies-t">{b["lies"]}</h2><div class="b3-lies-g">{cartes}</div></div></section>')
+    return f"""<div class="b3 ba3">
+{bandeau}<header class="ba3-h">
+  <div class="ba3-lueur" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="b3-chip r">{html.escape(b["categories"][m["categorie"]])}</span>
+    <h1>{html.escape(m.get("h1", m["title"]))}</h1>
+    {f'<p class="ba3-chapo">{html.escape(m["chapo"])}</p>' if m.get("chapo") else ""}
+    <p class="b3-mt"><time datetime="{m["date"]}">{quand}</time><span>{b["lecture"].format(n=a["minutes"])}</span></p>
+    {couverture(a, "ba3-cv", True)}
+  </div>
 </header>
-</div>
-<div class="art-grille wrap">
-{sommaire}
-<article class="prose art-corps">
+<div class="ba3-lec" aria-hidden="true"><i data-lecture></i></div>
+<div class="wrap ba3-g">
+<article class="ba3-corps">
 {a["corps"]}
 </article>
+<aside class="ba3-toc">{sommaire}<a class="btn pri" href="{lien_action}">{html.escape(libelle_action)}</a></aside>
 </div>
-<div class="v2 art">
-<section class="art-cta"><div><h2>{html.escape(titre_cta)}</h2><p>{html.escape(texte_cta)}</p></div><div class="cta">{btns}</div></section>
 {bloc_lies}
+<section class="b3-act" aria-labelledby="cta-t"><div class="wrap"><div><h2 id="cta-t">{html.escape(titre_cta)}</h2><p>{html.escape(texte_cta)}</p></div><div class="btns">{btns}</div></div></section>
 </div>
 """
 
@@ -1075,19 +1095,21 @@ def corps_article(a: dict) -> str:
 def corps_blog(lang: str) -> str:
     b = BLOG[lang]
     liste = publies(lang, AVEC_BROUILLONS)
+    tete = (f'<section class="b3-h"><div class="b3-lueur" aria-hidden="true"></div><div class="wrap">'
+            f'<span class="v3-k">{b["chapo_k"]}</span><h1>{b["h1_v3"]}</h1><p class="b3-lead">{b["lead"]}</p>')
     if not liste:
-        guides = "guides.html"
-        return (f'<section class="page-hero"><div class="wrap"><h1 class="page-h">{b["h1"]}</h1><p class="lead">{b["lead"]}</p>'
-                f'<p class="muted art-vide">{b["vide"]} <a href="{guides}">{"Voir les guides" if lang == "fr" else "See the guides"}</a>.</p></div></section>\n')
+        return (f'<div class="b3">{tete}<p class="b3-vide">{b["vide"]} <a href="guides.html">{b["voir_guides"]}</a>.</p>'
+                f'</div></section></div>\n')
+    une = next((a for a in liste if a["meta"].get("une")), None)
     cats = [c for c in b["categories"] if any(a["meta"]["categorie"] == c for a in liste)]
     filtres = (f'<a href="#tous" id="tous" data-filtre="tous" aria-current=true>{b["tous"]}</a>'
                + "".join(f'<a href="#{c}" id="{c}" data-filtre="{c}">{html.escape(b["categories"][c])}</a>' for c in cats))
     n = len(liste)
-    return (f'<section class="page-hero"><div class="wrap"><h1 class="page-h">{b["h1"]}</h1><p class="lead">{b["lead"]}</p></div></section>\n'
-            f'<section class="sec tight"><div class="wrap">'
-            f'<nav class="flt" aria-label="{b["filtrer"]}">{filtres}</nav>'
-            f'<p class="flt-n muted" aria-live="polite" data-unite="{b["unite"]}">{n} {b["unite"]}{"s" if n > 1 else ""}</p>'
-            f'<div class="art-liste flt-g">{"".join(carte_article(a) for a in liste)}</div></div></section>\n')
+    cartes = (carte_article(une, True) if une else "") + "".join(carte_article(a) for a in liste if a is not une)
+    return (f'<div class="b3">{tete}'
+            f'<div class="b3-barre"><nav class="flt b3-flt" aria-label="{b["filtrer"]}">{filtres}</nav>'
+            f'<p class="flt-n b3-n" aria-live="polite" data-unite="{b["unite"]}">{n} {b["unite"]}{"s" if n > 1 else ""}</p></div>'
+            f'</div></section>\n<section class="b3-corps"><div class="wrap"><div class="flt-g b3-g">{cartes}</div></div></section></div>\n')
 
 
 def flux_rss(lang: str, cfg: dict) -> str:
@@ -1210,7 +1232,7 @@ def construire() -> None:
         lang = a["lang"]
         meta = preparer(dict(a["meta"]), lang, plat, etiquettes)
         a["meta"] = meta
-        meta.update({"schema": "blog", "crumb": "blog", "css": "accueil-v2, blog", "js": "blog",
+        meta.update({"schema": "blog", "crumb": "blog", "css": "pages-blog", "js": "pages-blog",
                      "published": meta["date"], "updated": meta.get("updated", meta["date"])})
         if a["brouillon"]:
             meta["noindex"] = "1"
@@ -1232,7 +1254,7 @@ def construire() -> None:
         b = BLOG[lang]
         autre = "en" if lang == "fr" else "fr"
         rss = f'<link rel="alternate" type="application/rss+xml" title="{b["rss"]}" href="{RACINE}{b["chemin"]}rss.xml">\n'
-        meta = {"title": b["titre"], "description": b["description"], "js": "guides", "css": "accueil-v2, blog",
+        meta = {"title": b["titre"], "description": b["description"], "js": "guides", "css": "pages-blog",
                 "_alt": BLOG[autre]["chemin"] if publies(autre, True) else None, "_head": rss if publies(lang) else ""}
         if not publies(lang):
             meta["noindex"] = "1"

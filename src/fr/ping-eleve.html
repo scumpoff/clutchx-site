@@ -7,29 +7,58 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:wifi}} Guide · Les bases</span>
-    <h1 class="page-h">Ping élevé ou instable : pourquoi tu laggues en ligne, et quoi faire</h1>
-    <p class="lead">Un ping élevé vient presque toujours de l’une de ces causes : le Wi-Fi, une connexion saturée par un autre usage (le « bufferbloat »), un serveur de jeu trop loin, ou un problème chez ton fournisseur d’accès. Ton processeur, ta carte graphique et ton DNS n’y sont pour rien. Voici comment trouver la cause et ce qui marche vraiment.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 14 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Guide · Les bases</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Ping élevé ou instable : <em>pourquoi tu laggues en ligne</em>, et quoi faire</h1>
+      <p class="gd-lead" data-apparition data-delai="150">Un ping élevé vient presque toujours de l’une de ces causes : le Wi-Fi, une connexion saturée par un autre usage (le « bufferbloat »), un serveur de jeu trop loin, ou un problème chez ton fournisseur d’accès. Ton processeur, ta carte graphique et ton DNS n’y sont pour rien. Voici comment trouver la cause et ce qui marche vraiment.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>14 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="gd-ovw">
+      <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Fenêtre du mode jeu (exemple)">
+        <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Mode jeu</b><span class="mx-ov-live">En direct</span><span class="mx-ov-ag">Agrandir</span></div>
+        <div class="mx-ov-ping"><strong data-direct-v="18" data-ecart="3" data-periode="2">18</strong><span>ms · ping</span></div>
+        <div class="mx-ov-g">
+          <div><small>Processeur</small><strong data-direct-v="34" data-ecart="7" data-suffixe=" %">34 %</strong></div>
+          <div><small>Carte graphique</small><strong data-direct-v="96" data-ecart="3" data-suffixe=" %">96 %</strong></div>
+          <div><small>Temp. processeur</small><strong data-direct-v="61" data-ecart="2" data-suffixe=" °C">61 °C</strong></div>
+          <div><small>Temp. carte graphique</small><strong data-direct-v="72" data-ecart="2" data-suffixe=" °C">72 °C</strong></div>
+        </div>
+        <p class="mx-ov-k">Ctrl + Maj + F pour masquer · reste au-dessus du jeu</p>
+      </div>
+      <span class="mx-ex">exemple</span>
+      </div>
+      <p class="gd-vis-note">Le ping ne dépend pas de tes FPS : c’est l’aller-retour entre ton PC et le serveur du jeu.</p>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul>
-      <li>Le ping est le temps d’aller-retour entre ton PC et le serveur du jeu. Il ne dépend pas de tes FPS.</li>
-      <li>Le câble Ethernet est le geste le plus efficace contre un ping instable.</li>
-      <li>Si ton ping explose quand quelqu’un télécharge ou regarde une vidéo, c’est du bufferbloat : la solution est la QoS ou le SQM sur ta box ou ton routeur.</li>
-      <li>Le DNS ne change pas le ping en jeu. Un VPN ou un « optimiseur de route » ne peut aider que dans un cas précis : un mauvais trajet chez ton fournisseur.</li>
-    </ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Le plus efficace</span><b>Le câble Ethernet</b><p>Le geste le plus efficace contre un ping instable.</p></div>
+    <div><span class="gd-chip">Si ça explose en charge</span><b>C’est du bufferbloat</b><p>Quand quelqu’un télécharge ou regarde une vidéo : QoS ou SQM sur ta box ou ton routeur.</p></div>
+    <div><span class="gd-chip a">Souvent surestimé</span><b>DNS, VPN, « optimiseurs »</b><p>Le DNS ne change pas le ping en jeu. Un VPN n’aide que dans un cas : un mauvais trajet chez ton fournisseur.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="ping-fps-input-lag">Ping, FPS, input lag : ce n’est pas la même chose</h2>
-    <div>
-      <p>Trois mots qu’on mélange souvent, pour trois problèmes différents :</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans ce guide</p>
+    <a href="#ping-fps-input-lag">Ping, FPS, input lag</a><a href="#bon-ping">Un bon ping</a><a href="#diagnostic">D’où vient le lag</a><a href="#wifi-cable">Wi-Fi ou câble</a><a href="#bufferbloat">Le bufferbloat</a><a href="#serveur">Serveur et région</a><a href="#arriere-plan">L’arrière-plan</a><a href="#dns">Le DNS</a><a href="#vpn">VPN et routes</a><a href="#carte-reseau">La carte réseau</a><a href="#fournisseur">Ton fournisseur</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
+
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="ping-fps-input-lag">Ping, FPS, input lag : ce n’est pas la même chose</h2>
+    <p>Trois mots qu’on mélange souvent, pour trois problèmes différents :</p>
     <div class="tbl"><table>
       <thead><tr><th>Terme</th><th>Ce que c’est</th><th>Ce que tu ressens</th><th>Où ça se règle</th></tr></thead>
       <tbody>
@@ -43,129 +72,128 @@ updated: 2026-12-16
       <p>Le test le plus simple : est-ce que le problème existe aussi contre des bots ou en solo ? Si oui, ce n’est pas le réseau. Si non, continue ta lecture.</p>
     </div>
 
-    <h2 class="rv" id="bon-ping">C’est quoi un bon ping ?</h2>
-    <div>
-      <p>Il n’y a pas de seuil universel : ça dépend surtout de la distance jusqu’au serveur. La lumière dans la fibre parcourt environ 200 000 km par seconde, ce qui donne, en théorie, à peu près 1 ms d’aller-retour par tranche de 100 km. En pratique, le trajet réel est plus long qu’une ligne droite et chaque équipement ajoute un peu de délai.</p>
-      <p>Retiens surtout que <strong>la stabilité compte autant que la valeur</strong>. Un ping régulier un peu plus haut se joue mieux qu’un ping bas qui fait des pics. Les jeux compensent une partie de la latence ; ils compensent très mal la gigue et la perte de paquets.</p>
-    </div>
+    <h2 id="bon-ping">C’est quoi un bon ping ?</h2>
+    <p>Il n’y a pas de seuil universel : ça dépend surtout de la distance jusqu’au serveur. La lumière dans la fibre parcourt environ 200 000 km par seconde, ce qui donne, en théorie, à peu près 1 ms d’aller-retour par tranche de 100 km. En pratique, le trajet réel est plus long qu’une ligne droite et chaque équipement ajoute un peu de délai.</p>
+    <p>Retiens surtout que <strong>la stabilité compte autant que la valeur</strong>. Un ping régulier un peu plus haut se joue mieux qu’un ping bas qui fait des pics. Les jeux compensent une partie de la latence ; ils compensent très mal la gigue et la perte de paquets.</p>
 
-    <h2 class="rv" id="diagnostic">Ping élevé : comment savoir d’où vient le lag ?</h2>
-    <div>
-      <p>Tu peux localiser le problème en dix minutes avec l’invite de commandes de Windows (menu Démarrer, tape <span class="ui">cmd</span>).</p>
-      <ol>
-        <li><strong>Teste ton réseau local</strong> : tape <code>ping -t</code> suivi de l’adresse de ta box (souvent <code>192.168.1.1</code> ou <code>192.168.0.1</code> ; elle est indiquée par <code>ipconfig</code> à la ligne « Passerelle par défaut »). En câble, tu dois avoir 1 ms ou presque, sans pics. Des pics ici : le problème est chez toi (Wi-Fi, câble, carte réseau). <kbd>Ctrl</kbd> + <kbd>C</kbd> pour arrêter.</li>
-        <li><strong>Teste Internet</strong> : même commande vers une adresse publique fiable, par exemple <code>ping -t 1.1.1.1</code>. Stable vers la box mais pas vers Internet : le problème est sur ta ligne ou chez ton fournisseur.</li>
-        <li><strong>Teste sous charge</strong> : laisse tourner le ping et lance un gros téléchargement ou un test de débit. Si le ping grimpe fortement, c’est du bufferbloat (voir plus bas).</li>
-        <li><strong>Trouve où ça coince</strong> : la commande <code>pathping 1.1.1.1</code> mesure chaque étape du trajet pendant quelques minutes. Utile à montrer au support de ton fournisseur.</li>
-      </ol>
-      <p>Dans le jeu, active l’affichage du ping et de la perte de paquets dans les options (dans League of Legends, <kbd>Ctrl</kbd> + <kbd>F</kbd> affiche le ping et les FPS). Note quand les pics arrivent : toujours le soir, seulement quand quelqu’un d’autre utilise Internet, seulement sur un jeu.</p>
-    </div>
+    <h2 id="diagnostic">Ping élevé : comment savoir d’où vient le lag ?</h2>
+    <p>Tu peux localiser le problème en dix minutes avec l’invite de commandes de Windows (menu Démarrer, tape <span class="ui">cmd</span>).</p>
+    <ol>
+      <li><strong>Teste ton réseau local</strong> : tape <code>ping -t</code> suivi de l’adresse de ta box (souvent <code>192.168.1.1</code> ou <code>192.168.0.1</code> ; elle est indiquée par <code>ipconfig</code> à la ligne « Passerelle par défaut »). En câble, tu dois avoir 1 ms ou presque, sans pics. Des pics ici : le problème est chez toi (Wi-Fi, câble, carte réseau). <kbd>Ctrl</kbd> + <kbd>C</kbd> pour arrêter.</li>
+      <li><strong>Teste Internet</strong> : même commande vers une adresse publique fiable, par exemple <code>ping -t 1.1.1.1</code>. Stable vers la box mais pas vers Internet : le problème est sur ta ligne ou chez ton fournisseur.</li>
+      <li><strong>Teste sous charge</strong> : laisse tourner le ping et lance un gros téléchargement ou un test de débit. Si le ping grimpe fortement, c’est du bufferbloat (voir plus bas).</li>
+      <li><strong>Trouve où ça coince</strong> : la commande <code>pathping 1.1.1.1</code> mesure chaque étape du trajet pendant quelques minutes. Utile à montrer au support de ton fournisseur.</li>
+    </ol>
+    <p>Dans le jeu, active l’affichage du ping et de la perte de paquets dans les options (dans League of Legends, <kbd>Ctrl</kbd> + <kbd>F</kbd> affiche le ping et les FPS). Note quand les pics arrivent : toujours le soir, seulement quand quelqu’un d’autre utilise Internet, seulement sur un jeu.</p>
 
-    <h2 class="rv" id="wifi-cable">Wi-Fi ou câble : pourquoi ton ping est instable</h2>
-    <div>
-      <p>Le Wi-Fi partage les ondes avec tes voisins, tes autres appareils et parfois ton micro-ondes. Les murs et la distance l’affaiblissent. Résultat : même avec un bon débit, il produit des pics de latence et des pertes de paquets que le câble n’a pas. C’est la cause numéro un des pings instables.</p>
-      <ul>
-        <li><strong>Le mieux</strong> : un câble Ethernet entre le PC et la box. Un câble de catégorie 5e ou plus suffit largement pour le jeu.</li>
-        <li><strong>Si le câble est impossible</strong> : rapproche le PC de la box, utilise la bande 5 GHz ou 6 GHz plutôt que 2,4 GHz, et évite les répéteurs Wi-Fi bon marché. Les adaptateurs CPL (Internet par les prises électriques) sont souvent plus stables que le Wi-Fi, mais leur qualité dépend de ton installation électrique.</li>
-        <li>Dans les propriétés avancées de la carte Wi-Fi, les modes d’économie d’énergie peuvent ajouter de la latence. Sur un portable, branche-le sur secteur pour jouer.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="bufferbloat">Ping qui explose quand quelqu’un télécharge : le bufferbloat</h2>
-    <div>
-      <p>Quand ta connexion est saturée (un téléchargement Steam, une vidéo en 4K, une sauvegarde en ligne, un appel vidéo), la box empile les paquets dans une file d’attente. Tes paquets de jeu attendent leur tour derrière ceux du téléchargement : le ping passe de 20 à 200 ms. On appelle ça le <strong>bufferbloat</strong>. Ce n’est pas un manque de débit, c’est une file d’attente trop longue et mal gérée.</p>
-      <p><strong>Pour le tester</strong> : le <a href="https://www.waveform.com/tools/bufferbloat" rel="noopener">test de bufferbloat de Waveform</a> mesure ton ping au repos puis pendant que la ligne est saturée, en téléchargement et en envoi. Une forte hausse sous charge confirme le problème.</p>
-      <p><strong>Pour le corriger</strong> :</p>
-      <ul>
-        <li><strong>QoS sur la box</strong> : certaines box proposent une gestion de la qualité de service. Selon le modèle, elle permet de prioriser un appareil ou de mieux répartir le débit. Regarde dans l’interface de ta box.</li>
-        <li><strong>SQM sur un routeur</strong> : la solution la plus efficace. Des algorithmes comme fq_codel ou CAKE gardent les files d’attente courtes, en limitant le débit un peu sous le maximum de ta ligne. On les trouve sur certains routeurs grand public et sur les routeurs sous OpenWrt (<a href="https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm" rel="noopener">documentation SQM d’OpenWrt</a>). Le site <a href="https://www.bufferbloat.net/projects/bloat/wiki/What_can_I_do_about_Bufferbloat/" rel="noopener">bufferbloat.net</a> explique les options en détail.</li>
-        <li><strong>Sans matériel</strong> : limite le débit des téléchargements dans Steam ou les autres lanceurs, et programme les grosses mises à jour la nuit.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="serveur">Le serveur de jeu et la région</h2>
-    <div>
-      <p>Plus le serveur est loin, plus le ping est haut, et aucun réglage ne bat la distance. Vérifie que tu joues bien sur les serveurs de ta région :</p>
-      <ul>
-        <li><strong>League of Legends</strong> : le serveur dépend de la région de ton compte (par exemple EUW pour l’Europe de l’Ouest). Un compte créé sur une autre région te fera jouer loin.</li>
-        <li><strong>Fortnite</strong> : l’option de région de matchmaking, dans les paramètres du jeu, affiche le ping vers chaque région. Le mode automatique choisit en principe la plus proche.</li>
-        <li><strong>Counter-Strike 2</strong> : les options du jeu proposent un ping maximal accepté pour la recherche de parties. Le baisser évite d’être envoyé sur un serveur lointain, au prix d’une attente parfois plus longue.</li>
-        <li><strong>Valorant</strong> : le jeu choisit le centre de données selon ton ping. Si ton ping est soudain haut sur toutes tes parties, vérifie d’abord ta connexion avec les tests ci-dessus, puis l’état des serveurs sur le site de Riot Games.</li>
-      </ul>
-      <p>Un ping qui monte seulement sur un jeu, alors que tout le reste va bien, pointe souvent vers les serveurs du jeu ou le trajet jusqu’à eux, pas vers ton PC.</p>
-    </div>
-
-    <h2 class="rv" id="arriere-plan">Les téléchargements et appareils en arrière-plan</h2>
-    <div>
-      <p>Sur ton PC comme sur le reste de la maison, tout ce qui utilise Internet pendant ta partie peut faire monter le ping :</p>
-      <ul>
-        <li>Les lanceurs de jeux qui mettent à jour d’autres jeux (Steam, Epic, Battle.net…).</li>
-        <li>Windows Update et l’optimisation de distribution, qui peut partager des mises à jour avec d’autres PC : réglable dans <span class="ui">Paramètres</span> › <span class="ui">Windows Update</span> › <span class="ui">Options avancées</span> › <span class="ui">Optimisation de distribution</span>.</li>
-        <li>OneDrive, Google Drive, les sauvegardes de photos du téléphone.</li>
-        <li>Les autres personnes du foyer : streaming vidéo, appels, consoles qui téléchargent.</li>
-      </ul>
-      <p>Pour le PC, le gestionnaire des tâches (<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Échap</kbd>), onglet <span class="ui">Performances</span> › <span class="ui">Ethernet</span> ou <span class="ui">Wi-Fi</span>, montre si quelque chose envoie ou reçoit pendant la partie.</p>
-    </div>
-
-    <h2 class="rv" id="dns">Changer de DNS réduit-il le ping ?</h2>
-    <div>
-      <p>Non, pas en jeu. Le DNS est l’annuaire d’Internet : il traduit un nom (comme celui d’un serveur de connexion) en adresse. Cette traduction a lieu au moment où le jeu cherche le serveur, puis elle est gardée en mémoire. Une fois la partie lancée, tes paquets vont directement à l’adresse du serveur, sans repasser par le DNS.</p>
-      <p>Un DNS plus rapide peut accélérer un peu l’ouverture des sites web ou la connexion initiale à un service. Un DNS défaillant peut faire échouer une connexion. Mais aucun DNS ne fera passer ton ping en jeu de 60 à 30 ms.</p>
-    </div>
-
-    <h2 class="rv" id="vpn">VPN et « optimiseurs de route » : ce qu’ils peuvent et ne peuvent pas faire</h2>
-    <div>
-      <p>Un VPN, ou un service spécialisé qui fait passer ton trafic de jeu par ses propres serveurs, change le chemin que prennent tes paquets. Ça ajoute un détour et un traitement : dans la plupart des cas, le ping monte un peu.</p>
-      <p><strong>Ça peut aider</strong> dans un cas précis : quand ton fournisseur d’accès fait passer le trafic vers un serveur de jeu par un chemin anormalement long ou encombré (par exemple le soir, sur une interconnexion saturée). Le détour par un réseau mieux connecté peut alors être plus court que le trajet par défaut. Tu le vois avec <code>pathping</code> : un saut précis où la latence ou la perte grimpe.</p>
-      <p><strong>Ça ne peut pas</strong> : réduire la distance physique jusqu’au serveur, corriger un Wi-Fi instable, supprimer le bufferbloat de ta box, ou compenser une ligne de mauvaise qualité. Si un service promet de réduire le ping de tout le monde, sur tous les jeux, méfie-toi. Teste-le pendant une période d’essai, avec tes propres mesures, avant de payer.</p>
-    </div>
-
-    <h2 class="rv" id="carte-reseau">Le pilote et les réglages de la carte réseau</h2>
-    <div>
-      <ul>
-        <li><strong>Mets à jour le pilote</strong> de ta carte réseau depuis le site du fabricant de ta carte mère ou de la puce (Intel, Realtek, Killer…). Un vieux pilote peut causer des déconnexions ou des pics de latence.</li>
-        <li><strong>Les économies d’énergie</strong> de la carte (Ethernet écoénergétique, Green Ethernet, suspension sélective) peuvent ajouter un petit délai de réveil. Les couper est sans risque sur un PC fixe, avec un effet généralement modeste. Elles se trouvent dans le <span class="ui">Gestionnaire de périphériques</span> › carte réseau › <span class="ui">Propriétés</span> › <span class="ui">Avancé</span>.</li>
-        <li><strong>L’algorithme de Nagle</strong> (souvent désactivé via le réglage « TCP No-Delay ») regroupe les petits paquets TCP. La plupart des jeux en ligne récents utilisent UDP, qu’il ne concerne pas : son effet est donc nul ou très limité pour eux. C’est pour cette raison que ClutchX ne le propose plus.</li>
-      </ul>
-      <p>Ces réglages peuvent lisser une connexion déjà saine. Ils ne corrigent ni le Wi-Fi, ni le bufferbloat, ni un serveur lointain.</p>
-    </div>
-
-    <h2 class="rv" id="fournisseur">Quand appeler ton fournisseur d’accès</h2>
-    <div>
-      <p>Si ton ping est stable vers ta box mais instable vers Internet, même en câble et sans autre usage dans la maison, le problème est sur la ligne ou chez ton fournisseur. Garde des preuves : captures du test de bufferbloat, résultat de <code>pathping</code>, heures des pics. Redémarre la box, vérifie le câble et la prise, puis contacte le support avec ces éléments.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Note chaque changement fait sur ta box ou ton routeur avant de le valider ; la plupart des box ont aussi une option de remise à zéro des réglages. Pour la carte réseau, le bouton <span class="ui">Restaurer les valeurs par défaut</span> n’existe pas partout : note les valeurs d’origine de l’onglet <span class="ui">Avancé</span>. Dans Windows, <span class="ui">Paramètres</span> › <span class="ui">Réseau et Internet</span> › <span class="ui">Paramètres réseau avancés</span> › <span class="ui">Réinitialisation du réseau</span> remet toutes les cartes réseau à zéro (il faudra ressaisir le mot de passe Wi-Fi).</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <ul>
-        <li>Le <strong>speed test</strong> de la page Réseau mesure le débit, le ping au repos puis sous charge, la gigue et la perte de paquets, avec une note de la connexion pour le jeu en ligne. La hausse du ping sous charge est justement le signe du bufferbloat.</li>
-        <li>La page <strong>Ping &amp; DNS</strong> compare des DNS publics depuis chez toi et mesure ton ping vers des serveurs de jeu.</li>
-        <li>Les <strong>réglages de la carte réseau</strong> regroupent les économies d’énergie (Ethernet écoénergétique, Green Ethernet, suspension sélective) et d’autres options avancées, avec les <strong>tweaks réseau</strong> de Windows, dont TCP No-Delay. Chacun est sauvegardé avant d’être changé et annulable depuis l’Historique.</li>
-      </ul>
-      <p>ClutchX ne peut rien contre la distance jusqu’au serveur, le trajet choisi par ton fournisseur ou un Wi-Fi instable. Il ne configure pas la QoS de ta box et ne fait pas office de VPN. Il ne promet aucune baisse de ping chiffrée : le speed test te permet de mesurer avant et après. Voir <a href="fonctionnalites.html">les fonctionnalités</a>.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Pourquoi mon ping est élevé seulement le soir ?</summary><div class="ans"><p>C’est l’heure où tout le monde utilise Internet, chez toi comme dans ton quartier et sur le réseau de ton fournisseur. Vérifie d’abord qu’aucun appareil de la maison ne sature la ligne (bufferbloat). Si le ping reste haut même seul sur la connexion, c’est probablement une saturation chez le fournisseur.</p></div></details>
-      <details><summary>La fibre donne-t-elle un meilleur ping que l’ADSL ?</summary><div class="ans"><p>En général oui : la fibre a une latence de base plus faible et beaucoup plus de débit, ce qui limite la saturation. Mais une fibre en Wi-Fi instable donnera quand même un mauvais ping.</p></div></details>
-      <details><summary>Un câble Ethernet « gaming » coûteux améliore-t-il le ping ?</summary><div class="ans"><p>Non. Un câble de catégorie 5e ou 6 en bon état suffit pour n’importe quelle connexion de jeu. Le prix ou l’étiquette « gaming » n’y change rien.</p></div></details>
-      <details><summary>Mes FPS peuvent-ils faire monter mon ping ?</summary><div class="ans"><p>Non : le ping mesure le réseau, pas ton PC. Mais des FPS bas ou des saccades donnent une impression de lag très proche. Si le problème existe aussi hors ligne, lis <a href="fps-qui-chutent.html">le guide des FPS qui chutent</a>.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="wifi-cable">Wi-Fi ou câble : pourquoi ton ping est instable</h2>
+    <p>Le Wi-Fi partage les ondes avec tes voisins, tes autres appareils et parfois ton micro-ondes. Les murs et la distance l’affaiblissent. Résultat : même avec un bon débit, il produit des pics de latence et des pertes de paquets que le câble n’a pas. C’est la cause numéro un des pings instables.</p>
     <ul>
-      <li><a href="input-lag.html">Réduire l’input lag</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser son PC gamer : le guide complet</a></li>
-      <li><a href="saccades-windows-11.html">Jeu qui saccade sous Windows 11</a></li>
-      <li><a href="glossaire.html">Le glossaire du PC gaming</a></li>
+      <li><strong>Le mieux</strong> : un câble Ethernet entre le PC et la box. Un câble de catégorie 5e ou plus suffit largement pour le jeu.</li>
+      <li><strong>Si le câble est impossible</strong> : rapproche le PC de la box, utilise la bande 5 GHz ou 6 GHz plutôt que 2,4 GHz, et évite les répéteurs Wi-Fi bon marché. Les adaptateurs CPL (Internet par les prises électriques) sont souvent plus stables que le Wi-Fi, mais leur qualité dépend de ton installation électrique.</li>
+      <li>Dans les propriétés avancées de la carte Wi-Fi, les modes d’économie d’énergie peuvent ajouter de la latence. Sur un portable, branche-le sur secteur pour jouer.</li>
     </ul>
+
+    <h2 id="bufferbloat">Ping qui explose quand quelqu’un télécharge : le bufferbloat</h2>
+    <p>Quand ta connexion est saturée (un téléchargement Steam, une vidéo en 4K, une sauvegarde en ligne, un appel vidéo), la box empile les paquets dans une file d’attente. Tes paquets de jeu attendent leur tour derrière ceux du téléchargement : le ping passe de 20 à 200 ms. On appelle ça le <strong>bufferbloat</strong>. Ce n’est pas un manque de débit, c’est une file d’attente trop longue et mal gérée.</p>
+    <p><strong>Pour le tester</strong> : le <a href="https://www.waveform.com/tools/bufferbloat" rel="noopener">test de bufferbloat de Waveform</a> mesure ton ping au repos puis pendant que la ligne est saturée, en téléchargement et en envoi. Une forte hausse sous charge confirme le problème.</p>
+    <p><strong>Pour le corriger</strong> :</p>
+    <ul>
+      <li><strong>QoS sur la box</strong> : certaines box proposent une gestion de la qualité de service. Selon le modèle, elle permet de prioriser un appareil ou de mieux répartir le débit. Regarde dans l’interface de ta box.</li>
+      <li><strong>SQM sur un routeur</strong> : la solution la plus efficace. Des algorithmes comme fq_codel ou CAKE gardent les files d’attente courtes, en limitant le débit un peu sous le maximum de ta ligne. On les trouve sur certains routeurs grand public et sur les routeurs sous OpenWrt (<a href="https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm" rel="noopener">documentation SQM d’OpenWrt</a>). Le site <a href="https://www.bufferbloat.net/projects/bloat/wiki/What_can_I_do_about_Bufferbloat/" rel="noopener">bufferbloat.net</a> explique les options en détail.</li>
+      <li><strong>Sans matériel</strong> : limite le débit des téléchargements dans Steam ou les autres lanceurs, et programme les grosses mises à jour la nuit.</li>
+    </ul>
+
+    <h2 id="serveur">Le serveur de jeu et la région</h2>
+    <p>Plus le serveur est loin, plus le ping est haut, et aucun réglage ne bat la distance. Vérifie que tu joues bien sur les serveurs de ta région :</p>
+    <ul>
+      <li><strong>League of Legends</strong> : le serveur dépend de la région de ton compte (par exemple EUW pour l’Europe de l’Ouest). Un compte créé sur une autre région te fera jouer loin.</li>
+      <li><strong>Fortnite</strong> : l’option de région de matchmaking, dans les paramètres du jeu, affiche le ping vers chaque région. Le mode automatique choisit en principe la plus proche.</li>
+      <li><strong>Counter-Strike 2</strong> : les options du jeu proposent un ping maximal accepté pour la recherche de parties. Le baisser évite d’être envoyé sur un serveur lointain, au prix d’une attente parfois plus longue.</li>
+      <li><strong>Valorant</strong> : le jeu choisit le centre de données selon ton ping. Si ton ping est soudain haut sur toutes tes parties, vérifie d’abord ta connexion avec les tests ci-dessus, puis l’état des serveurs sur le site de Riot Games.</li>
+    </ul>
+    <p>Un ping qui monte seulement sur un jeu, alors que tout le reste va bien, pointe souvent vers les serveurs du jeu ou le trajet jusqu’à eux, pas vers ton PC.</p>
+
+    <h2 id="arriere-plan">Les téléchargements et appareils en arrière-plan</h2>
+    <p>Sur ton PC comme sur le reste de la maison, tout ce qui utilise Internet pendant ta partie peut faire monter le ping :</p>
+    <ul>
+      <li>Les lanceurs de jeux qui mettent à jour d’autres jeux (Steam, Epic, Battle.net…).</li>
+      <li>Windows Update et l’optimisation de distribution, qui peut partager des mises à jour avec d’autres PC : réglable dans <span class="ui">Paramètres</span> › <span class="ui">Windows Update</span> › <span class="ui">Options avancées</span> › <span class="ui">Optimisation de distribution</span>.</li>
+      <li>OneDrive, Google Drive, les sauvegardes de photos du téléphone.</li>
+      <li>Les autres personnes du foyer : streaming vidéo, appels, consoles qui téléchargent.</li>
+    </ul>
+    <p>Pour le PC, le gestionnaire des tâches (<kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Échap</kbd>), onglet <span class="ui">Performances</span> › <span class="ui">Ethernet</span> ou <span class="ui">Wi-Fi</span>, montre si quelque chose envoie ou reçoit pendant la partie.</p>
+
+    <h2 id="dns">Changer de DNS réduit-il le ping ?</h2>
+    <p>Non, pas en jeu. Le DNS est l’annuaire d’Internet : il traduit un nom (comme celui d’un serveur de connexion) en adresse. Cette traduction a lieu au moment où le jeu cherche le serveur, puis elle est gardée en mémoire. Une fois la partie lancée, tes paquets vont directement à l’adresse du serveur, sans repasser par le DNS.</p>
+    <p>Un DNS plus rapide peut accélérer un peu l’ouverture des sites web ou la connexion initiale à un service. Un DNS défaillant peut faire échouer une connexion. Mais aucun DNS ne fera passer ton ping en jeu de 60 à 30 ms.</p>
+
+    <h2 id="vpn">VPN et « optimiseurs de route » : ce qu’ils peuvent et ne peuvent pas faire</h2>
+    <p>Un VPN, ou un service spécialisé qui fait passer ton trafic de jeu par ses propres serveurs, change le chemin que prennent tes paquets. Ça ajoute un détour et un traitement : dans la plupart des cas, le ping monte un peu.</p>
+    <p><strong>Ça peut aider</strong> dans un cas précis : quand ton fournisseur d’accès fait passer le trafic vers un serveur de jeu par un chemin anormalement long ou encombré (par exemple le soir, sur une interconnexion saturée). Le détour par un réseau mieux connecté peut alors être plus court que le trajet par défaut. Tu le vois avec <code>pathping</code> : un saut précis où la latence ou la perte grimpe.</p>
+    <p><strong>Ça ne peut pas</strong> : réduire la distance physique jusqu’au serveur, corriger un Wi-Fi instable, supprimer le bufferbloat de ta box, ou compenser une ligne de mauvaise qualité. Si un service promet de réduire le ping de tout le monde, sur tous les jeux, méfie-toi. Teste-le pendant une période d’essai, avec tes propres mesures, avant de payer.</p>
+
+    <h2 id="carte-reseau">Le pilote et les réglages de la carte réseau</h2>
+    <ul>
+      <li><strong>Mets à jour le pilote</strong> de ta carte réseau depuis le site du fabricant de ta carte mère ou de la puce (Intel, Realtek, Killer…). Un vieux pilote peut causer des déconnexions ou des pics de latence.</li>
+      <li><strong>Les économies d’énergie</strong> de la carte (Ethernet écoénergétique, Green Ethernet, suspension sélective) peuvent ajouter un petit délai de réveil. Les couper est sans risque sur un PC fixe, avec un effet généralement modeste. Elles se trouvent dans le <span class="ui">Gestionnaire de périphériques</span> › carte réseau › <span class="ui">Propriétés</span> › <span class="ui">Avancé</span>.</li>
+      <li><strong>L’algorithme de Nagle</strong> (souvent désactivé via le réglage « TCP No-Delay ») regroupe les petits paquets TCP. La plupart des jeux en ligne récents utilisent UDP, qu’il ne concerne pas : son effet est donc nul ou très limité pour eux. C’est pour cette raison que ClutchX ne le propose plus.</li>
+    </ul>
+    <p>Ces réglages peuvent lisser une connexion déjà saine. Ils ne corrigent ni le Wi-Fi, ni le bufferbloat, ni un serveur lointain.</p>
+
+    <h2 id="fournisseur">Quand appeler ton fournisseur d’accès</h2>
+    <p>Si ton ping est stable vers ta box mais instable vers Internet, même en câble et sans autre usage dans la maison, le problème est sur la ligne ou chez ton fournisseur. Garde des preuves : captures du test de bufferbloat, résultat de <code>pathping</code>, heures des pics. Redémarre la box, vérifie le câble et la prise, puis contacte le support avec ces éléments.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Note chaque changement fait sur ta box ou ton routeur avant de le valider ; la plupart des box ont aussi une option de remise à zéro des réglages. Pour la carte réseau, le bouton <span class="ui">Restaurer les valeurs par défaut</span> n’existe pas partout : note les valeurs d’origine de l’onglet <span class="ui">Avancé</span>. Dans Windows, <span class="ui">Paramètres</span> › <span class="ui">Réseau et Internet</span> › <span class="ui">Paramètres réseau avancés</span> › <span class="ui">Réinitialisation du réseau</span> remet toutes les cartes réseau à zéro (il faudra ressaisir le mot de passe Wi-Fi).</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <ul>
+      <li>Le <strong>speed test</strong> de la page Réseau mesure le débit, le ping au repos puis sous charge, la gigue et la perte de paquets, avec une note de la connexion pour le jeu en ligne. La hausse du ping sous charge est justement le signe du bufferbloat.</li>
+      <li>La page <strong>Ping &amp; DNS</strong> compare des DNS publics depuis chez toi et mesure ton ping vers des serveurs de jeu.</li>
+      <li>Les <strong>réglages de la carte réseau</strong> regroupent les économies d’énergie (Ethernet écoénergétique, Green Ethernet, suspension sélective) et d’autres options avancées, avec les <strong>tweaks réseau</strong> de Windows, dont TCP No-Delay. Chacun est sauvegardé avant d’être changé et annulable depuis l’Historique.</li>
+    </ul>
+    <p>ClutchX ne peut rien contre la distance jusqu’au serveur, le trajet choisi par ton fournisseur ou un Wi-Fi instable. Il ne configure pas la QoS de ta box et ne fait pas office de VPN. Il ne promet aucune baisse de ping chiffrée : le speed test te permet de mesurer avant et après. Voir <a href="fonctionnalites.html">les fonctionnalités</a>.</p>
+
+    <div class="gd-dans">
+      <div>
+        <span class="gd-k">Dans ClutchX</span>
+        <h3>Les réglages réseau, un par un.</h3>
+        <p>Les économies d’énergie de la carte réseau et les tweaks réseau de Windows sont sauvegardés avant d’être changés et annulables depuis l’Historique.</p>
+        <a class="btn sec" href="essayer.html">Essayer la démo</a>
+      </div>
+      <figure data-apparition="zoom">
+        <img src="{{r}}assets/img/app-reseau-720.jpg" srcset="{{r}}assets/img/app-reseau-720.jpg 720w, {{r}}assets/img/app-reseau.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Tweaks réseau de ClutchX : réglages TCP et latence, chacun avec son impact et son redémarrage" width="720" height="450" loading="lazy">
+        <figcaption>L’écran Tweaks réseau, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Pourquoi mon ping est élevé seulement le soir ?</summary><p>C’est l’heure où tout le monde utilise Internet, chez toi comme dans ton quartier et sur le réseau de ton fournisseur. Vérifie d’abord qu’aucun appareil de la maison ne sature la ligne (bufferbloat). Si le ping reste haut même seul sur la connexion, c’est probablement une saturation chez le fournisseur.</p></details>
+      <details class="mx-faq"><summary>La fibre donne-t-elle un meilleur ping que l’ADSL ?</summary><p>En général oui : la fibre a une latence de base plus faible et beaucoup plus de débit, ce qui limite la saturation. Mais une fibre en Wi-Fi instable donnera quand même un mauvais ping.</p></details>
+      <details class="mx-faq"><summary>Un câble Ethernet « gaming » coûteux améliore-t-il le ping ?</summary><p>Non. Un câble de catégorie 5e ou 6 en bon état suffit pour n’importe quelle connexion de jeu. Le prix ou l’étiquette « gaming » n’y change rien.</p></details>
+      <details class="mx-faq"><summary>Mes FPS peuvent-ils faire monter mon ping ?</summary><p>Non : le ping mesure le réseau, pas ton PC. Mais des FPS bas ou des saccades donnent une impression de lag très proche. Si le problème existe aussi hors ligne, lis <a href="fps-qui-chutent.html">le guide des FPS qui chutent</a>.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
+      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser son PC gamer : le guide complet</b></a>
+      <a href="saccades-windows-11.html"><small>Guide · Les bases</small><b>Jeu qui saccade sous Windows 11</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Le glossaire du PC gaming</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

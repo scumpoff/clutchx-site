@@ -7,63 +7,84 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:pulse}} Guide · Diagnostic</span>
-    <h1 class="page-h">Latence DPC : trouver le pilote qui fait saccader ton PC</h1>
-    <p class="lead">La latence DPC, c’est le temps que les pilotes de ton PC volent au processeur à des moments où il devrait s’occuper du jeu ou du son. Quand un pilote abuse, tu entends des craquements audio et tu sens des micro-saccades. LatencyMon permet de trouver le coupable, à condition de savoir le lire.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 10 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Guide · Diagnostic</span>
+      <h1 id="t-guide" data-titre="nu">Latence DPC : <em>trouver le pilote</em> qui fait saccader ton PC</h1>
+      <p class="gd-lead" data-apparition data-delai="150">La latence DPC, c’est le temps que les pilotes de ton PC volent au processeur à des moments où il devrait s’occuper du jeu ou du son. Quand un pilote abuse, tu entends des craquements audio et tu sens des micro-saccades. LatencyMon permet de trouver le coupable, à condition de savoir le lire.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>10 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app" data-app="courbe" role="group" aria-label="Carte Latence système de l’app (exemple)">
+        <div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span><b>Latence système</b><span class="mx-chip">Excellente</span></div>
+        <p class="mx-big"><span data-compteur="0,25" data-de="1,8">0,25</span><small>%</small></p>
+        <p class="mx-mut3">Temps processeur pris par les pilotes (DPC)</p>
+        <svg class="mx-courbe" data-points="62 60 61 55 52 50 49 47 45 46 44 41 40 39 38 37 36 36 35" data-direct></svg>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <p class="gd-vis-note">La carte Latence système de l’Accueil : le temps processeur pris par les pilotes.</p>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>Une latence DPC élevée se traduit par des coupures audio, des clics dans le casque et des petites saccades, même avec beaucoup de FPS.</li><li>LatencyMon (gratuit pour un usage personnel) mesure ces délais et indique le pilote qui prend le plus de temps. Laisse-le tourner au moins dix minutes pendant ton usage normal.</li><li>Un pic isolé ou un verdict rouge sans aucun symptôme ne justifie pas de tout casser. On corrige seulement quand le problème s’entend ou se voit.</li><li>La correction dépend du pilote : mise à jour propre, économie d’énergie coupée, câble Ethernet à la place du Wi-Fi, logiciel RGB fermé.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Les symptômes</span><b>Son qui craque, micro-saccades</b><p>Même avec beaucoup de FPS : un pilote qui garde le processeur trop longtemps s’entend et se voit.</p></div>
+    <div><span class="gd-chip">L’outil</span><b>LatencyMon, dix minutes au moins</b><p>Gratuit pour un usage personnel, il indique le pilote qui prend le plus de temps pendant ton usage normal.</p></div>
+    <div><span class="gd-chip a">Sans symptôme</span><b>Un verdict rouge ne suffit pas</b><p>On corrige seulement quand le problème s’entend ou se voit, pilote par pilote.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, la latence DPC (et les ISR) ?</h2>
-    <div>
-      <p>Quand un périphérique a besoin du processeur (la carte réseau reçoit un paquet, la carte son réclame la suite du son, la souris envoie un mouvement), il déclenche une <strong>interruption</strong>. Windows lance alors immédiatement une petite routine du pilote, l’<strong>ISR</strong> (<em>Interrupt Service Routine</em>). Elle doit être très courte, parce qu’elle passe devant tout le reste.</p>
-      <p>Le travail plus long est repoussé dans un <strong>DPC</strong> (<em>Deferred Procedure Call</em>, appel de procédure différé). Microsoft l’explique dans sa documentation pour développeurs de pilotes : comme l’ISR doit finir le plus vite possible, le pilote place la suite du traitement dans un DPC, exécuté juste après, à une priorité un peu plus basse (<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-dpc-objects" rel="noopener">introduction aux DPC</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-interrupt-service-routines" rel="noopener">introduction aux ISR</a>).</p>
-      <p>Le point important pour toi : un DPC passe encore <strong>devant tous les programmes</strong>, jeu compris. Si un pilote mal écrit ou mal réglé garde le processeur trop longtemps dans ses DPC, le jeu et le moteur audio attendent. Le son arrive en retard au tampon de la carte son (d’où le craquement) et une image sort en retard (d’où la saccade).</p>
-      <p>« Latence DPC » est un raccourci : on parle en général du temps d’exécution des ISR et des DPC, et du retard qu’ils imposent au reste du système.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans ce guide</p>
+    <a href="#definition">DPC et ISR</a><a href="#symptomes">Les symptômes</a><a href="#latencymon">Utiliser LatencyMon</a><a href="#onglets">Les onglets</a><a href="#limites">Ses limites</a><a href="#corriger">Corriger</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="symptomes">Quels symptômes doivent te faire penser aux DPC ?</h2>
-    <div>
-      <ul>
-        <li>Des <strong>craquements, clics ou coupures dans le son</strong>, surtout sous charge ou en vocal.</li>
-        <li>Des <strong>micro-saccades</strong> régulières alors que le compteur de FPS reste haut et que la carte graphique n’est pas au maximum.</li>
-        <li>Une <strong>souris qui « accroche »</strong> par moments, sans lien avec le jeu.</li>
-        <li>Des problèmes qui empirent en <strong>Wi-Fi</strong>, au branchement d’un périphérique USB ou à l’ouverture d’un logiciel d’éclairage RGB.</li>
-      </ul>
-      <p>Si tes saccades arrivent surtout au chargement d’une zone, à la première partie après une mise à jour du pilote graphique, ou quand la mémoire vidéo est pleine, la cause est probablement ailleurs : compilation de shaders, disque, VRAM. Le guide <a href="saccades-windows-11.html">saccades sous Windows 11</a> passe ces pistes en revue, et <a href="fps-qui-chutent.html">FPS qui chutent</a> couvre la surchauffe et le bridage.</p>
-    </div>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, la latence DPC (et les ISR) ?</h2>
+    <p>Quand un périphérique a besoin du processeur (la carte réseau reçoit un paquet, la carte son réclame la suite du son, la souris envoie un mouvement), il déclenche une <strong>interruption</strong>. Windows lance alors immédiatement une petite routine du pilote, l’<strong>ISR</strong> (<em>Interrupt Service Routine</em>). Elle doit être très courte, parce qu’elle passe devant tout le reste.</p>
+    <p>Le travail plus long est repoussé dans un <strong>DPC</strong> (<em>Deferred Procedure Call</em>, appel de procédure différé). Microsoft l’explique dans sa documentation pour développeurs de pilotes : comme l’ISR doit finir le plus vite possible, le pilote place la suite du traitement dans un DPC, exécuté juste après, à une priorité un peu plus basse (<a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-dpc-objects" rel="noopener">introduction aux DPC</a>, <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-interrupt-service-routines" rel="noopener">introduction aux ISR</a>).</p>
+    <p>Le point important pour toi : un DPC passe encore <strong>devant tous les programmes</strong>, jeu compris. Si un pilote mal écrit ou mal réglé garde le processeur trop longtemps dans ses DPC, le jeu et le moteur audio attendent. Le son arrive en retard au tampon de la carte son (d’où le craquement) et une image sort en retard (d’où la saccade).</p>
+    <p>« Latence DPC » est un raccourci : on parle en général du temps d’exécution des ISR et des DPC, et du retard qu’ils imposent au reste du système.</p>
 
-    <h2 class="rv" id="latencymon">Comment utiliser LatencyMon sous Windows 11 ?</h2>
-    <div>
-      <p><a href="https://www.resplendence.com/latencymon" rel="noopener">LatencyMon</a> est édité par Resplendence. Il a été conçu à l’origine pour vérifier qu’un PC tient l’audio en temps réel (musique, enregistrement), mais il sert tout autant aux joueurs. Il mesure les temps d’exécution des ISR et des DPC, les défauts de page « durs » (quand Windows doit relire des données sur le disque) et le retard avec lequel un programme est réveillé après une interruption.</p>
-      <ol>
-        <li>Télécharge LatencyMon uniquement depuis le site de Resplendence, puis installe-le.</li>
-        <li>Ferme ce qui n’a rien à faire là (navigateur avec vingt onglets, téléchargements), mais garde ton usage habituel : si le problème arrive en jeu, lance le jeu.</li>
-        <li>Lance LatencyMon, puis clique sur le bouton de démarrage (triangle vert) en haut à gauche.</li>
-        <li>Laisse tourner <strong>au moins 10 à 15 minutes</strong>, idéalement pendant que le symptôme se produit. Une mesure de 30 secondes ne voit pas les pilotes qui se réveillent de temps en temps.</li>
-        <li>Arrête la mesure (carré rouge) et lis les onglets dans l’ordre ci-dessous.</li>
-      </ol>
-      <p>Pendant la mesure, évite de lancer de nouveaux programmes ou de brancher du matériel, sauf si c’est justement ce qui déclenche ton problème : chaque démarrage d’application crée des pics qui n’ont rien d’anormal.</p>
-    </div>
+    <h2 id="symptomes">Quels symptômes doivent te faire penser aux DPC ?</h2>
+    <ul>
+      <li>Des <strong>craquements, clics ou coupures dans le son</strong>, surtout sous charge ou en vocal.</li>
+      <li>Des <strong>micro-saccades</strong> régulières alors que le compteur de FPS reste haut et que la carte graphique n’est pas au maximum.</li>
+      <li>Une <strong>souris qui « accroche »</strong> par moments, sans lien avec le jeu.</li>
+      <li>Des problèmes qui empirent en <strong>Wi-Fi</strong>, au branchement d’un périphérique USB ou à l’ouverture d’un logiciel d’éclairage RGB.</li>
+    </ul>
+    <p>Si tes saccades arrivent surtout au chargement d’une zone, à la première partie après une mise à jour du pilote graphique, ou quand la mémoire vidéo est pleine, la cause est probablement ailleurs : compilation de shaders, disque, VRAM. Le guide <a href="saccades-windows-11.html">saccades sous Windows 11</a> passe ces pistes en revue, et <a href="fps-qui-chutent.html">FPS qui chutent</a> couvre la surchauffe et le bridage.</p>
 
-    <h2 class="rv" id="onglets">Quels onglets et quelles colonnes regarder ?</h2>
-    <div>
-      <h3>Main : le verdict</h3>
-      <p>L’onglet <span class="ui">Main</span> affiche une phrase de conclusion, en vert si le PC semble apte à l’audio en temps réel, en rouge sinon, et les valeurs maximales relevées. C’est un résumé, pas un diagnostic : il ne dit pas si ça se voit en jeu.</p>
-      <h3>Stats : le rapport détaillé</h3>
-      <p>L’onglet <span class="ui">Stats</span> est le plus utile. Cherche les lignes qui donnent le temps d’exécution le plus long d’une routine DPC et d’une routine ISR, et surtout le <strong>nom du pilote</strong> associé à chacune. Tu y trouves aussi le nombre total de DPC et d’ISR, et la part de temps processeur qu’ils ont prise.</p>
-      <h3>Drivers : qui prend le plus de temps</h3>
-      <p>L’onglet <span class="ui">Drivers</span> liste chaque pilote avec ses compteurs. Trie par la colonne du <strong>temps d’exécution le plus long</strong> (<em>Highest execution</em>) pour voir le pire pic de chacun, puis par le <strong>temps d’exécution total</strong> pour voir qui consomme le plus en continu. Un pilote qui apparaît en tête des deux classements est un bon suspect.</p>
-      <h3>Processes : les défauts de page</h3>
-      <p>L’onglet <span class="ui">Processes</span> montre les programmes qui ont provoqué des défauts de page durs. Si ton jeu ou ton logiciel audio en accumule beaucoup, le problème vient plutôt de la mémoire (RAM pleine, disque lent) que d’un pilote.</p>
-    </div>
+    <h2 id="latencymon">Comment utiliser LatencyMon sous Windows 11 ?</h2>
+    <p><a href="https://www.resplendence.com/latencymon" rel="noopener">LatencyMon</a> est édité par Resplendence. Il a été conçu à l’origine pour vérifier qu’un PC tient l’audio en temps réel (musique, enregistrement), mais il sert tout autant aux joueurs. Il mesure les temps d’exécution des ISR et des DPC, les défauts de page « durs » (quand Windows doit relire des données sur le disque) et le retard avec lequel un programme est réveillé après une interruption.</p>
+    <ol>
+      <li>Télécharge LatencyMon uniquement depuis le site de Resplendence, puis installe-le.</li>
+      <li>Ferme ce qui n’a rien à faire là (navigateur avec vingt onglets, téléchargements), mais garde ton usage habituel : si le problème arrive en jeu, lance le jeu.</li>
+      <li>Lance LatencyMon, puis clique sur le bouton de démarrage (triangle vert) en haut à gauche.</li>
+      <li>Laisse tourner <strong>au moins 10 à 15 minutes</strong>, idéalement pendant que le symptôme se produit. Une mesure de 30 secondes ne voit pas les pilotes qui se réveillent de temps en temps.</li>
+      <li>Arrête la mesure (carré rouge) et lis les onglets dans l’ordre ci-dessous.</li>
+    </ol>
+    <p>Pendant la mesure, évite de lancer de nouveaux programmes ou de brancher du matériel, sauf si c’est justement ce qui déclenche ton problème : chaque démarrage d’application crée des pics qui n’ont rien d’anormal.</p>
+
+    <h2 id="onglets">Quels onglets et quelles colonnes regarder ?</h2>
+    <h3>Main : le verdict</h3>
+    <p>L’onglet <span class="ui">Main</span> affiche une phrase de conclusion, en vert si le PC semble apte à l’audio en temps réel, en rouge sinon, et les valeurs maximales relevées. C’est un résumé, pas un diagnostic : il ne dit pas si ça se voit en jeu.</p>
+    <h3>Stats : le rapport détaillé</h3>
+    <p>L’onglet <span class="ui">Stats</span> est le plus utile. Cherche les lignes qui donnent le temps d’exécution le plus long d’une routine DPC et d’une routine ISR, et surtout le <strong>nom du pilote</strong> associé à chacune. Tu y trouves aussi le nombre total de DPC et d’ISR, et la part de temps processeur qu’ils ont prise.</p>
+    <h3>Drivers : qui prend le plus de temps</h3>
+    <p>L’onglet <span class="ui">Drivers</span> liste chaque pilote avec ses compteurs. Trie par la colonne du <strong>temps d’exécution le plus long</strong> (<em>Highest execution</em>) pour voir le pire pic de chacun, puis par le <strong>temps d’exécution total</strong> pour voir qui consomme le plus en continu. Un pilote qui apparaît en tête des deux classements est un bon suspect.</p>
+    <h3>Processes : les défauts de page</h3>
+    <p>L’onglet <span class="ui">Processes</span> montre les programmes qui ont provoqué des défauts de page durs. Si ton jeu ou ton logiciel audio en accumule beaucoup, le problème vient plutôt de la mémoire (RAM pleine, disque lent) que d’un pilote.</p>
 
     <div class="tbl"><table><thead><tr><th>Pilote souvent en tête</th><th>Ce que c’est</th><th>Piste</th></tr></thead><tbody>
       <tr><td><code>ndis.sys</code>, <code>tcpip.sys</code></td><td>Pile réseau de Windows</td><td>Regarde quel pilote de carte réseau est installé : c’est souvent lui qui charge la pile.</td></tr>
@@ -76,75 +97,90 @@ updated: 2026-12-16
       <tr><td><code>storport.sys</code>, <code>stornvme.sys</code>, <code>iaStorAC.sys</code></td><td>Stockage (SSD NVMe, SATA, Intel RST)</td><td>Pilote de stockage à jour ou pilote Microsoft standard.</td></tr>
     </tbody></table></div>
 
-    <h2 class="rv" id="limites">LatencyMon se trompe-t-il parfois ?</h2>
-    <div>
-      <p>Oui, ou plutôt : il dit vrai sur ce qu’il mesure, mais ce qu’il mesure n’est pas toujours un problème pour toi.</p>
-      <ul>
-        <li><strong>Le verdict rouge est fréquent sous Windows 10 et 11</strong>, y compris sur des PC qui tournent très bien. Le seuil vise l’audio professionnel en temps réel, beaucoup plus exigeant qu’un jeu. Sans craquement ni saccade, un verdict rouge seul ne demande aucune action.</li>
-        <li><strong>Un pic isolé ne veut rien dire.</strong> Ce qui compte, c’est un pilote qui revient souvent en tête, sur plusieurs mesures, et qui coïncide avec le symptôme.</li>
-        <li><strong>Les valeurs varient d’une mesure à l’autre.</strong> Compare toujours deux mesures faites dans les mêmes conditions, de même durée.</li>
-        <li><strong>Un pilote « cadre » n’est pas le vrai coupable.</strong> <code>Wdf01000.sys</code>, <code>ndis.sys</code> ou <code>ntoskrnl.exe</code> hébergent le travail d’autres pilotes. Pour savoir lequel exactement, il faut enregistrer une trace avec Windows Performance Recorder et l’ouvrir dans <a href="https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer" rel="noopener">Windows Performance Analyzer</a>, les outils gratuits de Microsoft. C’est plus technique, mais c’est la méthode fiable.</li>
-      </ul>
-      <p>Resplendence indique de viser des durées d’exécution sous la centaine de microsecondes environ, tout en précisant que ce n’est pas toujours atteignable. Prends-le comme un repère, pas comme une note à atteindre à tout prix.</p>
-    </div>
-
-    <div class="callout warn"><strong>Ne désactive pas un pilote au hasard</strong><p>Désactiver dans le Gestionnaire de périphériques un pilote que tu ne connais pas (ACPI, stockage, contrôleur USB) peut couper ton clavier, ta souris ou empêcher Windows de démarrer. Commence toujours par les corrections réversibles ci-dessous, une à la fois, avec une nouvelle mesure après chacune.</p></div>
-
-    <h2 class="rv" id="corriger">Que faire selon le pilote fautif ?</h2>
-    <div>
-      <h3>Réseau et Wi-Fi</h3>
-      <ol>
-        <li>Installe le pilote du <strong>fabricant de la puce</strong> (Intel, Realtek, MediaTek, Qualcomm…) plutôt que celui fourni par Windows Update, souvent plus ancien.</li>
-        <li>Dans le Gestionnaire de périphériques, ouvre ta carte réseau › onglet <span class="ui">Gestion de l’alimentation</span> et décoche l’option qui autorise l’ordinateur à éteindre ce périphérique.</li>
-        <li>Dans l’onglet <span class="ui">Avancé</span>, les options d’économie d’énergie (souvent appelées <em>Energy Efficient Ethernet</em> ou <em>Green Ethernet</em>) et la modération des interruptions peuvent jouer. Change-les une par une, note l’ancienne valeur.</li>
-        <li>En Wi-Fi, le test le plus parlant reste de brancher un <strong>câble Ethernet</strong> le temps d’une mesure. Si les pics disparaissent, tu as ta réponse. Pour le ping lui-même, vois <a href="ping-eleve.html">ping élevé</a>.</li>
-      </ol>
-      <h3>Audio</h3>
-      <ol>
-        <li>Mets à jour le pilote audio de la carte mère depuis le site du fabricant de la carte mère.</li>
-        <li><span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Son</span> › ton périphérique : coupe les améliorations audio si ton pilote en propose.</li>
-        <li>Désactive les sorties audio que tu n’utilises jamais (par exemple l’audio HDMI de l’écran) plutôt que les pilotes eux-mêmes.</li>
-      </ol>
-      <h3>ACPI et gestion de l’énergie</h3>
-      <p>Sur un portable, les pics d’<code>ACPI.sys</code> sont courants et liés à la gestion de la batterie par la carte mère. Mets à jour le BIOS et les pilotes chipset depuis le site du fabricant du PC. Sur un PC fixe, le passage à un plan d’alimentation plus performant peut réduire les réveils du processeur : le guide <a href="reglage-plan-alimentation.html">plan d’alimentation</a> explique quand c’est utile et ce que ça coûte en consommation.</p>
-      <h3>Carte graphique</h3>
-      <p>Réinstalle un pilote récent en choisissant l’installation propre (option proposée par l’installeur NVIDIA ou AMD). Le <a href="reglage-mode-msi.html">mode MSI</a> change la façon dont la carte signale ses interruptions : il est déjà activé par défaut sur beaucoup de cartes récentes, et le forcer est un réglage d’expert, à tester avec une mesure avant et après.</p>
-      <h3>Logiciels d’éclairage et de surveillance</h3>
-      <p>Certains utilitaires RGB ou de surveillance matérielle interrogent les capteurs en boucle par un pilote bas niveau. Ferme-les le temps d’une mesure : si les pics baissent, garde-les fermés en jeu ou cherche une version plus récente.</p>
-      <h3>Stockage et USB</h3>
-      <p>Mets à jour le pilote de stockage ou reviens au pilote Microsoft standard. Pour l’USB, débranche les périphériques un par un pendant une mesure : un hub ou un accessoire défectueux peut suffire à créer des pics.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Avant toute modification d’un pilote, crée un point de restauration (menu Démarrer › <span class="ui">Créer un point de restauration</span>). Dans le Gestionnaire de périphériques, l’onglet <span class="ui">Pilote</span> d’un périphérique propose <span class="ui">Restaurer le pilote</span> pour revenir à la version précédente. Note sur papier chaque option avancée que tu changes, avec sa valeur d’origine. Si quelque chose ne va plus, le <a href="reparation.html">guide de réparation</a> détaille toutes les façons de revenir en arrière.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>La page <span class="ui">Latence DPC</span> de la section Diagnostic mesure en direct, chaque seconde, la part du temps processeur passée en DPC et en interruptions, ainsi que le nombre de DPC mis en file. Elle s’appuie sur les compteurs de performance de Windows, sans installer de pilote. Le verdict (excellent, bon, élevé, critique) est calculé sur une fenêtre d’une vingtaine de secondes : un seul pic ne fait pas basculer la note. Le bloc <span class="ui">Avant / après</span> enregistre une mesure avec <span class="ui">Mesurer avant</span>, puis une seconde avec <span class="ui">Mesurer après</span> une fois le changement fait, pour voir l’écart sur ta machine.</p>
-      <p>La carte <span class="ui">Latence système</span> de l’Accueil affiche ce même indicateur : le temps processeur pris par les pilotes.</p>
-      <p>Ce que la page ne fait pas : elle ne mesure pas, comme LatencyMon, la durée de chaque routine en microsecondes, et elle n’attribue pas un pic à un pilote avec certitude. Elle liste les pilotes <strong>présents et actifs sur ton PC</strong> qui sont connus pour causer souvent des pics (réseau, Wi-Fi, audio, carte graphique, stockage, USB, logiciels RGB, gestion d’énergie du processeur), avec la correction à essayer pour chacun. Pour désigner le coupable exact, LatencyMon ou Windows Performance Analyzer restent les bons outils.</p>
-      <p>Les réglages liés (économies d’énergie de la carte réseau, suspension sélective USB, mode MSI de la carte graphique) sont dans ClutchX. Chacun est sauvegardé avant d’être changé et s’annule depuis l’Historique, et un point de restauration est créé avant les changements importants.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>LatencyMon affiche un verdict rouge, mon PC a-t-il un problème ?</summary><div class="ans"><p>Pas forcément. Le verdict vise l’audio en temps réel, très exigeant. Si tu n’entends aucun craquement et ne vois aucune saccade, il n’y a rien à corriger. Regarde plutôt quel pilote revient en tête sur plusieurs mesures.</p></div></details>
-      <details><summary>Combien de temps faut-il laisser tourner LatencyMon ?</summary><div class="ans"><p>Au moins 10 à 15 minutes, pendant ton usage normal ou pendant le jeu qui pose problème. Certains pilotes ne se réveillent que de temps en temps : une mesure courte les rate.</p></div></details>
-      <details><summary>Désactiver le Wi-Fi ou la carte son règle-t-il le problème ?</summary><div class="ans"><p>Le faire le temps d’une mesure est un bon test pour confirmer un suspect. Le laisser désactivé n’est une solution que si tu n’en as pas besoin. Sinon, cherche un meilleur pilote ou coupe ses économies d’énergie.</p></div></details>
-      <details><summary>Les « optimiseurs de latence » corrigent-ils les DPC ?</summary><div class="ans"><p>Aucun réglage ne répare un pilote mal écrit. Couper les économies d’énergie ou changer la gestion des interruptions peut réduire certains pics, mais il faut le vérifier par une mesure avant et après, sur ton PC.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="limites">LatencyMon se trompe-t-il parfois ?</h2>
+    <p>Oui, ou plutôt : il dit vrai sur ce qu’il mesure, mais ce qu’il mesure n’est pas toujours un problème pour toi.</p>
     <ul>
-      <li><a href="saccades-windows-11.html">Saccades sous Windows 11 : les causes et les corrections</a></li>
-      <li><a href="frametime-1-low.html">FPS 1 % low et frametime : mesurer la fluidité</a></li>
-      <li><a href="input-lag.html">Réduire l’input lag sur PC</a></li>
-      <li><a href="reglage-mode-msi.html">Le mode MSI expliqué</a></li>
-      <li><a href="glossaire.html#dpc">Glossaire : DPC, ISR et les autres termes</a></li>
+      <li><strong>Le verdict rouge est fréquent sous Windows 10 et 11</strong>, y compris sur des PC qui tournent très bien. Le seuil vise l’audio professionnel en temps réel, beaucoup plus exigeant qu’un jeu. Sans craquement ni saccade, un verdict rouge seul ne demande aucune action.</li>
+      <li><strong>Un pic isolé ne veut rien dire.</strong> Ce qui compte, c’est un pilote qui revient souvent en tête, sur plusieurs mesures, et qui coïncide avec le symptôme.</li>
+      <li><strong>Les valeurs varient d’une mesure à l’autre.</strong> Compare toujours deux mesures faites dans les mêmes conditions, de même durée.</li>
+      <li><strong>Un pilote « cadre » n’est pas le vrai coupable.</strong> <code>Wdf01000.sys</code>, <code>ndis.sys</code> ou <code>ntoskrnl.exe</code> hébergent le travail d’autres pilotes. Pour savoir lequel exactement, il faut enregistrer une trace avec Windows Performance Recorder et l’ouvrir dans <a href="https://learn.microsoft.com/en-us/windows-hardware/test/wpt/windows-performance-analyzer" rel="noopener">Windows Performance Analyzer</a>, les outils gratuits de Microsoft. C’est plus technique, mais c’est la méthode fiable.</li>
     </ul>
+    <p>Resplendence indique de viser des durées d’exécution sous la centaine de microsecondes environ, tout en précisant que ce n’est pas toujours atteignable. Prends-le comme un repère, pas comme une note à atteindre à tout prix.</p>
+
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>Ne désactive pas un pilote au hasard</b><p>Désactiver dans le Gestionnaire de périphériques un pilote que tu ne connais pas (ACPI, stockage, contrôleur USB) peut couper ton clavier, ta souris ou empêcher Windows de démarrer. Commence toujours par les corrections réversibles ci-dessous, une à la fois, avec une nouvelle mesure après chacune.</p></div></div>
+
+    <h2 id="corriger">Que faire selon le pilote fautif ?</h2>
+    <h3>Réseau et Wi-Fi</h3>
+    <ol>
+      <li>Installe le pilote du <strong>fabricant de la puce</strong> (Intel, Realtek, MediaTek, Qualcomm…) plutôt que celui fourni par Windows Update, souvent plus ancien.</li>
+      <li>Dans le Gestionnaire de périphériques, ouvre ta carte réseau › onglet <span class="ui">Gestion de l’alimentation</span> et décoche l’option qui autorise l’ordinateur à éteindre ce périphérique.</li>
+      <li>Dans l’onglet <span class="ui">Avancé</span>, les options d’économie d’énergie (souvent appelées <em>Energy Efficient Ethernet</em> ou <em>Green Ethernet</em>) et la modération des interruptions peuvent jouer. Change-les une par une, note l’ancienne valeur.</li>
+      <li>En Wi-Fi, le test le plus parlant reste de brancher un <strong>câble Ethernet</strong> le temps d’une mesure. Si les pics disparaissent, tu as ta réponse. Pour le ping lui-même, vois <a href="ping-eleve.html">ping élevé</a>.</li>
+    </ol>
+    <h3>Audio</h3>
+    <ol>
+      <li>Mets à jour le pilote audio de la carte mère depuis le site du fabricant de la carte mère.</li>
+      <li><span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Son</span> › ton périphérique : coupe les améliorations audio si ton pilote en propose.</li>
+      <li>Désactive les sorties audio que tu n’utilises jamais (par exemple l’audio HDMI de l’écran) plutôt que les pilotes eux-mêmes.</li>
+    </ol>
+    <h3>ACPI et gestion de l’énergie</h3>
+    <p>Sur un portable, les pics d’<code>ACPI.sys</code> sont courants et liés à la gestion de la batterie par la carte mère. Mets à jour le BIOS et les pilotes chipset depuis le site du fabricant du PC. Sur un PC fixe, le passage à un plan d’alimentation plus performant peut réduire les réveils du processeur : le guide <a href="reglage-plan-alimentation.html">plan d’alimentation</a> explique quand c’est utile et ce que ça coûte en consommation.</p>
+    <h3>Carte graphique</h3>
+    <p>Réinstalle un pilote récent en choisissant l’installation propre (option proposée par l’installeur NVIDIA ou AMD). Le <a href="reglage-mode-msi.html">mode MSI</a> change la façon dont la carte signale ses interruptions : il est déjà activé par défaut sur beaucoup de cartes récentes, et le forcer est un réglage d’expert, à tester avec une mesure avant et après.</p>
+    <h3>Logiciels d’éclairage et de surveillance</h3>
+    <p>Certains utilitaires RGB ou de surveillance matérielle interrogent les capteurs en boucle par un pilote bas niveau. Ferme-les le temps d’une mesure : si les pics baissent, garde-les fermés en jeu ou cherche une version plus récente.</p>
+    <h3>Stockage et USB</h3>
+    <p>Mets à jour le pilote de stockage ou reviens au pilote Microsoft standard. Pour l’USB, débranche les périphériques un par un pendant une mesure : un hub ou un accessoire défectueux peut suffire à créer des pics.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Avant toute modification d’un pilote, crée un point de restauration (menu Démarrer › <span class="ui">Créer un point de restauration</span>). Dans le Gestionnaire de périphériques, l’onglet <span class="ui">Pilote</span> d’un périphérique propose <span class="ui">Restaurer le pilote</span> pour revenir à la version précédente. Note sur papier chaque option avancée que tu changes, avec sa valeur d’origine. Si quelque chose ne va plus, le <a href="reparation.html">guide de réparation</a> détaille toutes les façons de revenir en arrière.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>La page <span class="ui">Latence DPC</span> de la section Diagnostic mesure en direct, chaque seconde, la part du temps processeur passée en DPC et en interruptions, ainsi que le nombre de DPC mis en file. Elle s’appuie sur les compteurs de performance de Windows, sans installer de pilote. Le verdict (excellent, bon, élevé, critique) est calculé sur une fenêtre d’une vingtaine de secondes : un seul pic ne fait pas basculer la note. Le bloc <span class="ui">Avant / après</span> enregistre une mesure avec <span class="ui">Mesurer avant</span>, puis une seconde avec <span class="ui">Mesurer après</span> une fois le changement fait, pour voir l’écart sur ta machine.</p>
+    <p>La carte <span class="ui">Latence système</span> de l’Accueil affiche ce même indicateur : le temps processeur pris par les pilotes.</p>
+    <p>Ce que la page ne fait pas : elle ne mesure pas, comme LatencyMon, la durée de chaque routine en microsecondes, et elle n’attribue pas un pic à un pilote avec certitude. Elle liste les pilotes <strong>présents et actifs sur ton PC</strong> qui sont connus pour causer souvent des pics (réseau, Wi-Fi, audio, carte graphique, stockage, USB, logiciels RGB, gestion d’énergie du processeur), avec la correction à essayer pour chacun. Pour désigner le coupable exact, LatencyMon ou Windows Performance Analyzer restent les bons outils.</p>
+    <p>Les réglages liés (économies d’énergie de la carte réseau, suspension sélective USB, mode MSI de la carte graphique) sont dans ClutchX. Chacun est sauvegardé avant d’être changé et s’annule depuis l’Historique, et un point de restauration est créé avant les changements importants.</p>
+
+    <div class="gd-dans">
+      <div>
+        <span class="gd-k">Dans ClutchX</span>
+        <h3>Mesure avant, mesure après.</h3>
+        <p>Le verdict est calculé sur une vingtaine de secondes : un seul pic ne fait pas basculer la note.</p>
+        <a class="btn sec" href="essayer.html">Essayer la démo</a>
+      </div>
+      <figure data-apparition="zoom">
+        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Latence DPC de ClutchX : verdict en direct, mesure avant et après, pilotes à surveiller" width="720" height="450" loading="lazy">
+        <figcaption>L’écran Latence DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>LatencyMon affiche un verdict rouge, mon PC a-t-il un problème ?</summary><p>Pas forcément. Le verdict vise l’audio en temps réel, très exigeant. Si tu n’entends aucun craquement et ne vois aucune saccade, il n’y a rien à corriger. Regarde plutôt quel pilote revient en tête sur plusieurs mesures.</p></details>
+      <details class="mx-faq"><summary>Combien de temps faut-il laisser tourner LatencyMon ?</summary><p>Au moins 10 à 15 minutes, pendant ton usage normal ou pendant le jeu qui pose problème. Certains pilotes ne se réveillent que de temps en temps : une mesure courte les rate.</p></details>
+      <details class="mx-faq"><summary>Désactiver le Wi-Fi ou la carte son règle-t-il le problème ?</summary><p>Le faire le temps d’une mesure est un bon test pour confirmer un suspect. Le laisser désactivé n’est une solution que si tu n’en as pas besoin. Sinon, cherche un meilleur pilote ou coupe ses économies d’énergie.</p></details>
+      <details class="mx-faq"><summary>Les « optimiseurs de latence » corrigent-ils les DPC ?</summary><p>Aucun réglage ne répare un pilote mal écrit. Couper les économies d’énergie ou changer la gestion des interruptions peut réduire certains pics, mais il faut le vérifier par une mesure avant et après, sur ton PC.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="saccades-windows-11.html"><small>Guide · Les bases</small><b>Saccades sous Windows 11 : les causes et les corrections</b></a>
+      <a href="frametime-1-low.html"><small>À lire</small><b>FPS 1 % low et frametime : mesurer la fluidité</b></a>
+      <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag sur PC</b></a>
+      <a href="reglage-mode-msi.html"><small>Réglage Windows</small><b>Le mode MSI expliqué</b></a>
+      <a href="glossaire.html#dpc"><small>Glossaire</small><b>Glossaire : DPC, ISR et les autres termes</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

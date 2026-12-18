@@ -7,113 +7,144 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:clock}} Réglage Windows</span>
-    <h1 class="page-h">Timer resolution sous Windows 10 et 11 : ce qui a changé, et si ça vaut le coup</h1>
-    <p class="lead">Le timer resolution sous Windows 10 et 11 n’est plus le réglage magique d’il y a dix ans. Depuis Windows 10 version 2004, une demande de timer plus fin ne s’applique plus à tout le système, et sous Windows 11 elle peut même être ignorée pour une fenêtre cachée. Les outils qui « forcent 0,5 ms » ont donc souvent moins d’effet qu’annoncé.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 8 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Timer resolution sous Windows 10 et 11 : <em>ce qui a changé</em>, et si ça vaut le coup</h1>
+      <p class="gd-lead" data-apparition data-delai="150">Le timer resolution sous Windows 10 et 11 n’est plus le réglage magique d’il y a dix ans. Depuis Windows 10 version 2004, une demande de timer plus fin ne s’applique plus à tout le système, et sous Windows 11 elle peut même être ignorée pour une fenêtre cachée. Les outils qui « forcent 0,5 ms » ont donc souvent moins d’effet qu’annoncé.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Timers &amp; horloges</p></div>
+        <div class="mx-tws">
+          <div class="mx-tw"><div><b>Résolution du timer à 0,5 ms</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Expert</span></span><p>Packs Latence, Stabilité, Performance · tant que ClutchX est ouvert</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Requêtes globales de résolution du timer</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Redémarrage</span></span><p>Packs Latence, Performance · GlobalTimerResolutionRequests à 1</p></div><i class="mx-sw mx-on" data-pas="2" aria-hidden="true"></i></div>
+        </div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <div class="mx-carte mx-app gd-histo" data-app="historique" role="group" aria-label="Historique de l’app (exemple)">
+        <div class="gd-histo-t"><b>Historique</b><span>essaie Annuler</span></div>
+        <div class="mx-histo">
+          <div class="mx-hl"><div class="mx-r"><time>21:04</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Requêtes globales de résolution du timer</b><span data-alt="Revenu à la valeur d’origine">Timers &amp; horloges · Désactivé → Activé</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+        </div>
+        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
+        <span class="mx-ex">exemple</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>La résolution du timer fixe la fréquence à laquelle Windows peut réveiller un programme qui attend. Par défaut, elle tourne autour de 15,6 ms et les programmes peuvent demander plus fin.</li><li>Depuis Windows 10 version 2004, la demande d’un programme ne vaut plus que pour lui. Sous Windows 11, elle n’est plus garantie pour une fenêtre réduite ou masquée.</li><li>La clé <code>GlobalTimerResolutionRequests</code> sert à retrouver l’ancien comportement global. Nous n’avons trouvé aucune page publique de Microsoft qui la documente.</li><li>Un timer plus fin peut réduire les performances globales et empêcher le processeur d’économiser de l’énergie. Microsoft l’écrit noir sur blanc.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Le principe</span><b>Environ 15,6 ms par défaut</b><p>La résolution du timer fixe à quelle fréquence Windows peut réveiller un programme qui attend.</p></div>
+    <div><span class="gd-chip">Ce qui a changé</span><b>Chacun pour soi depuis 2004</b><p>La demande d’un programme ne vaut plus que pour lui. Sous Windows 11, plus pour une fenêtre réduite ou masquée.</p></div>
+    <div><span class="gd-chip a">Le coût</span><b>Moins d’économies d’énergie</b><p>Un timer plus fin peut réduire les performances globales. Microsoft l’écrit noir sur blanc.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, le timer resolution ?</h2>
-    <div>
-      <p>Quand un programme dit à Windows « réveille-moi dans 1 milliseconde », Windows ne peut le réveiller qu’au prochain tick de son horloge interne. Si ce tick tombe toutes les 15,6 ms (la valeur par défaut historique), l’attente réelle peut être bien plus longue que prévu. Un programme peut demander un tick plus fin avec la fonction <code>timeBeginPeriod</code>, par exemple 1 ms, ou 0,5 ms avec des fonctions non documentées.</p>
-      <p>Les jeux qui ont besoin de précision (pour limiter les FPS, rythmer leur boucle ou gérer le son) font en général cette demande eux-mêmes. Les logiciels de « timer resolution » font la même demande, en continu, pour tout le monde.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#changement">Ce qui a changé</a><a href="#global">La clé globale</a><a href="#effet">L’effet réel</a><a href="#risques">Les risques</a><a href="#activer">Activer ou désactiver</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="changement">Ce qui a changé avec Windows 10 2004 et Windows 11</h2>
-    <div>
-      <p>La documentation de <a href="https://learn.microsoft.com/en-us/windows/win32/api/timeapi/nf-timeapi-timebeginperiod" rel="noopener">timeBeginPeriod</a> décrit deux changements majeurs :</p>
-      <ul>
-        <li><strong>Avant Windows 10 version 2004</strong>, la fonction modifiait un réglage global : tous les programmes profitaient de la valeur la plus fine demandée par n’importe lequel d’entre eux. C’est pour ça qu’un petit utilitaire lancé à côté du jeu pouvait changer le comportement du jeu.</li>
-        <li><strong>Depuis Windows 10 version 2004</strong>, la fonction n’affecte plus la résolution globale. Un programme qui ne fait pas lui-même la demande n’a aucune garantie d’obtenir mieux que la résolution par défaut.</li>
-        <li><strong>Depuis Windows 11</strong>, si un processus qui possède une fenêtre devient entièrement masqué, réduit ou invisible et inaudible pour l’utilisateur, Windows ne garantit plus une résolution supérieure à celle par défaut.</li>
-      </ul>
-      <p>Bruce Dawson, ingénieur connu pour ses analyses de performances sous Windows, a documenté ce changement dans son article <a href="https://randomascii.wordpress.com/2020/10/04/windows-timer-resolution-the-great-rule-change/" rel="noopener">« Windows Timer Resolution: The Great Rule Change »</a>. Conséquence pratique : un outil séparé qui demande 0,5 ms n’accélère plus, en principe, un jeu qui ne demande rien lui-même.</p>
-    </div>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, le timer resolution ?</h2>
+    <p>Quand un programme dit à Windows « réveille-moi dans 1 milliseconde », Windows ne peut le réveiller qu’au prochain tick de son horloge interne. Si ce tick tombe toutes les 15,6 ms (la valeur par défaut historique), l’attente réelle peut être bien plus longue que prévu. Un programme peut demander un tick plus fin avec la fonction <code>timeBeginPeriod</code>, par exemple 1 ms, ou 0,5 ms avec des fonctions non documentées.</p>
+    <p>Les jeux qui ont besoin de précision (pour limiter les FPS, rythmer leur boucle ou gérer le son) font en général cette demande eux-mêmes. Les logiciels de « timer resolution » font la même demande, en continu, pour tout le monde.</p>
 
-    <h2 class="rv" id="global">Et la clé GlobalTimerResolutionRequests ?</h2>
-    <div>
-      <p>La communauté a repéré une valeur de registre, <code>GlobalTimerResolutionRequests</code> (type DWORD, à 1), dans <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel</code>. Selon les tests partagés en ligne, elle rétablit sous Windows 11 le comportement global d’avant 2004 : la demande d’un programme profite de nouveau à tous.</p>
-      <p>Deux réserves honnêtes :</p>
-      <ul>
-        <li>Nous n’avons trouvé <strong>aucune documentation publique de Microsoft</strong> sur cette valeur. Son fonctionnement est connu par des tests de joueurs et de développeurs, pas par un engagement officiel. Elle peut changer ou disparaître avec une mise à jour.</li>
-        <li>Plusieurs témoignages indiquent qu’elle n’a d’effet que sous Windows 11, pas sous Windows 10. En commentaire de son article, Bruce Dawson estime qu’elle relève du test et ne devrait pas être appliquée sur les machines des utilisateurs.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p>Un timer plus fin peut rendre les attentes plus précises, ce qui aide en théorie un limiteur de FPS ou un jeu mal programmé à garder un rythme régulier. Mais :</p>
-      <ul>
-        <li>la plupart des jeux récents demandent déjà la résolution dont ils ont besoin ;</li>
-        <li>Microsoft prévient qu’une résolution plus élevée peut réduire les performances globales, parce que l’ordonnanceur change de tâche plus souvent, et empêcher la gestion d’énergie du processeur de passer en mode économie ;</li>
-        <li>les écarts rapportés entre 1 ms et 0,5 ms sont très faibles et rarement mesurés avec une méthode propre.</li>
-      </ul>
-      <p>C’est donc un réglage <strong>situationnel</strong> : il peut aider avec un jeu ou un limiteur précis, il peut aussi ne rien faire. Sur portable, il coûte de l’autonomie. Si tu testes, mesure le <a href="frametime-1-low.html">frametime</a> avec la <a href="methode.html">méthode du site</a>, avec et sans.</p>
-    </div>
-
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <ul>
-        <li><strong>Consommation</strong> : le processeur se réveille plus souvent, la batterie d’un portable se vide plus vite et le PC chauffe un peu plus au repos.</li>
-        <li><strong>Performances globales</strong> : Microsoft signale qu’un timer plus fin peut les réduire.</li>
-        <li><strong>Clé non documentée</strong> : <code>GlobalTimerResolutionRequests</code> n’a pas de garantie officielle. Note sa valeur d’origine (souvent absente) avant d’y toucher.</li>
-        <li><strong>Logiciels tiers</strong> : un utilitaire qui doit rester ouvert en permanence ajoute un programme en fond. Télécharge seulement depuis la source officielle de l’outil.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="activer">Comment l’activer ou le désactiver</h2>
-    <div>
-      <p>Windows n’a pas d’interrupteur pour régler le timer. La demande vient toujours d’un programme. Si tu veux tester la clé globale sous Windows 11 :</p>
-      <ol>
-        <li>Ouvre un <span class="ui">Terminal (administrateur)</span>.</li>
-        <li>Vérifie d’abord si la valeur existe : <code>reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests</code>.</li>
-        <li>Pour l’activer : <code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests /t REG_DWORD /d 1 /f</code>.</li>
-        <li>Redémarre le PC.</li>
-      </ol>
-      <p>Elle ne fait rien toute seule : il faut en plus qu’un programme demande un timer plus fin.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Si la valeur n’existait pas avant, supprime-la : <code>reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests /f</code>, puis redémarre. Pour un utilitaire de timer, il suffit de le fermer : la demande disparaît avec lui.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX propose deux réglages liés dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
-      <ul>
-        <li><strong>« Résolution du timer à 0,5 ms »</strong> : ClutchX demande un timer à 0,5 ms tant qu’il est ouvert, et la redemande à chaque lancement. Classé Impact moyen, Expert, sans redémarrage. Il fait partie des packs <strong>Latence</strong>, <strong>Stabilité</strong> et <strong>Performance</strong>.</li>
-        <li><strong>« Requêtes globales de résolution du timer »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé Impact moyen, non expert, redémarrage requis. Il fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</li>
-      </ul>
-      <p>La description dans l’app le dit elle-même : depuis Windows 10 2004, la demande à 0,5 ms ne profite aux jeux que si les requêtes globales sont aussi activées, et seulement sous Windows 11. Sous Windows 10 récent, le premier réglage seul a donc peu d’effet sur un autre programme. Et comme pour la clé elle-même, l’étiquette « Impact moyen » est le classement interne de l’app, pas un gain garanti ; rappelons aussi que la clé n’est pas documentée par Microsoft.</p>
-      <p>Les deux réglages sont réversibles : fermer ClutchX ou annuler le réglage arrête la demande de timer, et <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur de registre d’origine.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>0,5 ms ou 1 ms, quelle résolution choisir ?</summary><div class="ans"><p>L’écart entre les deux est minime en pratique. Si un jeu demande déjà 1 ms, passer à 0,5 ms ne garantit aucun gain visible et augmente un peu la consommation.</p></div></details>
-      <details><summary>Le timer resolution marche-t-il encore sous Windows 10 ?</summary><div class="ans"><p>Pour le programme qui fait la demande, oui. Pour les autres programmes, non, depuis la version 2004. La clé globale semble n’agir que sous Windows 11.</p></div></details>
-      <details><summary>Pourquoi mon outil affiche 0,5 ms mais rien ne change ?</summary><div class="ans"><p>Parce que la valeur affichée est celle demandée par l’outil. Depuis 2004, elle ne s’applique plus automatiquement au jeu. Et le jeu avait peut-être déjà ce qu’il lui fallait.</p></div></details>
-      <details><summary>Est-ce lié au HPET ?</summary><div class="ans"><p>Pas directement. Le HPET est une horloge matérielle ; le timer resolution est la fréquence de réveil demandée par les programmes. Voir <a href="reglage-hpet.html">la page HPET</a>.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="changement">Ce qui a changé avec Windows 10 2004 et Windows 11</h2>
+    <p>La documentation de <a href="https://learn.microsoft.com/en-us/windows/win32/api/timeapi/nf-timeapi-timebeginperiod" rel="noopener">timeBeginPeriod</a> décrit deux changements majeurs :</p>
     <ul>
-      <li><a href="reglage-hpet.html">HPET : activer ou désactiver ?</a></li>
-      <li><a href="input-lag.html">Réduire l’input lag</a></li>
-      <li><a href="frametime-1-low.html">Frametime et 1 % low</a></li>
-      <li><a href="latence-dpc.html">Latence DPC</a></li>
-      <li><a href="glossaire.html">Glossaire</a></li>
+      <li><strong>Avant Windows 10 version 2004</strong>, la fonction modifiait un réglage global : tous les programmes profitaient de la valeur la plus fine demandée par n’importe lequel d’entre eux. C’est pour ça qu’un petit utilitaire lancé à côté du jeu pouvait changer le comportement du jeu.</li>
+      <li><strong>Depuis Windows 10 version 2004</strong>, la fonction n’affecte plus la résolution globale. Un programme qui ne fait pas lui-même la demande n’a aucune garantie d’obtenir mieux que la résolution par défaut.</li>
+      <li><strong>Depuis Windows 11</strong>, si un processus qui possède une fenêtre devient entièrement masqué, réduit ou invisible et inaudible pour l’utilisateur, Windows ne garantit plus une résolution supérieure à celle par défaut.</li>
     </ul>
+    <p>Bruce Dawson, ingénieur connu pour ses analyses de performances sous Windows, a documenté ce changement dans son article <a href="https://randomascii.wordpress.com/2020/10/04/windows-timer-resolution-the-great-rule-change/" rel="noopener">« Windows Timer Resolution: The Great Rule Change »</a>. Conséquence pratique : un outil séparé qui demande 0,5 ms n’accélère plus, en principe, un jeu qui ne demande rien lui-même.</p>
+
+    <h2 id="global">Et la clé GlobalTimerResolutionRequests ?</h2>
+    <p>La communauté a repéré une valeur de registre, <code>GlobalTimerResolutionRequests</code> (type DWORD, à 1), dans <code>HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel</code>. Selon les tests partagés en ligne, elle rétablit sous Windows 11 le comportement global d’avant 2004 : la demande d’un programme profite de nouveau à tous.</p>
+    <p>Deux réserves honnêtes :</p>
+    <ul>
+      <li>Nous n’avons trouvé <strong>aucune documentation publique de Microsoft</strong> sur cette valeur. Son fonctionnement est connu par des tests de joueurs et de développeurs, pas par un engagement officiel. Elle peut changer ou disparaître avec une mise à jour.</li>
+      <li>Plusieurs témoignages indiquent qu’elle n’a d’effet que sous Windows 11, pas sous Windows 10. En commentaire de son article, Bruce Dawson estime qu’elle relève du test et ne devrait pas être appliquée sur les machines des utilisateurs.</li>
+    </ul>
+
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p>Un timer plus fin peut rendre les attentes plus précises, ce qui aide en théorie un limiteur de FPS ou un jeu mal programmé à garder un rythme régulier. Mais :</p>
+    <ul>
+      <li>la plupart des jeux récents demandent déjà la résolution dont ils ont besoin ;</li>
+      <li>Microsoft prévient qu’une résolution plus élevée peut réduire les performances globales, parce que l’ordonnanceur change de tâche plus souvent, et empêcher la gestion d’énergie du processeur de passer en mode économie ;</li>
+      <li>les écarts rapportés entre 1 ms et 0,5 ms sont très faibles et rarement mesurés avec une méthode propre.</li>
+    </ul>
+    <p>C’est donc un réglage <strong>situationnel</strong> : il peut aider avec un jeu ou un limiteur précis, il peut aussi ne rien faire. Sur portable, il coûte de l’autonomie. Si tu testes, mesure le <a href="frametime-1-low.html">frametime</a> avec la <a href="methode.html">méthode du site</a>, avec et sans.</p>
+
+    <h2 id="risques">Les risques</h2>
+    <ul>
+      <li><strong>Consommation</strong> : le processeur se réveille plus souvent, la batterie d’un portable se vide plus vite et le PC chauffe un peu plus au repos.</li>
+      <li><strong>Performances globales</strong> : Microsoft signale qu’un timer plus fin peut les réduire.</li>
+      <li><strong>Clé non documentée</strong> : <code>GlobalTimerResolutionRequests</code> n’a pas de garantie officielle. Note sa valeur d’origine (souvent absente) avant d’y toucher.</li>
+      <li><strong>Logiciels tiers</strong> : un utilitaire qui doit rester ouvert en permanence ajoute un programme en fond. Télécharge seulement depuis la source officielle de l’outil.</li>
+    </ul>
+
+    <h2 id="activer">Comment l’activer ou le désactiver</h2>
+    <p>Windows n’a pas d’interrupteur pour régler le timer. La demande vient toujours d’un programme. Si tu veux tester la clé globale sous Windows 11 :</p>
+    <ol>
+      <li>Ouvre un <span class="ui">Terminal (administrateur)</span>.</li>
+      <li>Vérifie d’abord si la valeur existe : <code>reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests</code>.</li>
+      <li>Pour l’activer : <code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests /t REG_DWORD /d 1 /f</code>.</li>
+      <li>Redémarre le PC.</li>
+    </ol>
+    <p>Elle ne fait rien toute seule : il faut en plus qu’un programme demande un timer plus fin.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Si la valeur n’existait pas avant, supprime-la : <code>reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests /f</code>, puis redémarre. Pour un utilitaire de timer, il suffit de le fermer : la demande disparaît avec lui.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX propose deux réglages liés dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
+    <ul>
+      <li><strong>« Résolution du timer à 0,5 ms »</strong> : ClutchX demande un timer à 0,5 ms tant qu’il est ouvert, et la redemande à chaque lancement. Classé Impact moyen, Expert, sans redémarrage. Il fait partie des packs <strong>Latence</strong>, <strong>Stabilité</strong> et <strong>Performance</strong>.</li>
+      <li><strong>« Requêtes globales de résolution du timer »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé Impact moyen, non expert, redémarrage requis. Il fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</li>
+    </ul>
+    <p>La description dans l’app le dit elle-même : depuis Windows 10 2004, la demande à 0,5 ms ne profite aux jeux que si les requêtes globales sont aussi activées, et seulement sous Windows 11. Sous Windows 10 récent, le premier réglage seul a donc peu d’effet sur un autre programme. Et comme pour la clé elle-même, l’étiquette « Impact moyen » est le classement interne de l’app, pas un gain garanti ; rappelons aussi que la clé n’est pas documentée par Microsoft.</p>
+    <p>Les deux réglages sont réversibles : fermer ClutchX ou annuler le réglage arrête la demande de timer, et <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur de registre d’origine.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>0,5 ms ou 1 ms, quelle résolution choisir ?</summary><p>L’écart entre les deux est minime en pratique. Si un jeu demande déjà 1 ms, passer à 0,5 ms ne garantit aucun gain visible et augmente un peu la consommation.</p></details>
+      <details class="mx-faq"><summary>Le timer resolution marche-t-il encore sous Windows 10 ?</summary><p>Pour le programme qui fait la demande, oui. Pour les autres programmes, non, depuis la version 2004. La clé globale semble n’agir que sous Windows 11.</p></details>
+      <details class="mx-faq"><summary>Pourquoi mon outil affiche 0,5 ms mais rien ne change ?</summary><p>Parce que la valeur affichée est celle demandée par l’outil. Depuis 2004, elle ne s’applique plus automatiquement au jeu. Et le jeu avait peut-être déjà ce qu’il lui fallait.</p></details>
+      <details class="mx-faq"><summary>Est-ce lié au HPET ?</summary><p>Pas directement. Le HPET est une horloge matérielle ; le timer resolution est la fréquence de réveil demandée par les programmes. Voir <a href="reglage-hpet.html">la page HPET</a>.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="reglage-hpet.html"><small>À lire</small><b>HPET : activer ou désactiver ?</b></a>
+      <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
+      <a href="frametime-1-low.html"><small>À lire</small><b>Frametime et 1 % low</b></a>
+      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

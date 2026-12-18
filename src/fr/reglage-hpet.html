@@ -7,111 +7,138 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:clock}} Réglage Windows</span>
-    <h1 class="page-h">HPET : activer ou désactiver ? Ce que font vraiment les commandes bcdedit</h1>
-    <p class="lead">HPET : activer ou désactiver ? Dans la grande majorité des cas, ni l’un ni l’autre : laisse Windows choisir son horloge. Le vrai réglage n’est pas de « couper le HPET », mais de ne pas le <em>forcer</em>. Et les options <code>disabledynamictick</code> ou <code>useplatformtick</code>, très partagées dans les guides, sont décrites par Microsoft comme réservées au débogage.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 8 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">HPET : activer ou désactiver ? <em>Ce que font vraiment les commandes bcdedit</em></h1>
+      <p class="gd-lead" data-apparition data-delai="150">HPET : activer ou désactiver ? Dans la grande majorité des cas, ni l’un ni l’autre : laisse Windows choisir son horloge. Le vrai réglage n’est pas de « couper le HPET », mais de ne pas le <em>forcer</em>. Et les options <code>disabledynamictick</code> ou <code>useplatformtick</code>, très partagées dans les guides, sont décrites par Microsoft comme réservées au débogage.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-tweaks" role="group" aria-label="Le réglage dans l’app (exemple)">
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Timers &amp; horloges</p></div>
+        <div class="mx-tws">
+          <div class="mx-tw"><div><b>Désactiver le tick dynamique</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Tick plateforme forcé</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Politique de synchro TSC améliorée</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+        </div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <p class="gd-vis-note">Pas de réglage « Désactiver le HPET » : ClutchX l’a retiré, il ne changeait rien sur presque tous les PC.</p>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>Par défaut, Windows choisit seul sa source de temps, en général le compteur du processeur (TSC). Le HPET n’est pas « forcé ».</li><li><code>bcdedit /set useplatformclock true</code> force le HPET comme compteur de performance. C’est ce réglage-là qui peut nuire, et il n’est pas actif par défaut.</li><li>Microsoft indique que <code>useplatformclock</code>, <code>disabledynamictick</code> et <code>useplatformtick</code> ne devraient servir qu’au débogage.</li><li>Désactiver le HPET dans le BIOS ou le Gestionnaire de périphériques est un mythe tenace, avec plus de risques que de bénéfices.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Par défaut</span><b>Windows choisit seul</b><p>En général le compteur du processeur (TSC). Le HPET n’est pas « forcé ».</p></div>
+    <div><span class="gd-chip">Le seul qui peut nuire</span><b>useplatformclock true</b><p>Il force le HPET comme compteur de performance. Il n’est pas actif par défaut.</p></div>
+    <div><span class="gd-chip a">Mythe tenace</span><b>Le désactiver partout</b><p>Dans le BIOS ou le Gestionnaire de périphériques : plus de risques que de bénéfices.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, le HPET ?</h2>
-    <div>
-      <p>Le <strong>HPET</strong> (<em>High Precision Event Timer</em>) est une horloge matérielle présente sur la carte mère. Windows a besoin d’horloges pour deux choses distinctes :</p>
-      <ul>
-        <li><strong>mesurer le temps</strong> avec précision (le compteur de performance que les jeux interrogent pour calculer la durée d’une image) ;</li>
-        <li><strong>se réveiller à intervalles réguliers</strong> (le « tick » de l’ordonnanceur, qui décide quand reprendre une tâche).</li>
-      </ul>
-      <p>Sur les processeurs modernes, Windows utilise en général le <strong>TSC</strong>, un compteur intégré au processeur, très rapide à lire. Microsoft explique dans sa page sur les <a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps" rel="noopener">horodatages haute résolution</a> que Windows choisit lui-même la meilleure source disponible. Le HPET reste là en secours, mais il est plus lent à interroger. D’où l’idée, populaire dans les guides d’optimisation, qu’il faudrait « le désactiver ».</p>
-      <p>Le problème, c’est que ces guides mélangent plusieurs réglages différents sous le même nom.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#commandes">Les commandes bcdedit</a><a href="#effet">L’effet réel</a><a href="#risques">Les risques</a><a href="#activer">Vérifier et modifier</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="commandes">Les trois commandes bcdedit dont tout le monde parle</h2>
-    <div>
-      <p>La documentation officielle de <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--set" rel="noopener">BCDEdit /set</a> décrit ces options ainsi :</p>
-      <div class="tbl"><table><thead><tr><th>Option</th><th>Ce qu’elle fait selon Microsoft</th><th>Mention de Microsoft</th></tr></thead><tbody>
-        <tr><td><code>useplatformclock</code></td><td>Force l’horloge de plateforme comme compteur de performance du système</td><td>À utiliser seulement pour le débogage</td></tr>
-        <tr><td><code>disabledynamictick</code></td><td>Active ou désactive le tick dynamique (la mise en pause du tick quand le système est inactif)</td><td>À utiliser seulement pour le débogage</td></tr>
-        <tr><td><code>useplatformtick</code></td><td>Force une horloge adossée à une source de la plateforme, sans minuteries synthétiques</td><td>À utiliser seulement pour le débogage</td></tr>
-      </tbody></table></div>
-      <p>Microsoft avertit aussi, en tête de la même page, que modifier certaines options de démarrage avec BCDEdit peut rendre l’ordinateur inutilisable, et qu’il peut être nécessaire de suspendre BitLocker avant d’y toucher.</p>
-    </div>
-
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p><strong>Mythe n° 1 : « désactiver le HPET » augmente les FPS.</strong> Sur un Windows installé normalement, le HPET n’est pas forcé. La commande <code>bcdedit /deletevalue useplatformclock</code>, qu’on lit partout, ne fait donc rien si la valeur n’a jamais été définie. Elle n’est utile que si un logiciel ou un ancien guide l’avait passée à <code>true</code>. Dans ce cas, revenir au réglage par défaut peut effectivement améliorer la fluidité, puisque chaque lecture d’horloge redevient rapide.</p>
-      <p><strong>Mythe n° 2 : il faut couper le HPET dans le BIOS ou le Gestionnaire de périphériques.</strong> Windows sait déjà s’en passer pour mesurer le temps. Le retirer à la source ne t’apporte rien de documenté et peut gêner des pilotes ou logiciels qui s’en servent. Nous ne le recommandons pas.</p>
-      <p><strong>Mythe n° 3 : <code>disabledynamictick yes</code> réduit l’input lag.</strong> Le tick dynamique permet au processeur de dormir plus longtemps quand rien ne se passe. Le désactiver force des réveils réguliers : la consommation augmente, surtout sur portable. Un effet sur la régularité est parfois rapporté par des joueurs, mais il n’est pas documenté par Microsoft et reste très dépendant du matériel. Même chose pour <code>useplatformtick</code>.</p>
-      <p>En résumé : les effets positifs annoncés sont surtout anecdotiques, rarement mesurés proprement, et souvent dans la marge d’erreur. Si tu veux tester, fais-le une option à la fois, avec un redémarrage et la <a href="methode.html">méthode de mesure</a>, en regardant le <a href="frametime-1-low.html">frametime</a>.</p>
-    </div>
-
-    <div class="callout warn"><strong>À ne pas faire</strong><p>Forcer <code>useplatformclock true</code> « pour plus de précision » : c’est justement le réglage qui rend chaque lecture d’horloge plus coûteuse. Et n’empile pas cinq commandes bcdedit trouvées sur un forum : en cas de souci, tu ne sauras pas laquelle est en cause.</p></div>
-
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <ul>
-        <li><strong>Démarrage</strong> : ce sont des options de démarrage. Une erreur de frappe sur une autre option du même outil peut empêcher Windows de démarrer.</li>
-        <li><strong>BitLocker</strong> : modifier la configuration de démarrage peut déclencher une demande de clé de récupération BitLocker au démarrage suivant. Vérifie que tu as ta clé avant.</li>
-        <li><strong>Consommation et chauffe</strong> : couper le tick dynamique empêche le processeur de dormir aussi longtemps, ce qui pèse sur l’autonomie d’un portable.</li>
-        <li><strong>Comportement imprévisible</strong> : ces options sont prévues pour le débogage ; Microsoft ne s’engage pas sur leur effet en usage normal.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="activer">Comment vérifier et modifier ces réglages</h2>
-    <div>
-      <ol>
-        <li>Ouvre un <span class="ui">Terminal (administrateur)</span> : clic droit sur le bouton Démarrer.</li>
-        <li>Tape <code>bcdedit /enum {current}</code> et regarde si les lignes <code>useplatformclock</code>, <code>disabledynamictick</code> ou <code>useplatformtick</code> apparaissent. Si elles sont absentes, Windows est sur ses réglages par défaut.</li>
-        <li>Pour retirer un forçage du HPET : <code>bcdedit /deletevalue useplatformclock</code>.</li>
-        <li>Redémarre pour appliquer.</li>
-      </ol>
-      <p>Si tu veux malgré tout tester le tick dynamique : <code>bcdedit /set disabledynamictick yes</code>, puis redémarrage. Note la commande quelque part pour pouvoir l’annuler.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Pour revenir aux réglages par défaut de Windows, supprime les valeurs plutôt que de les inverser, dans un terminal administrateur :</p>
-      <ul>
-        <li><code>bcdedit /deletevalue useplatformclock</code></li>
-        <li><code>bcdedit /deletevalue disabledynamictick</code></li>
-        <li><code>bcdedit /deletevalue useplatformtick</code></li>
-      </ul>
-      <p>Redémarre ensuite. Un message d’erreur sur une valeur absente veut simplement dire qu’elle n’était pas définie. Si le PC ne démarre plus, suis le <a href="reparation.html">guide de réparation</a> (point de restauration ou environnement de récupération).</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX regroupe ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
-      <ul>
-        <li><strong>Pas de réglage « Désactiver le HPET »</strong> : il ne changeait rien sur un PC qui ne forçait pas déjà le HPET, c’est-à-dire presque tous. ClutchX l’a retiré. S’il avait été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
-        <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick plateforme forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Politique de synchro TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) restent disponibles à la main. Leur description dit qu’il s’agit d’options que Microsoft réserve au débogage, sans effet démontré en jeu. Elles sont classées impact léger, Expert, redémarrage requis, et ne font partie d’<strong>aucun pack</strong>.</li>
-      </ul>
-      <p>Avant de les appliquer, ClutchX demande une confirmation, crée un point de restauration et enregistre la valeur d’origine lue ; si cette valeur ne peut pas être lue, le réglage est refusé. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la configuration de démarrage d’avant. ClutchX ne désactive pas le HPET dans le BIOS ni dans le Gestionnaire de périphériques.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Faut-il désactiver le HPET dans le BIOS ?</summary><div class="ans"><p>Non. Windows n’utilise pas le HPET comme compteur principal sauf si on le force. Le couper dans le BIOS n’a pas de bénéfice documenté et peut gêner certains logiciels.</p></div></details>
-      <details><summary>Comment savoir si le HPET est forcé chez moi ?</summary><div class="ans"><p>Lance <code>bcdedit /enum {current}</code> dans un terminal administrateur. Si la ligne <code>useplatformclock</code> vaut <code>Yes</code>, il est forcé. Si elle n’apparaît pas, il ne l’est pas.</p></div></details>
-      <details><summary>Le HPET a-t-il un lien avec le timer resolution ?</summary><div class="ans"><p>Ils touchent tous deux aux horloges, mais ce sont deux réglages différents. Le timer resolution règle la fréquence de réveil demandée par les programmes : voir <a href="reglage-timer-resolution.html">notre page dédiée</a>.</p></div></details>
-      <details><summary>Et sur un portable ?</summary><div class="ans"><p>Évite <code>disabledynamictick</code> : il empêche le processeur de dormir aussi longtemps et réduit l’autonomie, pour un gain incertain.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, le HPET ?</h2>
+    <p>Le <strong>HPET</strong> (<em>High Precision Event Timer</em>) est une horloge matérielle présente sur la carte mère. Windows a besoin d’horloges pour deux choses distinctes :</p>
     <ul>
-      <li><a href="reglage-timer-resolution.html">Timer resolution sous Windows 10 et 11</a></li>
-      <li><a href="latence-dpc.html">Latence DPC : trouver le pilote qui fait saccader</a></li>
-      <li><a href="input-lag.html">Réduire l’input lag</a></li>
-      <li><a href="saccades-windows-11.html">Saccades sous Windows 11</a></li>
-      <li><a href="glossaire.html">Glossaire</a></li>
+      <li><strong>mesurer le temps</strong> avec précision (le compteur de performance que les jeux interrogent pour calculer la durée d’une image) ;</li>
+      <li><strong>se réveiller à intervalles réguliers</strong> (le « tick » de l’ordonnanceur, qui décide quand reprendre une tâche).</li>
     </ul>
+    <p>Sur les processeurs modernes, Windows utilise en général le <strong>TSC</strong>, un compteur intégré au processeur, très rapide à lire. Microsoft explique dans sa page sur les <a href="https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps" rel="noopener">horodatages haute résolution</a> que Windows choisit lui-même la meilleure source disponible. Le HPET reste là en secours, mais il est plus lent à interroger. D’où l’idée, populaire dans les guides d’optimisation, qu’il faudrait « le désactiver ».</p>
+    <p>Le problème, c’est que ces guides mélangent plusieurs réglages différents sous le même nom.</p>
+
+    <h2 id="commandes">Les trois commandes bcdedit dont tout le monde parle</h2>
+    <p>La documentation officielle de <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--set" rel="noopener">BCDEdit /set</a> décrit ces options ainsi :</p>
+    <div class="tbl"><table><thead><tr><th>Option</th><th>Ce qu’elle fait selon Microsoft</th><th>Mention de Microsoft</th></tr></thead><tbody>
+      <tr><td><code>useplatformclock</code></td><td>Force l’horloge de plateforme comme compteur de performance du système</td><td>À utiliser seulement pour le débogage</td></tr>
+      <tr><td><code>disabledynamictick</code></td><td>Active ou désactive le tick dynamique (la mise en pause du tick quand le système est inactif)</td><td>À utiliser seulement pour le débogage</td></tr>
+      <tr><td><code>useplatformtick</code></td><td>Force une horloge adossée à une source de la plateforme, sans minuteries synthétiques</td><td>À utiliser seulement pour le débogage</td></tr>
+    </tbody></table></div>
+    <p>Microsoft avertit aussi, en tête de la même page, que modifier certaines options de démarrage avec BCDEdit peut rendre l’ordinateur inutilisable, et qu’il peut être nécessaire de suspendre BitLocker avant d’y toucher.</p>
+
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p><strong>Mythe n° 1 : « désactiver le HPET » augmente les FPS.</strong> Sur un Windows installé normalement, le HPET n’est pas forcé. La commande <code>bcdedit /deletevalue useplatformclock</code>, qu’on lit partout, ne fait donc rien si la valeur n’a jamais été définie. Elle n’est utile que si un logiciel ou un ancien guide l’avait passée à <code>true</code>. Dans ce cas, revenir au réglage par défaut peut effectivement améliorer la fluidité, puisque chaque lecture d’horloge redevient rapide.</p>
+    <p><strong>Mythe n° 2 : il faut couper le HPET dans le BIOS ou le Gestionnaire de périphériques.</strong> Windows sait déjà s’en passer pour mesurer le temps. Le retirer à la source ne t’apporte rien de documenté et peut gêner des pilotes ou logiciels qui s’en servent. Nous ne le recommandons pas.</p>
+    <p><strong>Mythe n° 3 : <code>disabledynamictick yes</code> réduit l’input lag.</strong> Le tick dynamique permet au processeur de dormir plus longtemps quand rien ne se passe. Le désactiver force des réveils réguliers : la consommation augmente, surtout sur portable. Un effet sur la régularité est parfois rapporté par des joueurs, mais il n’est pas documenté par Microsoft et reste très dépendant du matériel. Même chose pour <code>useplatformtick</code>.</p>
+    <p>En résumé : les effets positifs annoncés sont surtout anecdotiques, rarement mesurés proprement, et souvent dans la marge d’erreur. Si tu veux tester, fais-le une option à la fois, avec un redémarrage et la <a href="methode.html">méthode de mesure</a>, en regardant le <a href="frametime-1-low.html">frametime</a>.</p>
+
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>À ne pas faire</b><p>Forcer <code>useplatformclock true</code> « pour plus de précision » : c’est justement le réglage qui rend chaque lecture d’horloge plus coûteuse. Et n’empile pas cinq commandes bcdedit trouvées sur un forum : en cas de souci, tu ne sauras pas laquelle est en cause.</p></div></div>
+
+    <h2 id="risques">Les risques</h2>
+    <ul>
+      <li><strong>Démarrage</strong> : ce sont des options de démarrage. Une erreur de frappe sur une autre option du même outil peut empêcher Windows de démarrer.</li>
+      <li><strong>BitLocker</strong> : modifier la configuration de démarrage peut déclencher une demande de clé de récupération BitLocker au démarrage suivant. Vérifie que tu as ta clé avant.</li>
+      <li><strong>Consommation et chauffe</strong> : couper le tick dynamique empêche le processeur de dormir aussi longtemps, ce qui pèse sur l’autonomie d’un portable.</li>
+      <li><strong>Comportement imprévisible</strong> : ces options sont prévues pour le débogage ; Microsoft ne s’engage pas sur leur effet en usage normal.</li>
+    </ul>
+
+    <h2 id="activer">Comment vérifier et modifier ces réglages</h2>
+    <ol>
+      <li>Ouvre un <span class="ui">Terminal (administrateur)</span> : clic droit sur le bouton Démarrer.</li>
+      <li>Tape <code>bcdedit /enum {current}</code> et regarde si les lignes <code>useplatformclock</code>, <code>disabledynamictick</code> ou <code>useplatformtick</code> apparaissent. Si elles sont absentes, Windows est sur ses réglages par défaut.</li>
+      <li>Pour retirer un forçage du HPET : <code>bcdedit /deletevalue useplatformclock</code>.</li>
+      <li>Redémarre pour appliquer.</li>
+    </ol>
+    <p>Si tu veux malgré tout tester le tick dynamique : <code>bcdedit /set disabledynamictick yes</code>, puis redémarrage. Note la commande quelque part pour pouvoir l’annuler.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Pour revenir aux réglages par défaut de Windows, supprime les valeurs plutôt que de les inverser, dans un terminal administrateur :</p>
+    <ul>
+      <li><code>bcdedit /deletevalue useplatformclock</code></li>
+      <li><code>bcdedit /deletevalue disabledynamictick</code></li>
+      <li><code>bcdedit /deletevalue useplatformtick</code></li>
+    </ul>
+    <p>Redémarre ensuite. Un message d’erreur sur une valeur absente veut simplement dire qu’elle n’était pas définie. Si le PC ne démarre plus, suis le <a href="reparation.html">guide de réparation</a> (point de restauration ou environnement de récupération).</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX regroupe ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
+    <ul>
+      <li><strong>Pas de réglage « Désactiver le HPET »</strong> : il ne changeait rien sur un PC qui ne forçait pas déjà le HPET, c’est-à-dire presque tous. ClutchX l’a retiré. S’il avait été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
+      <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick plateforme forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Politique de synchro TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) restent disponibles à la main. Leur description dit qu’il s’agit d’options que Microsoft réserve au débogage, sans effet démontré en jeu. Elles sont classées impact léger, Expert, redémarrage requis, et ne font partie d’<strong>aucun pack</strong>.</li>
+    </ul>
+    <p>Avant de les appliquer, ClutchX demande une confirmation, crée un point de restauration et enregistre la valeur d’origine lue ; si cette valeur ne peut pas être lue, le réglage est refusé. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la configuration de démarrage d’avant. ClutchX ne désactive pas le HPET dans le BIOS ni dans le Gestionnaire de périphériques.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Faut-il désactiver le HPET dans le BIOS ?</summary><p>Non. Windows n’utilise pas le HPET comme compteur principal sauf si on le force. Le couper dans le BIOS n’a pas de bénéfice documenté et peut gêner certains logiciels.</p></details>
+      <details class="mx-faq"><summary>Comment savoir si le HPET est forcé chez moi ?</summary><p>Lance <code>bcdedit /enum {current}</code> dans un terminal administrateur. Si la ligne <code>useplatformclock</code> vaut <code>Yes</code>, il est forcé. Si elle n’apparaît pas, il ne l’est pas.</p></details>
+      <details class="mx-faq"><summary>Le HPET a-t-il un lien avec le timer resolution ?</summary><p>Ils touchent tous deux aux horloges, mais ce sont deux réglages différents. Le timer resolution règle la fréquence de réveil demandée par les programmes : voir <a href="reglage-timer-resolution.html">notre page dédiée</a>.</p></details>
+      <details class="mx-faq"><summary>Et sur un portable ?</summary><p>Évite <code>disabledynamictick</code> : il empêche le processeur de dormir aussi longtemps et réduit l’autonomie, pour un gain incertain.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="reglage-timer-resolution.html"><small>Réglage Windows</small><b>Timer resolution sous Windows 10 et 11</b></a>
+      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC : trouver le pilote qui fait saccader</b></a>
+      <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
+      <a href="saccades-windows-11.html"><small>À lire</small><b>Saccades sous Windows 11</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

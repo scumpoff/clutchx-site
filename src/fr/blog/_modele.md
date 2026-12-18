@@ -10,12 +10,14 @@ couverture: /assets/img/app-accueil.jpg
 couverture_alt: Ce que montre l'image de couverture
 lies: autre-article, /guides/input-lag/
 cta: essayer
+une: 1
 brouillon: 1
 -->
 Modèle d'article du blog (ce fichier commence par « _ » : il n'est pas publié). Copie-le sous un nom en
 minuscules avec des tirets (ce nom devient l'adresse : /blog/mon-article/), puis remplis le bloc ci-dessus.
 Catégories : dossier (articles longs), nouveautes (nouveautés de l'app). Appels à l'action : essayer,
-obtenir, guides (par défaut : celui de la catégorie). Retire « brouillon: 1 » quand l'article est validé :
+obtenir, guides (par défaut : celui de la catégorie). « une: 1 » met l’article à la une de la liste du blog
+(le plus récent qui l’a ; retire la ligne des autres articles). Retire « brouillon: 1 » quand l'article est validé :
 il entre alors dans la liste du blog, le flux RSS et le plan du site.
 
 ## Un intertitre par vraie question

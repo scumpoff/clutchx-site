@@ -7,98 +7,133 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:play}} Réglage Windows</span>
-    <h1 class="page-h">Xbox Game Bar et Game DVR : faut-il les désactiver pour gagner des FPS ?</h1>
-    <p class="lead">Désactiver la Xbox Game Bar pour gagner des FPS ? Ce qui peut coûter des ressources, c’est l’enregistrement en arrière-plan (Game DVR), qui filme en continu tes dernières secondes de jeu. La Game Bar elle-même, quand elle est fermée, ne pèse presque rien. Coupe l’enregistrement si tu ne t’en sers pas, et garde le reste si tu l’utilises.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 7 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Xbox Game Bar et Game DVR : <em>faut-il les désactiver</em> pour gagner des FPS ?</h1>
+      <p class="gd-lead" data-apparition data-delai="150">Désactiver la Xbox Game Bar pour gagner des FPS ? Ce qui peut coûter des ressources, c’est l’enregistrement en arrière-plan (Game DVR), qui filme en continu tes dernières secondes de jeu. La Game Bar elle-même, quand elle est fermée, ne pèse presque rien. Coupe l’enregistrement si tu ne t’en sers pas, et garde le reste si tu l’utilises.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>7 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Jeu &amp; capture</p></div>
+        <div class="mx-tws">
+          <div class="mx-tw"><div><b>Désactiver Game DVR / l’enregistrement en arrière-plan</b><span class="mx-imps"><span class="mx-imp">Impact léger</span></span><p>Packs Latence, Stabilité, Performance · sans redémarrage</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Désactiver GameDVR (machine)</b><span class="mx-imps"><span class="mx-imp">Impact léger</span></span><p>Pack Stabilité · bloque aussi les captures à la demande</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+        </div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <div class="mx-carte mx-app gd-histo" data-app="historique" role="group" aria-label="Historique de l’app (exemple)">
+        <div class="gd-histo-t"><b>Historique</b><span>essaie Annuler</span></div>
+        <div class="mx-histo">
+          <div class="mx-hl"><div class="mx-r"><time>21:04</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Désactiver Game DVR</b><span data-alt="Revenu à la valeur d’origine">Jeu &amp; capture · Activé → Désactivé</span></span><span class="mx-chip" data-alt="Annulé">Désactivé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+        </div>
+        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
+        <span class="mx-ex">exemple</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>L’enregistrement en arrière-plan (« Enregistrer ce qui s’est passé ») encode la vidéo en permanence pendant que tu joues. C’est lui qui peut coûter un peu de performance.</li><li>Il est en général désactivé par défaut. S’il l’est déjà chez toi, il n’y a rien à gagner.</li><li>La Game Bar fermée ne capture rien. La couper sert surtout à éviter qu’elle s’ouvre par erreur avec le bouton Xbox de la manette.</li><li>Ne désactive pas les services Xbox si tu joues à des jeux Game Pass ou avec une manette Xbox.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Ce qui coûte</span><b>L’enregistrement en arrière-plan</b><p>« Enregistrer ce qui s’est passé » encode la vidéo en permanence pendant que tu joues.</p></div>
+    <div><span class="gd-chip">Souvent déjà fait</span><b>Désactivé par défaut</b><p>S’il l’est déjà chez toi, il n’y a rien à gagner. La Game Bar fermée ne capture rien.</p></div>
+    <div><span class="gd-chip a">À garder</span><b>Les services Xbox</b><p>Ne les désactive pas si tu joues à des jeux Game Pass ou avec une manette Xbox.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, la Game Bar et le Game DVR ?</h2>
-    <div>
-      <p>La <strong>Xbox Game Bar</strong> est le panneau qui s’ouvre avec <kbd>Windows</kbd> + <kbd>G</kbd> : capture d’écran, enregistrement, réglage du son, widget de performances, chat Xbox. Microsoft la présente dans sa page <a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10" rel="noopener">Découvrir la Game Bar sur Windows</a>.</p>
-      <p>Le <strong>Game DVR</strong> est l’ancien nom des fonctions de capture. On y trouve deux choses très différentes :</p>
-      <ul>
-        <li><strong>l’enregistrement à la demande</strong> (<kbd>Windows</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>) : il ne fonctionne que quand tu le lances ;</li>
-        <li><strong>l’enregistrement en arrière-plan</strong> (« Enregistrer ce qui s’est passé ») : Windows garde en permanence les dernières secondes ou minutes de jeu en mémoire, pour que tu puisses sauvegarder une action après coup.</li>
-      </ul>
-      <p>Les réglages de capture (qualité, son, durée) sont décrits par Microsoft dans <a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/adjust-capture-settings-windows-10" rel="noopener">Ajuster les paramètres de capture sur Windows</a>.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#effet">L’effet réel</a><a href="#risques">Les risques</a><a href="#activer">Activer ou désactiver</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p><strong>L’enregistrement en arrière-plan</strong> encode une vidéo sans arrêt. Sur la plupart des cartes graphiques récentes, cet encodage passe par une puce dédiée, ce qui limite l’impact, mais il reste un travail en plus pendant le jeu : un peu de mémoire, un peu d’écriture, un peu de charge sur la carte graphique. Sous Windows 10, Windows précisait lui-même à côté de l’option que l’enregistrement en arrière-plan pouvait affecter les performances du jeu. Sur une configuration modeste ou un portable, le couper est raisonnable.</p>
-      <p>En revanche, <strong>s’il est déjà désactivé</strong>, ce qui est le cas sur beaucoup d’installations, le couper une deuxième fois ne fait gagner aucun FPS. Les guides qui promettent un gain « gratuit » oublient souvent ce détail.</p>
-      <p><strong>La Game Bar elle-même</strong>, tant qu’elle est fermée et que tu ne captures rien, ne consomme presque rien. L’intérêt de la couper est surtout le confort : plus d’ouverture accidentelle avec le bouton Xbox de la manette, plus de bulles de conseils en pleine partie. Le widget de performances de la Game Bar, lui, est même utile pour suivre tes FPS (<a href="https://support.xbox.com/fr-FR/help/friends-social-activity/share-socialize/xbox-game-bar-performance" rel="noopener">suivre les performances avec la Game Bar</a>).</p>
-      <p>Si tu soupçonnes la capture d’être en cause dans des <a href="fps-qui-chutent.html">chutes de FPS</a>, compare avec et sans en suivant la <a href="methode.html">méthode de mesure</a>.</p>
-    </div>
-
-    <div class="callout"><strong>Ne pas confondre avec le mode jeu</strong><p>Le mode jeu de Windows est un autre réglage, qui donne la priorité au jeu en cours. Tu peux couper l’enregistrement en arrière-plan et laisser le mode jeu activé. Voir <a href="reglage-mode-jeu.html">Mode jeu de Windows 11</a>.</p></div>
-
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <ul>
-        <li><strong>Perte des clips</strong> : sans enregistrement en arrière-plan, plus moyen de sauvegarder une action après coup. Si tu utilises ShadowPlay de NVIDIA ou l’enregistrement instantané d’AMD, tu as de toute façon deux enregistreurs : garde-en un seul.</li>
-        <li><strong>Couper la capture au niveau machine</strong> : une stratégie système qui désactive l’enregistrement de jeu bloque aussi les captures à la demande de la Game Bar.</li>
-        <li><strong>Services Xbox</strong> : les désactiver peut empêcher la détection d’une manette Xbox, casser la Game Bar et certains jeux Game Pass, ou les sauvegardes dans le cloud. C’est un tout autre niveau de risque que l’enregistrement en arrière-plan.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="activer">Comment activer ou désactiver l’enregistrement et la Game Bar</h2>
-    <div>
-      <p><strong>Enregistrement en arrière-plan</strong> (Windows 11) :</p>
-      <ol>
-        <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Captures</span>.</li>
-        <li>Bascule <span class="ui">Enregistrer ce qui s’est passé</span> sur Désactivé.</li>
-      </ol>
-      <p><strong>Ouverture de la Game Bar par la manette</strong> :</p>
-      <ol>
-        <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Game Bar</span>.</li>
-        <li>Désactive l’option qui permet à la manette d’ouvrir la Game Bar.</li>
-      </ol>
-      <p>Selon ta version de Windows 11, les intitulés exacts peuvent légèrement varier. Sous Windows 10, les mêmes options se trouvent dans <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Xbox Game Bar</span> et <span class="ui">Captures</span>.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Reprends les mêmes chemins et réactive les options. Aucun redémarrage n’est nécessaire. Si les captures restent bloquées alors que tout est activé dans les Paramètres, une stratégie système les désactive peut-être : vérifie l’outil qui l’a posée, ou consulte la page de dépannage <a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/troubleshoot-game-bar-windows" rel="noopener">Résoudre les problèmes de la Game Bar</a>.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>Dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Jeu &amp; capture</span> :</p>
-      <ul>
-        <li><strong>« Désactiver Game DVR / l’enregistrement en arrière-plan »</strong> : passe <code>GameDVR_Enabled</code> à 0 pour ton compte. Classé Impact léger, non expert, sans redémarrage. Il fait partie des trois packs (<strong>Latence</strong>, <strong>Stabilité</strong>, <strong>Performance</strong>).</li>
-        <li><strong>« Désactiver GameDVR (machine) »</strong> : stratégie <code>AllowGameDVR</code> à 0, qui coupe la capture pour toute la machine (selon la description de l’app, elle arrête aussi le processus de présence de la Game Bar qui tourne en fond). Impact léger, sans redémarrage, pack <strong>Stabilité</strong>. Il bloque aussi les captures à la demande.</li>
-      </ul>
-      <p>Dans <span class="ui">Optimisations</span> › <span class="ui">Manette</span> : « Bouton Xbox sans Game Bar », « Pas de panneau Game Bar au démarrage » et « Couper les conseils Game Bar » (impact léger ; le dernier est dans le pack Latence). Enfin, les services Xbox (authentification, réseau, sauvegardes, accessoires) apparaissent dans <span class="ui">Système</span> › <span class="ui">Services</span>, dans le groupe <span class="ui">Sensible</span>, avec l’avertissement sur les manettes et le Game Pass.</p>
-      <p>Honnêtement : si l’enregistrement en arrière-plan était déjà coupé, ces réglages ne te feront pas gagner de FPS. ClutchX ne désinstalle pas la Game Bar. Tout se remet comme avant avec <span class="ui">Historique</span> › <span class="ui">Annuler</span>.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Désactiver la Game Bar augmente-t-il les FPS ?</summary><div class="ans"><p>Seulement si l’enregistrement en arrière-plan était actif. La Game Bar fermée, sans capture, ne pèse presque rien.</p></div></details>
-      <details><summary>Faut-il désinstaller la Xbox Game Bar ?</summary><div class="ans"><p>Ce n’est pas nécessaire et certains jeux ou fonctions Xbox s’appuient dessus. Couper l’enregistrement en arrière-plan et l’ouverture par la manette suffit.</p></div></details>
-      <details><summary>Game DVR ou ShadowPlay, lequel garder ?</summary><div class="ans"><p>Un seul. Garde celui que tu utilises vraiment ; deux enregistreurs actifs en même temps font deux fois le même travail.</p></div></details>
-      <details><summary>Je n’arrive plus à faire de capture avec Windows + Alt + R, pourquoi ?</summary><div class="ans"><p>Une stratégie machine (comme <code>AllowGameDVR</code> à 0) bloque peut-être la capture. Annule-la depuis l’outil qui l’a appliquée.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, la Game Bar et le Game DVR ?</h2>
+    <p>La <strong>Xbox Game Bar</strong> est le panneau qui s’ouvre avec <kbd>Windows</kbd> + <kbd>G</kbd> : capture d’écran, enregistrement, réglage du son, widget de performances, chat Xbox. Microsoft la présente dans sa page <a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10" rel="noopener">Découvrir la Game Bar sur Windows</a>.</p>
+    <p>Le <strong>Game DVR</strong> est l’ancien nom des fonctions de capture. On y trouve deux choses très différentes :</p>
     <ul>
-      <li><a href="reglage-mode-jeu.html">Mode jeu de Windows 11 : activer ou pas ?</a></li>
-      <li><a href="reglage-services-windows.html">Désactiver des services Windows pour jouer</a></li>
-      <li><a href="augmenter-fps.html">Augmenter ses FPS</a></li>
-      <li><a href="fps-qui-chutent.html">FPS qui chutent</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer</a></li>
+      <li><strong>l’enregistrement à la demande</strong> (<kbd>Windows</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd>) : il ne fonctionne que quand tu le lances ;</li>
+      <li><strong>l’enregistrement en arrière-plan</strong> (« Enregistrer ce qui s’est passé ») : Windows garde en permanence les dernières secondes ou minutes de jeu en mémoire, pour que tu puisses sauvegarder une action après coup.</li>
     </ul>
+    <p>Les réglages de capture (qualité, son, durée) sont décrits par Microsoft dans <a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/adjust-capture-settings-windows-10" rel="noopener">Ajuster les paramètres de capture sur Windows</a>.</p>
+
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p><strong>L’enregistrement en arrière-plan</strong> encode une vidéo sans arrêt. Sur la plupart des cartes graphiques récentes, cet encodage passe par une puce dédiée, ce qui limite l’impact, mais il reste un travail en plus pendant le jeu : un peu de mémoire, un peu d’écriture, un peu de charge sur la carte graphique. Sous Windows 10, Windows précisait lui-même à côté de l’option que l’enregistrement en arrière-plan pouvait affecter les performances du jeu. Sur une configuration modeste ou un portable, le couper est raisonnable.</p>
+    <p>En revanche, <strong>s’il est déjà désactivé</strong>, ce qui est le cas sur beaucoup d’installations, le couper une deuxième fois ne fait gagner aucun FPS. Les guides qui promettent un gain « gratuit » oublient souvent ce détail.</p>
+    <p><strong>La Game Bar elle-même</strong>, tant qu’elle est fermée et que tu ne captures rien, ne consomme presque rien. L’intérêt de la couper est surtout le confort : plus d’ouverture accidentelle avec le bouton Xbox de la manette, plus de bulles de conseils en pleine partie. Le widget de performances de la Game Bar, lui, est même utile pour suivre tes FPS (<a href="https://support.xbox.com/fr-FR/help/friends-social-activity/share-socialize/xbox-game-bar-performance" rel="noopener">suivre les performances avec la Game Bar</a>).</p>
+    <p>Si tu soupçonnes la capture d’être en cause dans des <a href="fps-qui-chutent.html">chutes de FPS</a>, compare avec et sans en suivant la <a href="methode.html">méthode de mesure</a>.</p>
+
+    <div class="gd-call" data-apparition><i aria-hidden="true">✓</i><div><b>Ne pas confondre avec le mode jeu</b><p>Le mode jeu de Windows est un autre réglage, qui donne la priorité au jeu en cours. Tu peux couper l’enregistrement en arrière-plan et laisser le mode jeu activé. Voir <a href="reglage-mode-jeu.html">Mode jeu de Windows 11</a>.</p></div></div>
+
+    <h2 id="risques">Les risques</h2>
+    <ul>
+      <li><strong>Perte des clips</strong> : sans enregistrement en arrière-plan, plus moyen de sauvegarder une action après coup. Si tu utilises ShadowPlay de NVIDIA ou l’enregistrement instantané d’AMD, tu as de toute façon deux enregistreurs : garde-en un seul.</li>
+      <li><strong>Couper la capture au niveau machine</strong> : une stratégie système qui désactive l’enregistrement de jeu bloque aussi les captures à la demande de la Game Bar.</li>
+      <li><strong>Services Xbox</strong> : les désactiver peut empêcher la détection d’une manette Xbox, casser la Game Bar et certains jeux Game Pass, ou les sauvegardes dans le cloud. C’est un tout autre niveau de risque que l’enregistrement en arrière-plan.</li>
+    </ul>
+
+    <h2 id="activer">Comment activer ou désactiver l’enregistrement et la Game Bar</h2>
+    <p><strong>Enregistrement en arrière-plan</strong> (Windows 11) :</p>
+    <ol>
+      <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Captures</span>.</li>
+      <li>Bascule <span class="ui">Enregistrer ce qui s’est passé</span> sur Désactivé.</li>
+    </ol>
+    <p><strong>Ouverture de la Game Bar par la manette</strong> :</p>
+    <ol>
+      <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Game Bar</span>.</li>
+      <li>Désactive l’option qui permet à la manette d’ouvrir la Game Bar.</li>
+    </ol>
+    <p>Selon ta version de Windows 11, les intitulés exacts peuvent légèrement varier. Sous Windows 10, les mêmes options se trouvent dans <span class="ui">Paramètres</span> › <span class="ui">Jeux</span> › <span class="ui">Xbox Game Bar</span> et <span class="ui">Captures</span>.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Reprends les mêmes chemins et réactive les options. Aucun redémarrage n’est nécessaire. Si les captures restent bloquées alors que tout est activé dans les Paramètres, une stratégie système les désactive peut-être : vérifie l’outil qui l’a posée, ou consulte la page de dépannage <a href="https://support.xbox.com/fr-FR/help/games-apps/game-setup-and-play/troubleshoot-game-bar-windows" rel="noopener">Résoudre les problèmes de la Game Bar</a>.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>Dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Jeu &amp; capture</span> :</p>
+    <ul>
+      <li><strong>« Désactiver Game DVR / l’enregistrement en arrière-plan »</strong> : passe <code>GameDVR_Enabled</code> à 0 pour ton compte. Classé Impact léger, non expert, sans redémarrage. Il fait partie des trois packs (<strong>Latence</strong>, <strong>Stabilité</strong>, <strong>Performance</strong>).</li>
+      <li><strong>« Désactiver GameDVR (machine) »</strong> : stratégie <code>AllowGameDVR</code> à 0, qui coupe la capture pour toute la machine (selon la description de l’app, elle arrête aussi le processus de présence de la Game Bar qui tourne en fond). Impact léger, sans redémarrage, pack <strong>Stabilité</strong>. Il bloque aussi les captures à la demande.</li>
+    </ul>
+    <p>Dans <span class="ui">Optimisations</span> › <span class="ui">Manette</span> : « Bouton Xbox sans Game Bar », « Pas de panneau Game Bar au démarrage » et « Couper les conseils Game Bar » (impact léger ; le dernier est dans le pack Latence). Enfin, les services Xbox (authentification, réseau, sauvegardes, accessoires) apparaissent dans <span class="ui">Système</span> › <span class="ui">Services</span>, dans le groupe <span class="ui">Sensible</span>, avec l’avertissement sur les manettes et le Game Pass.</p>
+    <p>Honnêtement : si l’enregistrement en arrière-plan était déjà coupé, ces réglages ne te feront pas gagner de FPS. ClutchX ne désinstalle pas la Game Bar. Tout se remet comme avant avec <span class="ui">Historique</span> › <span class="ui">Annuler</span>.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Désactiver la Game Bar augmente-t-il les FPS ?</summary><p>Seulement si l’enregistrement en arrière-plan était actif. La Game Bar fermée, sans capture, ne pèse presque rien.</p></details>
+      <details class="mx-faq"><summary>Faut-il désinstaller la Xbox Game Bar ?</summary><p>Ce n’est pas nécessaire et certains jeux ou fonctions Xbox s’appuient dessus. Couper l’enregistrement en arrière-plan et l’ouverture par la manette suffit.</p></details>
+      <details class="mx-faq"><summary>Game DVR ou ShadowPlay, lequel garder ?</summary><p>Un seul. Garde celui que tu utilises vraiment ; deux enregistreurs actifs en même temps font deux fois le même travail.</p></details>
+      <details class="mx-faq"><summary>Je n’arrive plus à faire de capture avec Windows + Alt + R, pourquoi ?</summary><p>Une stratégie machine (comme <code>AllowGameDVR</code> à 0) bloque peut-être la capture. Annule-la depuis l’outil qui l’a appliquée.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="reglage-mode-jeu.html"><small>Réglage Windows</small><b>Mode jeu de Windows 11 : activer ou pas ?</b></a>
+      <a href="reglage-services-windows.html"><small>Réglage Windows</small><b>Désactiver des services Windows pour jouer</b></a>
+      <a href="augmenter-fps.html"><small>À lire</small><b>Augmenter ses FPS</b></a>
+      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent</b></a>
+      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

@@ -7,94 +7,129 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:bolt}} Réglage Windows</span>
-    <h1 class="page-h">Plan d’alimentation Windows : Performances élevées, optimales ou Équilibré pour jouer ?</h1>
-    <p class="lead">Quel plan d’alimentation Windows choisir pour jouer ? Sur un PC fixe, le mode <span class="ui">Meilleures performances</span> de Windows 11 ou le plan <span class="ui">Performances élevées</span> suffisent. Le plan « Performances optimales » (Ultimate Performance) va plus loin pour un gain souvent faible en jeu. Sur portable, branche le chargeur avant tout : c’est lui qui change vraiment la donne.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 8 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Plan d’alimentation Windows : <em>Performances élevées, optimales ou Équilibré</em> pour jouer ?</h1>
+      <p class="gd-lead" data-apparition data-delai="150">Quel plan d’alimentation Windows choisir pour jouer ? Sur un PC fixe, le mode <span class="ui">Meilleures performances</span> de Windows 11 ou le plan <span class="ui">Performances élevées</span> suffisent. Le plan « Performances optimales » (Ultimate Performance) va plus loin pour un gain souvent faible en jeu. Sur portable, branche le chargeur avant tout : c’est lui qui change vraiment la donne.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Plan &amp; veilles</p></div>
+        <div class="mx-tws">
+          <div class="mx-tw"><div><b>Plan d’alimentation Performances ultimes</b><span class="mx-imps"><span class="mx-imp mx-fort">Impact fort</span></span><p>Premier réglage des trois packs · sans redémarrage</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Désactiver les états de repos CPU</b><span class="mx-imps"><span class="mx-imp">Expert</span></span><p>Dans aucun pack · avertissement sur la chaleur</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+        </div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <div class="mx-carte mx-app gd-histo" data-app="historique" role="group" aria-label="Historique de l’app (exemple)">
+        <div class="gd-histo-t"><b>Historique</b><span>essaie Annuler</span></div>
+        <div class="mx-histo">
+          <div class="mx-hl"><div class="mx-r"><time>21:04</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Plan Performances ultimes</b><span data-alt="Revenu à la valeur d’origine">Plan &amp; veilles · Équilibré → Performances ultimes</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+        </div>
+        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
+        <span class="mx-ex">exemple</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>Le plan d’alimentation règle la vitesse à laquelle le processeur monte en fréquence, ses mises en veille, et celles des disques ou du bus PCIe.</li><li>Sous Windows 11, le réglage principal est le <strong>mode d’alimentation</strong> dans les Paramètres. Les anciens plans restent accessibles dans le Panneau de configuration.</li><li>« Performances optimales » (Ultimate Performance) a été conçu par Microsoft pour les stations de travail. En jeu, l’écart avec Performances élevées est souvent dans la marge de mesure.</li><li>Sur portable, les modes les plus agressifs chauffent davantage et vident la batterie plus vite. Le constructeur a souvent son propre logiciel qui prime sur Windows.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Ce qu’il règle</span><b>Fréquence et mises en veille</b><p>La vitesse à laquelle le processeur monte en fréquence, et les veilles des disques et du bus PCIe.</p></div>
+    <div><span class="gd-chip">Sous Windows 11</span><b>Le mode d’alimentation</b><p>Il se règle dans les Paramètres. Les anciens plans restent dans le Panneau de configuration.</p></div>
+    <div><span class="gd-chip a">Souvent surestimé</span><b>Performances optimales</b><p>Conçu pour les stations de travail : en jeu, l’écart avec Performances élevées est souvent dans la marge de mesure.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, un plan d’alimentation ?</h2>
-    <div>
-      <p>Un plan d’alimentation est un ensemble de règles : quand le processeur doit monter en fréquence, combien de temps il garde sa vitesse, s’il peut mettre des cœurs en sommeil, quand l’écran et le disque se mettent en veille, si le lien PCIe peut économiser de l’énergie. Windows en propose plusieurs :</p>
-      <ul>
-        <li><strong>Équilibré</strong> : le plan par défaut. Il monte vite en fréquence quand il y a du travail et redescend au repos.</li>
-        <li><strong>Performances élevées</strong> : garde le processeur plus haut et réduit les mises en veille. Il n’apparaît pas toujours, surtout sur les PC récents.</li>
-        <li><strong>Performances optimales</strong> (<em>Ultimate Performance</em>) : introduit en 2018 pour Windows 10 Professionnel pour les stations de travail, il supprime les micro-économies d’énergie. Microsoft précisait alors qu’il n’était pas disponible sur les machines sur batterie (<a href="https://blogs.windows.com/windows-insider/2018/02/14/announcing-windows-10-insider-preview-build-17101-fast-build-17604-skip-ahead/" rel="noopener">annonce Windows Insider</a>).</li>
-      </ul>
-      <p>Windows 11 ajoute au-dessus un <strong>mode d’alimentation</strong> : <span class="ui">Meilleure efficacité énergétique</span>, <span class="ui">Équilibré</span> ou <span class="ui">Meilleures performances</span>, réglable séparément sur secteur et sur batterie (<a href="https://support.microsoft.com/en-us/windows/change-the-power-mode-for-your-windows-pc-c2aff038-22c9-f46d-5ca0-78696fdf2de8" rel="noopener">Changer le mode d’alimentation</a>). Sur beaucoup de PC récents, seul le plan Équilibré apparaît dans le Panneau de configuration, et c’est ce mode qui fait le travail.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#effet">L’effet réel</a><a href="#risques">Les risques</a><a href="#activer">Changer de plan</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p>Un jeu sollicite le processeur en continu, donc il reste déjà à haute fréquence avec le plan Équilibré. Les plans plus agressifs agissent surtout sur les transitions : la montée en fréquence au début d’une charge, les cœurs en sommeil qu’il faut réveiller, les petites pauses entre deux images.</p>
-      <div class="tbl"><table><thead><tr><th>Situation</th><th>Ce qu’on peut attendre</th></tr></thead><tbody>
-        <tr><td>PC fixe, Équilibré vers Meilleures performances</td><td>Petit gain possible sur la régularité, surtout dans les jeux limités par le processeur. Consommation au repos un peu plus élevée.</td></tr>
-        <tr><td>PC fixe, Performances élevées vers optimales</td><td>Écart souvent indiscernable en jeu. Le processeur chauffe et consomme plus au repos.</td></tr>
-        <tr><td>Portable sur batterie</td><td>Le processeur et la carte graphique sont bridés par conception. Aucun plan ne remplace le chargeur.</td></tr>
-        <tr><td>Portable sur secteur</td><td>Le mode Meilleures performances et le logiciel du constructeur (mode « Turbo », « Performance ») ont un effet réel, au prix du bruit et de la chaleur.</td></tr>
-      </tbody></table></div>
-      <p>Microsoft indique dans ses conseils de performances que le mode Meilleures performances augmente la consommation, vide plus vite la batterie d’un portable et peut le faire chauffer davantage (<a href="https://support.microsoft.com/en-US/Windows/Experience/Performance-Optimization/tips-to-improve-pc-performance-in-windows" rel="noopener">Conseils pour améliorer les performances</a>). Si tu veux trancher, mesure tes <a href="frametime-1-low.html">1 % low</a> dans les deux modes avec la <a href="methode.html">méthode du site</a>.</p>
-    </div>
-
-    <h2 class="rv" id="risques">Les risques</h2>
-    <div>
-      <ul>
-        <li><strong>Chaleur et bruit</strong> : un processeur qui ne redescend plus au repos chauffe davantage et fait tourner les ventilateurs plus souvent. Sur un portable mal refroidi, cela peut même provoquer du bridage thermique et faire baisser les FPS.</li>
-        <li><strong>Autonomie</strong> : forcer la pleine fréquence sur batterie divise l’autonomie sans débloquer la vraie puissance, qui dépend du chargeur.</li>
-        <li><strong>Conflit avec le constructeur</strong> : les logiciels comme Armoury Crate, Lenovo Vantage ou Dell Power Manager peuvent réimposer leurs propres réglages, ou masquer les plans de Windows.</li>
-        <li><strong>Désactiver tous les états de repos du processeur</strong> (C-states) : certains guides le recommandent. C’est très coûteux en chaleur et en consommation pour un gain incertain, à éviter sur portable.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="activer">Comment changer de plan ou de mode d’alimentation</h2>
-    <div>
-      <p><strong>Mode d’alimentation (Windows 11)</strong> :</p>
-      <ol>
-        <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation et batterie</span> (ou <span class="ui">Alimentation</span> sur certains PC fixes).</li>
-        <li>Dans <span class="ui">Mode d’alimentation</span>, choisis <span class="ui">Meilleures performances</span>, pour le secteur et, si tu le souhaites, pour la batterie.</li>
-      </ol>
-      <p>Si le mode est grisé, un plan personnalisé est sélectionné : Microsoft conseille alors de revenir au plan Équilibré dans le Panneau de configuration.</p>
-      <p><strong>Plans classiques</strong> : touche Windows + R, tape <code>powercfg.cpl</code>, puis choisis un plan. Pour afficher la liste en ligne de commande : <code>powercfg /list</code>.</p>
-      <p><strong>Ajouter Performances optimales</strong> (terminal administrateur) : <code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code>. Le plan apparaît ensuite dans <code>powercfg.cpl</code>. Sur certains PC, il reste masqué par la gestion d’énergie du constructeur.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Repasse sur <span class="ui">Équilibré</span>, dans <code>powercfg.cpl</code> ou avec <code>powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e</code> (l’identifiant du plan Équilibré). Remets le mode d’alimentation sur <span class="ui">Équilibré</span> dans les Paramètres. Un plan dupliqué inutile peut être supprimé depuis <code>powercfg.cpl</code>, une fois que tu as activé un autre plan.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX propose <strong>« Plan d’alimentation Performances ultimes »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Plan &amp; veilles</span>. Il ajoute le plan Performances optimales s’il manque et l’active, après avoir noté le plan qui était actif. Classé Impact fort, non expert, sans redémarrage. C’est le premier réglage des trois packs (<strong>Latence</strong>, <strong>Stabilité</strong>, <strong>Performance</strong>), parce que les réglages d’alimentation suivants s’appliquent à ce plan.</p>
-      <p>Les packs ajoutent d’autres réglages d’alimentation, par exemple « Désactiver la limitation CPU » (processeur à 100 % sur secteur uniquement) et « Désactiver le parking des cœurs CPU ». Le réglage « Désactiver les états de repos CPU » existe, classé Expert, avec un avertissement clair sur la chaleur ; il n’est dans aucun pack.</p>
-      <p>ClutchX ne modifie pas le mode d’alimentation de Windows 11 dans les Paramètres, ni les logiciels des constructeurs. Pour revenir en arrière, <span class="ui">Historique</span> › <span class="ui">Annuler</span> réactive le plan d’origine mémorisé.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Performances optimales ou Performances élevées pour jouer ?</summary><div class="ans"><p>Sur un PC fixe, l’écart en jeu est souvent trop faible pour être mesuré. Performances optimales consomme davantage au repos. Si tu ne mesures pas de différence, Performances élevées ou le mode Meilleures performances suffisent.</p></div></details>
-      <details><summary>Pourquoi je n’ai que le plan Équilibré ?</summary><div class="ans"><p>Sur beaucoup de PC récents, Windows ne montre que ce plan et confie le réglage au mode d’alimentation des Paramètres. C’est normal.</p></div></details>
-      <details><summary>Sur portable, quel réglage choisir ?</summary><div class="ans"><p>Branche le chargeur, choisis Meilleures performances sur secteur et le mode performance du logiciel constructeur. Sur batterie, garde Équilibré : la puissance est de toute façon limitée.</p></div></details>
-      <details><summary>Le plan d’alimentation peut-il expliquer des FPS qui chutent ?</summary><div class="ans"><p>Rarement à lui seul sur un PC fixe. Sur portable, un mode économie ou un chargeur débranché est une cause fréquente. Voir <a href="fps-qui-chutent.html">FPS qui chutent</a>.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, un plan d’alimentation ?</h2>
+    <p>Un plan d’alimentation est un ensemble de règles : quand le processeur doit monter en fréquence, combien de temps il garde sa vitesse, s’il peut mettre des cœurs en sommeil, quand l’écran et le disque se mettent en veille, si le lien PCIe peut économiser de l’énergie. Windows en propose plusieurs :</p>
     <ul>
-      <li><a href="fps-qui-chutent.html">FPS qui chutent : les causes</a></li>
-      <li><a href="reglage-xmp-expo.html">Activer XMP / EXPO dans le BIOS</a></li>
-      <li><a href="reglage-mode-jeu.html">Mode jeu de Windows 11</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer</a></li>
-      <li><a href="saccades-windows-11.html">Saccades sous Windows 11</a></li>
+      <li><strong>Équilibré</strong> : le plan par défaut. Il monte vite en fréquence quand il y a du travail et redescend au repos.</li>
+      <li><strong>Performances élevées</strong> : garde le processeur plus haut et réduit les mises en veille. Il n’apparaît pas toujours, surtout sur les PC récents.</li>
+      <li><strong>Performances optimales</strong> (<em>Ultimate Performance</em>) : introduit en 2018 pour Windows 10 Professionnel pour les stations de travail, il supprime les micro-économies d’énergie. Microsoft précisait alors qu’il n’était pas disponible sur les machines sur batterie (<a href="https://blogs.windows.com/windows-insider/2018/02/14/announcing-windows-10-insider-preview-build-17101-fast-build-17604-skip-ahead/" rel="noopener">annonce Windows Insider</a>).</li>
     </ul>
+    <p>Windows 11 ajoute au-dessus un <strong>mode d’alimentation</strong> : <span class="ui">Meilleure efficacité énergétique</span>, <span class="ui">Équilibré</span> ou <span class="ui">Meilleures performances</span>, réglable séparément sur secteur et sur batterie (<a href="https://support.microsoft.com/en-us/windows/change-the-power-mode-for-your-windows-pc-c2aff038-22c9-f46d-5ca0-78696fdf2de8" rel="noopener">Changer le mode d’alimentation</a>). Sur beaucoup de PC récents, seul le plan Équilibré apparaît dans le Panneau de configuration, et c’est ce mode qui fait le travail.</p>
+
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p>Un jeu sollicite le processeur en continu, donc il reste déjà à haute fréquence avec le plan Équilibré. Les plans plus agressifs agissent surtout sur les transitions : la montée en fréquence au début d’une charge, les cœurs en sommeil qu’il faut réveiller, les petites pauses entre deux images.</p>
+    <div class="tbl"><table><thead><tr><th>Situation</th><th>Ce qu’on peut attendre</th></tr></thead><tbody>
+      <tr><td>PC fixe, Équilibré vers Meilleures performances</td><td>Petit gain possible sur la régularité, surtout dans les jeux limités par le processeur. Consommation au repos un peu plus élevée.</td></tr>
+      <tr><td>PC fixe, Performances élevées vers optimales</td><td>Écart souvent indiscernable en jeu. Le processeur chauffe et consomme plus au repos.</td></tr>
+      <tr><td>Portable sur batterie</td><td>Le processeur et la carte graphique sont bridés par conception. Aucun plan ne remplace le chargeur.</td></tr>
+      <tr><td>Portable sur secteur</td><td>Le mode Meilleures performances et le logiciel du constructeur (mode « Turbo », « Performance ») ont un effet réel, au prix du bruit et de la chaleur.</td></tr>
+    </tbody></table></div>
+    <p>Microsoft indique dans ses conseils de performances que le mode Meilleures performances augmente la consommation, vide plus vite la batterie d’un portable et peut le faire chauffer davantage (<a href="https://support.microsoft.com/en-US/Windows/Experience/Performance-Optimization/tips-to-improve-pc-performance-in-windows" rel="noopener">Conseils pour améliorer les performances</a>). Si tu veux trancher, mesure tes <a href="frametime-1-low.html">1 % low</a> dans les deux modes avec la <a href="methode.html">méthode du site</a>.</p>
+
+    <h2 id="risques">Les risques</h2>
+    <ul>
+      <li><strong>Chaleur et bruit</strong> : un processeur qui ne redescend plus au repos chauffe davantage et fait tourner les ventilateurs plus souvent. Sur un portable mal refroidi, cela peut même provoquer du bridage thermique et faire baisser les FPS.</li>
+      <li><strong>Autonomie</strong> : forcer la pleine fréquence sur batterie divise l’autonomie sans débloquer la vraie puissance, qui dépend du chargeur.</li>
+      <li><strong>Conflit avec le constructeur</strong> : les logiciels comme Armoury Crate, Lenovo Vantage ou Dell Power Manager peuvent réimposer leurs propres réglages, ou masquer les plans de Windows.</li>
+      <li><strong>Désactiver tous les états de repos du processeur</strong> (C-states) : certains guides le recommandent. C’est très coûteux en chaleur et en consommation pour un gain incertain, à éviter sur portable.</li>
+    </ul>
+
+    <h2 id="activer">Comment changer de plan ou de mode d’alimentation</h2>
+    <p><strong>Mode d’alimentation (Windows 11)</strong> :</p>
+    <ol>
+      <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation et batterie</span> (ou <span class="ui">Alimentation</span> sur certains PC fixes).</li>
+      <li>Dans <span class="ui">Mode d’alimentation</span>, choisis <span class="ui">Meilleures performances</span>, pour le secteur et, si tu le souhaites, pour la batterie.</li>
+    </ol>
+    <p>Si le mode est grisé, un plan personnalisé est sélectionné : Microsoft conseille alors de revenir au plan Équilibré dans le Panneau de configuration.</p>
+    <p><strong>Plans classiques</strong> : touche Windows + R, tape <code>powercfg.cpl</code>, puis choisis un plan. Pour afficher la liste en ligne de commande : <code>powercfg /list</code>.</p>
+    <p><strong>Ajouter Performances optimales</strong> (terminal administrateur) : <code>powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61</code>. Le plan apparaît ensuite dans <code>powercfg.cpl</code>. Sur certains PC, il reste masqué par la gestion d’énergie du constructeur.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Repasse sur <span class="ui">Équilibré</span>, dans <code>powercfg.cpl</code> ou avec <code>powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e</code> (l’identifiant du plan Équilibré). Remets le mode d’alimentation sur <span class="ui">Équilibré</span> dans les Paramètres. Un plan dupliqué inutile peut être supprimé depuis <code>powercfg.cpl</code>, une fois que tu as activé un autre plan.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX propose <strong>« Plan d’alimentation Performances ultimes »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Plan &amp; veilles</span>. Il ajoute le plan Performances optimales s’il manque et l’active, après avoir noté le plan qui était actif. Classé Impact fort, non expert, sans redémarrage. C’est le premier réglage des trois packs (<strong>Latence</strong>, <strong>Stabilité</strong>, <strong>Performance</strong>), parce que les réglages d’alimentation suivants s’appliquent à ce plan.</p>
+    <p>Les packs ajoutent d’autres réglages d’alimentation, par exemple « Désactiver la limitation CPU » (processeur à 100 % sur secteur uniquement) et « Désactiver le parking des cœurs CPU ». Le réglage « Désactiver les états de repos CPU » existe, classé Expert, avec un avertissement clair sur la chaleur ; il n’est dans aucun pack.</p>
+    <p>ClutchX ne modifie pas le mode d’alimentation de Windows 11 dans les Paramètres, ni les logiciels des constructeurs. Pour revenir en arrière, <span class="ui">Historique</span> › <span class="ui">Annuler</span> réactive le plan d’origine mémorisé.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Performances optimales ou Performances élevées pour jouer ?</summary><p>Sur un PC fixe, l’écart en jeu est souvent trop faible pour être mesuré. Performances optimales consomme davantage au repos. Si tu ne mesures pas de différence, Performances élevées ou le mode Meilleures performances suffisent.</p></details>
+      <details class="mx-faq"><summary>Pourquoi je n’ai que le plan Équilibré ?</summary><p>Sur beaucoup de PC récents, Windows ne montre que ce plan et confie le réglage au mode d’alimentation des Paramètres. C’est normal.</p></details>
+      <details class="mx-faq"><summary>Sur portable, quel réglage choisir ?</summary><p>Branche le chargeur, choisis Meilleures performances sur secteur et le mode performance du logiciel constructeur. Sur batterie, garde Équilibré : la puissance est de toute façon limitée.</p></details>
+      <details class="mx-faq"><summary>Le plan d’alimentation peut-il expliquer des FPS qui chutent ?</summary><p>Rarement à lui seul sur un PC fixe. Sur portable, un mode économie ou un chargeur débranché est une cause fréquente. Voir <a href="fps-qui-chutent.html">FPS qui chutent</a>.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent : les causes</b></a>
+      <a href="reglage-xmp-expo.html"><small>Réglage Windows</small><b>Activer XMP / EXPO dans le BIOS</b></a>
+      <a href="reglage-mode-jeu.html"><small>À lire</small><b>Mode jeu de Windows 11</b></a>
+      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer</b></a>
+      <a href="saccades-windows-11.html"><small>À lire</small><b>Saccades sous Windows 11</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

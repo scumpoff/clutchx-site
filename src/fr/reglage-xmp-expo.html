@@ -7,101 +7,140 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-16
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:layers}} Réglage Windows</span>
-    <h1 class="page-h">Activer XMP ou EXPO dans le BIOS : pourquoi ta RAM est plus lente que prévu</h1>
-    <p class="lead">Activer XMP ou EXPO dans le BIOS est souvent le réglage le plus simple qui reste à faire sur un PC monté soi-même. Par défaut, la mémoire démarre à une vitesse standard prudente, pas à celle écrite sur la boîte. Le profil XMP (Intel) ou EXPO (AMD) applique la vitesse et les timings testés par le fabricant de la barrette.</p>
-    <p class="updated">Mis à jour le 16 décembre 2026 · 8 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Réglage Windows</span>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Activer XMP ou EXPO dans le BIOS : <em>pourquoi ta RAM est plus lente que prévu</em></h1>
+      <p class="gd-lead" data-apparition data-delai="150">Activer XMP ou EXPO dans le BIOS est souvent le réglage le plus simple qui reste à faire sur un PC monté soi-même. Par défaut, la mémoire démarre à une vitesse standard prudente, pas à celle écrite sur la boîte. Le profil XMP (Intel) ou EXPO (AMD) applique la vitesse et les timings testés par le fabricant de la barrette.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+    </div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200">
+      <div class="mx-carte mx-app mx-ecran gd-xmp" role="group" aria-label="Piste de la fiche Ma configuration (exemple)">
+        <div class="mx-pt"><h3>Ma configuration</h3><p>Diagnostic › Ma configuration · mémoire</p></div>
+        <div class="mx-stats"><div><div><small>Vitesse configurée</small><strong>4800</strong><small>MT/s</small></div></div><div><div><small>Vitesse nominale</small><strong>6000</strong><small>MT/s</small></div></div></div>
+        <div class="mx-act"><div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 17v3M10 17v3M14 17v3M18 17v3M6 11h2M11 11h2M16 11h2"/></svg></span><b>Mémoire sous sa vitesse nominale</b><span class="mx-chip mx-amb">Piste</span></div><p>Active le profil XMP ou EXPO dans le BIOS.</p></div>
+        <span class="mx-ex">exemple</span>
+      </div>
+      <p class="gd-vis-note">La piste s’affiche quand l’écart dépasse 200 MT/s.</p>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>Sans profil activé, la mémoire tourne à une vitesse standard JEDEC, souvent nettement inférieure à celle annoncée sur l’emballage.</li><li>XMP (Intel) et EXPO (AMD) sont des profils enregistrés dans la barrette. Les activer revient à un overclocking de la mémoire, validé par son fabricant.</li><li>L’effet se voit surtout dans les jeux limités par le processeur, sur les <a href="frametime-1-low.html">1 % low</a> plus que sur la moyenne. Dans un jeu limité par la carte graphique, l’écart est faible.</li><li>La stabilité n’est pas garantie sur toutes les cartes mères et tous les processeurs. Teste après activation, et reviens au profil par défaut en cas d’erreurs.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Sans profil</span><b>Vitesse standard JEDEC</b><p>Souvent nettement sous la vitesse annoncée sur l’emballage.</p></div>
+    <div><span class="gd-chip">Où ça se voit</span><b>Les 1 % low</b><p>Surtout dans les jeux limités par le processeur. Limité par la carte graphique, l’écart est faible.</p></div>
+    <div><span class="gd-chip a">À tester</span><b>Un overclocking validé</b><p>La stabilité n’est pas garantie partout. Teste après activation, reviens au profil par défaut en cas d’erreurs.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="definition">C’est quoi, XMP et EXPO ?</h2>
-    <div>
-      <p>Chaque barrette de mémoire contient une petite puce (le SPD) qui décrit ses réglages. Elle stocke au minimum des profils standard définis par l’organisme JEDEC, que toutes les cartes mères savent lire. Ces profils sont volontairement prudents : ils doivent fonctionner partout.</p>
-      <p>Les kits vendus pour le jeu ajoutent un ou plusieurs profils plus rapides :</p>
-      <ul>
-        <li><strong>XMP</strong> (<em>Extreme Memory Profile</em>), créé par Intel. Intel le présente comme un overclocking de la mémoire DDR4 et DDR5 compatible, au-delà des réglages standard (<a href="https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html" rel="noopener">page Intel XMP</a>).</li>
-        <li><strong>EXPO</strong> (<em>Extended Profiles for Overclocking</em>), créé par AMD pour la DDR5 sur les processeurs Ryzen de la plateforme AM5 (<a href="https://www.amd.com/en/products/processors/technologies/expo.html" rel="noopener">page AMD EXPO</a>).</li>
-        <li><strong>DOCP</strong>, <strong>EOCP</strong> ou <strong>A-XMP</strong> : noms utilisés par certains fabricants de cartes mères pour lire un profil XMP sur une plateforme AMD.</li>
-      </ul>
-      <p>C’est pour ça qu’une barrette « DDR5-6000 » peut tourner à une vitesse bien inférieure tant que le profil n’est pas activé : la carte mère applique le profil JEDEC par défaut. Intel précise d’ailleurs que les modules XMP démarrent d’abord avec les réglages JEDEC.</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans cette fiche</p>
+    <a href="#definition">Définition</a><a href="#effet">L’effet réel</a><a href="#risques">Les risques</a><a href="#activer">Activer ou désactiver</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
 
-    <h2 class="rv" id="effet">Ce que ça change vraiment</h2>
-    <div>
-      <p>Une mémoire plus rapide et des timings plus serrés réduisent le temps que le processeur passe à attendre ses données. L’effet dépend donc de qui limite tes FPS :</p>
-      <ul>
-        <li><strong>Jeu limité par le processeur</strong> (jeux compétitifs à très haute fréquence d’images, simulations, grands jeux en monde ouvert, basse résolution) : c’est là que l’écart est le plus visible, surtout sur les 1 % low et la régularité du frametime.</li>
-        <li><strong>Jeu limité par la carte graphique</strong> (4K, réglages ultra) : la carte graphique est le goulot, la mémoire attend déjà moins. L’écart est faible.</li>
-        <li><strong>Processeur avec carte graphique intégrée</strong> : la partie graphique utilise la mémoire vive, donc une mémoire plus rapide l’aide directement.</li>
-      </ul>
-      <p>Nous ne donnons pas de pourcentage : il dépend du kit, du processeur, du jeu et de la résolution. La bonne démarche est de mesurer le même passage avant et après, avec la <a href="methode.html">méthode du site</a>.</p>
-    </div>
-
-    <h2 class="rv" id="risques">Les risques : stabilité et garantie</h2>
-    <div>
-      <ul>
-        <li><strong>Instabilité</strong> : le profil a été testé par le fabricant de la mémoire, pas forcément avec ta carte mère et ton processeur. Le contrôleur mémoire du processeur doit suivre. Symptômes possibles : plantages de jeux, écrans bleus, erreurs de fichiers, redémarrages.</li>
-        <li><strong>Premier démarrage long</strong> : surtout en DDR5, la carte mère « entraîne » la mémoire au premier démarrage après le changement. L’écran peut rester noir une ou plusieurs minutes. Ne coupe pas le PC trop vite.</li>
-        <li><strong>Garantie</strong> : Intel indique que l’activation d’XMP est une forme d’overclocking et qu’un usage au-delà des spécifications peut annuler la garantie du processeur. Vérifie les conditions de ton fabricant.</li>
-        <li><strong>Quatre barrettes</strong> : avec quatre modules, les vitesses élevées sont plus difficiles à tenir. Le profil peut ne pas être stable sans baisser un peu la fréquence.</li>
-      </ul>
-    </div>
-
-    <div class="callout warn"><strong>Vérifie la stabilité</strong><p>Après activation, utilise le PC normalement et lance quelques sessions de jeu longues. Au moindre plantage inhabituel ou fichier corrompu, reviens au réglage par défaut avant de chercher ailleurs. Une mémoire instable peut abîmer des données sans prévenir.</p></div>
-
-    <h2 class="rv" id="activer">Comment activer XMP ou EXPO</h2>
-    <div>
-      <ol>
-        <li>Vérifie d’abord la vitesse actuelle : <span class="ui">Gestionnaire des tâches</span> › <span class="ui">Performance</span> › <span class="ui">Mémoire</span>, ligne <span class="ui">Vitesse</span>. Compare avec la vitesse indiquée sur la barrette ou sa fiche produit.</li>
-        <li>Redémarre et entre dans le BIOS (touche <kbd>Suppr</kbd>, <kbd>F2</kbd> ou <kbd>F10</kbd> selon la marque). Depuis Windows, tu peux aussi passer par <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Récupération</span> › <span class="ui">Démarrage avancé</span> › <span class="ui">Dépannage</span> › <span class="ui">Options avancées</span> › <span class="ui">Paramètres du microprogramme UEFI</span>.</li>
-        <li>Cherche le réglage mémoire : selon la marque, il s’appelle <span class="ui">XMP</span>, <span class="ui">EXPO</span>, <span class="ui">DOCP</span>, <span class="ui">A-XMP</span> ou <span class="ui">Memory Profile</span>, souvent dans un menu <span class="ui">Ai Tweaker</span>, <span class="ui">OC</span> ou <span class="ui">Extreme Tweaker</span>, parfois directement sur la page d’accueil du BIOS.</li>
-        <li>Choisis le <span class="ui">Profil 1</span> (le profil principal du kit).</li>
-        <li>Enregistre et quitte (souvent <kbd>F10</kbd>). Patiente pendant le premier démarrage.</li>
-        <li>Vérifie dans le Gestionnaire des tâches que la vitesse a bien changé.</li>
-      </ol>
-      <p>Le guide d’Intel <a href="https://www.intel.com/content/www/us/en/support/articles/000094616/processors.html" rel="noopener">How to Configure Intel XMP</a> donne aussi les étapes générales. Le manuel de ta carte mère reste la référence pour l’emplacement exact.</p>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Retourne dans le BIOS et remets le profil mémoire sur <span class="ui">Auto</span>, <span class="ui">Disabled</span> ou <span class="ui">JEDEC</span>, ou charge les réglages par défaut (<span class="ui">Load Optimized Defaults</span>). Si le PC ne démarre plus du tout, la plupart des cartes mères reviennent d’elles-mêmes aux réglages sûrs après plusieurs échecs. Sinon, un « Clear CMOS » remet le BIOS à zéro : la méthode est décrite dans le <a href="reparation.html">guide de réparation</a> et le manuel de ta carte mère.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX aide de deux façons, sans rien changer à ton insu :</p>
-      <ul>
-        <li><strong>Détection</strong> : la page <span class="ui">Diagnostic</span> › <span class="ui">Ma configuration</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart dépasse 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
-        <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX peut écrire ce réglage lui-même, après une sauvegarde du BIOS, uniquement avec les droits administrateur et si le démarrage sécurisé est désactivé ; un <span class="ui">mode essai</span> montre ce qui serait changé sans rien écrire. Sur les autres cartes, la page affiche les étapes à suivre à la main.</li>
-      </ul>
-      <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage ; la page BIOS permet de restaurer une sauvegarde si besoin.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Pourquoi ma RAM 6000 affiche 4800 MT/s ?</summary><div class="ans"><p>Parce que le profil XMP ou EXPO n’est pas activé : la carte mère applique le profil standard JEDEC. Active le profil dans le BIOS pour atteindre la vitesse annoncée.</p></div></details>
-      <details><summary>XMP sur un processeur AMD, ça marche ?</summary><div class="ans"><p>Souvent oui, via un réglage nommé DOCP, EOCP ou A-XMP selon la carte mère. Sur AM5, privilégie un kit EXPO ou vérifie la liste de compatibilité d’AMD ou du fabricant de la carte mère.</p></div></details>
-      <details><summary>Activer XMP peut-il abîmer ma mémoire ?</summary><div class="ans"><p>Le profil reste dans les limites testées par le fabricant de la mémoire. Le risque principal est l’instabilité, pas la casse. Intel rappelle toutefois que cela peut affecter la garantie du processeur.</p></div></details>
-      <details><summary>Profil 1 ou Profil 2 ?</summary><div class="ans"><p>Commence par le Profil 1, le profil principal du kit. Le second, quand il existe, propose en général une variante (vitesse ou timings différents).</p></div></details>
-      <details><summary>Mon PC est un portable, puis-je activer XMP ?</summary><div class="ans"><p>Rarement : la plupart des BIOS de portables ne proposent pas ce réglage. La mémoire y est réglée par le constructeur.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="definition">C’est quoi, XMP et EXPO ?</h2>
+    <p>Chaque barrette de mémoire contient une petite puce (le SPD) qui décrit ses réglages. Elle stocke au minimum des profils standard définis par l’organisme JEDEC, que toutes les cartes mères savent lire. Ces profils sont volontairement prudents : ils doivent fonctionner partout.</p>
+    <p>Les kits vendus pour le jeu ajoutent un ou plusieurs profils plus rapides :</p>
     <ul>
-      <li><a href="augmenter-fps.html">Augmenter ses FPS : ce qui marche vraiment</a></li>
-      <li><a href="frametime-1-low.html">Frametime et 1 % low</a></li>
-      <li><a href="fps-qui-chutent.html">FPS qui chutent</a></li>
-      <li><a href="reglage-plan-alimentation.html">Plan d’alimentation Windows</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer</a></li>
+      <li><strong>XMP</strong> (<em>Extreme Memory Profile</em>), créé par Intel. Intel le présente comme un overclocking de la mémoire DDR4 et DDR5 compatible, au-delà des réglages standard (<a href="https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html" rel="noopener">page Intel XMP</a>).</li>
+      <li><strong>EXPO</strong> (<em>Extended Profiles for Overclocking</em>), créé par AMD pour la DDR5 sur les processeurs Ryzen de la plateforme AM5 (<a href="https://www.amd.com/en/products/processors/technologies/expo.html" rel="noopener">page AMD EXPO</a>).</li>
+      <li><strong>DOCP</strong>, <strong>EOCP</strong> ou <strong>A-XMP</strong> : noms utilisés par certains fabricants de cartes mères pour lire un profil XMP sur une plateforme AMD.</li>
     </ul>
+    <p>C’est pour ça qu’une barrette « DDR5-6000 » peut tourner à une vitesse bien inférieure tant que le profil n’est pas activé : la carte mère applique le profil JEDEC par défaut. Intel précise d’ailleurs que les modules XMP démarrent d’abord avec les réglages JEDEC.</p>
+
+    <h2 id="effet">Ce que ça change vraiment</h2>
+    <p>Une mémoire plus rapide et des timings plus serrés réduisent le temps que le processeur passe à attendre ses données. L’effet dépend donc de qui limite tes FPS :</p>
+    <ul>
+      <li><strong>Jeu limité par le processeur</strong> (jeux compétitifs à très haute fréquence d’images, simulations, grands jeux en monde ouvert, basse résolution) : c’est là que l’écart est le plus visible, surtout sur les 1 % low et la régularité du frametime.</li>
+      <li><strong>Jeu limité par la carte graphique</strong> (4K, réglages ultra) : la carte graphique est le goulot, la mémoire attend déjà moins. L’écart est faible.</li>
+      <li><strong>Processeur avec carte graphique intégrée</strong> : la partie graphique utilise la mémoire vive, donc une mémoire plus rapide l’aide directement.</li>
+    </ul>
+    <p>Nous ne donnons pas de pourcentage : il dépend du kit, du processeur, du jeu et de la résolution. La bonne démarche est de mesurer le même passage avant et après, avec la <a href="methode.html">méthode du site</a>.</p>
+
+    <h2 id="risques">Les risques : stabilité et garantie</h2>
+    <ul>
+      <li><strong>Instabilité</strong> : le profil a été testé par le fabricant de la mémoire, pas forcément avec ta carte mère et ton processeur. Le contrôleur mémoire du processeur doit suivre. Symptômes possibles : plantages de jeux, écrans bleus, erreurs de fichiers, redémarrages.</li>
+      <li><strong>Premier démarrage long</strong> : surtout en DDR5, la carte mère « entraîne » la mémoire au premier démarrage après le changement. L’écran peut rester noir une ou plusieurs minutes. Ne coupe pas le PC trop vite.</li>
+      <li><strong>Garantie</strong> : Intel indique que l’activation d’XMP est une forme d’overclocking et qu’un usage au-delà des spécifications peut annuler la garantie du processeur. Vérifie les conditions de ton fabricant.</li>
+      <li><strong>Quatre barrettes</strong> : avec quatre modules, les vitesses élevées sont plus difficiles à tenir. Le profil peut ne pas être stable sans baisser un peu la fréquence.</li>
+    </ul>
+
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>Vérifie la stabilité</b><p>Après activation, utilise le PC normalement et lance quelques sessions de jeu longues. Au moindre plantage inhabituel ou fichier corrompu, reviens au réglage par défaut avant de chercher ailleurs. Une mémoire instable peut abîmer des données sans prévenir.</p></div></div>
+
+    <h2 id="activer">Comment activer XMP ou EXPO</h2>
+    <ol>
+      <li>Vérifie d’abord la vitesse actuelle : <span class="ui">Gestionnaire des tâches</span> › <span class="ui">Performance</span> › <span class="ui">Mémoire</span>, ligne <span class="ui">Vitesse</span>. Compare avec la vitesse indiquée sur la barrette ou sa fiche produit.</li>
+      <li>Redémarre et entre dans le BIOS (touche <kbd>Suppr</kbd>, <kbd>F2</kbd> ou <kbd>F10</kbd> selon la marque). Depuis Windows, tu peux aussi passer par <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Récupération</span> › <span class="ui">Démarrage avancé</span> › <span class="ui">Dépannage</span> › <span class="ui">Options avancées</span> › <span class="ui">Paramètres du microprogramme UEFI</span>.</li>
+      <li>Cherche le réglage mémoire : selon la marque, il s’appelle <span class="ui">XMP</span>, <span class="ui">EXPO</span>, <span class="ui">DOCP</span>, <span class="ui">A-XMP</span> ou <span class="ui">Memory Profile</span>, souvent dans un menu <span class="ui">Ai Tweaker</span>, <span class="ui">OC</span> ou <span class="ui">Extreme Tweaker</span>, parfois directement sur la page d’accueil du BIOS.</li>
+      <li>Choisis le <span class="ui">Profil 1</span> (le profil principal du kit).</li>
+      <li>Enregistre et quitte (souvent <kbd>F10</kbd>). Patiente pendant le premier démarrage.</li>
+      <li>Vérifie dans le Gestionnaire des tâches que la vitesse a bien changé.</li>
+    </ol>
+    <p>Le guide d’Intel <a href="https://www.intel.com/content/www/us/en/support/articles/000094616/processors.html" rel="noopener">How to Configure Intel XMP</a> donne aussi les étapes générales. Le manuel de ta carte mère reste la référence pour l’emplacement exact.</p>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Retourne dans le BIOS et remets le profil mémoire sur <span class="ui">Auto</span>, <span class="ui">Disabled</span> ou <span class="ui">JEDEC</span>, ou charge les réglages par défaut (<span class="ui">Load Optimized Defaults</span>). Si le PC ne démarre plus du tout, la plupart des cartes mères reviennent d’elles-mêmes aux réglages sûrs après plusieurs échecs. Sinon, un « Clear CMOS » remet le BIOS à zéro : la méthode est décrite dans le <a href="reparation.html">guide de réparation</a> et le manuel de ta carte mère.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX aide de deux façons, sans rien changer à ton insu :</p>
+    <ul>
+      <li><strong>Détection</strong> : la page <span class="ui">Diagnostic</span> › <span class="ui">Ma configuration</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart dépasse 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
+      <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX peut écrire ce réglage lui-même, après une sauvegarde du BIOS, uniquement avec les droits administrateur et si le démarrage sécurisé est désactivé ; un <span class="ui">mode essai</span> montre ce qui serait changé sans rien écrire. Sur les autres cartes, la page affiche les étapes à suivre à la main.</li>
+    </ul>
+    <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage ; la page BIOS permet de restaurer une sauvegarde si besoin.</p>
+
+    <div class="gd-dans">
+      <div>
+        <span class="gd-k">Dans ClutchX</span>
+        <h3>Le profil, au bon endroit.</h3>
+        <p>La page BIOS liste « Memory Profile (XMP / DOCP / EXPO) » avec la valeur recommandée et l’emplacement habituel. Un mode essai montre ce qui serait changé sans rien écrire.</p>
+        <a class="btn sec" href="essayer.html">Essayer la démo</a>
+      </div>
+      <figure data-apparition="zoom">
+        <img src="{{r}}assets/img/app-bios-720.jpg" srcset="{{r}}assets/img/app-bios-720.jpg 720w, {{r}}assets/img/app-bios.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran BIOS de ClutchX : mode essai activé, plateforme détectée, sauvegardes BIOS et réglages par catégorie" width="720" height="450" loading="lazy">
+        <figcaption>L’écran BIOS, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Pourquoi ma RAM 6000 affiche 4800 MT/s ?</summary><p>Parce que le profil XMP ou EXPO n’est pas activé : la carte mère applique le profil standard JEDEC. Active le profil dans le BIOS pour atteindre la vitesse annoncée.</p></details>
+      <details class="mx-faq"><summary>XMP sur un processeur AMD, ça marche ?</summary><p>Souvent oui, via un réglage nommé DOCP, EOCP ou A-XMP selon la carte mère. Sur AM5, privilégie un kit EXPO ou vérifie la liste de compatibilité d’AMD ou du fabricant de la carte mère.</p></details>
+      <details class="mx-faq"><summary>Activer XMP peut-il abîmer ma mémoire ?</summary><p>Le profil reste dans les limites testées par le fabricant de la mémoire. Le risque principal est l’instabilité, pas la casse. Intel rappelle toutefois que cela peut affecter la garantie du processeur.</p></details>
+      <details class="mx-faq"><summary>Profil 1 ou Profil 2 ?</summary><p>Commence par le Profil 1, le profil principal du kit. Le second, quand il existe, propose en général une variante (vitesse ou timings différents).</p></details>
+      <details class="mx-faq"><summary>Mon PC est un portable, puis-je activer XMP ?</summary><p>Rarement : la plupart des BIOS de portables ne proposent pas ce réglage. La mémoire y est réglée par le constructeur.</p></details>
+    </div>
+
+    <h2 id="a-lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="augmenter-fps.html"><small>À lire</small><b>Augmenter ses FPS : ce qui marche vraiment</b></a>
+      <a href="frametime-1-low.html"><small>À lire</small><b>Frametime et 1 % low</b></a>
+      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent</b></a>
+      <a href="reglage-plan-alimentation.html"><small>À lire</small><b>Plan d’alimentation Windows</b></a>
+      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer</b></a>
+    </div>
+  </article>
+</div>
+
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Repère une RAM sous sa vitesse avec ClutchX</h2>
+      <p>La fiche Ma configuration compare la vitesse de ta mémoire à sa vitesse nominale, et la page BIOS t’indique où trouver le profil. Aucun gain promis : tu mesures avant et après.</p>
+    </div>
+    {{inc:action-boutons}}
   </div>
 </section>
 
-{{inc:cta-article}}
+</div>

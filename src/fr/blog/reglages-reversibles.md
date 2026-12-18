@@ -5,6 +5,9 @@ h1: Chaque réglage doit pouvoir s’annuler : comment ClutchX s’y prend
 chapo: Optimiser Windows, c’est modifier des réglages profonds. Avant d’en changer un seul, il faut savoir comment revenir en arrière. Voici ce que ClutchX garde, et ce qu’il te laisse faire.
 date: 2026-12-18
 categorie: dossier
+couverture: /assets/img/app-tweaks.jpg
+couverture_alt: L’écran Optimisations de ClutchX : impact et risque affichés sur chaque réglage
+une: 1
 lies: /logiciel/securite/, /logiciel/methode/, /aide/reparation/
 cta: essayer
 brouillon: 1
