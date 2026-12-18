@@ -6,23 +6,23 @@
 .tx{color:var(--mx-ink);background:var(--mx-bg);overflow-x:clip}
 .tx-w{max-width:1200px;margin:0 auto;padding:0 28px;position:relative}
 .tx h1,.tx h2,.tx h3{letter-spacing:-.035em;line-height:1.05;font-weight:800}
-.tx h1 em,.tx h2 em{font-style:normal;color:var(--mx-ink3)}
+
 .tx p{line-height:1.6}
 .tx a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
 .tx a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
 .tx code{font-size:.9em;background:var(--mx-c2);padding:1px 6px;overflow-wrap:anywhere}
-.tx-k{display:inline-block;font-size:13px;font-weight:600;color:var(--mx-red);margin-bottom:14px}
+.tx-k{display:inline-block;margin-bottom:14px}
 .tx-ui{color:var(--mx-ink);font-weight:600;background:var(--mx-c2);padding:1px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* ── Hero : texte et carte de téléchargement ── */
 .tx-h{padding:88px 0 96px}
 .tx-h-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:56px;align-items:center}
-.tx-h h1{font-size:clamp(46px,6.2vw,88px);line-height:.95}
+
 .tx-h h1 em{display:block}
 .tx-lead{font-size:16.5px;color:var(--mx-ink2);margin-top:22px;max-width:52ch}
 .tx-pts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .tx-pts li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
-.tx-pts li::before{content:"";width:8px;height:8px;background:var(--mx-red);flex:none}
+.tx-pts li::before{content:"";background:var(--mx-red);flex:none}
 .tx-dl{padding:28px;display:grid;gap:20px;background:linear-gradient(180deg,rgba(255,20,56,.12),var(--mx-c) 55%);outline:1px solid rgba(255,20,56,.45);outline-offset:-1px}
 .tx-dl-tete{display:flex;gap:16px;align-items:center}
 .tx-dl-tete h2{font-size:24px;letter-spacing:-.02em}
@@ -37,7 +37,7 @@
 .tx-s{padding:110px 0}
 .tx-s2{background:linear-gradient(180deg,transparent,rgba(255,255,255,.015) 20%,rgba(255,255,255,.015) 80%,transparent)}
 .tx-tete{max-width:760px;margin-bottom:44px}
-.tx-tete h2,.tx-verif h2,.tx-maj h2{font-size:clamp(34px,4.4vw,56px)}
+
 .tx-deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:start}
 
 /* installation : rail */
@@ -56,7 +56,7 @@
 .tx-ss-b .mx-btn{outline:2px solid var(--mx-red);outline-offset:2px}
 .tx-ss-non{font-size:14px;padding:10px 16px;background:rgba(255,255,255,.08);color:var(--mx-ink2)}
 .tx-ss .mx-ex{position:absolute;top:14px;right:14px}
-.tx-av{padding:20px 22px;background:var(--mx-c);clip-path:var(--mx-cut);border-left:3px solid var(--mx-amb)}
+
 .tx-av strong{color:var(--mx-amb);font-size:15px}
 .tx-av p{color:var(--mx-ink2);font-size:14.5px;margin:6px 0 0}
 

@@ -42,8 +42,8 @@
 /* ===== Obtenir : hero ===== */
 .ux .o-h{position:relative;text-align:center;padding:84px max(20px,5vw) 0;overflow:hidden}
 .ux .o-h>.in{position:relative;z-index:2}
-.ux .o-h h1{font-size:clamp(54px,8.6vw,124px);font-weight:800;line-height:.9}
-.ux .o-h h1 .p{background:linear-gradient(180deg,#fff,#ffb3c0 60%,var(--rouge));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+
 .ux .o-h .sub{color:var(--t2);font-size:19px;margin:18px auto 0;max-width:520px}
 .ux .o-h .act{margin:30px auto 0;max-width:560px}
 .ux .scene3{perspective:1400px;margin:54px auto 0;max-width:1040px;position:relative}

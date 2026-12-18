@@ -1,0 +1,220 @@
+/* ClutchX · feuille commune, chargée sur toutes les pages après site.css (harmonisation du 18/12/2026).
+   L'accueil est le modèle : chaque valeur vient d'accueil-v2.css (classe d'origine en commentaire).
+   accueil-v2.css n'est pas touchée : l'accueil garde ses propres règles (.v2 …) et reste identique au pixel.
+   Ici : les variables de l'accueil, le menu court (.hd) et le pied de page en colonnes (.pd). */
+
+/* ── Variables de l'accueil (.v2), posées sur le menu et le pied ── */
+.hd,.pd{--bg:#050505;--s1:#111111;--s2:#151515;--s3:#1E1E1E;--s4:#272727;
+  --ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);
+  --ink:#F6F6F1;--ink2:#B9B9B2;--ink3:#93938C;
+  --red:#FF1438;--red2:#E8143A;
+  --f:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;
+  --cut5:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));
+  --btn:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  font-family:var(--f)}
+
+/* ── Menu court, sans sous-menu (dessin d'origine : .v2 .nav, .v2 .links, .v2 .right) ── */
+.top.hd{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.hd-in{max-width:1320px;margin:0 auto;padding:0 40px;height:64px;display:flex;align-items:center;gap:36px}
+.hd .brand{flex:none;text-decoration:none;color:var(--ink)}
+.hd .brand .logotype{font-size:21px}
+.hd-nav{flex:1;display:flex;align-items:center;gap:36px;min-width:0}
+.hd-liens{display:flex;gap:28px;list-style:none;margin:0 auto;padding:0}
+.hd-liens a{position:relative;display:flex;align-items:center;height:64px;font-size:14px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.hd-liens a:hover,.hd-liens a[aria-current]{color:var(--ink)}
+.hd-liens a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red)}
+.hd-liens .i{display:none}
+.hd-act{display:flex;gap:10px;align-items:center;flex:none}
+.hd .lang{display:inline-flex;align-items:center;min-width:0;height:auto;margin:0;padding:8px 6px;background:none;box-shadow:none;clip-path:none;font-size:13px;font-weight:600;color:var(--ink3);text-decoration:none}
+.hd .lang:hover{background:none;color:var(--ink)}
+.hd .hd-long{display:none}
+/* Boutons de la barre : .v2 .btn (14 px, coupe 9 px, rouge plat) */
+.hd .btn{min-height:0;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--f);padding:12px 18px;clip-path:var(--btn);border:0;white-space:nowrap;text-decoration:none;filter:none}
+.hd .btn.pri{background:var(--red);color:#fff}
+.hd .btn.pri:hover{background:var(--red2);color:#fff}
+.hd .btn.sec{background:var(--s3);color:var(--ink)}
+.hd .btn.sec:hover{background:var(--s4);color:var(--ink)}
+.hd .burger{display:none;margin-left:auto;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--s3);color:var(--ink);border:0;font:600 14px var(--f);cursor:pointer;clip-path:var(--cut5)}
+@media (max-width:1100px){.hd-in{gap:24px;padding:0 28px}.hd-nav{gap:24px}.hd-liens{gap:22px}}
+
+/* Téléphone et tablette : le logo et « Menu » ; le panneau reprend les 4 liens avec leur icône,
+   les deux boutons et la langue. La barre d'achat du bas (.gx-bas de site.css) reste. */
+@media (max-width:960px){
+  .hd-in{height:58px;padding:0 20px;gap:16px}
+  .hd .burger{display:inline-flex}
+  .js .hd-nav{display:none}
+  .hd-nav{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 59px);height:calc(100dvh - 59px);overflow:auto;
+    flex-direction:column;align-items:stretch;gap:24px;padding:18px 20px 28px;background:#050505;border-top:1px solid var(--ln)}
+  .js .hd-nav.open{display:flex}
+  .hd-liens{flex-direction:column;gap:0;margin:0}
+  .hd-liens a{height:auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:20px;font-weight:600;color:var(--ink)}
+  .hd-liens a[aria-current]::after{left:auto;right:0;top:50%;bottom:auto;width:8px;height:8px;transform:translateY(-50%)}
+  .hd-liens .i{display:block;box-sizing:border-box;width:40px;height:40px;padding:10px;background:var(--s3);clip-path:var(--cut5);color:var(--ink2);stroke-width:1.8}
+  .hd-act{flex-direction:column;align-items:stretch;gap:10px}
+  .hd-act .btn{justify-content:center;font-size:15px;padding:16px 24px}
+  .hd-act .lang{order:3;align-self:center;margin-top:6px}
+  .hd .hd-court{display:none}
+  .hd .hd-long{display:inline}
+  .no-js .top.hd{position:relative}
+  .no-js .hd .burger{display:none}
+  .no-js .hd-in{flex-wrap:wrap;height:auto;padding-top:14px}
+  .no-js .hd-nav{position:static;height:auto;padding:0 0 18px;border:0;background:none}
+}
+
+/* ── Pied de page en colonnes par thème (dessin d'origine : .v2 .pied, .v2 .cols, .v2 .mentions) ── */
+.pd{margin-top:40px;border-top:1px solid var(--ln);background:var(--bg);color:var(--ink)}
+body:has(.end.cp) .pd{margin-top:0}
+@media (max-width:900px){.js body:has([data-stick]) .pd{padding-bottom:104px}}
+.pd-w{max-width:1200px;margin:0 auto;padding:64px 28px 40px}
+.pd-cols{display:grid;grid-template-columns:1.5fr repeat(5,minmax(0,1fr));gap:40px}
+.pd .brand{display:inline-flex;text-decoration:none;color:var(--ink)}
+.pd .brand .logotype{font-size:18px}
+.pd-marque p{font-size:14px;line-height:1.6;color:var(--ink3);margin:14px 0 0;max-width:30ch}
+.pd h2{font-size:13px;font-weight:600;line-height:1.3;letter-spacing:0;color:var(--ink);margin:0 0 14px}
+.pd ul{list-style:none;margin:0;padding:0}
+.pd li a{display:block;font-size:14px;line-height:1.45;color:var(--ink3);padding:5px 0;text-decoration:none}
+.pd li a:hover{color:var(--ink)}
+.pd-mentions{display:flex;justify-content:space-between;gap:20px;margin-top:56px;padding-top:20px;border-top:1px solid var(--ln);font-size:12px;line-height:1.6;color:var(--ink3)}
+.pd-mentions p{margin:0;max-width:90ch}
+.pd-mentions p:last-child{flex:none}
+.pd-mentions a{color:var(--ink2)}
+@media (max-width:980px){
+  .pd-cols{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .pd-marque{grid-column:1/-1}
+  .pd-mentions{flex-direction:column}
+  .pd-w{padding:48px 22px 40px}
+}
+@media print{.pd,.top.hd{display:none}}
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════
+   Pages (harmonisation, étape 3 B) : toutes les pages sauf l'accueil, dont le <main> porte la
+   classe cm. La feuille est chargée après celles des pages : à poids égal, ces règles priment.
+   Chaque valeur vient de l'accueil (accueil-v2.css, classe d'origine en commentaire).
+   Seul l'habillage change : aucune règle ne masque un texte ni ne touche une interaction.
+   ══════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* Jetons de l'accueil (.v2) et leurs alias dans les familles de pages */
+.cm{--ink2:#B9B9B2;--ink3:#93938C;--red:#FF1438;--red2:#E8143A;--red3:#E8143A;
+  --cut10:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  --cut5:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));
+  --btn:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
+  --mx-ink2:#B9B9B2;--mx-ink3:#93938C;
+  --mx-cut:var(--cut10);--mx-btn:var(--btn)}
+.cm .ux{--t2:#B9B9B2;--t3:#93938C;--c16:var(--cut10)}
+
+/* Étiquette au-dessus d'un titre (.v2 .pc .pt .eti) : 13 px, 600, rouge, sans carré */
+.cm :is(.fx-k,.sx-k,.cx-k,.nv-k,.ex-k,.tx-k,.gd-k,.v3-k,.cp3-k,.lg3-k,.kicker,.ey){font-size:13px;font-weight:600;color:var(--red);letter-spacing:0;line-height:1.4}
+.cm .b3 .v3-k{font-size:13px}
+.cm :is(.v3-k,.cp3-k,.lg3-k)::before{content:none}
+.cm .kicker .i,.cm .ey .i{display:none}
+/* Étiquette numérotée (.v2 .tete .eti) : texte gris, numéro rouge */
+.cm .sx-k:has(b){color:var(--ink3);font-weight:400}
+.cm .sx-k b{color:var(--red)}
+
+/* Titres (.v2 h1, .v2 h2, .v2 h2 em) : aucun trait dessous, mot en em en gris */
+.cm h1,.cm .page-h{font-size:clamp(40px,4.6vw,66px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+/* Titre long d'un guide (.gd-long) : garde sa taille, prend la graisse et l'approche */
+.cm .gd-h h1.gd-long{font-size:clamp(32px,3.6vw,50px);line-height:1.04}
+.cm .ux .o-h h1,.cm .crumbs+.page-hero .page-h,.cm .a3-sub .a3-h h1{font-size:clamp(40px,4.6vw,66px);line-height:1.02}
+.cm h1 em,.cm h2 em,.cm .j3-h h1 em,.cm .gd-h h1 em,.cm .gh-h h1 em,.cm .cx-h h1 em{font-style:normal;color:var(--ink2)}
+.cm .ux .o-h h1 .p,.cm .mx-prix{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink2)}
+.cm :is(.fx-tete,.fx-fin,.sx-tete,.sx-deux,.sx-fin,.cx-tete,.cx-deux,.cx-fin,.ex-fin,.tx-tete,.tx-verif,.tx-maj) h2,
+.cm .v3-sec h2,.cm .v3-act h2,.cm .b3-lies h2,.cm .b3-act h2,.cm .gd-act h2,.cm .gd-act.gd-act-leger h2,.cm .ux .bloc h2,.cm .h2,.cm .band .h2,.cm .end .h2{
+  font-size:clamp(32px,3.4vw,46px);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.cm [data-titre]::after,.cm .mx-pt h3::after,.cm :is(.h1,.h2,.page-h)::after,.cm .a3-sub .prose h2::before{content:none;display:none}
+/* Titres des textes longs (guides, légal, blog, aide) : 30 px, même dessin */
+.cm :is(.gd-art,.ba3-corps,.lg3-corps,.prose) h2{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+
+/* Fil d'Ariane : 13 px gris */
+.cm .crumbs ol{font-size:13px;color:var(--ink3)}
+.cm .crumbs a{color:var(--ink3)}
+.cm .crumbs a:hover{color:var(--ink);text-decoration:none}
+.cm .crumbs li+li::before{font-weight:400}
+.cm .crumbs li[aria-current]{color:var(--ink2)}
+
+/* Boutons (.v2 .btn, .pri, .sec, .lg) : rouge plat, gris, coupe de 9 px, sans reflet */
+.cm .btn{min-height:0;padding:12px 18px;gap:8px;font:600 14px/1 var(--f);clip-path:var(--btn);filter:none}
+.cm .btn.lg{min-height:0;padding:16px 24px;font-size:15px}
+.cm .btn.sm{min-height:0;padding:12px 18px;font-size:14px}
+.cm .btn.pri{background:var(--red);color:#fff;filter:none}
+.cm .btn.pri:hover{background:var(--red2);filter:none}
+.cm .btn.sec,.cm .btn.dark,.cm .band .btn.sec,.cm .band .btn.dark{background:var(--s3);color:var(--ink)}
+.cm .btn.sec:hover,.cm .btn.dark:hover,.cm .band .btn.sec:hover,.cm .band .btn.dark:hover{background:var(--s4)}
+.cm .btn.pri::after{content:none;display:none}
+.cm .mx-btn{min-height:0;padding:12px 18px;gap:8px;font:600 14px/1 var(--mx-f);letter-spacing:0}
+.cm .mx-btn.mx-gd{min-height:0;padding:16px 24px;font-size:15px}
+.cm .mx-btn::after{content:none}
+.cm .mx-btn:hover,.cm .mx-btn.mx-pri:hover,.cm .mx-btn.mx-sec:hover{filter:none;transform:none}
+.cm .mx-btn.mx-pri:hover::before{background:var(--red2)}
+.cm .mx-btn.mx-fant{--t:var(--mx-ink)}
+.cm .mx-btn.mx-fant::before{background:var(--s3);clip-path:var(--btn)}
+.cm .mx-btn.mx-fant:hover::before{background:var(--s4)}
+.cm .mx-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* Cartes (.v2 .pc .cd, .zst) : dégradé #121212 → #0A0A0A, coupe 10 px, filet de 1 px */
+.cm .mx-carte:not(.mx-ecran),.cm .card,.cm .j3-col,.cm .j3-non,.cm .j3-tous>div,.cm .j3-pas li{
+  background:linear-gradient(180deg,#121212,#0A0A0A);clip-path:var(--cut10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.cm .card.hov:hover,.cm .card.hov:focus-visible{background:linear-gradient(180deg,#171717,#0D0D0D);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.cm .j3-pas li,.cm .j3-tous>div,.cm .gd-bref>div{border-top:0}
+.cm .gd-bref>div{background:linear-gradient(180deg,#121212,#0A0A0A);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.cm .v3{--v3-c1:#121212;--v3-c2:#121212;--v3-c3:#171717;--v3-c4:#1E1E1E}
+
+/* Listes (.v2 .pc ul li::before) : carrés rouges de 7 px */
+.cm :is(.fx-ticks,.sx-pts,.ex-pts,.tx-pts) li::before{width:7px;height:7px}
+.cm .j3-puces li::before{width:7px;height:7px}
+.cm .lg3-corps ul>li::before{width:7px;height:7px}
+
+/* Encadré (.v2 .pc .zfi) : boîte #171717, coupe 10 px, icône dans un carré #222 de 40 px */
+.cm .callout,.cm .fx-note,.cm .sx-etat,.cm .tx-av,.cm .feat .note,.cm .v3-alerte,.cm .gd-dans{background:#171717;clip-path:var(--cut10);border-left:0;box-shadow:none}
+.cm .callout,.cm .fx-note,.cm .sx-etat,.cm .tx-av,.cm .feat .note{position:relative;padding:18px 20px 18px 74px;min-height:76px;color:var(--ink2)}
+.cm .callout::before,.cm .fx-note::before,.cm .sx-etat::before,.cm .tx-av::before,.cm .feat .note::before{content:"";position:absolute;left:18px;top:18px;width:40px;height:40px;clip-path:var(--cut5);
+  background:#222 url("../img/encadre-info.svg") center/18px no-repeat}
+.cm .callout.warn::before,.cm .fx-note::before,.cm .sx-etat::before,.cm .tx-av::before{background-image:url("../img/encadre-alerte.svg")}
+.cm .callout.bad::before{background-image:url("../img/encadre-stop.svg")}
+.cm .ba3-corps .callout::before,.cm .ba3-corps .callout.warn::before{content:"";width:40px;height:40px;left:18px;top:18px;font-size:0;color:transparent;clip-path:var(--cut5);
+  background:#222 url("../img/encadre-ok.svg") center/18px no-repeat}
+.cm .ba3-corps .callout.warn::before{background-image:url("../img/encadre-alerte.svg")}
+.cm .v3-alerte{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:18px 20px}
+.cm .v3-alerte i{width:40px;height:40px;background:#222;color:var(--amb,#F2B33D);clip-path:var(--cut5)}
+
+/* Appel final (.v2 .aD) : section centrée sur un visuel en gris, 110 px au-dessus, 120 px dessous */
+.cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act){position:relative;isolation:isolate;overflow:hidden;padding:110px 0 120px;background:#050505;border-top:0;text-align:center}
+.cm .band{position:relative;isolation:isolate;overflow:hidden;padding:110px 22px 120px;background:#050505;text-align:center;clip-path:none}
+.cm .cm-fond,.cm .v3-act>.j3-fond{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.cm .cm-fond img,.cm .v3-act>.j3-fond img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3) contrast(1.1);opacity:1}
+.cm .cm-fond::after,.cm .v3-act>.j3-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505,transparent 30%,transparent 70%,#050505)}
+.cm .v3-act::before{content:none}
+.cm :is(.v3-act .wrap,.gd-act-g,.b3-act .wrap){display:flex;flex-direction:column;align-items:center;gap:0}
+.cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act,.band) p{color:var(--ink2);font-size:15.5px;margin:18px auto 0;max-width:520px}
+.cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act,.band) h2{max-width:22ch;margin-left:auto;margin-right:auto}
+.cm :is(.gd-act,.b3-act,.v3-act,.band) .btns{justify-content:center;margin:34px 0 0}
+.cm :is(.fx-cta,.sx-cta,.cx-cta,.ex-cta){justify-content:center;margin-top:34px}
+.cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act) .mx-fond::after{background:none}
+
+/* Fonds : plus de lueur ni de lame rouge ; grille de 64 px masquée en ellipse (.v2 .hero::before) */
+.cm .mx-fond::after{background:radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
+.cm .mx-fond>:is(.mx-lueur,.mx-lames,.mx-circuit,.mx-sol,.mx-horizon,.mx-braises){display:none}
+.cm :is(.fx-h,.sx-h,.cx-h,.nv-h,.ex-h,.tx-h)>.mx-fond::before,.cm :is(.a3-lueur,.b3-lueur,.ba3-lueur,.ux .fx-fond)::before,.cm :is(.gh-h,.cp3-h,.lg3-h,.gd-h,.page-hero)::before{
+  content:"";position:absolute;inset:0;width:auto;height:auto;aspect-ratio:auto;left:0;top:0;right:0;bottom:0;z-index:-1;pointer-events:none;filter:none;
+  background:none;background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 70% at 25% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 25% 40%,#000 20%,transparent 70%);opacity:.45}
+.cm :is(.gh-h,.cp3-h,.lg3-h,.gd-h,.page-hero){position:relative;isolation:isolate}
+.cm .a3-h .a3-lueur::before,.cm .ux .o-h .fx-fond::before{-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 50% 40%,#000 20%,transparent 70%)}
+.cm .a3-sub .a3-lueur::before{-webkit-mask-image:radial-gradient(ellipse 60% 70% at 25% 40%,#000 20%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 25% 40%,#000 20%,transparent 70%)}
+
+/* Sections (.v2 .bloc) : 1 200 px, 70 px en haut et en bas */
+.cm .fx{--fx-w:1200px}
+.cm .ex-w,.cm .ux .in{max-width:1144px}
+.cm .gd-w{width:min(1144px,100% - 56px)}
+.cm .wrap,.cm .narrow{width:min(1144px,100% - 56px)}
+.cm :is(.fx-s,.sx-s,.cx-s,.tx-s,.nv-s){padding-top:70px;padding-bottom:70px}
+.cm .v3-sec,.cm .ux .bloc{padding-top:70px;padding-bottom:70px}
+@media (max-width:900px){
+  .cm .gd-w,.cm .wrap,.cm .narrow{width:calc(100% - 44px)}
+  .cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act){padding:70px 0 80px}
+  .cm .band{padding:70px 22px 80px}
+}
+
+/* Halos : plus de lueur rouge fixe sous les captures, une lueur grise discrète comme sur l'accueil */
+.cm .mx-scene-visuel::after,.cm .ex-cadre::after,.cm .ux .vitrine .vue::before{background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
+.cm .ux .geant::after{content:none}

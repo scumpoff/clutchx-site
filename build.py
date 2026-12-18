@@ -96,57 +96,58 @@ def icone(nom: str) -> str:
             + ICONES[nom] + "</svg>")
 
 
-# ── Pages : correspondance FR ↔ EN et menus ──────────────────────────────────
-# Menu : (clé, fichier, libellé) pour un lien, (clé, libellé, [(clés actives, fichier, libellé), …]) pour un sous-menu.
-# Un fichier qui commence par « fr: » vise la page française depuis les pages anglaises (guides pas encore traduits).
+# ── Menu et pied de page (harmonisation validée par QCM le 18/12/2026) ─────────
+# Menu court, sans sous-menu, tourné vers l'achat : quatre liens, puis « Essayer la démo » (bouton gris)
+# et l'action (bouton rouge). Chaque lien : (clés « nav » qui l'allument, fichier, libellé, icône du panneau
+# téléphone). Guides, Jeux, Blog et Mon compte ne sont plus liés que par le pied de page.
 NAV = {
-    # Menu C (barre « gaming ») : un sous-menu peut donner pour chaque lien une image et une ligne
-    # (clé, fichier, libellé, image, ligne) : il s'affiche alors en rangée de cartes à captures.
-    "fr": [("app", "Logiciel", [("features", "fonctionnalites.html", "Fonctionnalités", "app-tweaks-720.jpg", "258 réglages, 10 sections"),
-                                ("trust", "securite.html", "Sécurité", "app-historique-720.jpg", "Tout s’annule, en un clic"),
-                                ("", "comparatif.html", "Comparatif", "app-presets-720.jpg", "À la main, pack ou ClutchX"),
-                                ("", "essayer.html", "Essayer la démo", "app-accueil-720.jpg", "Sans rien installer"),
-                                ("changelog", "nouveautes.html", "Nouveautés", "", "")]),
-           ("guides", "Guides", [("", "guides.html#problemes", "Problèmes"), ("", "guides.html#reglages", "Réglages"),
-                                 ("", "glossaire.html", "Glossaire")]),
-           ("games", "par-jeu.html", "Jeux"),
-           ("blog", "blog/", "Blog"),
-           ("help", "Aide", [("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
-                             ("repairkit", "kit-reparation.html", "Kit de réparation")])],
-    "en": [("app", "Software", [("features", "features.html", "Features", "app-tweaks-720.jpg", "258 settings, 10 sections"),
-                                ("trust", "security.html", "Security", "app-historique-720.jpg", "Everything undoes, in one click"),
-                                ("", "comparison.html", "Comparison", "app-presets-720.jpg", "By hand, tweak pack or ClutchX"),
-                                ("", "try.html", "Try the demo", "app-accueil-720.jpg", "Nothing to install"),
-                                ("changelog", "changelog.html", "Changelog", "", "")]),
-           ("guides", "Guides", [("", "guides.html#problems", "Problems"), ("", "guides.html#settings", "Settings"),
-                                 ("", "fr:glossaire.html", "Glossary (French)")]),
-           ("games", "by-game.html", "Games"),
-           ("help", "Help", [("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
-                             ("repairkit", "repair-kit.html", "Repair kit")])],
+    "fr": [(("features", "changelog"), "fonctionnalites.html", "Fonctionnalités", "sliders"),
+           (("trust",), "securite.html", "Sécurité", "shield"),
+           (("pricing", "download"), "prix.html", "Prix", "card"),
+           (("faq", "support", "repairkit"), "faq.html", "Aide", "chat")],
+    "en": [(("features", "changelog"), "features.html", "Features", "sliders"),
+           (("trust",), "security.html", "Security", "shield"),
+           (("pricing", "download"), "pricing.html", "Pricing", "card"),
+           (("faq", "support", "repairkit"), "faq.html", "Help", "chat")],
 }
+DEMO = {"fr": ("essayer.html", "Essayer la démo"), "en": ("try.html", "Try the demo")}
 # Action de la barre : achat quand la vente est ouverte, sinon liste d'attente (page Obtenir, ancre #attente).
 ACTION = {"fr": ("prix.html#attente", "Préviens-moi à la sortie", "Préviens-moi", "une fois", "Première version à venir"),
           "en": ("pricing.html#waitlist", "Notify me at launch", "Notify me", "one-time", "First release coming")}
-COMPTE = {"fr": ("account", "compte.html", "Mon compte"), "en": ("account", "account.html", "My account")}
 
-# Pied de page allégé (QCM du 18/12/2026) : 4 colonnes courtes. Les guides par problème et les réglages
-# ne sont plus listés ici : ils sont tous liés depuis le hub /guides/ (outils/verifier.py contrôle
-# qu'aucune page du plan du site n'est orpheline). Un lien peut être un nom de fichier source (traduit
-# par la réécriture des liens), une adresse depuis la racine (« /aide/ ») ou une adresse externe.
+# Pied de page en colonnes par thème (QCM du 18/12/2026) : Logiciel, Jeux, Guides, Aide, Légal, environ
+# 35 liens. Les 10 réglages Windows passent par « Réglages Windows » (/guides/reglages/) et par le hub
+# /guides/ (outils/verifier.py contrôle qu'aucune page du plan du site n'est orpheline). Un lien peut être un
+# nom de fichier source (traduit par la réécriture des liens), une adresse depuis la racine (« /aide/ »),
+# « fr:fichier » (page française depuis une page anglaise) ou une adresse externe.
 DISCORD = "https://discord.gg/knnXjyn68N"
 PIED = {
     "fr": [("Logiciel", [("fonctionnalites.html", "Fonctionnalités"), ("securite.html", "Sécurité"),
-                         ("comparatif.html", "Comparatif"), ("essayer.html", "Essayer la démo")]),
-           ("Jeux", [("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"), ("fps-fortnite.html", "Fortnite"),
-                     ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
-           ("Aide", [("guides.html", "Guides"), ("/aide/", "Aide"), ("compte.html", "Mon compte"), (DISCORD, "Discord")]),
-           ("Légal", [("cgu.html", "CGU"), ("confidentialite.html", "Confidentialité"), ("mentions-legales.html", "Mentions légales"),
-                      ("remboursement.html", "Remboursement")])],
+                         ("comparatif.html", "Comparatif"), ("essayer.html", "Essayer la démo"),
+                         ("nouveautes.html", "Nouveautés"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger")]),
+           ("Jeux", [("par-jeu.html", "Tous les jeux"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
+                     ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
+           ("Guides", [("guides.html", "Tous les guides"), ("optimiser-pc-gamer.html", "Optimiser son PC gamer"),
+                       ("augmenter-fps.html", "Augmenter ses FPS"), ("fps-qui-chutent.html", "FPS qui chutent"),
+                       ("saccades-windows-11.html", "Jeu qui saccade"), ("ping-eleve.html", "Ping élevé"),
+                       ("input-lag.html", "Input lag"), ("latence-dpc.html", "Latence DPC"),
+                       ("frametime-1-low.html", "Frametime et 1 % low"), ("/guides/reglages/", "Réglages Windows"),
+                       ("logiciel-optimisation-pc-gamer.html", "Choisir un logiciel"), ("glossaire.html", "Glossaire")]),
+           ("Aide", [("/aide/", "Aide et questions"), ("/aide/#contact", "Nous contacter"),
+                     ("antivirus.html", "Antivirus et SmartScreen"), ("reparation.html", "Guide de réparation"),
+                     ("kit-reparation.html", "Kit de réparation"), ("compte.html", "Mon compte"), (DISCORD, "Discord")]),
+           ("Légal", [("cgu.html", "CGU"), ("confidentialite.html", "Confidentialité"),
+                      ("mentions-legales.html", "Mentions légales"), ("remboursement.html", "Remboursement")])],
     "en": [("Software", [("features.html", "Features"), ("security.html", "Security"),
-                         ("comparison.html", "Comparison"), ("try.html", "Try the demo")]),
-           ("Games", [("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"), ("fps-fortnite.html", "Fortnite"),
-                      ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
-           ("Help", [("guides.html", "Guides"), ("/en/help/", "Help"), ("account.html", "My account"), (DISCORD, "Discord")]),
+                         ("comparison.html", "Comparison"), ("try.html", "Try the demo"),
+                         ("changelog.html", "Changelog"), ("pricing.html", "Pricing"), ("download.html", "Download")]),
+           ("Games", [("by-game.html", "All games"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
+                      ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
+           ("Guides", [("guides.html", "All guides"), ("/guides/reglages/", "Windows settings (French)"),
+                       ("fr:glossaire.html", "Glossary (French)")]),
+           ("Help", [("/en/help/", "Help and FAQ"), ("/en/help/#contact", "Contact us"),
+                     ("antivirus.html", "Antivirus and SmartScreen"), ("repair.html", "Repair guide"),
+                     ("repair-kit.html", "Repair kit"), ("account.html", "My account"), (DISCORD, "Discord")]),
            ("Legal", [("terms.html", "Terms of Use"), ("privacy.html", "Privacy"), ("legal-notice.html", "Legal notice"),
                       ("refund.html", "Refunds")])],
 }
@@ -532,6 +533,11 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     r = RACINE
     base = cfg["base_url"]
     titre = meta["title"]
+    # Harmonisation : l'accueil est le modèle et ne change pas ; les autres pages prennent la couche
+    # « pages » de commun.css (règles limitées à main.cm) et un visuel gris sous leur appel final.
+    accueil = chemin in ("", "en/")
+    if not accueil and cfg.get("visuels_officiels"):
+        corps = fond_appel(corps, r)
     fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
     if fil:
         items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])
@@ -551,41 +557,24 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
         if f.startswith(("/", "https://")):
             return f
         return (r + f[3:]) if f.startswith("fr:") else ici + f
-    fleche = '<svg class="i dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
-    elements = []
-    for ent in NAV[lang]:
-        if isinstance(ent[2], list):
-            cle, lib, sous = ent
-            actif_g = cle == actif or any(x[0] and x[0] == actif for x in sous)
-            cartes = any(len(x) > 3 for x in sous)
-            def item(x):
-                k, f, l = x[:3]
-                img, ligne = (x[3], x[4]) if len(x) > 3 else ("", "")
-                vis = (f'<img src="{r}assets/img/{img}" alt="" loading="lazy" width="720" height="450">' if img else "")
-                txt = f'<b>{l}</b><small>{ligne}</small>' if cartes else l
-                return (f'<li{" class=gx-c" if img else ""}><a href="{lien(f)}"{" aria-current=page" if k and k == actif else ""}'
-                        f'{" hreflang=fr" if f.startswith("fr:") else ""}>{vis}{txt}</a></li>')
-            items = "".join(item(x) for x in sous)
-            elements.append(
-                f'<li class="dd{" on" if actif_g else ""}"><button class="dd-b" type="button" aria-expanded="false" '
-                f'aria-controls="dd-{cle}">{lib}{fleche}</button><ul class="dd-m{" gx-cartes" if cartes else ""}" id="dd-{cle}">{items}</ul></li>')
-        else:
-            k, f, lib = ent
-            elements.append(f'<li><a href="{lien(f)}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>')
-    k, f, lib = COMPTE[lang]
-    elements.append(f'<li class="nav-compte"><a href="{ici}{f}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>')
-    nav = "".join(elements)
+    def vers_fr(f: str) -> bool:
+        # lien d'une page anglaise vers une page française (guides pas encore traduits)
+        return f.startswith("fr:") or (lang == "en" and f.startswith("/") and not f.startswith("/en/"))
+    liens_menu = "".join(
+        f'<li><a href="{lien(f)}"{" aria-current=page" if actif in cles else ""}>{icone(ic)}<span>{lib}</span></a></li>'
+        for cles, f, lib, ic in NAV[lang])
     act = ACTION[lang]
+    demo_f, demo_lib = DEMO[lang]
     if vente_ouverte():
         achat = html.escape(cfg['purchase_url'], quote=True)
-        bouton_action = f'<a class="btn pri sm" href="{achat}" rel="noopener">{t["buy"]} · {html.escape(cfg["price_" + lang])}</a>'
+        bouton_action = f'<a class="btn pri hd-b" href="{achat}" rel="noopener">{t["buy"]} · {html.escape(cfg["price_" + lang])}</a>'
         bouton_court = f'<a class="btn pri" href="{achat}" rel="noopener">{t["buy"]}</a>'
     else:
-        bouton_action = f'<a class="btn pri gx-attente" href="{ici}{act[0]}">{act[1]}</a>'
+        bouton_action = f'<a class="btn pri hd-b gx-attente" href="{ici}{act[0]}">{act[1]}</a>'
         bouton_court = f'<a class="btn pri gx-attente" href="{ici}{act[0]}">{act[2]}</a>'
     pied = "".join(
         f'<div><h2>{tit}</h2><ul>' + "".join(
-            f'<li><a href="{lien(f)}"{" hreflang=fr" if f.startswith("fr:") else ""}{" rel=noopener" if f.startswith("https://") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
+            f'<li><a href="{lien(f)}"{" hreflang=fr" if vers_fr(f) else ""}{" rel=noopener" if f.startswith("https://") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
         for tit, liens in pied_avec_blog(lang))
     image = meta.get("_image") or base + "assets/img/og-" + lang + ".jpg"
     ldjson = ""
@@ -668,36 +657,35 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 <link rel="icon" href="{r}assets/img/logo-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
 <link rel="stylesheet" href="{r}assets/css/site.css">
-{feuilles_page(meta, r)}<script src="{r}assets/js/site.js" defer></script>
+{feuilles_page(meta, r)}<link rel="stylesheet" href="{r}assets/css/commun.css">
+<script src="{r}assets/js/site.js" defer></script>
 {script_page(meta, r)}{ldjson}
 </head>
 <body>
 <a class="skip" href="#contenu">{t["skip"]}</a>
-<header class="top gx">
-  <div class="wrap top-in">
+<header class="top hd">
+  <div class="hd-in">
     <a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
-    <nav id="nav" class="nav" aria-label="{t['nav_label']}">
-      <ul>{nav}</ul>
-      <a class="lang" href="{lien_alt}" hreflang="{autre}" lang="{autre}" aria-label="{t['lang_label']}">{t["lang_code_other"]}</a>
+    <nav id="nav" class="hd-nav" aria-label="{t['nav_label']}">
+      <ul class="hd-liens">{liens_menu}</ul>
+      <div class="hd-act"><a class="lang" href="{lien_alt}" hreflang="{autre}" lang="{autre}" aria-label="{t['lang_label']}"><span class="hd-court">{t["lang_code_other"]}</span><span class="hd-long" lang="{autre}">{t["lang_other"]}</span></a><a class="btn sec hd-b" href="{ici}{demo_f}">{demo_lib}</a>{bouton_action}</div>
     </nav>
-    <div class="gx-act"><span class="gx-prix"><b>{html.escape(cfg["price_" + lang])}</b> {act[3]}</span>{bouton_action}</div>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav">{icone("menu")}<span>{t["menu"]}</span></button>
   </div>
   <div class="gx-prog" aria-hidden="true"><i></i></div>
 </header>
 <div class="gx-bas"><span><b>ClutchX · {html.escape(cfg["price_" + lang])}</b><small>{act[3] if vente_ouverte() else act[4]}</small></span>{bouton_court}</div>
-<main id="contenu" tabindex="-1">
+<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"'}>
 {corps}
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand"><a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
+<footer class="pd">
+  <div class="pd-w">
+    <div class="pd-cols">
+      <div class="pd-marque"><a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
       <p>{t["foot_privacy"]}</p></div>
       {pied}
     </div>
-    <p class="foot-note">{t["foot_note"]}</p>
-    <p class="foot-note">© {date.today().year} ClutchX · <a href="{lien_alt}" hreflang="{autre}" lang="{autre}">{t["lang_other"]}</a></p>
+    <div class="pd-mentions"><p>{t["foot_note"]}</p><p>© {date.today().year} ClutchX · <a href="{lien_alt}" hreflang="{autre}" lang="{autre}">{t["lang_other"]}</a></p></div>
   </div>
 </footer>
 </body>
@@ -708,6 +696,19 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 def csp(cfg: dict) -> str:
     return ("default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; "
             f"connect-src 'self'{origine_api(cfg)}; base-uri 'self'; form-action 'none'; object-src 'none'")
+
+
+# Appels finaux des pages (même dessin que la section .aD de l'accueil : centrés sur un visuel en gris).
+APPELS = ("fx-fin", "sx-fin", "cx-fin", "ex-fin", "gd-act", "b3-act", "band")
+
+
+def fond_appel(corps: str, r: str) -> str:
+    """Glisse le visuel gris de l'appel final (celui de l'accueil, cs2) en tête de chaque section d'appel.
+    Les fiches jeu (v3-act) ont déjà le visuel de leur jeu."""
+    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/cs2-960.jpg" alt="" '
+            'loading="lazy" decoding="async"></div>')
+    motif = r'(<(?:section|div) class="(?:' + "|".join(APPELS) + r')(?: [^"]*)?"[^>]*>)'
+    return re.sub(motif, lambda m: m.group(1) + fond, corps)
 
 
 def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
@@ -985,10 +986,11 @@ def publies(lang: str, avec_brouillons: bool = False) -> list:
 
 
 def pied_avec_blog(lang: str) -> list:
-    """Le lien « Blog » n'apparaît dans le pied de page qu'avec au moins un article publié."""
+    """Le Blog, qui n'est plus au menu, reste relié par la colonne Aide du pied de page (comme
+    l'ancien menu, même sans article publié : la page est alors en noindex ; pas de blog anglais)."""
     colonnes = [list(c) for c in PIED[lang]]
-    if publies(lang):
-        colonnes[0][1] = list(colonnes[0][1]) + [("blog/", "Blog")]
+    if lang == "fr" or publies(lang, avec_brouillons=True):
+        colonnes[3][1] = list(colonnes[3][1]) + [("blog/", "Blog")]
     return colonnes
 
 

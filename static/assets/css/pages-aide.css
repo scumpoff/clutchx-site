@@ -4,20 +4,20 @@
 
 .v3{--v3-bg2:#080808;--v3-c1:#0e0e0e;--v3-c2:#101010;--v3-c3:#161616;--v3-c4:#1c1c1c}
 .v3 h2 em,.v3 h3 em{font-style:normal;color:var(--ink3)}
-.v3-k{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--red);margin-bottom:12px}
+.v3-k{display:inline-flex;align-items:center;gap:9px;font-weight:600;margin-bottom:12px}
 a.v3-k{text-decoration:none}
 a.v3-k:hover{color:var(--ink)}
-.v3-k::before{content:"";width:8px;height:8px;background:var(--red)}
+
 .v3-sec{padding:clamp(56px,8vw,96px) 0;position:relative}
 .v3-sec.s{background:var(--v3-bg2)}
-.v3-sec h2{font-size:clamp(30px,4.2vw,52px);font-weight:780;line-height:1.02;letter-spacing:-.035em;max-width:18ch}
+.v3-sec h2{max-width:18ch}
 
 /* ── Haut de page : titre, recherche ── */
 .a3-h{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(64px,9vw,110px) 0 28px}
 .a3-lueur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .a3-lueur::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:38%;top:-55%;background:radial-gradient(closest-side,rgba(255,20,56,.42),transparent);filter:blur(30px)}
 .a3-lueur::after{content:"";position:absolute;inset:0;opacity:.14;background-image:radial-gradient(rgba(255,255,255,.4) .6px,transparent .7px);background-size:3px 3px}
-.a3-h h1{font-size:clamp(44px,7vw,88px);font-weight:800;line-height:.92;letter-spacing:-.045em}
+
 .a3-lead{color:var(--ink2);font-size:clamp(17px,1.6vw,19px);margin:18px auto 0;max-width:46ch}
 .a3-srch{position:relative;max-width:620px;margin:30px auto 0;display:flex;align-items:center;gap:12px;background:#111;box-shadow:inset 0 0 0 1px var(--ln2);clip-path:var(--cut10);padding:0 18px;cursor:text}
 .a3-srch[hidden]{display:none}
@@ -98,7 +98,7 @@ a.v3-k:hover{color:var(--ink)}
 
 /* ── Guides d’aide (antivirus, kit, réparation) : même esprit ── */
 .a3-sub .a3-h{text-align:left;padding-bottom:clamp(36px,5vw,56px)}
-.a3-sub .a3-h h1{font-size:clamp(40px,6vw,76px);max-width:16ch}
+.a3-sub .a3-h h1{max-width:16ch}
 .a3-sub .a3-lead{margin-left:0;max-width:60ch}
 .a3-sub .a3-lead strong{color:var(--ink)}
 .a3-sub .a3-h .btns{margin-top:24px}
@@ -108,7 +108,7 @@ a.v3-k:hover{color:var(--ink)}
 .a3-sub .callout strong{color:var(--ink)}
 .a3-sub .card{background:var(--v3-c2);box-shadow:inset 0 0 0 1px var(--ln)}
 .a3-sub .prose h2{display:flex;align-items:baseline;gap:12px}
-.a3-sub .prose h2::before{content:"";flex:none;width:8px;height:8px;background:var(--red);transform:translateY(-.2em)}
+
 .a3-sub .steps li.on::before{background:var(--red)}
 .a3-sub .av-nav a{background:var(--v3-c2);box-shadow:inset 0 0 0 1px var(--ln)}
 .a3-sub .av-nav a:hover{background:var(--v3-c3)}

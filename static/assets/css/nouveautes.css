@@ -5,15 +5,15 @@
 .nv{color:var(--mx-ink);background:var(--mx-bg);overflow-x:clip}
 .nv-w{max-width:1200px;margin:0 auto;padding:0 28px;position:relative}
 .nv h1,.nv h2{letter-spacing:-.035em;line-height:1.05;font-weight:800}
-.nv h1 em{font-style:normal;color:var(--mx-ink3);display:block}
+.nv h1 em{display:block}
 .nv p{line-height:1.6}
 .nv a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
 .nv a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
-.nv-k{display:inline-block;font-size:13px;font-weight:600;color:var(--mx-red);margin-bottom:14px}
+.nv-k{display:inline-block;margin-bottom:14px}
 .nv-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .nv-h{padding:88px 0 80px}
-.nv-h h1{font-size:clamp(44px,6vw,88px);line-height:.95;max-width:14ch}
+.nv-h h1{max-width:14ch}
 .nv-lead{font-size:17px;color:var(--mx-ink2);margin-top:22px;max-width:56ch}
 
 .nv-s{padding:20px 0 130px}

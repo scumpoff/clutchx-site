@@ -101,7 +101,7 @@
   });
 
   /* barre d'action flottante : visible une fois le hero passé, cachée près du pied de page */
-  var flot = document.querySelector('[data-fx~=flot]'), hero = document.querySelector('[data-fx~=hero]'), pied = document.querySelector('.foot');
+  var flot = document.querySelector('[data-fx~=flot]'), hero = document.querySelector('[data-fx~=hero]'), pied = document.querySelector('.pd, .foot');
   if (flot && hero && 'IntersectionObserver' in window) {
     var hv = true, pv = false;
     var maj = function () { flot.classList.toggle('cache', hv || pv); };

@@ -5,8 +5,8 @@
 .cp3-h{position:relative;border-bottom:1px solid var(--ln);overflow:hidden}
 .cp3-h::before{content:"";position:absolute;inset:-40% auto auto -10%;width:min(720px,80vw);height:480px;background:radial-gradient(closest-side,rgba(255,20,56,.10),transparent);pointer-events:none}
 .cp3-h .wrap{position:relative}
-.cp3-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;font-weight:600;color:var(--red)}
-.cp3-k::before{content:"";width:8px;height:8px;background:var(--red)}
+.cp3-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600}
+
 .cp3-h .lead{max-width:60ch}
 
 .cp3 .cp3-h+.cp3-s{padding-top:clamp(36px,4.4vw,60px)}
