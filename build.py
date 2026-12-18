@@ -412,6 +412,7 @@ def feuilles_page(meta: dict, r: str) -> str:
 ARBRE: dict = {}
 PLACES: dict = {}       # (langue, fichier source) -> chemin (« », « aide/faq/ », « 404.html »)
 ANCIENNES: dict = {}    # ancienne adresse depuis la racine (« support.html ») -> nouveau chemin
+FUSIONS: dict = {}      # page retirée et fondue dans une autre (arbre.json « fusions ») : ancienne adresse -> « chemin/#ancre »
 PAGES: dict = {}        # chemin -> {"lang", "h1", "description", "noindex", "alt"}
 ORDRE: dict = {}        # chemin -> rang dans arbre.json (ordre des cartes des pages-listes)
 RACINE = "/"            # chemin de la racine du site (« / » avec le domaine perso)
@@ -470,11 +471,15 @@ def nouvelle_adresse(valeur: str, dossier: str, base: str) -> str:
     absolu = urlparse(urljoin("https://site" + dossier, v))
     chemin = absolu.path
     cle = chemin[len(RACINE):] if chemin.startswith(RACINE) else chemin.lstrip("/")
-    if cle in ANCIENNES:
+    fragment = absolu.fragment
+    if cle in FUSIONS:
+        c, _, ancre = FUSIONS[cle].partition("#")
+        chemin, fragment = adresse(c), fragment or ancre
+    elif cle in ANCIENNES:
         chemin = adresse(ANCIENNES[cle])
     if site:
         chemin = base + chemin[len(RACINE):]
-    return chemin + (f"?{absolu.query}" if absolu.query else "") + (f"#{absolu.fragment}" if absolu.fragment else "")
+    return chemin + (f"?{absolu.query}" if absolu.query else "") + (f"#{fragment}" if fragment else "")
 
 
 def reecrire_liens(page_html: str, dossier: str, base: str) -> str:
@@ -714,13 +719,14 @@ REDIRECTION = {
 }
 
 
-def redirection(lang: str, cible: str, cfg: dict) -> str:
+def redirection(lang: str, cible: str, cfg: dict, ancre: str = "") -> str:
     """Page servie à l'ancienne adresse : GitHub Pages ne sait pas faire de redirection 301.
     redirection.js (chargé avant le meta refresh) garde l'ancre et les paramètres (#j=…, #recuperation=…)."""
     titre, phrase, lien = REDIRECTION[lang]
     vers = adresse(cible)
+    attr = f' data-ancre="{ancre}"' if ancre else ""
     return f"""<!DOCTYPE html>
-<html lang="{lang}" data-redirection="{vers}">
+<html lang="{lang}" data-redirection="{vers}"{attr}>
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{csp(cfg)}">
@@ -728,10 +734,10 @@ def redirection(lang: str, cible: str, cfg: dict) -> str:
 <meta name="robots" content="noindex">
 <link rel="canonical" href="{cfg["base_url"] + cible}">
 <script src="{RACINE}assets/js/redirection.js"></script>
-<meta http-equiv="refresh" content="0; url={vers}">
+<meta http-equiv="refresh" content="0; url={vers}{"#" + ancre if ancre else ""}">
 </head>
 <body>
-<p>{phrase} <a href="{vers}">{lien}</a>.</p>
+<p>{phrase} <a href="{vers}{"#" + ancre if ancre else ""}">{lien}</a>.</p>
 </body>
 </html>
 """
@@ -1002,6 +1008,9 @@ def articles_lies(a: dict) -> list:
     for x in filter(None, (y.strip() for y in a["meta"].get("lies", "").split(","))):
         if x.startswith("/"):
             c = normaliser_chemin(x)
+            c = FUSIONS.get(c, c).partition("#")[0]     # page fondue dans une autre : on lie celle-ci
+            if any(c == y[2] for y in sortie):
+                continue
             if c not in PAGES:
                 sys.exit(f"Page liée introuvable « {x} » : article {a['slug']}")
             sortie.append((PAGES[c]["h1"], PAGES[c]["description"], c))
@@ -1112,7 +1121,7 @@ def construire() -> None:
     VERSIONS = lire_versions()
     ARBRE = lire_arbre()
     RACINE = urlparse(cfg["base_url"]).path or "/"
-    PLACES.clear(); ANCIENNES.clear(); PAGES.clear(); ORDRE.clear(); ARTICLES.clear()
+    PLACES.clear(); ANCIENNES.clear(); FUSIONS.clear(); PAGES.clear(); ORDRE.clear(); ARTICLES.clear()
     verifier_lien_achat(cfg)
     verifier_production(cfg)
     etiquettes = cfg.get("_etiquettes", {})
@@ -1149,6 +1158,10 @@ def construire() -> None:
                         "noindex": bool(meta.get("noindex")), "alt": None}
             sources.append((lang, chemin_src, c))
         lire_articles(lang)
+    for ancienne, vers in ARBRE.get("fusions", {}).items():
+        if ancienne in ANCIENNES:
+            sys.exit(f"Fusion de /{ancienne} : sa page source existe encore, retire-la")
+        FUSIONS[ancienne] = vers
     for c, r in ARBRE.get("rubriques", {}).items():
         if c in PAGES:
             sys.exit(f"Rubrique /{c} : une page source occupe déjà cette adresse")
@@ -1242,7 +1255,7 @@ def construire() -> None:
         if not meta.get("noindex"):
             sitemap.append((c, meta["_alt"] if not PAGES.get(meta["_alt"] or "", {}).get("noindex") else None, date.today().isoformat()))
 
-    # 5. Redirections depuis les anciennes adresses .html
+    # 5. Redirections depuis les anciennes adresses .html, puis depuis les pages fondues dans une autre
     for ancienne, c in ANCIENNES.items():
         if not ancienne.endswith(".html") or ancienne == c or ancienne in ("index.html", "en/index.html"):
             continue
@@ -1252,6 +1265,15 @@ def construire() -> None:
             sys.exit(f"Redirection impossible, /{ancienne} existe déjà dans dist/")
         cible.parent.mkdir(parents=True, exist_ok=True)
         cible.write_text(redirection(lang, c, cfg), encoding="utf-8")
+    for ancienne, vers in FUSIONS.items():
+        c, _, ancre = vers.partition("#")
+        if c not in PAGES:
+            sys.exit(f"Fusion vers une page inconnue : /{ancienne} -> /{vers}")
+        cible = DIST / ancienne / "index.html" if ancienne.endswith("/") else DIST / ancienne
+        if cible.exists():
+            sys.exit(f"Fusion impossible, /{ancienne} est encore servie par une page")
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_text(redirection("en" if ancienne.startswith("en/") else "fr", c, cfg, ancre), encoding="utf-8")
 
     # 6. Plan du site et robots.txt
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',

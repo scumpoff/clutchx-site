@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Arborescence du site : adresse de chaque page source (src/<langue>/<fichier>.html), sans .html, en dossiers (build.py écrit chemin/index.html). Une page peut aussi donner sa place elle-même par une ligne « chemin: /jeux/valorant/ » dans son bloc de métadonnées. Sans entrée ni « chemin: », règles par défaut : fps-<jeu>.html → jeux/<jeu>/, reglage-<x>.html → guides/reglages/<x>/, page avec « crumb: guides » → guides/<nom>/ ; sinon build.py s'arrête. Chaque ancienne adresse .html d'une page déplacée reçoit une page de redirection (outils/redirections.py la vérifie). « rubriques » : dossiers sans page source, servis par une page-liste générée (titre, intro, une carte par page du dossier). « indexer »: false garde une page-liste hors du plan du site (noindex) quand aucun lien du site n'y mène. « libelles » : nom des dossiers dans le fil d'Ariane.",
+  "_lisez_moi": "Arborescence du site : adresse de chaque page source (src/<langue>/<fichier>.html), sans .html, en dossiers (build.py écrit chemin/index.html). Une page peut aussi donner sa place elle-même par une ligne « chemin: /jeux/valorant/ » dans son bloc de métadonnées. Sans entrée ni « chemin: », règles par défaut : fps-<jeu>.html → jeux/<jeu>/, reglage-<x>.html → guides/reglages/<x>/, page avec « crumb: guides » → guides/<nom>/ ; sinon build.py s'arrête. Chaque ancienne adresse .html d'une page déplacée reçoit une page de redirection (outils/redirections.py la vérifie). « rubriques » : dossiers sans page source, servis par une page-liste générée (titre, intro, une carte par page du dossier). « indexer »: false garde une page-liste hors du plan du site (noindex) quand aucun lien du site n'y mène. « fusions » : pages retirées et fondues dans une autre ; leur ancienne adresse .html et leur ancien dossier renvoient vers « chemin/#ancre », et les liens du site vers elles sont réécrits. « libelles » : nom des dossiers dans le fil d'Ariane.",
   "fr": {
     "index.html": "",
     "404.html": "404.html",
@@ -7,7 +7,6 @@
     "securite.html": "logiciel/securite/",
     "comparatif.html": "logiciel/comparatif/",
     "nouveautes.html": "logiciel/nouveautes/",
-    "methode.html": "logiciel/methode/",
     "logiciel-optimisation-pc-gamer.html": "logiciel/",
     "essayer.html": "essayer/",
     "par-jeu.html": "jeux/",
@@ -67,6 +66,10 @@
     "privacy.html": "en/legal/privacy/",
     "legal-notice.html": "en/legal/legal-notice/",
     "refund.html": "en/legal/refund/"
+  },
+  "fusions": {
+    "methode.html": "logiciel/securite/#methode",
+    "logiciel/methode/": "logiciel/securite/#methode"
   },
   "rubriques": {
     "guides/reglages/": {"lang": "fr", "nav": "guides", "title": "Réglages Windows pour jouer : ce que vaut chacun", "h1": "Réglages Windows", "description": "HPET, mode MSI, plan d’alimentation, planification GPU, Game Bar… Ce que fait chaque réglage Windows pour le jeu, quand l’activer et quand ne pas y toucher.", "lead": "Un guide par réglage : ce qu’il fait vraiment, ce qu’on peut en attendre, et quand il vaut mieux ne pas y toucher."},

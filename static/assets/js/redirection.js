@@ -6,5 +6,6 @@
   var c = document.querySelector('link[rel="canonical"]');
   if (!c) return;
   var vers = document.documentElement.getAttribute('data-redirection') || new URL(c.href).pathname;
-  location.replace(vers + location.search + location.hash);
+  var ancre = document.documentElement.getAttribute('data-ancre');   // page fondue dans une autre : sa section
+  location.replace(vers + location.search + (location.hash || (ancre ? '#' + ancre : '')));
 })();

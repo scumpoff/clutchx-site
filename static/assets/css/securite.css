@@ -1,0 +1,129 @@
+/* Page Sécurité et méthode (/logiciel/securite/ et /en/software/security/).
+   Mise en page seulement : les effets et composants viennent de ClutchMotion (motion.css, préfixe mx-).
+   Tout est sous .sx, préfixe sx- : rien ne touche aux autres pages. */
+
+.sx{--sx-w:1200px;color:var(--mx-ink);background:var(--mx-bg);overflow-x:clip}
+.sx-w{max-width:var(--sx-w);margin:0 auto;padding:0 28px;position:relative}
+.sx h1,.sx h2,.sx h3,.sx h4{letter-spacing:-.035em;line-height:1.05;font-weight:800}
+.sx h1 em,.sx h2 em{font-style:normal;color:var(--mx-ink3)}
+.sx p{line-height:1.6}
+.sx a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.sx a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
+.sx code{font-size:.92em;background:var(--mx-c2);padding:1px 6px}
+.sx-k{display:inline-block;font-size:13px;font-weight:600;color:var(--mx-red);margin-bottom:14px}
+.sx-k b{color:var(--mx-ink3);font-weight:600;margin-right:8px}
+.sx-ui{color:var(--mx-ink);font-weight:600;background:var(--mx-c2);padding:1px 7px;clip-path:var(--mx-cut-s);white-space:nowrap}
+.sx-mut{color:var(--mx-ink3);font-size:14.5px}
+.sx-note{color:var(--mx-ink2);font-size:14.5px;margin-top:28px;max-width:70ch}
+.sx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* ── Hero ── */
+.sx-h{padding:88px 0 96px;min-height:min(88vh,820px);display:flex;align-items:center}
+.sx-h-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;width:100%}
+.sx-h h1{font-size:clamp(46px,6.4vw,92px);line-height:.95}
+.sx-h h1 em{display:block}
+.sx-lead{font-size:17px;color:var(--mx-ink2);margin-top:22px;max-width:46ch}
+.sx-pts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.sx-pts li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.sx-pts li::before{content:"";width:8px;height:8px;background:var(--mx-red);flex:none}
+.sx-h-app{position:relative}
+.sx-h-app .mx-carte{padding:22px 22px 26px}
+.sx-histo-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.sx-histo-tete b{font-size:18px}
+.sx-histo-tete>span{font-size:12.5px;color:var(--mx-ink3)}
+.sx-flotte{position:absolute;left:-40px;bottom:-34px;z-index:3;max-width:300px}
+
+/* ── Sections ── */
+.sx-s{padding:110px 0}
+.sx-serre{padding:0 0 10px}
+.sx-tete{max-width:760px;margin-bottom:46px}
+.sx-tete h2,.sx-deux h2,.sx-fin h2{font-size:clamp(34px,4.4vw,56px)}
+.sx-tete p{color:var(--mx-ink2);font-size:16px;margin-top:16px;max-width:58ch}
+.sx-centre{text-align:center;margin-left:auto;margin-right:auto}
+.sx-etat{background:var(--mx-c);clip-path:var(--mx-cut);padding:22px 26px;border-left:3px solid var(--mx-amb);display:grid;gap:6px}
+.sx-etat strong{color:var(--mx-amb);font-size:14px}
+.sx-etat p{color:var(--mx-ink2);font-size:14.5px;margin:0}
+
+/* scène épinglée : textes */
+.sx-etape h3{font-size:clamp(26px,2.8vw,36px);margin-bottom:12px}
+.sx-etape p{color:var(--mx-ink2);font-size:15.5px;max-width:44ch}
+
+/* cartes */
+.sx-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sx-quatre{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sx-c{display:flex;flex-direction:column;gap:12px;padding:24px}
+.sx-c h3,.sx-c>b{font-size:18px;letter-spacing:-.02em}
+.sx-c p{color:var(--mx-ink2);font-size:14px;margin:0}
+.sx-c .mx-chip{align-self:flex-start;margin-top:auto}
+.sx-non .mx-tl{background:var(--mx-c3);color:var(--mx-bad)}
+
+/* deux colonnes */
+.sx-deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.sx-deux p{color:var(--mx-ink2);font-size:15.5px;margin-top:16px}
+.sx-haut{align-items:start;margin-bottom:80px}
+.sx-pas{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.sx-pas li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;font-size:14.5px;color:var(--mx-ink2)}
+.sx-pas li>span{display:grid;place-items:center;width:34px;height:34px;background:var(--mx-red);color:#fff;font-weight:800;clip-path:var(--mx-cut-s)}
+.sx-pas b{display:block;color:var(--mx-ink);font-size:15px;margin-bottom:2px}
+
+/* BIOS : mode essai */
+.sx-essai{padding:24px;display:grid;gap:12px}
+.sx-essai-l{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--mx-c2);padding:16px 18px;clip-path:var(--mx-cut-s);border-left:3px solid var(--mx-amb)}
+.sx-essai-l b{display:block;font-size:16px}
+.sx-essai-l small{color:var(--mx-amb);font-size:13px}
+.sx-essai-v{display:grid;gap:3px;padding:14px 18px;background:rgba(255,255,255,.03);clip-path:var(--mx-cut-s)}
+.sx-essai-v small{color:var(--mx-ink3);font-size:12px}
+.sx-essai-v b{font-size:15px}
+.sx-essai-v span{color:var(--mx-ink2);font-size:13px}
+
+/* En clair */
+.sx-bascule{display:flex;justify-content:center;margin:0 auto 30px;width:max-content;max-width:100%}
+.sx-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:60px}
+.sx-chiffres>div{padding:26px 24px;border-top:1px solid var(--mx-ln)}
+.sx-chiffres b{display:block;font-size:clamp(44px,5vw,64px);letter-spacing:-.05em;line-height:1}
+.sx-chiffres>div>span{display:block;color:var(--mx-ink2);font-size:14.5px;margin-top:10px}
+
+/* Méthode */
+.sx-h3{font-size:clamp(24px,2.4vw,30px);margin-bottom:14px}
+.sx-methode .sx-deux p:first-of-type{margin-top:0}
+.sx-methode .mx-rail{display:grid;gap:26px}
+.sx-methode [data-rail-etape]{display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start}
+.sx-methode [data-rail-etape] h4{padding-top:9px}
+.sx-methode .mx-rail h4{font-size:17px;margin-bottom:4px}
+.sx-methode .mx-rail p{color:var(--mx-ink2);font-size:14.5px;margin:0}
+.sx-etiq{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.sx-etiq .mx-carte{padding:20px;display:grid;gap:12px;align-content:start}
+.sx-etiq .mx-imp,.sx-etiq .mx-chip{justify-self:start}
+.sx-etiq p{color:var(--mx-ink2);font-size:14px;margin:0}
+.sx-promesse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin:96px 0;padding:48px 0;border-top:1px solid var(--mx-ln);border-bottom:1px solid var(--mx-ln)}
+.sx-grand{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.08}
+.sx-promesse p:not(.sx-grand){color:var(--mx-ink2);font-size:15.5px;margin-bottom:14px}
+.sx-methode #mises-a-jour{margin-bottom:0}
+
+/* fin */
+.sx-fin{padding:130px 0;text-align:center}
+.sx-fin p{color:var(--mx-ink2);font-size:16px;margin:18px auto 0;max-width:58ch}
+.sx-fin .sx-cta{justify-content:center}
+
+/* ── Tablette et téléphone ── */
+@media (max-width:1000px){
+  .sx-quatre,.sx-etiq{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .sx-w{padding:0 20px}
+  .sx-h{padding:48px 0 64px;min-height:0}
+  .sx-h-g,.sx-deux,.sx-promesse{grid-template-columns:1fr;gap:36px}
+  .sx-flotte{display:none}
+  .sx-s{padding:72px 0}
+  .sx-tete{margin-bottom:32px}
+  .sx-trio,.sx-chiffres{grid-template-columns:1fr}
+  .sx-haut{margin-bottom:56px}
+  .sx-promesse{margin:64px 0;padding:36px 0}
+  .sx-fin{padding:88px 0}
+}
+@media (max-width:560px){
+  .sx-quatre,.sx-etiq{grid-template-columns:1fr}
+  .sx-cta .mx-btn{width:100%;justify-content:center}
+  .sx-chiffres{margin-top:40px}
+  .sx-chiffres>div{padding:20px 4px}
+}

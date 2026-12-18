@@ -83,6 +83,20 @@ def main() -> int:
         cible = servie(vers[len(racine):] if vers.startswith(racine) else vers)
         if not cible or "data-redirection=" in cible.read_text(encoding="utf-8")[:300]:
             erreurs.append(f"/{ancien} : la nouvelle adresse {vers} n'est pas une vraie page")
+    # Pages retirées et fondues dans une autre (arbre.json « fusions ») : l'ancienne adresse renvoie à la section.
+    fusions = build.lire_arbre().get("fusions", {})
+    for ancien, vers_complet in fusions.items():
+        c, _, ancre = vers_complet.partition("#")
+        f = servie(ancien)
+        t = f.read_text(encoding="utf-8") if f else ""
+        if f'data-redirection="{racine + c}"' not in t:
+            erreurs.append(f"/{ancien} (fondue) : pas de redirection vers {racine + c}")
+            continue
+        if ancre and f'data-ancre="{ancre}"' not in t:
+            erreurs.append(f"/{ancien} (fondue) : ancre #{ancre} absente")
+        cible = servie(c)
+        if not cible or f'id="{ancre}"' not in cible.read_text(encoding="utf-8"):
+            erreurs.append(f"/{ancien} (fondue) : /{c} n'a pas de section #{ancre}")
     if not (DIST / "assets" / "js" / "redirection.js").is_file():
         erreurs.append("assets/js/redirection.js absent")
 
@@ -104,7 +118,7 @@ def main() -> int:
 
     for e in erreurs:
         print("ERREUR", e)
-    print(f"{len(attendues)} anciennes adresses et {len(CITEES)} adresses citées vérifiées, {len(erreurs)} problème(s).")
+    print(f"{len(attendues)} anciennes adresses, {len(fusions)} pages fondues et {len(CITEES)} adresses citées vérifiées, {len(erreurs)} problème(s).")
     return 1 if erreurs else 0
 
 
