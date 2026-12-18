@@ -1,0 +1,70 @@
+/* Blog : habillage PROVISOIRE (le style définitif viendra de la maquette de la session 03).
+   Reprend les composants de accueil-v2.css (.v2 .tag, h1, .sub, .btn, .cta, .tuile) et les variables de
+   site.css. Tout taillé (biseaux, pas d'arrondi), rouge réservé au bouton principal. */
+
+/* ── Article : en-tête (dans .v2) ── */
+.v2.art{max-width:1200px;margin:0 auto;padding:0 28px;background:transparent;overflow:visible}
+.v2 .art-tete{padding:28px 0 8px;max-width:860px}
+.v2 .art-tete h1{font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.03em;margin-top:18px}
+.v2 .art-tete .sub{max-width:62ch}
+.v2 .art-meta{margin-top:18px;font-size:14px;color:var(--ink3)}
+.v2 .art-couv{margin-top:32px;clip-path:var(--cut16);background:var(--s1);aspect-ratio:16/8;overflow:hidden}
+.v2 .art-couv img{width:100%;height:100%;object-fit:cover}
+.v2 .art-couv.vide,.art-carte-img.vide{display:grid;place-items:center;background:
+  linear-gradient(var(--ln) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--ln) 1px,transparent 1px) 0 0/48px 48px,var(--s1)}
+.v2 .art-couv.vide span,.art-carte-img.vide span{font-size:clamp(40px,7vw,96px);font-weight:800;letter-spacing:-.04em;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.22)}
+.v2 .art-brouillon{margin:24px 0 0;padding:12px 16px;background:var(--warn);color:#1D1D1D;font-size:14px;font-weight:600;clip-path:var(--cut5)}
+
+/* ── Article : sommaire collant + corps ── */
+.art-grille{display:grid;grid-template-columns:220px minmax(0,760px);gap:56px;justify-content:center;padding:40px 0 24px}
+.art-toc nav{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding:4px 0}
+.art-toc p{font-size:13px;font-weight:650;color:var(--ink3);margin:0 0 10px}
+.art-toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--ln2)}
+.art-toc li a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.35;color:var(--ink2);text-decoration:none}
+.art-toc li.n3 a{padding-left:26px;font-size:13px}
+.art-toc li a:hover{color:var(--ink)}
+.art-toc li a[aria-current]{color:var(--ink);border-left-color:var(--ink)}
+.art-corps{min-width:0}
+.art-corps>:first-child{margin-top:0}
+.art-corps h2,.art-corps h3{scroll-margin-top:96px}
+.art-corps blockquote{margin:1.6em 0;padding:4px 0 4px 20px;border-left:2px solid var(--ln2);color:var(--ink)}
+.art-corps hr{border:0;border-top:1px solid var(--ln);margin:2.4em 0}
+.art-ecran{margin:2em 0}
+.art-ecran img{width:100%;height:auto;clip-path:var(--cut16);background:var(--s1)}
+.art-ecran figcaption{margin-top:10px;font-size:13.5px;color:var(--ink3)}
+
+/* ── Article : appel à l'action et articles liés (dans .v2) ── */
+.v2 .art-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin:40px 0 0;padding:40px;background:var(--s1);clip-path:var(--cut16)}
+.v2 .art-cta h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em}
+.v2 .art-cta p{margin-top:10px;color:var(--ink2);font-size:16px;line-height:1.55;max-width:56ch}
+.v2 .art-cta .cta{margin-top:0}
+.v2 .art-lies{padding:64px 0 96px}
+.v2 .art-lies h2{font-size:24px;letter-spacing:-.02em;margin-bottom:20px}
+.v2 .art-lies-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.v2 .art-lies .tuile{transition:background-color .2s}
+.v2 .art-lies .tuile:hover{background:var(--s2)}
+
+/* ── Liste du blog ── */
+.art-vide{margin-top:24px}
+.art-liste{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.art-carte{display:flex;flex-direction:column;background:var(--s2);clip-path:var(--cut16);color:inherit;text-decoration:none;transition:background-color .2s}
+.art-carte:hover{background:var(--s3)}
+.art-carte-img{aspect-ratio:16/9;overflow:hidden;background:var(--s1)}
+.art-carte-img img{width:100%;height:100%;object-fit:cover}
+.art-carte-img.vide span{font-size:40px}
+.art-carte-t{display:flex;flex-direction:column;gap:8px;padding:22px 24px 26px}
+.art-carte-t small{font-size:13px;color:var(--ink3)}
+.art-carte-t b{font-size:19px;line-height:1.25;letter-spacing:-.015em;color:var(--ink)}
+.art-carte-t span{font-size:15px;line-height:1.5;color:var(--ink2)}
+
+@media (max-width:980px){
+  .art-grille{grid-template-columns:minmax(0,1fr);gap:24px;padding-inline:0}
+  .art-toc nav{position:static;max-height:none;background:var(--s1);padding:18px 20px;clip-path:var(--cut10)}
+  .art-toc ol{border-left:0}
+  .art-toc li a{padding-left:0;border-left:0}
+  .art-toc li.n3 a{padding-left:12px}
+  .v2 .art-cta{grid-template-columns:1fr;padding:28px}
+  .v2 .art-lies-g,.art-liste{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.art-carte,.v2 .art-lies .tuile{transition:none}}

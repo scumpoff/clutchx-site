@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Contrôles statiques du site généré (dist/) : liens internes et ancres, images sans texte
-alternatif, variables {{…}} oubliées, identifiants en double, titres et descriptions.
+alternatif, variables {{…}} oubliées, identifiants en double, titres et descriptions, liens qui
+visent encore une ancienne adresse (page de redirection), adresses du plan du site.
+Les pages de redirection (<html data-redirection>) ne sont contrôlées que sur leur cible ;
+outils/redirections.py les vérifie une par une.
 
 Usage (depuis site/) : python3 build.py && python3 outils/verifier.py
 Code de sortie 1 s'il reste un problème.
@@ -46,6 +49,7 @@ class Page(HTMLParser):
 
 def main() -> int:
     erreurs = []
+    redirections = set()
     pages = {p: Page() for p in DIST.rglob("*.html")}
     for p, pg in pages.items():
         texte = p.read_text(encoding="utf-8")
@@ -53,6 +57,9 @@ def main() -> int:
         rel = p.relative_to(DIST)
         if rel.parts[0] == "demo-v2":
             continue   # écrans de la démo de l'accueil, chargés dans un cadre et non indexés : pas des pages du site
+        if "data-redirection=" in texte[:300]:
+            redirections.add(p)
+            continue
         if "{{" in texte:
             erreurs.append(f"{rel} : variable non remplacée")
         if pg.imgs_sans_alt:
@@ -87,17 +94,34 @@ def main() -> int:
             if not cible.exists():
                 erreurs.append(f"{rel} : lien cassé {lien}")
                 continue
+            if cible in redirections and p not in redirections:
+                erreurs.append(f"{rel} : lien vers une ancienne adresse {lien}")
             if u.fragment and cible.suffix == ".html":
                 ids = pages[cible].ids if cible in pages else []
                 if u.fragment not in ids:
                     erreurs.append(f"{rel} : ancre absente {lien}")
-    for p in (DIST / "en").glob("*.html"):
+    for p in (DIST / "en").rglob("*.html"):
+        if p in redirections:
+            continue
         corps = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", p.read_text(encoding="utf-8"), flags=re.S)
         corps = re.sub(r'<[^>]+lang="fr"[^>]*>.*?</[a-z]+>', "", corps, flags=re.S)
         corps = re.sub(r"<[^>]+>", " ", corps)
         mots = re.findall(r"\b\w*[àâéèêîôûç]\w*\b", corps)
-        if p.name != "terms.html" and mots:
-            erreurs.append(f"en/{p.name} : mots français ? {sorted(set(mots))[:8]}")
+        if p.parent.name != "terms" and mots:
+            erreurs.append(f"{p.relative_to(DIST)} : mots français ? {sorted(set(mots))[:8]}")
+    plan = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+    base = re.search(r"<loc>(https?://[^/]+/[^<]*?)</loc>", plan)
+    for loc in re.findall(r"<loc>([^<]+)</loc>", plan):
+        chemin = urlparse(loc).path
+        if not (DIST / "CNAME").exists():
+            chemin = "/" + (chemin.split("/", 2)[2] if chemin.count("/") >= 2 else "")
+        cible = DIST / chemin.lstrip("/")
+        if cible.is_dir() or chemin.endswith("/"):
+            cible = cible / "index.html"
+        if not cible.exists() or cible in redirections:
+            erreurs.append(f"sitemap.xml : adresse absente ou redirigée {loc}")
+        elif 'name="robots" content="noindex"' in cible.read_text(encoding="utf-8"):
+            erreurs.append(f"sitemap.xml : page noindex au plan du site {loc}")
     for e in erreurs:
         print("ERREUR", e)
     print(f"{len(pages)} pages vérifiées, {len(erreurs)} problème(s).")

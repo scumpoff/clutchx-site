@@ -1,4 +1,4 @@
-/* Espace client ClutchX (clutchx.fr/compte.html, en/account.html).
+/* Espace client ClutchX (clutchx.fr/compte/, /en/account/).
  *
  * Connexion par e-mail et mot de passe (Supabase Auth, REST direct avec la clé publique : pas de
  * bibliothèque tierce, CSP stricte), mot de passe oublié (code ou lien reçu par e-mail), changement

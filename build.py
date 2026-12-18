@@ -5,10 +5,18 @@
 
 Sources :
   config.json      adresses, e-mail de contact, identité de l'éditeur (champs à remplir)
-  src/fr/*.html    pages françaises (servies à la racine)
-  src/en/*.html    pages anglaises (servies sous /en/)
+  arbre.json       adresse de chaque page (en dossiers, sans .html) et pages-listes des rubriques
+  src/fr/*.html    pages françaises ; src/en/*.html pages anglaises (servies sous /en/)
+  src/fr/blog/*.md articles du blog (src/en/blog/ pour l'anglais), voir BLOG plus bas
   static/          fichiers copiés tels quels (CSS, JS, images, vidéos, favicon)
   CNAME            s'il existe (domaine perso), copié et utilisé pour les adresses absolues
+
+Chaque page est écrite dans <chemin>/index.html (chemin lu dans arbre.json ou dans la métadonnée
+« chemin: »). Les sources restent à plat ; tous les liens internes (href, src, srcset, data-src…)
+sont réécrits en adresses absolues depuis la racine : « support.html », « ../assets/… » ou
+« {{r}}prix.html » deviennent « /aide/support/ », « /assets/… », « /obtenir/ ». Chaque ancienne
+adresse .html reçoit une page de redirection (meta refresh, canonical, noindex ; l'ancre et les
+paramètres sont gardés par assets/js/redirection.js).
 
 Chaque page commence par un bloc de métadonnées :
   <!--
@@ -16,23 +24,27 @@ Chaque page commence par un bloc de métadonnées :
   description: Description pour les moteurs de recherche
   nav: identifiant du lien de menu actif (features, pricing, faq, support, download)
   alt: nom du fichier de la même page dans l'autre langue
+  chemin: (facultatif) adresse de la page, ex. /jeux/valorant/ ; sinon arbre.json
   -->
 Dans le contenu, {{cle}} est remplacé par la valeur de config.json (ou par une marque
-« À compléter » bien visible si la valeur est vide), {{r}} par le chemin vers la racine,
+« À compléter » bien visible si la valeur est vide), {{r}} par la racine du site (« / »),
 {{icon:nom}} par une icône, {{fr:fichier}} / {{en:fichier}} par le lien vers une page,
 {{journal}} par la liste des versions et {{version_actuelle}} par le dernier numéro publié
 (les deux lus dans versions.json, tenu par la publication : scripts/publication/canal_site.py).
+
+    python3 build.py --brouillons   -> construit aussi la liste du blog avec les brouillons (aperçu)
 """
 from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import shutil
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 ICI = Path(__file__).resolve().parent
 DIST = ICI / "dist"
@@ -149,9 +161,8 @@ TEXTES = {
 
 LOCALE = {"fr": "fr_FR", "en": "en_US"}
 
-# Rubriques des articles (meta « crumb: guides ») : fichier du sommaire et libellé
-RUBRIQUES = {"guides": {"fr": ("guides.html", "Guides")},
-             "jeux": {"fr": ("par-jeu.html", "Par jeu"), "en": ("by-game.html", "By game")}}
+# Fil d'Ariane : affiché sur les pages qui ont la métadonnée « crumb » (guides), sur les articles du blog
+# et sur les pages-listes des rubriques ; ses étapes suivent l'adresse (arbre.json › libelles).
 
 
 def lire_config() -> dict:
@@ -378,25 +389,146 @@ def script_page(meta: dict, r: str) -> str:
     return f'<script src="{r}assets/js/{nom}.js" defer></script>\n'
 
 
-def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
+
+
+def feuilles_page(meta: dict, r: str) -> str:
+    """Feuilles de style propres à une page (métadonnée « css: accueil-v2, blog » → assets/css/<nom>.css)."""
+    sortie = ""
+    for nom in filter(None, (x.strip() for x in meta.get("css", "").split(","))):
+        if not re.fullmatch(r"[a-z0-9-]+", nom) or not (ICI / "static" / "assets" / "css" / f"{nom}.css").exists():
+            sys.exit(f"Feuille de style de page introuvable : {nom}")
+        sortie += f'<link rel="stylesheet" href="{r}assets/css/{nom}.css">\n'
+    return sortie
+
+
+# ── Arborescence : adresses en dossiers ──────────────────────────────────────
+ARBRE: dict = {}
+PLACES: dict = {}       # (langue, fichier source) -> chemin (« », « aide/faq/ », « 404.html »)
+ANCIENNES: dict = {}    # ancienne adresse depuis la racine (« support.html ») -> nouveau chemin
+PAGES: dict = {}        # chemin -> {"lang", "h1", "description", "noindex", "alt"}
+ORDRE: dict = {}        # chemin -> rang dans arbre.json (ordre des cartes des pages-listes)
+RACINE = "/"            # chemin de la racine du site (« / » avec le domaine perso)
+
+
+def lire_arbre() -> dict:
+    return json.loads((ICI / "arbre.json").read_text(encoding="utf-8"))
+
+
+def normaliser_chemin(c: str) -> str:
+    c = c.strip().strip("/")
+    return "" if not c else (c if c.endswith(".html") else c + "/")
+
+
+def place(lang: str, nom: str, meta: dict) -> str:
+    """Chemin d'une page source : métadonnée « chemin: », sinon arbre.json, sinon règles par défaut."""
+    if meta.get("chemin"):
+        return normaliser_chemin(meta["chemin"])
+    if nom in ARBRE[lang]:
+        return ARBRE[lang][nom]
+    base, pre = nom[:-5], ("" if lang == "fr" else "en/")
+    jeux, reglages, guides = (("jeux/", "guides/reglages/", "guides/") if lang == "fr"
+                              else ("en/games/", "en/guides/settings/", "en/guides/"))
+    if base.startswith("fps-"):
+        return f"{jeux}{base[4:]}/"
+    if base.startswith("reglage-"):
+        return f"{reglages}{base[8:]}/"
+    if meta.get("crumb") == "guides":
+        return f"{guides}{base}/"
+    sys.exit(f"Page sans place dans l'arborescence : src/{lang}/{nom} (ajoute-la à arbre.json "
+             f"ou mets « chemin: /{pre}… » dans son bloc de métadonnées)")
+
+
+def adresse(chemin: str) -> str:
+    """Adresse depuis la racine du serveur : « /aide/faq/ »."""
+    return RACINE + chemin
+
+
+LIEN_ATTR = re.compile(r'(\s(?:href|src|poster|action|data-[a-z-]+)=")([^"]*)(")')
+SRCSET_ATTR = re.compile(r'(\ssrcset=")([^"]*)(")')
+RESSOURCE = re.compile(r"^(?:\.\.?/|/)?[A-Za-z0-9_\-./]+\.(?:html|json|mp4|webm|jpe?g|png|svg|webp|avif|css|js|xml)(?:[?#].*)?$")
+
+
+def nouvelle_adresse(valeur: str, dossier: str, base: str) -> str:
+    """Réécrit un lien interne : résolu depuis l'ancienne place de la page (« / » ou « /en/ »),
+    puis traduit vers la nouvelle adresse si c'est une page déplacée. Liens externes inchangés."""
+    v = valeur.strip()
+    if not v or v.startswith(("#", "mailto:", "tel:", "data:", "javascript:", "{{")):
+        return valeur
+    site = v.startswith(base)           # adresse absolue du site (canonical, hreflang) : reste absolue
+    if site:
+        v = RACINE + v[len(base):]
+    u = urlparse(v)
+    if u.scheme or u.netloc:
+        return valeur
+    absolu = urlparse(urljoin("https://site" + dossier, v))
+    chemin = absolu.path
+    cle = chemin[len(RACINE):] if chemin.startswith(RACINE) else chemin.lstrip("/")
+    if cle in ANCIENNES:
+        chemin = adresse(ANCIENNES[cle])
+    if site:
+        chemin = base + chemin[len(RACINE):]
+    return chemin + (f"?{absolu.query}" if absolu.query else "") + (f"#{absolu.fragment}" if absolu.fragment else "")
+
+
+def reecrire_liens(page_html: str, dossier: str, base: str) -> str:
+    def attr(m: re.Match) -> str:
+        nom = m.group(1).strip().split("=")[0]
+        val = m.group(2)
+        if nom.startswith("data-") and not RESSOURCE.match(val):
+            return m.group(0)
+        return m.group(1) + nouvelle_adresse(val, dossier, base) + m.group(3)
+
+    def jeu(m: re.Match) -> str:
+        parts = []
+        for morceau in m.group(2).split(","):
+            bouts = morceau.strip().split()
+            if bouts:
+                bouts[0] = nouvelle_adresse(bouts[0], dossier, base)
+            parts.append(" ".join(bouts))
+        return m.group(1) + ", ".join(parts) + m.group(3)
+
+    return SRCSET_ATTR.sub(jeu, LIEN_ATTR.sub(attr, page_html))
+
+
+def texte_brut(fragment: str) -> str:
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def fil_ariane(lang: str, chemin: str, titre: str) -> list:
+    """[(libellé, chemin)] de l'accueil jusqu'à la page (le dernier élément est la page elle-même)."""
     t = TEXTES[lang]
-    rub = RUBRIQUES.get(meta.get("crumb", ""), {}).get(lang)
-    if rub:
-        corps = (f'<nav class="crumbs wrap" aria-label="{t["crumbs"]}"><ol><li><a href="index.html">{t["home_short"]}</a></li>'
-                 f'<li><a href="{rub[0]}">{rub[1]}</a></li><li aria-current="page">{html.escape(meta["title"])}</li></ol></nav>\n' + corps)
-    ici = "" if r in ("", "../") else (r if lang == "fr" else r + "en/")
-    autre = "en" if lang == "fr" else "fr"
+    racine_lang = "" if lang == "fr" else "en/"
+    etapes = [(t["home_short"], racine_lang)]
+    morceaux = chemin[len(racine_lang):].strip("/").split("/") if chemin.strip("/") else []
+    for k in range(1, len(morceaux)):
+        prefixe = racine_lang + "/".join(morceaux[:k]) + "/"
+        if prefixe in PAGES:
+            lib = ARBRE.get("libelles", {}).get(lang, {}).get(prefixe) or PAGES[prefixe]["h1"]
+            etapes.append((lib, prefixe))
+    etapes.append((titre, chemin))
+    return etapes
+
+
+def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
+    """Gabarit commun. chemin = adresse de la page (« », « aide/faq/ », « 404.html ») ;
+    meta["_alt"] = chemin de la page jumelle dans l'autre langue, ou None."""
+    t = TEXTES[lang]
+    r = RACINE
     base = cfg["base_url"]
-    url = base + ("" if lang == "fr" else "en/") + ("" if nom == "index.html" else nom)
-    alt = meta.get("alt", nom)
-    url_alt = base + ("" if autre == "fr" else "en/") + ("" if alt == "index.html" else alt)
-    if meta.get("noalt"):
-        alt = "index.html"
-        url_alt = base + ("" if autre == "fr" else "en/")
-    lien_alt = (r if autre == "fr" else r + "en/") + alt
-    fr_url, en_url = (url, url_alt) if lang == "fr" else (url_alt, url)
     titre = meta["title"]
-    titre_complet = titre if nom == "index.html" else f"{titre} · ClutchX"
+    fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
+    if fil:
+        items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])
+        corps = (f'<nav class="crumbs wrap" aria-label="{t["crumbs"]}"><ol>{items}'
+                 f'<li aria-current="page">{html.escape(fil[-1][0])}</li></ol></nav>\n' + corps)
+    ici = r if lang == "fr" else r + "en/"
+    autre = "en" if lang == "fr" else "fr"
+    url = base + chemin
+    alt = meta.get("_alt")
+    url_alt = base + (alt if alt is not None else ("" if autre == "fr" else "en/"))
+    lien_alt = adresse(alt if alt is not None else ("" if autre == "fr" else "en/"))
+    fr_url, en_url = (url, url_alt) if lang == "fr" else (url_alt, url)
+    titre_complet = titre if chemin in ("", "en/") else f"{titre} · ClutchX"
     desc = meta["description"]
     actif = meta.get("nav", "")
     def lien(f: str) -> str:
@@ -422,7 +554,8 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
     pied = "".join(
         f'<div><h2>{tit}</h2><ul>' + "".join(
             f'<li><a href="{lien(f)}"{" hreflang=fr" if f.startswith("fr:") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
-        for tit, liens in PIED[lang])
+        for tit, liens in pied_avec_blog(lang))
+    image = meta.get("_image") or base + "assets/img/og-" + lang + ".jpg"
     ldjson = ""
     if meta.get("schema") == "app":
         donnees = {
@@ -436,7 +569,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
         if VERSIONS:
             donnees["softwareVersion"] = VERSIONS[0]["version"]
         ldjson = '<script type="application/ld+json">' + json.dumps(donnees, ensure_ascii=False) + "</script>"
-    if nom == "index.html" and r in ("", "../"):
+    if chemin in ("", "en/"):
         racine = base + ("" if lang == "fr" else "en/")
         site = {"@context": "https://schema.org", "@graph": [
             {"@type": "Organization", "@id": base + "#org", "name": "ClutchX", "url": base,
@@ -444,20 +577,16 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
             {"@type": "WebSite", "@id": racine + "#site", "name": "ClutchX", "url": racine,
              "inLanguage": lang, "publisher": {"@id": base + "#org"}}]}
         ldjson += '<script type="application/ld+json">' + json.dumps(site, ensure_ascii=False) + "</script>"
-    rub = RUBRIQUES.get(meta.get("crumb", ""), {}).get(lang)
-    if rub:
-        racine = base + ("" if lang == "fr" else "en/")
-        fil = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": t["home_short"], "item": racine},
-            {"@type": "ListItem", "position": 2, "name": rub[1], "item": racine + rub[0]},
-            {"@type": "ListItem", "position": 3, "name": titre, "item": url}]}
-        ldjson += '<script type="application/ld+json">' + json.dumps(fil, ensure_ascii=False) + "</script>"
-    if meta.get("schema") == "article":
-        art = {"@context": "https://schema.org", "@type": "Article", "headline": titre, "description": desc,
-               "inLanguage": lang, "url": url, "mainEntityOfPage": url,
-               "image": base + "assets/img/og-" + lang + ".jpg",
+    if fil:
+        fil_ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": l, "item": base + c} for i, (l, c) in enumerate(fil)]}
+        ldjson += '<script type="application/ld+json">' + json.dumps(fil_ld, ensure_ascii=False) + "</script>"
+    if meta.get("schema") in ("article", "blog"):
+        art = {"@context": "https://schema.org", "@type": "BlogPosting" if meta["schema"] == "blog" else "Article",
+               "headline": titre, "description": desc,
+               "inLanguage": lang, "url": url, "mainEntityOfPage": url, "image": image,
                "datePublished": meta.get("published", meta.get("updated", date.today().isoformat())),
-               "dateModified": meta.get("updated", date.today().isoformat()),
+               "dateModified": meta.get("updated", meta.get("published", date.today().isoformat())),
                "author": {"@type": "Organization", "name": "ClutchX", "url": base},
                "publisher": {"@type": "Organization", "name": "ClutchX", "logo": {"@type": "ImageObject", "url": base + "assets/img/logo-512.png"}}}
         ldjson += '<script type="application/ld+json">' + json.dumps(art, ensure_ascii=False) + "</script>"
@@ -465,10 +594,9 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
         # FAQPage tirée des <details> visibles de la page : question = <summary>, réponse = le reste, sans balises
         questions = []
         for q, rep in re.findall(r"<details[^>]*>\s*<summary>(.*?)</summary>(.*?)</details>", corps, re.S):
-            texte = lambda x: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
-            if texte(q) and texte(rep) and "{{" not in q + rep:
-                questions.append({"@type": "Question", "name": texte(q),
-                                  "acceptedAnswer": {"@type": "Answer", "text": texte(rep)}})
+            if texte_brut(q) and texte_brut(rep) and "{{" not in q + rep:
+                questions.append({"@type": "Question", "name": texte_brut(q),
+                                  "acceptedAnswer": {"@type": "Answer", "text": texte_brut(rep)}})
         if questions:
             faq = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": questions}
             ldjson += '<script type="application/ld+json">' + json.dumps(faq, ensure_ascii=False) + "</script>"
@@ -478,26 +606,27 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
     if cfg.get("bing_site_verification"):
         verif += f'<meta name="msvalidate.01" content="{html.escape(cfg["bing_site_verification"], quote=True)}">\n'
     noindex = '<meta name="robots" content="noindex">' if meta.get("noindex") or not cfg.get("indexable", True) else ""
-    html_alt = "" if meta.get("noalt") else (
+    html_alt = "" if alt is None else (
         f'<link rel="alternate" hreflang="fr" href="{fr_url}"><link rel="alternate" hreflang="en" href="{en_url}">'
         f'<link rel="alternate" hreflang="x-default" href="{fr_url}">')
+    og_type = "article" if meta.get("schema") in ("article", "blog") else "website"
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'{origine_api(cfg)}; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="{csp(cfg)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{html.escape(titre_complet)}</title>
 <meta name="description" content="{html.escape(desc, quote=True)}">
 {noindex}{verif}<link rel="canonical" href="{url}">
-{html_alt}
-<meta property="og:type" content="website">
+{html_alt}{meta.get("_head", "")}
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="ClutchX">
 <meta property="og:title" content="{html.escape(titre_complet, quote=True)}">
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{base}assets/img/og-{lang}.jpg">
+<meta property="og:image" content="{image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{LOCALE[lang]}">
@@ -507,7 +636,7 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
 <link rel="icon" href="{r}assets/img/logo-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
 <link rel="stylesheet" href="{r}assets/css/site.css">
-<script src="{r}assets/js/site.js" defer></script>
+{feuilles_page(meta, r)}<script src="{r}assets/js/site.js" defer></script>
 {script_page(meta, r)}{ldjson}
 </head>
 <body>
@@ -542,19 +671,428 @@ def _page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str
 """
 
 
-def page(lang: str, nom: str, meta: dict, corps: str, cfg: dict, r: str) -> str:
-    texte = _page(lang, nom, meta, corps, cfg, r)
+def csp(cfg: dict) -> str:
+    return ("default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; "
+            f"connect-src 'self'{origine_api(cfg)}; base-uri 'self'; form-action 'none'; object-src 'none'")
+
+
+def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
+    texte = _page(lang, chemin, meta, corps, cfg)
+    texte = reecrire_liens(texte, RACINE if lang == "fr" else RACINE + "en/", cfg["base_url"])
     return texte if vente_ouverte() else fermer_achats(texte, cfg, lang)
 
 
+# ── Redirections des anciennes adresses .html ────────────────────────────────
+REDIRECTION = {
+    "fr": ("Page déplacée", "Cette page a changé d’adresse :", "continuer vers la nouvelle page"),
+    "en": ("Page moved", "This page has moved:", "continue to the new page"),
+}
+
+
+def redirection(lang: str, cible: str, cfg: dict) -> str:
+    """Page servie à l'ancienne adresse : GitHub Pages ne sait pas faire de redirection 301.
+    redirection.js (chargé avant le meta refresh) garde l'ancre et les paramètres (#j=…, #recuperation=…)."""
+    titre, phrase, lien = REDIRECTION[lang]
+    vers = adresse(cible)
+    return f"""<!DOCTYPE html>
+<html lang="{lang}" data-redirection="{vers}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{csp(cfg)}">
+<title>{titre} · ClutchX</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{cfg["base_url"] + cible}">
+<script src="{RACINE}assets/js/redirection.js"></script>
+<meta http-equiv="refresh" content="0; url={vers}">
+</head>
+<body>
+<p>{phrase} <a href="{vers}">{lien}</a>.</p>
+</body>
+</html>
+"""
+
+
+# ── Pages-listes des rubriques (dossiers sans page source) ───────────────────
+def enfants(chemin: str) -> list:
+    """Pages indexables placées juste sous ce dossier, dans l'ordre d'arbre.json."""
+    liste = [c for c, p in PAGES.items()
+             if c.startswith(chemin) and c != chemin and c[len(chemin):].count("/") == 1
+             and not p["noindex"] and not c.endswith(".html")]
+    return sorted(liste, key=lambda c: (ORDRE.get(c, 10_000), c))
+
+
+def corps_rubrique(r: dict, chemin: str) -> str:
+    cartes = "".join(
+        f'<a class="card hov" href="{adresse(c)}"><span class="go">{icone("arrow")}</span>'
+        f'<h2 class="h3">{html.escape(PAGES[c]["h1"])}</h2><p class="muted">{html.escape(PAGES[c]["description"])}</p></a>'
+        for c in enfants(chemin))
+    return (f'<section class="page-hero"><div class="wrap"><h1 class="page-h">{html.escape(r["h1"])}</h1>'
+            f'<p class="lead">{html.escape(r["lead"])}</p></div></section>\n'
+            f'<section class="sec tight"><div class="wrap"><div class="grid g3">{cartes}</div></div></section>\n')
+
+
+# ── Blog ─────────────────────────────────────────────────────────────────────
+# Articles : src/<langue>/blog/<adresse>.md (Markdown réduit, voir md_blocs) ou .html, avec le même bloc
+# de métadonnées que les pages, plus :
+#   date: 2026-12-18            date de publication (updated: date de mise à jour, facultative)
+#   categorie: dossier          clé de BLOG[langue]["categories"]
+#   couverture: /assets/img/app-accueil.jpg   (facultative ; couverture_alt: texte alternatif)
+#   chapo: phrase d'introduction sous le titre
+#   lies: autre-article, /guides/input-lag/   articles ou pages liés (sinon : derniers de la catégorie)
+#   cta: essayer | obtenir | guides            bloc d'appel à l'action (sinon : celui de la catégorie)
+#   brouillon: 1                hors liste, hors flux RSS, hors plan du site, noindex, bandeau visible
+#   alt: adresse de l'article jumeau dans l'autre langue (sans alt : article sans traduction)
+BLOG = {
+    "fr": {"chemin": "blog/", "titre": "Blog", "h1": "Blog",
+           "description": "Les dossiers longs et les nouveautés de ClutchX : ce qui change dans l’app, comment on la construit, et ce qu’on apprend en chemin.",
+           "lead": "Des dossiers pour aller au fond des choses et les nouveautés de l’app. Pour une réponse rapide à un problème précis, va plutôt dans les guides.",
+           "vide": "Les premiers articles arrivent bientôt. En attendant, les guides répondent aux problèmes les plus courants.",
+           "categories": {"dossier": "Dossiers", "nouveautes": "Nouveautés de l’app"},
+           "tous": "Tous", "filtrer": "Filtrer les articles", "unite": "article",
+           "lecture": "{n} min de lecture", "maj": "mis à jour le {d}", "sommaire": "Sommaire",
+           "lies": "À lire aussi", "brouillon": "Brouillon : cet article n’est pas publié. Il n’apparaît ni dans la liste du blog, ni dans le flux, ni dans le plan du site.",
+           "rss": "Flux RSS du blog ClutchX", "note": "À noter", "astuce": "Astuce", "attention": "Attention",
+           "lire": "Lire l’article"},
+    "en": {"chemin": "en/blog/", "titre": "Blog", "h1": "Blog",
+           "description": "In-depth articles and ClutchX news: what changes in the app, how we build it, and what we learn along the way.",
+           "lead": "In-depth articles and app news. For a quick answer to a specific problem, see the guides.",
+           "vide": "The first articles are coming soon. Meanwhile, the guides cover the most common problems.",
+           "categories": {"dossier": "In depth", "nouveautes": "App news"},
+           "tous": "All", "filtrer": "Filter articles", "unite": "article",
+           "lecture": "{n} min read", "maj": "updated {d}", "sommaire": "Contents",
+           "lies": "Read next", "brouillon": "Draft: this article is not published. It is not in the blog list, the feed or the sitemap.",
+           "rss": "ClutchX blog RSS feed", "note": "Note", "astuce": "Tip", "attention": "Warning",
+           "lire": "Read the article"},
+}
+# Appels à l'action en fin d'article : (titre, texte, [(libellé, lien, classe)])
+CTA = {
+    "fr": {"essayer": ("Voir ClutchX sans rien installer", "La démo tourne dans ton navigateur : coche des réglages, choisis un pack, rien ne change sur ton PC.",
+                       [("Essayer la démo", "essayer.html", "pri"), ("Voir les fonctionnalités", "fonctionnalites.html", "sec")]),
+           "obtenir": ("Tout ton PC réglé, et tout annulable", "Un paiement unique, sans abonnement. Chaque réglage est sauvegardé avant d’être appliqué et s’annule en un clic.",
+                       [("Obtenir ClutchX", "prix.html", "pri"), ("Sécurité et confiance", "securite.html", "sec")]),
+           "guides": ("Un problème précis ?", "Les guides répondent aux questions les plus courantes : FPS qui chutent, saccades, ping, input lag.",
+                      [("Voir les guides", "guides.html", "pri"), ("Essayer la démo", "essayer.html", "sec")])},
+    "en": {"essayer": ("See ClutchX without installing anything", "The demo runs in your browser: toggle settings, pick a pack, nothing changes on your PC.",
+                       [("Try the demo", "try.html", "pri"), ("See the features", "features.html", "sec")]),
+           "obtenir": ("Your whole PC tuned, and everything undoable", "One payment, no subscription. Every setting is saved before it is applied and undone in one click.",
+                       [("Get ClutchX", "pricing.html", "pri"), ("Security and trust", "security.html", "sec")]),
+           "guides": ("A specific problem?", "The guides answer the most common questions: FPS drops, stutters, ping, input lag.",
+                      [("See the guides", "guides.html", "pri"), ("Try the demo", "try.html", "sec")])},
+}
+CTA_CATEGORIE = {"dossier": "essayer", "nouveautes": "obtenir"}
+ARTICLES: list = []     # dicts : lang, slug, chemin, meta, corps (HTML), titres, mots, brouillon
+AVEC_BROUILLONS = "--brouillons" in sys.argv
+
+
+def ancre(texte: str, prises: set) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", texte_brut(texte).lower())
+    s = re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c))).strip("-")[:60] or "partie"
+    base, n = s, 2
+    while s in prises:
+        s, n = f"{base}-{n}", n + 1
+    prises.add(s)
+    return s
+
+
+def md_inline(t: str) -> str:
+    codes: list = []
+    def garder(m: re.Match) -> str:
+        codes.append(m.group(1))
+        return f"\x00{len(codes) - 1}\x00"
+    t = re.sub(r"`([^`]+)`", garder, t)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
+               lambda m: f'<img src="{m.group(2)}" alt="{html.escape(m.group(1), quote=True)}" loading="lazy">', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
+               lambda m: f'<a href="{m.group(2)}"{" rel=noopener" if m.group(2).startswith("http") else ""}>{m.group(1)}</a>', t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    return re.sub(r"\x00(\d+)\x00", lambda m: "<code>" + html.escape(codes[int(m.group(1))]) + "</code>", t)
+
+
+DEBUT_BLOC = re.compile(r"^(#{2,4}\s|:::|>|[-*]\s|\d+\.\s|---\s*$|<)")
+
+
+def md_blocs(texte: str, ctx: dict) -> str:
+    """Markdown réduit, sans dépendance : ## / ### titres (ancre auto ou {#ancre}), paragraphes,
+    listes - et 1., citations >, ---, HTML brut (ligne qui commence par <), **gras**, *italique*,
+    `code`, [lien](adresse), ![image](adresse), et les blocs :::
+      ::: note|astuce|attention Titre facultatif   … :::   encadré
+      ::: ecran app-tweaks                         légende :::   écran de l'app (assets/img/<nom>.jpg et -720.jpg)"""
+    lignes, out, i = texte.split("\n"), [], 0
+    while i < len(lignes):
+        s = lignes[i].strip()
+        if not s:
+            i += 1
+            continue
+        if s.startswith(":::"):
+            tete, prof, j, dedans = s[3:].strip(), 1, i + 1, []
+            while j < len(lignes):
+                sj = lignes[j].strip()
+                if sj == ":::":
+                    prof -= 1
+                    if prof == 0:
+                        break
+                elif sj.startswith(":::"):
+                    prof += 1
+                dedans.append(lignes[j])
+                j += 1
+            if prof:
+                sys.exit(f"Bloc ::: non fermé : {tete} ({ctx['source']})")
+            out.append(md_conteneur(tete, "\n".join(dedans), ctx))
+            i = j + 1
+            continue
+        m = re.match(r"(#{2,4})\s+(.*?)(?:\s+\{#([a-z0-9-]+)\})?$", s)
+        if m:
+            n, contenu = len(m.group(1)), md_inline(m.group(2))
+            ident = m.group(3) or ancre(contenu, ctx["ancres"])
+            ctx["ancres"].add(ident)
+            ctx["titres"].append((n, ident, texte_brut(contenu)))
+            out.append(f'<h{n} id="{ident}">{contenu}</h{n}>')
+            i += 1
+            continue
+        if re.fullmatch(r"---+", s):
+            out.append("<hr>")
+            i += 1
+            continue
+        if re.match(r"([-*]|\d+\.)\s", s):
+            ordonnee = bool(re.match(r"\d+\.\s", s))
+            motif = r"\d+\.\s+" if ordonnee else r"[-*]\s+"
+            items = []
+            while i < len(lignes) and lignes[i].strip():
+                l = lignes[i]
+                if re.match(motif, l.strip()) and not l.startswith(("  ", "\t")):
+                    items.append(re.sub("^" + motif, "", l.strip()))
+                elif l.startswith(("  ", "\t")) and items:
+                    items[-1] += " " + l.strip()
+                else:
+                    break
+                i += 1
+            balise = "ol" if ordonnee else "ul"
+            out.append(f"<{balise}>" + "".join(f"<li>{md_inline(x)}</li>" for x in items) + f"</{balise}>")
+            continue
+        if s.startswith(">"):
+            dedans = []
+            while i < len(lignes) and lignes[i].strip().startswith(">"):
+                dedans.append(re.sub(r"^\s*>\s?", "", lignes[i]))
+                i += 1
+            out.append("<blockquote>" + md_blocs("\n".join(dedans), ctx) + "</blockquote>")
+            continue
+        if s.startswith("<"):
+            dedans = []
+            while i < len(lignes) and lignes[i].strip():
+                dedans.append(lignes[i])
+                i += 1
+            out.append("\n".join(dedans))
+            continue
+        para = []
+        while i < len(lignes) and lignes[i].strip() and (not para or not DEBUT_BLOC.match(lignes[i].strip())):
+            para.append(lignes[i].strip())
+            i += 1
+        out.append("<p>" + md_inline(" ".join(para)) + "</p>")
+    return "\n".join(out)
+
+
+def md_conteneur(tete: str, dedans: str, ctx: dict) -> str:
+    sorte, _, reste = tete.partition(" ")
+    b = BLOG[ctx["lang"]]
+    if sorte in ("note", "astuce", "attention"):
+        titre = md_inline(reste.strip()) or b[sorte]
+        classe = "callout warn" if sorte == "attention" else "callout"
+        return f'<div class="{classe}"><strong>{titre}</strong>{md_blocs(dedans, ctx)}</div>'
+    if sorte == "ecran":
+        nom = reste.strip()
+        if not re.fullmatch(r"[a-z0-9-]+", nom) or not (ICI / "static" / "assets" / "img" / f"{nom}.jpg").exists():
+            sys.exit(f"Écran de l'app introuvable : assets/img/{nom}.jpg ({ctx['source']})")
+        legende = md_inline(" ".join(x.strip() for x in dedans.split("\n") if x.strip()))
+        petit = f"{nom}-720.jpg" if (ICI / "static" / "assets" / "img" / f"{nom}-720.jpg").exists() else f"{nom}.jpg"
+        return (f'<figure class="art-ecran"><img src="/assets/img/{petit}" srcset="/assets/img/{petit} 720w, /assets/img/{nom}.jpg 1440w" '
+                f'sizes="(max-width: 900px) 100vw, 760px" alt="{html.escape(texte_brut(legende), quote=True)}" loading="lazy">'
+                f'<figcaption>{legende}</figcaption></figure>')
+    sys.exit(f"Bloc ::: inconnu : {sorte} ({ctx['source']})")
+
+
+def lire_articles(lang: str) -> None:
+    dossier = ICI / "src" / lang / "blog"
+    if not dossier.is_dir():
+        return
+    b = BLOG[lang]
+    for f in sorted(dossier.iterdir()):
+        if f.suffix not in (".md", ".html") or f.name.startswith("_"):
+            continue
+        meta, texte = lire_page(f)
+        for cle in ("title", "description", "date", "categorie"):
+            if not meta.get(cle):
+                sys.exit(f"Métadonnée « {cle} » manquante : {f}")
+        if meta["categorie"] not in b["categories"]:
+            sys.exit(f"Catégorie inconnue « {meta['categorie']} » : {f} (voir BLOG dans build.py)")
+        if not re.fullmatch(r"[a-z0-9-]+", f.stem):
+            sys.exit(f"Nom d'article invalide (minuscules, chiffres, tirets) : {f}")
+        ctx = {"lang": lang, "source": str(f), "titres": [], "ancres": set()}
+        if f.suffix == ".md":
+            corps = md_blocs(texte, ctx)
+        else:
+            corps = texte
+            for n, ident, contenu in re.findall(r'<h([23])[^>]*\bid="([^"]+)"[^>]*>(.*?)</h\1>', texte, re.S):
+                ctx["titres"].append((int(n), ident, texte_brut(contenu)))
+        mots = len(texte_brut(corps).split())
+        ARTICLES.append({"lang": lang, "slug": f.stem, "chemin": b["chemin"] + f.stem + "/", "meta": meta,
+                         "corps": corps, "titres": ctx["titres"], "minutes": max(1, math.ceil(mots / 230)),
+                         "brouillon": bool(meta.get("brouillon"))})
+
+
+def publies(lang: str, avec_brouillons: bool = False) -> list:
+    liste = [a for a in ARTICLES if a["lang"] == lang and (avec_brouillons or not a["brouillon"])]
+    return sorted(liste, key=lambda a: (a["meta"]["date"], a["slug"]), reverse=True)
+
+
+def pied_avec_blog(lang: str) -> list:
+    """Le lien « Blog » n'apparaît dans le pied de page qu'avec au moins un article publié."""
+    colonnes = [list(c) for c in PIED[lang]]
+    if publies(lang):
+        colonnes[0][1] = list(colonnes[0][1]) + [("blog/", "Blog")]
+    return colonnes
+
+
+def couverture(a: dict, classe: str) -> str:
+    m, b = a["meta"], BLOG[a["lang"]]
+    cat = html.escape(b["categories"][m["categorie"]])
+    if m.get("couverture"):
+        return (f'<div class="{classe}"><img src="{html.escape(m["couverture"], quote=True)}" '
+                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy"></div>')
+    return f'<div class="{classe} vide" aria-hidden="true"><span>{cat}</span></div>'
+
+
+def carte_article(a: dict) -> str:
+    m, b = a["meta"], BLOG[a["lang"]]
+    return (f'<a class="art-carte" href="{adresse(a["chemin"])}" data-cat="{m["categorie"]}">{couverture(a, "art-carte-img")}'
+            f'<span class="art-carte-t"><small>{html.escape(b["categories"][m["categorie"]])} · {date_longue(m["date"], a["lang"])}'
+            f' · {b["lecture"].format(n=a["minutes"])}</small><b>{html.escape(m.get("h1", m["title"]))}</b>'
+            f'<span>{html.escape(m["description"])}</span></span></a>')
+
+
+def articles_lies(a: dict) -> list:
+    """Cartes « À lire aussi » : (titre, description, chemin) ; liens explicites, sinon derniers de la catégorie."""
+    sortie = []
+    for x in filter(None, (y.strip() for y in a["meta"].get("lies", "").split(","))):
+        if x.startswith("/"):
+            c = normaliser_chemin(x)
+            if c not in PAGES:
+                sys.exit(f"Page liée introuvable « {x} » : article {a['slug']}")
+            sortie.append((PAGES[c]["h1"], PAGES[c]["description"], c))
+        else:
+            cible = next((y for y in ARTICLES if y["lang"] == a["lang"] and y["slug"] == x), None)
+            if not cible:
+                sys.exit(f"Article lié introuvable « {x} » : article {a['slug']}")
+            if not cible["brouillon"] or a["brouillon"]:
+                sortie.append((cible["meta"].get("h1", cible["meta"]["title"]), cible["meta"]["description"], cible["chemin"]))
+    if not sortie:
+        for y in publies(a["lang"]):
+            if y is not a and y["meta"]["categorie"] == a["meta"]["categorie"]:
+                sortie.append((y["meta"].get("h1", y["meta"]["title"]), y["meta"]["description"], y["chemin"]))
+    return sortie[:3]
+
+
+def corps_article(a: dict) -> str:
+    m, b, lang = a["meta"], BLOG[a["lang"]], a["lang"]
+    quand = date_longue(m["date"], lang)
+    if m.get("updated") and m["updated"] != m["date"]:
+        quand += " · " + b["maj"].format(d=date_longue(m["updated"], lang))
+    bandeau = f'<p class="art-brouillon" role="note">{b["brouillon"]}</p>' if a["brouillon"] else ""
+    sommaire = ""
+    if a["titres"]:
+        items = "".join(f'<li class="n{n}"><a href="#{i}">{html.escape(t)}</a></li>' for n, i, t in a["titres"] if n <= 3)
+        sommaire = (f'<aside class="art-toc"><nav aria-label="{b["sommaire"]}"><p>{b["sommaire"]}</p>'
+                    f'<ol>{items}</ol></nav></aside>')
+    titre_cta, texte_cta, boutons = CTA[lang][m.get("cta") or CTA_CATEGORIE.get(m["categorie"], "essayer")]
+    btns = "".join(f'<a class="btn {c}" href="{l}">{html.escape(t)}</a>' for t, l, c in boutons)
+    lies = articles_lies(a)
+    bloc_lies = ""
+    if lies:
+        cartes = "".join(f'<a class="tuile" href="{adresse(c)}"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>'
+                         for t, d, c in lies)
+        bloc_lies = f'<section class="art-lies" aria-labelledby="lies-t"><h2 id="lies-t">{b["lies"]}</h2><div class="art-lies-g">{cartes}</div></section>'
+    return f"""<div class="v2 art">
+{bandeau}<header class="art-tete">
+  <span class="tag"><i></i>{html.escape(b["categories"][m["categorie"]])}</span>
+  <h1>{html.escape(m.get("h1", m["title"]))}</h1>
+  {f'<p class="sub">{html.escape(m["chapo"])}</p>' if m.get("chapo") else ""}
+  <p class="art-meta"><time datetime="{m["date"]}">{quand}</time> · {b["lecture"].format(n=a["minutes"])}</p>
+  {couverture(a, "art-couv")}
+</header>
+</div>
+<div class="art-grille wrap">
+{sommaire}
+<article class="prose art-corps">
+{a["corps"]}
+</article>
+</div>
+<div class="v2 art">
+<section class="art-cta"><div><h2>{html.escape(titre_cta)}</h2><p>{html.escape(texte_cta)}</p></div><div class="cta">{btns}</div></section>
+{bloc_lies}
+</div>
+"""
+
+
+def corps_blog(lang: str) -> str:
+    b = BLOG[lang]
+    liste = publies(lang, AVEC_BROUILLONS)
+    if not liste:
+        guides = "guides.html"
+        return (f'<section class="page-hero"><div class="wrap"><h1 class="page-h">{b["h1"]}</h1><p class="lead">{b["lead"]}</p>'
+                f'<p class="muted art-vide">{b["vide"]} <a href="{guides}">{"Voir les guides" if lang == "fr" else "See the guides"}</a>.</p></div></section>\n')
+    cats = [c for c in b["categories"] if any(a["meta"]["categorie"] == c for a in liste)]
+    filtres = (f'<a href="#tous" id="tous" data-filtre="tous" aria-current=true>{b["tous"]}</a>'
+               + "".join(f'<a href="#{c}" id="{c}" data-filtre="{c}">{html.escape(b["categories"][c])}</a>' for c in cats))
+    n = len(liste)
+    return (f'<section class="page-hero"><div class="wrap"><h1 class="page-h">{b["h1"]}</h1><p class="lead">{b["lead"]}</p></div></section>\n'
+            f'<section class="sec tight"><div class="wrap">'
+            f'<nav class="flt" aria-label="{b["filtrer"]}">{filtres}</nav>'
+            f'<p class="flt-n muted" aria-live="polite" data-unite="{b["unite"]}">{n} {b["unite"]}{"s" if n > 1 else ""}</p>'
+            f'<div class="art-liste flt-g">{"".join(carte_article(a) for a in liste)}</div></div></section>\n')
+
+
+def flux_rss(lang: str, cfg: dict) -> str:
+    b, base = BLOG[lang], cfg["base_url"]
+    def rfc822(iso: str) -> str:
+        from email.utils import format_datetime
+        from datetime import datetime, timezone
+        return format_datetime(datetime.fromisoformat(iso).replace(hour=8, tzinfo=timezone.utc))
+    items = "".join(
+        f"<item><title>{html.escape(a['meta'].get('h1', a['meta']['title']))}</title><link>{base + a['chemin']}</link>"
+        f"<guid isPermaLink=\"true\">{base + a['chemin']}</guid><pubDate>{rfc822(a['meta']['date'])}</pubDate>"
+        f"<category>{html.escape(b['categories'][a['meta']['categorie']])}</category>"
+        f"<description>{html.escape(a['meta']['description'])}</description></item>"
+        for a in publies(lang)[:30])
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>ClutchX · {b['titre']}</title><link>{base + b['chemin']}</link>"
+            f"<description>{html.escape(b['description'])}</description><language>{lang}</language>"
+            f'<atom:link href="{base + b["chemin"]}rss.xml" rel="self" type="application/rss+xml"/>'
+            f"{items}</channel></rss>\n")
+
+
+# ── Construction ─────────────────────────────────────────────────────────────
+def preparer(meta: dict, lang: str, plat: dict, etiquettes: dict) -> dict:
+    meta = {k: remplacer(v, lang, RACINE, plat, etiquettes) if k in ("title", "description", "chapo") else v
+            for k, v in meta.items()}
+    for k in ("title", "description", "chapo"):
+        if k in meta:
+            meta[k] = html.unescape(meta[k])
+    return meta
+
+
 def construire() -> None:
-    global VERSIONS
+    global VERSIONS, ARBRE, RACINE
     cfg = lire_config()
     VERSIONS = lire_versions()
+    ARBRE = lire_arbre()
+    RACINE = urlparse(cfg["base_url"]).path or "/"
+    PLACES.clear(); ANCIENNES.clear(); PAGES.clear(); ORDRE.clear(); ARTICLES.clear()
     verifier_lien_achat(cfg)
     verifier_production(cfg)
     etiquettes = cfg.get("_etiquettes", {})
     plat = aplatir(cfg)
+    base = cfg["base_url"]
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(ICI / "static", DIST)
@@ -566,39 +1104,135 @@ def construire() -> None:
         exclus = ["*.md"] + ([] if cfg.get("visuels_officiels") else ["jeux"])
         shutil.copytree(ICI / "media", DIST / "media", dirs_exist_ok=True, ignore=shutil.ignore_patterns(*exclus))
 
-    sitemap = []
+    # 1. Places de toutes les pages (les liens d'une page peuvent viser n'importe quelle autre)
+    sources = []
     for lang in ("fr", "en"):
-        for chemin in sorted((ICI / "src" / lang).glob("*.html")):
-            meta, corps = lire_page(chemin)
-            r = "" if lang == "fr" else "../"
-            if chemin.name == "404.html":   # servie à n'importe quelle profondeur : chemins absolus
-                r = urlparse(cfg["base_url"]).path
-            corps = remplacer(corps, lang, r, plat, etiquettes)
-            if lang == "fr":
-                corps = insecables(corps)
-            meta = {k: remplacer(v, lang, r, plat, etiquettes) if k in ("title", "description") else v
-                    for k, v in meta.items()}
-            meta["title"] = html.unescape(meta["title"])
-            meta["description"] = html.unescape(meta["description"])
-            sortie = DIST / ("" if lang == "fr" else "en") / chemin.name
-            sortie.parent.mkdir(parents=True, exist_ok=True)
-            sortie.write_text(page(lang, chemin.name, meta, corps, cfg, r), encoding="utf-8")
-            if not meta.get("noindex"):
-                sitemap.append((lang, chemin.name, None if meta.get("noalt") else meta.get("alt", chemin.name),
-                                meta.get("updated", date.today().isoformat())))
+        for rang, c in enumerate(ARBRE[lang].values()):
+            ORDRE.setdefault(c, rang)
+        for chemin_src in sorted((ICI / "src" / lang).glob("*.html")):
+            meta, corps = lire_page(chemin_src)
+            c = place(lang, chemin_src.name, meta)
+            if c in PAGES:
+                sys.exit(f"Deux pages à la même adresse /{c} : src/{lang}/{chemin_src.name}")
+            PLACES[(lang, chemin_src.name)] = c
+            ancienne = ("" if lang == "fr" else "en/") + chemin_src.name
+            ANCIENNES[ancienne] = c
+            if chemin_src.name == "index.html":
+                ANCIENNES["" if lang == "fr" else "en/"] = c
+            PAGES[c] = {"lang": lang, "h1": meta["title"], "description": meta["description"],
+                        "noindex": bool(meta.get("noindex")), "alt": None}
+            sources.append((lang, chemin_src, c))
+        lire_articles(lang)
+    for c, r in ARBRE.get("rubriques", {}).items():
+        if c in PAGES:
+            sys.exit(f"Rubrique /{c} : une page source occupe déjà cette adresse")
+        PAGES[c] = {"lang": r["lang"], "h1": r["h1"], "description": r["description"], "noindex": False, "alt": r.get("alt")}
+    for lang in ("fr", "en"):
+        if publies(lang, True):
+            b = BLOG[lang]
+            PAGES[b["chemin"]] = {"lang": lang, "h1": b["h1"], "description": b["description"],
+                                  "noindex": not publies(lang), "alt": None}
+    for a in ARTICLES:
+        PAGES[a["chemin"]] = {"lang": a["lang"], "h1": a["meta"].get("h1", a["meta"]["title"]),
+                              "description": a["meta"]["description"], "noindex": a["brouillon"], "alt": None}
 
-    base = cfg["base_url"]
-    def u(lang: str, nom: str) -> str:
-        return base + ("" if lang == "fr" else "en/") + ("" if nom == "index.html" else nom)
+    def jumelle(lang: str, meta: dict):
+        if meta.get("noalt"):
+            return None
+        autre = "en" if lang == "fr" else "fr"
+        return PLACES.get((autre, meta.get("alt", "")))
+
+    sitemap = []   # (chemin, jumelle, date)
+    # 2. Pages sources
+    for lang, chemin_src, c in sources:
+        meta, corps = lire_page(chemin_src)
+        corps = remplacer(corps, lang, RACINE, plat, etiquettes)
+        if lang == "fr":
+            corps = insecables(corps)
+        meta = preparer(meta, lang, plat, etiquettes)
+        meta["_alt"] = jumelle(lang, meta)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", corps, re.S)
+        PAGES[c]["h1"] = texte_brut(h1.group(1)) if h1 else meta["title"]
+        PAGES[c]["description"] = meta["description"]
+        sources_meta = meta
+        sortie = DIST / (c if c.endswith(".html") else c + "index.html")
+        sortie.parent.mkdir(parents=True, exist_ok=True)
+        sortie.write_text(page(lang, c, sources_meta, corps, cfg), encoding="utf-8")
+        if not meta.get("noindex"):
+            sitemap.append((c, meta["_alt"], meta.get("updated", date.today().isoformat())))
+
+    # 3. Articles du blog, liste et flux
+    for a in ARTICLES:
+        lang = a["lang"]
+        meta = preparer(dict(a["meta"]), lang, plat, etiquettes)
+        a["meta"] = meta
+        meta.update({"schema": "blog", "crumb": "blog", "css": "accueil-v2, blog", "js": "blog",
+                     "published": meta["date"], "updated": meta.get("updated", meta["date"])})
+        if a["brouillon"]:
+            meta["noindex"] = "1"
+        autre = "en" if lang == "fr" else "fr"
+        meta["_alt"] = BLOG[autre]["chemin"] + meta["alt"] + "/" if meta.get("alt") and any(
+            x["lang"] == autre and x["slug"] == meta["alt"] for x in ARTICLES) else None
+        if meta.get("couverture"):
+            meta["_image"] = base + meta["couverture"].lstrip("/")
+        corps = remplacer(corps_article(a), lang, RACINE, plat, etiquettes)
+        corps = insecables(corps) if lang == "fr" else corps
+        sortie = DIST / a["chemin"] / "index.html"
+        sortie.parent.mkdir(parents=True, exist_ok=True)
+        sortie.write_text(page(lang, a["chemin"], meta, corps, cfg), encoding="utf-8")
+        if not a["brouillon"]:
+            sitemap.append((a["chemin"], meta["_alt"], meta["updated"]))
+    for lang in ("fr", "en"):
+        if not publies(lang, True):
+            continue
+        b = BLOG[lang]
+        autre = "en" if lang == "fr" else "fr"
+        rss = f'<link rel="alternate" type="application/rss+xml" title="{b["rss"]}" href="{RACINE}{b["chemin"]}rss.xml">\n'
+        meta = {"title": b["titre"], "description": b["description"], "js": "guides", "css": "accueil-v2, blog",
+                "_alt": BLOG[autre]["chemin"] if publies(autre, True) else None, "_head": rss if publies(lang) else ""}
+        if not publies(lang):
+            meta["noindex"] = "1"
+        corps = corps_blog(lang)
+        corps = insecables(corps) if lang == "fr" else corps
+        (DIST / b["chemin"]).mkdir(parents=True, exist_ok=True)
+        (DIST / b["chemin"] / "index.html").write_text(page(lang, b["chemin"], meta, corps, cfg), encoding="utf-8")
+        if publies(lang):
+            (DIST / b["chemin"] / "rss.xml").write_text(flux_rss(lang, cfg), encoding="utf-8")
+            sitemap.append((b["chemin"], meta["_alt"], max(a["meta"].get("updated", a["meta"]["date"]) for a in publies(lang))))
+
+    # 4. Pages-listes des rubriques
+    for c, r in ARBRE.get("rubriques", {}).items():
+        lang = r["lang"]
+        meta = {"title": r["title"], "description": r["description"], "nav": r.get("nav", ""), "crumb": "1",
+                "crumb_titre": ARBRE.get("libelles", {}).get(lang, {}).get(c, r["h1"]),
+                "_alt": r.get("alt") if r.get("alt") in PAGES else None}
+        corps = corps_rubrique(r, c)
+        corps = insecables(corps) if lang == "fr" else corps
+        (DIST / c).mkdir(parents=True, exist_ok=True)
+        (DIST / c / "index.html").write_text(page(lang, c, meta, corps, cfg), encoding="utf-8")
+        sitemap.append((c, meta["_alt"], date.today().isoformat()))
+
+    # 5. Redirections depuis les anciennes adresses .html
+    for ancienne, c in ANCIENNES.items():
+        if not ancienne.endswith(".html") or ancienne == c or ancienne in ("index.html", "en/index.html"):
+            continue
+        lang = "en" if ancienne.startswith("en/") else "fr"
+        cible = DIST / ancienne
+        if cible.exists():
+            sys.exit(f"Redirection impossible, /{ancienne} existe déjà dans dist/")
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        cible.write_text(redirection(lang, c, cfg), encoding="utf-8")
+
+    # 6. Plan du site et robots.txt
     lignes = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    for lang, nom, alt, maj in sitemap:
+    for c, alt, maj in sorted(sitemap, key=lambda x: (x[0].startswith("en/"), x[0])):
         liens = ""
-        if alt:
-            fr, en = (u("fr", nom), u("en", alt)) if lang == "fr" else (u("fr", alt), u("en", nom))
+        if alt is not None:
+            fr, en = (base + c, base + alt) if not c.startswith("en/") else (base + alt, base + c)
             liens = (f'<xhtml:link rel="alternate" hreflang="fr" href="{fr}"/>'
                      f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>')
-        lignes.append(f"  <url><loc>{u(lang, nom)}</loc><lastmod>{maj}</lastmod>{liens}</url>")
+        lignes.append(f"  <url><loc>{base + c}</loc><lastmod>{maj}</lastmod>{liens}</url>")
     lignes.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
     if cfg.get("indexable", True):
@@ -607,7 +1241,8 @@ def construire() -> None:
         robots = "User-agent: *\nDisallow: /\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
     etat = "indexable" if cfg.get("indexable", True) else "NON indexé (indexable = false)"
-    print(f"Site écrit dans {DIST} ({len(sitemap)} pages, {etat}) pour {base}")
+    nb_red = sum(1 for a, c in ANCIENNES.items() if a.endswith(".html") and a not in ("index.html", "en/index.html") and a != c)
+    print(f"Site écrit dans {DIST} ({len(sitemap)} pages au plan du site, {nb_red} redirections, {etat}) pour {base}")
 
 
 if __name__ == "__main__":

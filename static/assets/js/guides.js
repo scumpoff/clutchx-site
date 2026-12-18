@@ -1,4 +1,5 @@
-/* Guides : filtre par problème, réglage ou matériel. Sans JavaScript, tous les guides restent visibles. */
+/* Guides et blog : filtre par catégorie (data-cat). Sans JavaScript, tout reste visible.
+   Le compteur dit « N guides » ou, avec data-unite="article", « N articles ». */
 (function () {
   'use strict';
   var liens = [].slice.call(document.querySelectorAll('.flt [data-filtre]'));
@@ -16,7 +17,7 @@
       if (l.getAttribute('data-filtre') === cle) l.setAttribute('aria-current', 'true');
       else l.removeAttribute('aria-current');
     });
-    if (compte) compte.textContent = n + ' guide' + (n > 1 ? 's' : '');
+    if (compte) compte.textContent = n + ' ' + (compte.getAttribute('data-unite') || 'guide') + (n > 1 ? 's' : '');
   }
   function depuisAncre() {
     var id = (location.hash || '').slice(1);

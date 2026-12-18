@@ -31,6 +31,7 @@ if [[ -n "$ETAT" && -z "${PUBLIER_FORCE:-}" ]]; then
 fi
 python3 build.py
 python3 outils/verifier.py
+python3 outils/redirections.py
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT

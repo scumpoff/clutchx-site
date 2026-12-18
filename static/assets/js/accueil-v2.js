@@ -4,7 +4,7 @@
     var e = r.querySelector('.app-live'), f = e && e.querySelector('iframe'), b = r.querySelector('.rejouer');
     var fit = function () { if (e) e.style.setProperty('--k', e.clientWidth / 1460); };
     fit(); addEventListener('resize', fit);
-    if (b && f) b.addEventListener('click', function () { f.src = 'demo-v2/accueil.html'; });
+    if (b && f) b.addEventListener('click', function () { f.src = '/demo-v2/accueil.html'; });
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var filis = [].slice.call(document.querySelectorAll('.v2 .bloc.fili')), t = 0;

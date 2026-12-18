@@ -27,7 +27,7 @@
     renvoyer_cle: "Clé renvoyée par e-mail", lancer_tache: "Tâche lancée", refus_acces: "Accès refusé",
     staff_ajoute: "Compte staff ajouté", publier: "Publication lancée", approuver: "Publication approuvée",
     abandonner: "Publication abandonnée", retirer: "Retrait de version", fusionner: "Demande fusionnée",
-    annonce: "Annonce", contenu_ecrire: "Contenu du site modifié",
+    annonce: "Annonce", contenu_ecrire: "Contenu du site modifié", liste_attente_export: "Liste d'attente exportée",
   };
   const SERVICES = { licence: "Serveur de licences", site: "Site ClutchX", achat: "Lien d'achat Polar", release: "Dernière version publiée", bot: "Bot Discord" };
   const TACHES = { surveillance: "Surveillance du service", sync: "Synchronisation Polar", controle: "Contrôle des ventes", relances: "Relances par e-mail", rapport: "Rapport hebdomadaire" };
@@ -274,7 +274,7 @@
 
   // ── Navigation ────────────────────────────────────────────────────────────
   const VUES = {
-    tableau: vueTableau, licences: vueLicences, anomalies: vueAnomalies, taches: vueTaches, journal: vueJournal,
+    tableau: vueTableau, licences: vueLicences, anomalies: vueAnomalies, attente: vueAttente, taches: vueTaches, journal: vueJournal,
     publier: vuePublier, annonces: vueAnnonces, contenu: vueContenu, depot: vueDepot, services: vueServices,
   };
   let minuteurVue = null; // suivi en direct : arrêté à chaque changement d'écran
@@ -648,6 +648,43 @@
         }
       });
     }
+  }
+
+  // ── Liste d'attente de la v1 ──────────────────────────────────────────────
+  async function vueAttente(ct) {
+    if (!estAdmin()) { ct.innerHTML = `${entete("Liste d'attente", "")}${reserveAdmin}`; return; }
+    const d = await api("liste_attente");
+    const c = d.chiffres || {};
+    ct.innerHTML = `
+      ${entete("Liste d'attente", "Inscriptions du site avant la v1, avec double confirmation. L'export ne garde que les adresses confirmées et non désinscrites.",
+        `<button class="btn pri pt" type="button" id="exporter"${c.a_prevenir ? "" : " disabled"}>Exporter en CSV</button>`)}
+      <div class="g4">
+        <div class="c kpi"><span class="lbl">À prévenir</span><span class="big">${esc(c.a_prevenir ?? 0)}</span><span class="sous">dont ${esc(c.a_prevenir_en ?? 0)} en anglais</span></div>
+        <div class="c kpi"><span class="lbl">Confirmées</span><span class="big">${esc(c.confirmees ?? 0)}</span><span class="sous">lien de confirmation ouvert</span></div>
+        <div class="c kpi"><span class="lbl">En attente</span><span class="big">${esc(c.en_attente ?? 0)}</span><span class="sous">effacées après 30 jours sans confirmation</span></div>
+        <div class="c kpi"><span class="lbl">Désinscrites</span><span class="big">${esc(c.desinscrites ?? 0)}</span><span class="sous">exclues de l'export</span></div>
+      </div>
+      <p class="msg info">Chaque export est écrit au journal du staff. Le fichier contient des données personnelles : ne le garde pas plus longtemps que l'envoi de l'annonce.</p>`;
+    const b = $("#exporter");
+    b.addEventListener("click", async () => {
+      b.disabled = true;
+      try {
+        const r = await api("liste_attente", { export: true });
+        const url = URL.createObjectURL(new Blob(["\ufeff" + r.csv], { type: "text/csv;charset=utf-8" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `clutchx-liste-attente-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast(`${r.chiffres?.a_prevenir ?? 0} adresse(s) exportée(s).`);
+      } catch (e) {
+        if (e.code !== "session") toast(e.message, true);
+      } finally {
+        b.disabled = false;
+      }
+    });
   }
 
   // ── Journal du staff ──────────────────────────────────────────────────────
