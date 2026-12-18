@@ -7,24 +7,61 @@ schema: article
 crumb: guides
 published: 2026-12-16
 updated: 2026-12-18
+css: motion, pages-guides
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:clock}} Guide · Diagnostic</span>
-    <h1 class="page-h">Réduire l’input lag sur PC, maillon par maillon</h1>
-    <p class="lead">Pour réduire l’input lag sur PC, il faut d’abord savoir où il se cache : entre ton clic et le pixel qui change, il y a la souris, le jeu, le processeur, la carte graphique et l’écran. Le plus gros gain vient presque toujours de la file d’attente de la carte graphique et de la synchronisation, pas d’un réglage caché de Windows.</p>
-    <p class="updated">Mis à jour le 18 décembre 2026 · 10 min de lecture</p>
+<div class="gd">
+
+<section class="gd-h" data-fond="lueurs grain" aria-labelledby="t-guide">
+  <div class="gd-w gd-h-g">
+    <div>
+      <span class="gd-k" data-apparition>Guide · Diagnostic</span>
+      <h1 id="t-guide" data-titre="nu">Réduire l’input lag sur PC, <em>maillon par maillon</em></h1>
+      <p class="gd-lead" data-apparition data-delai="150">Entre ton clic et le pixel qui change, il y a la souris, le jeu, le processeur, la carte graphique et l’écran. Le plus gros gain vient presque toujours de la file d’attente de la carte graphique et de la synchronisation, pas d’un réglage caché de Windows.</p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>10 min de lecture</span><span>Mis à jour le 18 décembre 2026</span></p>
+    </div>
+    <div data-apparition="droite" data-delai="200">
+      <div class="gd-chn" data-onglets>
+        <div class="gd-chn-hd"><span>Du clic à l’écran</span><span>Choisis un maillon</span></div>
+        <div class="gd-bar" role="tablist" aria-label="Les maillons de la chaîne">
+          <button type="button" role="tab" id="m-souris" aria-controls="p-souris" aria-selected="false">Souris<small>1</small></button>
+          <button type="button" role="tab" id="m-windows" aria-controls="p-windows" aria-selected="false" class="gd-f14">Windows<small>2</small></button>
+          <button type="button" role="tab" id="m-jeu" aria-controls="p-jeu" aria-selected="false" class="gd-f16">Jeu<small>3</small></button>
+          <button type="button" role="tab" id="m-file" aria-controls="p-file" aria-selected="true" class="gd-f22">File du GPU<small>4</small></button>
+          <button type="button" role="tab" id="m-ecran" aria-controls="p-ecran" aria-selected="false" class="gd-f12">Écran<small>5</small></button>
+        </div>
+        <div class="mx-vues gd-det">
+          <div id="p-souris" role="tabpanel" aria-labelledby="m-souris"><p><b>Ce qui joue</b>Le capteur lit le mouvement, puis l’envoie au PC au rythme du polling rate.</p><p><b>Ce que tu règles</b>Le polling rate, le câble ou le récepteur du fabricant plutôt que le Bluetooth.</p><p><b>Dans ClutchX</b>Accélération de la souris coupée, veille USB désactivée, page Périphériques.</p></div>
+          <div id="p-windows" role="tabpanel" aria-labelledby="m-windows"><p><b>Ce qui joue</b>Le mouvement passe par le pilote USB et arrive au jeu.</p><p><b>Ce que tu règles</b>Des pilotes sains, sans pilote qui accapare le processeur.</p><p><b>Dans ClutchX</b>La page Latence DPC mesure le temps pris par les pilotes, avant et après.</p></div>
+          <div id="p-jeu" role="tabpanel" aria-labelledby="m-jeu"><p><b>Ce qui joue</b>Le jeu lit l’entrée, calcule la logique et prépare l’image.</p><p><b>Ce que tu règles</b>Plus de FPS : une image dure 16,7 ms à 60 FPS, 6,9 ms à 144.</p><p><b>Dans ClutchX</b>Rien dans le jeu : ClutchX ne règle pas son Reflex.</p></div>
+          <div id="p-file" role="tabpanel" aria-labelledby="m-file" class="gd-defaut"><p><b>Ce qui joue</b>Les images préparées attendent que la carte graphique soit libre.</p><p><b>Ce que tu règles</b>Reflex, Anti-Lag ou une limite de FPS un peu sous le maximum.</p><p><b>Dans ClutchX</b>Profil pilote faible latence (NVIDIA), Anti-Lag du pilote (AMD, expert).</p></div>
+          <div id="p-ecran" role="tabpanel" aria-labelledby="m-ecran"><p><b>Ce qui joue</b>L’image attend parfois le prochain rafraîchissement, puis les pixels changent.</p><p><b>Ce que tu règles</b>V-Sync coupée ou VRR bien réglé, mode jeu de l’écran.</p><p><b>Dans ClutchX</b>Rien : la V-Sync et le menu de l’écran restent à toi.</p></div>
+        </div>
+        <p class="gd-chn-note">La largeur des maillons suit l’ordre d’importance décrit dans ce guide. Ce n’est pas une mesure.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <div class="callout"><strong>En bref</strong><ul><li>L’input lag est le délai entre ton action et son effet à l’écran. Le ping, lui, est un délai réseau avec le serveur : ce n’est pas de l’input lag.</li><li>Quand la carte graphique tourne à 100 %, des images s’accumulent en file d’attente et la latence grimpe. NVIDIA Reflex, AMD Anti-Lag ou une limite de FPS bien placée règlent ça.</li><li>La V-Sync classique ajoute du retard. Avec un écran G-Sync ou FreeSync, une limite de FPS un peu sous la fréquence de l’écran évite le pire.</li><li>Mesure avec un outil quand tu peux (overlay Reflex, PresentMon). Sinon, compare à l’aveugle et avec méthode : le ressenti seul trompe.</li></ul></div>
+<section class="gd-w" aria-labelledby="t-bref">
+  <h2 class="vh" id="t-bref">En bref</h2>
+  <div class="gd-bref" id="bref" data-cascade="90">
+    <div><span class="gd-chip r">Le plus efficace</span><b>Vider la file du GPU</b><p>Reflex, Anti-Lag ou une limite de FPS bien placée, quand la carte graphique tourne à 100 %.</p></div>
+    <div><span class="gd-chip">À mesurer d’abord</span><b>L’outil avant le ressenti</b><p>Overlay Reflex ou PresentMon. Sinon, une comparaison à l’aveugle et avec méthode.</p></div>
+    <div><span class="gd-chip a">Souvent surestimé</span><b>Le polling au-delà de 1 000 Hz</b><p>Le gain est minime face au reste de la chaîne.</p></div>
+  </div>
+</section>
 
-    <h2 class="rv" id="chaine">D’où vient l’input lag sur un PC ?</h2>
-    <div>
-      <p>NVIDIA appelle « latence système » la durée totale entre le clic et le changement à l’écran. Elle s’additionne le long d’une chaîne. Chaque maillon compte, mais pas autant :</p>
-    </div>
+<div class="gd-w gd-c">
+  <nav class="mx-som gd-som" data-sommaire aria-label="Sommaire">
+    <p class="gd-som-t">Dans ce guide</p>
+    <a href="#chaine">La chaîne</a><a href="#souris">La souris</a><a href="#fps">Les FPS</a><a href="#reflex">Reflex et Anti-Lag</a><a href="#vsync">V-Sync et VRR</a><a href="#ecran">L’écran</a><a href="#manette">La manette</a><a href="#windows">Windows</a><a href="#mesurer">Mesurer</a><a href="#revenir">Revenir en arrière</a><a href="#clutchx">Dans ClutchX</a><a href="#faq">Questions</a>
+    <div class="mx-prog" data-progression="#gd-art" aria-hidden="true"><i></i></div>
+  </nav>
+
+  <article class="gd-art prose" id="gd-art">
+    <h2 id="chaine">D’où vient l’input lag sur un PC ?</h2>
+    <p>L’input lag est le délai entre ton action et son effet à l’écran. NVIDIA appelle « latence système » la durée totale entre le clic et le changement à l’écran. Elle s’additionne le long d’une chaîne. Chaque maillon compte, mais pas autant :</p>
     <div class="tbl"><table><thead><tr><th>Maillon</th><th>Ce qui s’y passe</th><th>Levier</th></tr></thead><tbody>
       <tr><td>Souris ou manette</td><td>Le capteur lit le mouvement, puis l’envoie au PC au rythme du <em>polling rate</em>.</td><td>Polling rate, mode filaire ou sans fil de qualité.</td></tr>
       <tr><td>Windows et pilotes</td><td>Le mouvement passe par le pilote USB et arrive au jeu.</td><td>Pilotes sains, pas de pilote qui accapare le processeur (<a href="latence-dpc.html">latence DPC</a>).</td></tr>
@@ -34,137 +71,130 @@ updated: 2026-12-18
       <tr><td>Synchronisation</td><td>L’image attend parfois le prochain rafraîchissement.</td><td>V-Sync coupée ou VRR bien réglé.</td></tr>
       <tr><td>Écran</td><td>Il traite le signal puis les pixels changent.</td><td>Mode jeu de l’écran, fréquence élevée, temps de réponse.</td></tr>
     </tbody></table></div>
-    <div>
-      <p>Le <strong>réseau n’est pas dans cette chaîne</strong>. Un ping élevé fait que le serveur voit ton action plus tard, et le jeu le compense plus ou moins bien, mais ton viseur bouge à l’écran aussi vite avec 10 ms qu’avec 80 ms de ping. Si ton problème est en ligne seulement (tirs qui ne comptent pas, ennemis qui « téléportent »), lis plutôt <a href="ping-eleve.html">ping élevé</a>.</p>
-    </div>
+    <div class="gd-call" data-apparition><i aria-hidden="true">✓</i><div><b>Le réseau n’est pas dans cette chaîne</b><p>Un ping élevé fait que le serveur voit ton action plus tard, mais ton viseur bouge à l’écran aussi vite avec 10 ms qu’avec 80 ms de ping. Si ton problème est en ligne seulement (tirs qui ne comptent pas, ennemis qui « téléportent »), lis plutôt <a href="ping-eleve.html">ping élevé</a>.</p></div></div>
 
-    <h2 class="rv" id="souris">Le polling rate de la souris change-t-il vraiment quelque chose ?</h2>
-    <div>
-      <p>Le polling rate est le nombre de fois par seconde où la souris envoie sa position. Le calcul est simple : à 125 Hz, un rapport toutes les 8 ms ; à 1 000 Hz, toutes les 1 ms ; à 8 000 Hz, toutes les 0,125 ms. Passer de 125 à 1 000 Hz se ressent. Au-delà, le gain est minime face au reste de la chaîne, et les fréquences très élevées demandent plus de travail au processeur. Certains jeux réagissent mal aux très hauts polling rates : si ton jeu saccade quand tu bouges la souris vite, redescends.</p>
-      <p>Désactive aussi l’accélération de la souris de Windows (<span class="ui">Paramètres</span> › <span class="ui">Bluetooth et appareils</span> › <span class="ui">Souris</span> › <span class="ui">Paramètres de souris supplémentaires</span> › onglet <span class="ui">Options du pointeur</span> › décoche <span class="ui">Améliorer la précision du pointeur</span>). Ça ne réduit pas le délai, mais ça rend le mouvement prévisible : la même distance de main donne la même distance à l’écran.</p>
-    </div>
+    <h2 id="souris">Le polling rate de la souris change-t-il vraiment quelque chose ?</h2>
+    <p>Le polling rate est le nombre de fois par seconde où la souris envoie sa position. Le calcul est simple : à 125 Hz, un rapport toutes les 8 ms ; à 1 000 Hz, toutes les 1 ms ; à 8 000 Hz, toutes les 0,125 ms. Passer de 125 à 1 000 Hz se ressent. Au-delà, le gain est minime face au reste de la chaîne, et les fréquences très élevées demandent plus de travail au processeur. Certains jeux réagissent mal aux très hauts polling rates : si ton jeu saccade quand tu bouges la souris vite, redescends.</p>
+    <p>Désactive aussi l’accélération de la souris de Windows (<span class="ui">Paramètres</span> › <span class="ui">Bluetooth et appareils</span> › <span class="ui">Souris</span> › <span class="ui">Paramètres de souris supplémentaires</span> › onglet <span class="ui">Options du pointeur</span> › décoche <span class="ui">Améliorer la précision du pointeur</span>). Ça ne réduit pas le délai, mais ça rend le mouvement prévisible : la même distance de main donne la même distance à l’écran.</p>
 
-    <h2 class="rv" id="fps">Plus de FPS, c’est moins d’input lag ?</h2>
-    <div>
-      <p>Oui, dans une certaine mesure. À 60 FPS, une image dure 16,7 ms ; à 144 FPS, 6,9 ms ; à 240 FPS, 4,2 ms. Plus les images sont courtes, plus ton action apparaît tôt. Mais il y a un piège : quand la carte graphique est à 100 %, le processeur prend de l’avance et des images s’empilent dans la file d’attente. Tu as beaucoup de FPS, et pourtant chaque image affichée correspond à une entrée lue plusieurs images plus tôt.</p>
-      <p>C’est pour ça qu’une <strong>limite de FPS</strong> bien choisie peut réduire l’input lag, alors qu’elle baisse les FPS : la carte graphique ne sature plus, la file se vide. Une limite fixée dans le jeu est en général préférable à une limite externe, parce que le jeu peut attendre au bon moment. Le limiteur du pilote (NVIDIA ou AMD) ou celui de RTSS restent de bons choix si le jeu n’en propose pas. Pour gagner des FPS sans tricher, vois <a href="augmenter-fps.html">augmenter ses FPS</a>.</p>
-    </div>
+    <h2 id="fps">Plus de FPS, c’est moins d’input lag ?</h2>
+    <p>Oui, dans une certaine mesure. À 60 FPS, une image dure 16,7 ms ; à 144 FPS, 6,9 ms ; à 240 FPS, 4,2 ms. Plus les images sont courtes, plus ton action apparaît tôt. Mais il y a un piège : quand la carte graphique est à 100 %, le processeur prend de l’avance et des images s’empilent dans la file d’attente. Tu as beaucoup de FPS, et pourtant chaque image affichée correspond à une entrée lue plusieurs images plus tôt.</p>
+    <div class="gd-call" data-apparition><i aria-hidden="true">✓</i><div><b>À retenir</b><p>Une <strong>limite de FPS</strong> bien choisie peut réduire l’input lag, alors qu’elle baisse les FPS : la carte graphique ne sature plus, la file se vide.</p></div></div>
+    <p>Une limite fixée dans le jeu est en général préférable à une limite externe, parce que le jeu peut attendre au bon moment. Le limiteur du pilote (NVIDIA ou AMD) ou celui de RTSS restent de bons choix si le jeu n’en propose pas. Pour gagner des FPS sans tricher, vois <a href="augmenter-fps.html">augmenter ses FPS</a>.</p>
 
-    <h2 class="rv" id="reflex">NVIDIA Reflex et AMD Anti-Lag : faut-il les activer ?</h2>
-    <div>
-      <p>Oui, si ton jeu les propose. <a href="https://www.nvidia.com/en-us/geforce/technologies/reflex/" rel="noopener">NVIDIA Reflex</a> synchronise le processeur et la carte graphique pour que le jeu prépare chaque image au dernier moment utile : la file d’attente reste quasi vide, même quand la carte est à fond. AMD Anti-Lag (et Anti-Lag 2, intégré directement dans certains jeux) poursuit le même but chez AMD, et Intel propose XeLL avec XeSS 2.</p>
-      <ul>
-        <li><strong>Reflex « Activé »</strong> suffit dans la plupart des cas. Le mode « Activé + Boost » garde la carte graphique à haute fréquence : il aide surtout quand le processeur est le facteur limitant, et consomme plus.</li>
-        <li>Ces technologies servent le plus quand la carte graphique est le facteur limitant. Si ton processeur limite déjà les FPS, la file est courte et le gain est plus faible.</li>
-        <li>Le mode faible latence du panneau NVIDIA ou l’Anti-Lag réglé dans le pilote agissent de l’extérieur du jeu. Ils sont moins précis que la version intégrée au jeu : préfère celle-ci quand elle existe.</li>
-      </ul>
-      <p>La génération d’images (DLSS Frame Generation, FSR Frame Generation) augmente le nombre d’images affichées mais pas la fréquence à laquelle le jeu lit tes entrées : elle ajoute de la latence, que Reflex ou Anti-Lag compensent en partie. En compétitif, mieux vaut s’en passer.</p>
-    </div>
-
-    <h2 class="rv" id="vsync">V-Sync, G-Sync, FreeSync : quel réglage pour le moins de latence ?</h2>
-    <div>
-      <p>La <strong>V-Sync</strong> classique fait attendre chaque image jusqu’au prochain rafraîchissement de l’écran. Plus de déchirure d’image, mais quand tes FPS atteignent la fréquence de l’écran, les images s’empilent et la latence grimpe nettement. Sans V-Sync, la latence est plus basse, au prix de déchirures visibles.</p>
-      <p>Le <strong>VRR</strong> (G-Sync, FreeSync, ou VRR générique en HDMI 2.1) inverse la logique : c’est l’écran qui attend l’image. Tant que tes FPS restent dans la plage de l’écran, tu n’as ni déchirure ni attente. Le réglage le plus souvent recommandé, notamment par les tests de <a href="https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/" rel="noopener">Blur Busters</a> :</p>
-      <ol>
-        <li>Active G-Sync ou FreeSync dans le menu de l’écran et dans le panneau du pilote.</li>
-        <li>Active la V-Sync dans le panneau du pilote (pas dans le jeu). Elle ne sert alors qu’à éviter les déchirures en bord de plage.</li>
-        <li>Limite les FPS quelques images sous la fréquence de l’écran (par exemple autour de 138 à 141 sur un 144 Hz) pour ne jamais sortir de la plage VRR.</li>
-        <li>Si le jeu a Reflex, active-le : avec la V-Sync et G-Sync, il fixe une limite automatique sous la fréquence de l’écran.</li>
-      </ol>
-      <p>En jeu compétitif sur un écran sans VRR, beaucoup de joueurs gardent la V-Sync coupée et acceptent les déchirures. C’est un choix personnel, pas une erreur.</p>
-    </div>
-
-    <h2 class="rv" id="ecran">Le mode jeu de l’écran ou de la télé, ça compte ?</h2>
-    <div>
-      <p>Beaucoup. Sur une télé surtout, les traitements d’image (lissage de mouvement, réduction de bruit, amélioration de netteté) peuvent ajouter un délai très net. Le <strong>mode jeu</strong> de la télé ou de l’écran les coupe. Sur un moniteur PC, vérifie aussi :</p>
-      <ul>
-        <li>que la fréquence est bien réglée au maximum dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Affichage</span> › <span class="ui">Affichage avancé</span> ;</li>
-        <li>que le câble et le port supportent cette fréquence (DisplayPort ou HDMI récent) ;</li>
-        <li>que l’option d’accélération du temps de réponse (<em>overdrive</em>) n’est pas au niveau le plus fort si elle crée des traînées claires derrière les objets.</li>
-      </ul>
-      <p>Le <a href="reglage-mode-jeu.html">mode jeu de Windows</a> est une autre chose : il donne la priorité au jeu face aux tâches de fond. Il ne touche pas à l’écran.</p>
-    </div>
-
-    <h2 class="rv" id="manette">Réduire l’input lag d’une manette sur PC</h2>
-    <div>
-      <p>Une manette suit la même chaîne qu’une souris, avec deux points à surveiller en plus : la liaison et l’énergie.</p>
-      <ul>
-        <li><strong>La liaison.</strong> Le câble USB ou le récepteur sans fil fourni par le fabricant sont en général plus réguliers que le Bluetooth. Branche le câble ou le récepteur directement sur le PC, plutôt que sur un hub ou une rallonge.</li>
-        <li><strong>L’énergie.</strong> Windows peut mettre en veille un port USB ou un périphérique pour économiser de l’énergie. Sur certains PC, ça se traduit par une manette qui décroche une seconde. Le réglage se trouve dans le <span class="ui">Gestionnaire de périphériques</span> (onglet <span class="ui">Gestion de l’alimentation</span> du périphérique) et dans les options avancées du plan d’alimentation (<span class="ui">Paramètres USB</span> › <span class="ui">Paramètre de suspension sélective USB</span>).</li>
-        <li><strong>Le reste de la chaîne</strong> ne change pas : limite de FPS, Reflex ou Anti-Lag, V-Sync et mode jeu de l’écran comptent autant qu’à la souris.</li>
-      </ul>
-    </div>
-
-    <h2 class="rv" id="windows">Les réglages de Windows réduisent-ils l’input lag ?</h2>
-    <div>
-      <p>Un peu, et surtout de façon indirecte. Windows ajoute peu de délai sur un PC sain. Ce qui aide vraiment : empêcher un pilote de voler du temps au processeur (<a href="latence-dpc.html">latence DPC</a>), éviter que les ports USB se mettent en veille, et ne pas laisser l’enregistrement en arrière-plan de la Xbox Game Bar tourner pour rien (<a href="reglage-game-bar.html">Game Bar</a>). Les réglages de minuterie (<a href="reglage-timer-resolution.html">timer resolution</a>, <a href="reglage-hpet.html">HPET</a>) font beaucoup parler mais leur effet sur l’input lag est faible et dépend du jeu : vois chaque page pour le détail honnête.</p>
-      <p>Méfie-toi des promesses chiffrées du type « −20 ms d’input lag » pour un réglage du registre. Sans mesure clic-à-photon sur ta machine, personne ne peut le savoir.</p>
-    </div>
-
-    <div class="callout warn"><strong>Le ressenti est un mauvais juge</strong><p>Après avoir changé un réglage, on s’attend à mieux et on « sent » mieux. C’est humain. Pour savoir si un changement aide, il faut une mesure, ou au minimum une comparaison où tu ne sais pas quel réglage est actif.</p></div>
-
-    <h2 class="rv" id="mesurer">Comment mesurer l’input lag soi-même ?</h2>
-    <div>
-      <h3>Avec les bons outils</h3>
-      <ul>
-        <li><strong>Overlay de latence NVIDIA.</strong> Dans les jeux compatibles Reflex, l’overlay de performances de l’application NVIDIA peut afficher la latence PC estimée par le jeu. Pratique pour comparer deux réglages.</li>
-        <li><strong>Reflex Latency Analyzer.</strong> Avec un écran G-Sync compatible et une souris compatible Reflex, l’écran mesure lui-même le délai entre le clic et le changement de pixels. C’est la mesure la plus complète accessible à un joueur.</li>
-        <li><strong><a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a></strong> (Intel, gratuit) estime plusieurs latences de la chaîne côté PC, dont la latence d’affichage, et affiche un overlay. Le guide <a href="frametime-1-low.html">frametime et 1 % low</a> explique comment l’utiliser.</li>
-      </ul>
-      <h3>Sans outil, avec méthode</h3>
-      <ol>
-        <li>Choisis un test répétable : le stand de tir d’un jeu, une même cible, un même mouvement.</li>
-        <li>Demande à quelqu’un de changer le réglage sans te dire lequel est actif, ou note les réglages sur des papiers retournés.</li>
-        <li>Fais plusieurs essais de chaque côté et note tes impressions avant de savoir quel réglage était actif.</li>
-        <li>Si tu ne distingues pas les deux de façon fiable, la différence est trop faible pour compter : garde le réglage le plus simple.</li>
-      </ol>
-    </div>
-
-    <h2 class="rv" id="revenir">Comment revenir en arrière</h2>
-    <div>
-      <p>Les réglages de jeu, du panneau NVIDIA ou AMD et de l’écran se remettent depuis leur menu (le panneau NVIDIA a un bouton <span class="ui">Restaurer</span> par profil ; la plupart des écrans ont une réinitialisation d’usine dans leur menu). Note tes valeurs avant de les changer. Pour les réglages Windows, crée un point de restauration avant de commencer ; le <a href="reparation.html">guide de réparation</a> explique comment l’utiliser.</p>
-    </div>
-
-    <h2 class="rv" id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <div>
-      <p>ClutchX ne mesure pas l’input lag clic-à-photon : il faut pour ça du matériel ou les outils cités plus haut. Il regroupe en revanche des réglages qui touchent à la chaîne côté PC, chacun avec une étiquette d’impact et de risque :</p>
-      <ul>
-        <li>sur la page <span class="ui">Périphériques</span> : désactivation de l’accélération de la souris, suspension sélective USB coupée pour les hubs et les périphériques, et réduction des files d’attente souris et clavier, dont la description indique franchement que le gain n’est pas démontré ;</li>
-        <li>dans la carte graphique : import d’un profil pilote faible latence pour NVIDIA, et l’Anti-Lag au niveau du pilote pour AMD (réglage expert, redémarrage requis) ;</li>
-        <li>le mode jeu de Windows, l’arrêt de l’enregistrement en arrière-plan de la Game Bar, et le <a href="reglage-mode-msi.html">mode MSI</a> de la carte graphique (expert) ;</li>
-        <li>la page <span class="ui">Latence DPC</span>, qui mesure en direct le temps processeur pris par les pilotes, avec une mesure avant et après ;</li>
-        <li>sur la page <span class="ui">Manette</span> : le Boost manette, qui coupe les économies d’énergie de toutes les manettes branchées et à venir, et se retire en remettant les réglages d’origine de chaque manette.</li>
-      </ul>
-      <p>ClutchX ne règle pas le Reflex d’un jeu, ni la V-Sync, ni le menu de ton écran. Chaque réglage qu’il applique est sauvegardé avant d’être changé et s’annule depuis l’Historique ; un point de restauration est créé avant les changements importants.</p>
-    </div>
-
-    <h2 class="rv" id="faq">Questions fréquentes</h2>
-    <div class="faq">
-      <details><summary>Faut-il limiter ses FPS pour réduire l’input lag ?</summary><div class="ans"><p>Souvent oui, si ta carte graphique tourne à 100 % et que ton jeu n’a ni Reflex ni Anti-Lag. Une limite légèrement sous ce que ta carte peut tenir vide la file d’attente. Avec un écran VRR, place la limite quelques images sous la fréquence de l’écran.</p></div></details>
-      <details><summary>Reflex « Activé + Boost » est-il meilleur que « Activé » ?</summary><div class="ans"><p>Pas toujours. Le Boost garde la carte graphique à haute fréquence, ce qui aide surtout quand le processeur limite les FPS. Il consomme plus et chauffe plus. Commence par « Activé ».</p></div></details>
-      <details><summary>Le Bluetooth ajoute-t-il de l’input lag ?</summary><div class="ans"><p>Les souris et manettes en Bluetooth ont en général un polling rate plus bas qu’en filaire ou qu’avec leur récepteur sans fil dédié. Pour jouer, préfère le câble ou le récepteur fourni par le fabricant.</p></div></details>
-      <details><summary>Un ping de 60 ms, c’est 60 ms d’input lag ?</summary><div class="ans"><p>Non. Le ping est le délai d’aller-retour avec le serveur. Ton viseur bouge à l’écran sans attendre le serveur. Le ping influence ce que les autres joueurs voient de toi et la validation de tes tirs, pas la réactivité de ton écran.</p></div></details>
-    </div>
-
-    <h2 class="rv">À lire aussi</h2>
+    <h2 id="reflex">NVIDIA Reflex et AMD Anti-Lag : faut-il les activer ?</h2>
+    <p>Oui, si ton jeu les propose. <a href="https://www.nvidia.com/en-us/geforce/technologies/reflex/" rel="noopener">NVIDIA Reflex</a> synchronise le processeur et la carte graphique pour que le jeu prépare chaque image au dernier moment utile : la file d’attente reste quasi vide, même quand la carte est à fond. AMD Anti-Lag (et Anti-Lag 2, intégré directement dans certains jeux) poursuit le même but chez AMD, et Intel propose XeLL avec XeSS 2.</p>
     <ul>
-      <li><a href="frametime-1-low.html">FPS 1 % low et frametime : mesurer la fluidité</a></li>
-      <li>Les fiches par jeu : <a href="fps-valorant.html">Valorant</a>, <a href="fps-cs2.html">Counter-Strike 2</a>, <a href="fps-fortnite.html">Fortnite</a>, <a href="fps-warzone.html">Warzone</a> et <a href="fps-lol.html">League of Legends</a></li>
-      <li><a href="latence-dpc.html">Latence DPC : lire LatencyMon sous Windows 11</a></li>
-      <li><a href="ping-eleve.html">Ping élevé : les vraies causes</a></li>
-      <li><a href="optimiser-pc-gamer.html">Optimiser un PC gamer, dans le bon ordre</a></li>
-      <li><a href="glossaire.html#input-lag">Glossaire : input lag, VRR, Reflex…</a></li>
+      <li><strong>Reflex « Activé »</strong> suffit dans la plupart des cas. Le mode « Activé + Boost » garde la carte graphique à haute fréquence : il aide surtout quand le processeur est le facteur limitant, et consomme plus.</li>
+      <li>Ces technologies servent le plus quand la carte graphique est le facteur limitant. Si ton processeur limite déjà les FPS, la file est courte et le gain est plus faible.</li>
+      <li>Le mode faible latence du panneau NVIDIA ou l’Anti-Lag réglé dans le pilote agissent de l’extérieur du jeu. Ils sont moins précis que la version intégrée au jeu : préfère celle-ci quand elle existe.</li>
     </ul>
-  </div>
-</section>
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>La génération d’images ajoute de la latence</b><p>DLSS Frame Generation ou FSR Frame Generation augmentent le nombre d’images affichées mais pas la fréquence à laquelle le jeu lit tes entrées. Reflex ou Anti-Lag compensent en partie. En compétitif, mieux vaut s’en passer.</p></div></div>
+
+    <h2 id="vsync">V-Sync, G-Sync, FreeSync : quel réglage pour le moins de latence ?</h2>
+    <p>La <strong>V-Sync</strong> classique fait attendre chaque image jusqu’au prochain rafraîchissement de l’écran. Plus de déchirure d’image, mais quand tes FPS atteignent la fréquence de l’écran, les images s’empilent et la latence grimpe nettement. Sans V-Sync, la latence est plus basse, au prix de déchirures visibles.</p>
+    <p>Le <strong>VRR</strong> (G-Sync, FreeSync, ou VRR générique en HDMI 2.1) inverse la logique : c’est l’écran qui attend l’image. Tant que tes FPS restent dans la plage de l’écran, tu n’as ni déchirure ni attente. Le réglage le plus souvent recommandé, notamment par les tests de <a href="https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/" rel="noopener">Blur Busters</a> :</p>
+    <ol>
+      <li>Active G-Sync ou FreeSync dans le menu de l’écran et dans le panneau du pilote.</li>
+      <li>Active la V-Sync dans le panneau du pilote (pas dans le jeu). Elle ne sert alors qu’à éviter les déchirures en bord de plage.</li>
+      <li>Limite les FPS quelques images sous la fréquence de l’écran (par exemple autour de 138 à 141 sur un 144 Hz) pour ne jamais sortir de la plage VRR.</li>
+      <li>Si le jeu a Reflex, active-le : avec la V-Sync et G-Sync, il fixe une limite automatique sous la fréquence de l’écran.</li>
+    </ol>
+    <p>En jeu compétitif sur un écran sans VRR, beaucoup de joueurs gardent la V-Sync coupée et acceptent les déchirures. C’est un choix personnel, pas une erreur.</p>
+
+    <h2 id="ecran">Le mode jeu de l’écran ou de la télé, ça compte ?</h2>
+    <p>Beaucoup. Sur une télé surtout, les traitements d’image (lissage de mouvement, réduction de bruit, amélioration de netteté) peuvent ajouter un délai très net. Le <strong>mode jeu</strong> de la télé ou de l’écran les coupe. Sur un moniteur PC, vérifie aussi :</p>
+    <ul>
+      <li>que la fréquence est bien réglée au maximum dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Affichage</span> › <span class="ui">Affichage avancé</span> ;</li>
+      <li>que le câble et le port supportent cette fréquence (DisplayPort ou HDMI récent) ;</li>
+      <li>que l’option d’accélération du temps de réponse (<em>overdrive</em>) n’est pas au niveau le plus fort si elle crée des traînées claires derrière les objets.</li>
+    </ul>
+    <p>Le <a href="reglage-mode-jeu.html">mode jeu de Windows</a> est une autre chose : il donne la priorité au jeu face aux tâches de fond. Il ne touche pas à l’écran.</p>
+
+    <h2 id="manette">Réduire l’input lag d’une manette sur PC</h2>
+    <p>Une manette suit la même chaîne qu’une souris, avec deux points à surveiller en plus : la liaison et l’énergie.</p>
+    <ul>
+      <li><strong>La liaison.</strong> Le câble USB ou le récepteur sans fil fourni par le fabricant sont en général plus réguliers que le Bluetooth. Branche le câble ou le récepteur directement sur le PC, plutôt que sur un hub ou une rallonge.</li>
+      <li><strong>L’énergie.</strong> Windows peut mettre en veille un port USB ou un périphérique pour économiser de l’énergie. Sur certains PC, ça se traduit par une manette qui décroche une seconde. Le réglage se trouve dans le <span class="ui">Gestionnaire de périphériques</span> (onglet <span class="ui">Gestion de l’alimentation</span> du périphérique) et dans les options avancées du plan d’alimentation (<span class="ui">Paramètres USB</span> › <span class="ui">Paramètre de suspension sélective USB</span>).</li>
+      <li><strong>Le reste de la chaîne</strong> ne change pas : limite de FPS, Reflex ou Anti-Lag, V-Sync et mode jeu de l’écran comptent autant qu’à la souris.</li>
+    </ul>
+
+    <h2 id="windows">Les réglages de Windows réduisent-ils l’input lag ?</h2>
+    <p>Un peu, et surtout de façon indirecte. Windows ajoute peu de délai sur un PC sain. Ce qui aide vraiment : empêcher un pilote de voler du temps au processeur (<a href="latence-dpc.html">latence DPC</a>), éviter que les ports USB se mettent en veille, et ne pas laisser l’enregistrement en arrière-plan de la Xbox Game Bar tourner pour rien (<a href="reglage-game-bar.html">Game Bar</a>). Les réglages de minuterie (<a href="reglage-timer-resolution.html">timer resolution</a>, <a href="reglage-hpet.html">HPET</a>) font beaucoup parler mais leur effet sur l’input lag est faible et dépend du jeu : vois chaque page pour le détail honnête.</p>
+    <p>Méfie-toi des promesses chiffrées du type « −20 ms d’input lag » pour un réglage du registre. Sans mesure clic-à-photon sur ta machine, personne ne peut le savoir.</p>
+    <div class="gd-dans">
+      <div>
+        <span class="gd-k">Dans ClutchX</span>
+        <h3>Mesure avant de régler.</h3>
+        <p>La page Latence DPC mesure en direct le temps processeur pris par les pilotes, avec une mesure avant et une mesure après.</p>
+        <a class="btn sec" href="essayer.html">Essayer la démo</a>
+      </div>
+      <figure data-apparition="zoom">
+        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Latence DPC de ClutchX : verdict en direct, mesure avant et après, pilotes à surveiller" width="720" height="450" loading="lazy">
+        <figcaption>L’écran Latence DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+      </figure>
+    </div>
+
+    <div class="gd-call a" data-apparition><i aria-hidden="true">!</i><div><b>Le ressenti est un mauvais juge</b><p>Après avoir changé un réglage, on s’attend à mieux et on « sent » mieux. C’est humain. Pour savoir si un changement aide, il faut une mesure, ou au minimum une comparaison où tu ne sais pas quel réglage est actif.</p></div></div>
+
+    <h2 id="mesurer">Comment mesurer l’input lag soi-même ?</h2>
+    <h3>Avec les bons outils</h3>
+    <ul>
+      <li><strong>Overlay de latence NVIDIA.</strong> Dans les jeux compatibles Reflex, l’overlay de performances de l’application NVIDIA peut afficher la latence PC estimée par le jeu. Pratique pour comparer deux réglages.</li>
+      <li><strong>Reflex Latency Analyzer.</strong> Avec un écran G-Sync compatible et une souris compatible Reflex, l’écran mesure lui-même le délai entre le clic et le changement de pixels. C’est la mesure la plus complète accessible à un joueur.</li>
+      <li><strong><a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a></strong> (Intel, gratuit) estime plusieurs latences de la chaîne côté PC, dont la latence d’affichage, et affiche un overlay. Le guide <a href="frametime-1-low.html">frametime et 1 % low</a> explique comment l’utiliser.</li>
+    </ul>
+    <h3>Sans outil, avec méthode</h3>
+    <ol>
+      <li>Choisis un test répétable : le stand de tir d’un jeu, une même cible, un même mouvement.</li>
+      <li>Demande à quelqu’un de changer le réglage sans te dire lequel est actif, ou note les réglages sur des papiers retournés.</li>
+      <li>Fais plusieurs essais de chaque côté et note tes impressions avant de savoir quel réglage était actif.</li>
+      <li>Si tu ne distingues pas les deux de façon fiable, la différence est trop faible pour compter : garde le réglage le plus simple.</li>
+    </ol>
+
+    <h2 id="revenir">Comment revenir en arrière</h2>
+    <p>Les réglages de jeu, du panneau NVIDIA ou AMD et de l’écran se remettent depuis leur menu (le panneau NVIDIA a un bouton <span class="ui">Restaurer</span> par profil ; la plupart des écrans ont une réinitialisation d’usine dans leur menu). Note tes valeurs avant de les changer. Pour les réglages Windows, crée un point de restauration avant de commencer ; le <a href="reparation.html">guide de réparation</a> explique comment l’utiliser.</p>
+
+    <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
+    <p>ClutchX ne mesure pas l’input lag clic-à-photon : il faut pour ça du matériel ou les outils cités plus haut. Il regroupe en revanche des réglages qui touchent à la chaîne côté PC, chacun avec une étiquette d’impact et de risque :</p>
+    <ul>
+      <li>sur la page <span class="ui">Périphériques</span> : désactivation de l’accélération de la souris, suspension sélective USB coupée pour les hubs et les périphériques, et réduction des files d’attente souris et clavier, dont la description indique franchement que le gain n’est pas démontré ;</li>
+      <li>dans la carte graphique : import d’un profil pilote faible latence pour NVIDIA, et l’Anti-Lag au niveau du pilote pour AMD (réglage expert, redémarrage requis) ;</li>
+      <li>le mode jeu de Windows, l’arrêt de l’enregistrement en arrière-plan de la Game Bar, et le <a href="reglage-mode-msi.html">mode MSI</a> de la carte graphique (expert) ;</li>
+      <li>la page <span class="ui">Latence DPC</span>, qui mesure en direct le temps processeur pris par les pilotes, avec une mesure avant et après ;</li>
+      <li>sur la page <span class="ui">Manette</span> : le Boost manette, qui coupe les économies d’énergie de toutes les manettes branchées et à venir, et se retire en remettant les réglages d’origine de chaque manette.</li>
+    </ul>
+    <p>ClutchX ne règle pas le Reflex d’un jeu, ni la V-Sync, ni le menu de ton écran. Chaque réglage qu’il applique est sauvegardé avant d’être changé et s’annule depuis l’Historique ; un point de restauration est créé avant les changements importants.</p>
+
+    <h2 id="faq">Questions fréquentes</h2>
+    <div class="gd-faq">
+      <details class="mx-faq"><summary>Faut-il limiter ses FPS pour réduire l’input lag ?</summary><p>Souvent oui, si ta carte graphique tourne à 100 % et que ton jeu n’a ni Reflex ni Anti-Lag. Une limite légèrement sous ce que ta carte peut tenir vide la file d’attente. Avec un écran VRR, place la limite quelques images sous la fréquence de l’écran.</p></details>
+      <details class="mx-faq"><summary>Reflex « Activé + Boost » est-il meilleur que « Activé » ?</summary><p>Pas toujours. Le Boost garde la carte graphique à haute fréquence, ce qui aide surtout quand le processeur limite les FPS. Il consomme plus et chauffe plus. Commence par « Activé ».</p></details>
+      <details class="mx-faq"><summary>Le Bluetooth ajoute-t-il de l’input lag ?</summary><p>Les souris et manettes en Bluetooth ont en général un polling rate plus bas qu’en filaire ou qu’avec leur récepteur sans fil dédié. Pour jouer, préfère le câble ou le récepteur fourni par le fabricant.</p></details>
+      <details class="mx-faq"><summary>Un ping de 60 ms, c’est 60 ms d’input lag ?</summary><p>Non. Le ping est le délai d’aller-retour avec le serveur. Ton viseur bouge à l’écran sans attendre le serveur. Le ping influence ce que les autres joueurs voient de toi et la validation de tes tirs, pas la réactivité de ton écran.</p></details>
+    </div>
+
+    <h2 id="lire">À lire aussi</h2>
+    <div class="gd-lies">
+      <a href="frametime-1-low.html"><small>Guide · Mesure</small><b>FPS 1 % low et frametime : mesurer la fluidité</b></a>
+      <a href="latence-dpc.html"><small>Guide · Diagnostic</small><b>Latence DPC : lire LatencyMon sous Windows 11</b></a>
+      <a href="ping-eleve.html"><small>Guide · Réseau</small><b>Ping élevé : les vraies causes</b></a>
+      <a href="optimiser-pc-gamer.html"><small>Le guide complet</small><b>Optimiser un PC gamer, dans le bon ordre</b></a>
+      <a href="glossaire.html#input-lag"><small>Glossaire</small><b>Input lag, VRR, Reflex…</b></a>
+      <a href="par-jeu.html"><small>Par jeu</small><b>Les fiches Valorant, CS2, Fortnite, Warzone et LoL</b></a>
+    </div>
+  </article>
+</div>
 
 <!-- Bloc d’action : le titre et le texte sont propres à la page, les boutons viennent de _partiels/fr/action-boutons.html (liste d’attente à brancher là). -->
-<section class="sec tight" aria-labelledby="t-action">
-  <div class="narrow">
-    <div class="band">
-      <h2 class="h2" id="t-action">Réduis la latence côté Windows avec ClutchX</h2>
+<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
+  <div class="gd-w gd-act-g">
+    <div>
+      <h2 id="t-action">Réduis la latence côté Windows avec ClutchX</h2>
       <p>Accélération de la souris, veille USB, Boost manette, latence des pilotes mesurée avant et après : ClutchX regroupe les réglages de la chaîne côté PC et garde l’état d’origine de chacun. Le Reflex et la V-Sync restent dans ton jeu.</p>
-      {{inc:action-boutons}}
     </div>
+    {{inc:action-boutons}}
   </div>
 </section>
+
+</div>
