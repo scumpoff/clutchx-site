@@ -3,37 +3,146 @@ title: Comparatif : ClutchX, réglages à la main ou pack de tweaks ?
 description: Régler Windows à la main, télécharger un pack de tweaks ou utiliser ClutchX : ce que chaque façon de faire t’apporte, ce qu’elle te coûte et comment revenir en arrière. Sans chiffre inventé.
 nav: features
 alt: comparison.html
+css: motion, comparatif
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">{{icon:list}} Comparatif</span>
-    <h1 class="page-h">ClutchX, réglages à la main ou pack de tweaks ?</h1>
-    <p class="lead">Il y a trois façons de régler Windows pour le jeu. Chacune a ses avantages. Ce tableau compare ce qu’elles font, pas des gains de FPS : ceux-là dépendent de ton PC et personne ne peut te les promettre.</p>
+<div class="cx">
+<div class="mx-prog" data-progression aria-hidden="true"><i></i></div>
+
+<section class="cx-h" data-fond="circuit lueurs grain" aria-labelledby="t-comp">
+  <div class="cx-w">
+    <span class="cx-k" data-apparition>Comparatif</span>
+    <h1 id="t-comp" data-titre>Trois façons d’optimiser. <em>Une seule s’annule en un clic.</em></h1>
+    <p class="cx-lead" data-apparition data-delai="300">Régler Windows à la main, lancer un pack de tweaks ou passer par ClutchX. On compare ce que chaque façon de faire prévoit, pas des gains de FPS : ceux-là dépendent de ton PC et personne ne peut te les promettre.</p>
+
+    <div class="cx-comp" data-onglets data-apparition data-delai="450">
+      <div class="mx-bascule cx-bascule" role="tablist" aria-label="Façon d’optimiser">
+        <button role="tab" id="cx-t-main" aria-controls="cx-p-main" aria-selected="false">À la main</button>
+        <button role="tab" id="cx-t-pack" aria-controls="cx-p-pack" aria-selected="false">Pack de tweaks</button>
+        <button role="tab" id="cx-t-cx" aria-controls="cx-p-cx" aria-selected="true">ClutchX</button>
+      </div>
+
+      <div class="cx-tab cx-gris" id="cx-p-main" role="tabpanel" aria-labelledby="cx-t-main">
+        <p class="cx-tab-nom">À la main</p>
+        <div class="cx-l"><b>Retour arrière</b><span class="cx-j" data-n="1" role="img" aria-label="Faible"><i></i><i></i><i></i><i></i></span><span>À toi de noter les valeurs d’origine</span></div>
+        <div class="cx-l"><b>Adapté à ton PC</b><span class="cx-j" data-n="3" role="img" aria-label="Bon"><i></i><i></i><i></i><i></i></span><span>Oui, si tu sais quoi choisir</span></div>
+        <div class="cx-l"><b>Chaque réglage expliqué</b><span class="cx-j" data-n="3" role="img" aria-label="Bon"><i></i><i></i><i></i><i></i></span><span>Si tu te documentes pour chacun</span></div>
+        <div class="cx-l"><b>Protections de Windows</b><span class="cx-j" data-n="4" role="img" aria-label="Complet"><i></i><i></i><i></i><i></i></span><span>C’est toi qui décides</span></div>
+        <div class="cx-l"><b>Mesure avant et après</b><span class="cx-j" data-n="2" role="img" aria-label="Partiel"><i></i><i></i><i></i><i></i></span><span>Avec des outils séparés</span></div>
+        <div class="cx-l"><b>Rapidité</b><span class="cx-j" data-n="1" role="img" aria-label="Faible"><i></i><i></i><i></i><i></i></span><span>Une recherche par réglage</span></div>
+      </div>
+
+      <div class="cx-tab cx-mauvais" id="cx-p-pack" role="tabpanel" aria-labelledby="cx-t-pack">
+        <p class="cx-tab-nom">Pack de tweaks</p>
+        <div class="cx-l"><b>Retour arrière</b><span class="cx-j" data-n="1" role="img" aria-label="Faible"><i></i><i></i><i></i><i></i></span><span>Souvent pas prévu</span></div>
+        <div class="cx-l"><b>Adapté à ton PC</b><span class="cx-j" data-n="1" role="img" aria-label="Faible"><i></i><i></i><i></i><i></i></span><span>Le même fichier pour tout le monde</span></div>
+        <div class="cx-l"><b>Chaque réglage expliqué</b><span class="cx-j" data-n="1" role="img" aria-label="Faible"><i></i><i></i><i></i><i></i></span><span>Rarement</span></div>
+        <div class="cx-l"><b>Protections de Windows</b><span class="cx-j" data-n="1" role="img" aria-label="Faible"><i></i><i></i><i></i><i></i></span><span>À vérifier toi-même avant de le lancer</span></div>
+        <div class="cx-l"><b>Mesure avant et après</b><span class="cx-j" data-n="0" role="img" aria-label="Aucune"><i></i><i></i><i></i><i></i></span><span>Pas de mesure</span></div>
+        <div class="cx-l"><b>Rapidité</b><span class="cx-j" data-n="4" role="img" aria-label="Complet"><i></i><i></i><i></i><i></i></span><span>Très rapide</span></div>
+      </div>
+
+      <div class="cx-tab" id="cx-p-cx" role="tabpanel" aria-labelledby="cx-t-cx">
+        <p class="cx-tab-nom">ClutchX</p>
+        <div class="cx-l"><b>Retour arrière</b><span class="cx-j" data-n="4" role="img" aria-label="Complet"><i></i><i></i><i></i><i></i></span><span>Sauvegarde, Historique, annulation</span></div>
+        <div class="cx-l"><b>Adapté à ton PC</b><span class="cx-j" data-n="3" role="img" aria-label="Bon"><i></i><i></i><i></i><i></i></span><span>Recommandations selon ton matériel</span></div>
+        <div class="cx-l"><b>Chaque réglage expliqué</b><span class="cx-j" data-n="4" role="img" aria-label="Complet"><i></i><i></i><i></i><i></i></span><span>Ce qu’il change, son impact, son risque</span></div>
+        <div class="cx-l"><b>Protections de Windows</b><span class="cx-j" data-n="4" role="img" aria-label="Complet"><i></i><i></i><i></i><i></i></span><span>Jamais coupées par un pack</span></div>
+        <div class="cx-l"><b>Mesure avant et après</b><span class="cx-j" data-n="3" role="img" aria-label="Bon"><i></i><i></i><i></i><i></i></span><span>Latence des pilotes, surveillance, réseau</span></div>
+        <div class="cx-l"><b>Rapidité</b><span class="cx-j" data-n="3" role="img" aria-label="Bon"><i></i><i></i><i></i><i></i></span><span>Un pack en un clic, ou réglage par réglage</span></div>
+      </div>
+    </div>
+    <p class="cx-note" data-apparition>Jauges qualitatives : elles résument ce que chaque façon de faire prévoit, ce ne sont pas des mesures. ClutchX n’a pas encore été testé sur de vrais PC, <a href="securite.html">on te dit où on en est</a>.</p>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="wrap">
-    <div class="tbl"><table>
-      <thead><tr><th></th><th>À la main</th><th>Pack de tweaks à télécharger</th><th>ClutchX</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Savoir ce que fait chaque réglage</strong></td><td>Oui, si tu te documentes pour chacun.</td><td>Rarement : un script ou un fichier de registre, souvent sans explication.</td><td>Chaque réglage dit ce qu’il change, avec une étiquette d’impact et de risque.</td></tr>
-        <tr><td><strong>Revenir en arrière</strong></td><td>À toi de noter les valeurs d’origine avant de les changer.</td><td>Dépend du pack : souvent pas prévu, ou des valeurs par défaut écrites en dur.</td><td>L’état exact est sauvegardé avant chaque changement, et l’Historique annule tout ou partie.</td></tr>
-        <tr><td><strong>Adapté à ton PC</strong></td><td>Oui, si tu sais quoi choisir pour ton matériel.</td><td>Le même fichier pour tout le monde.</td><td>Des recommandations selon le processeur, la carte graphique et le Windows détectés.</td></tr>
-        <tr><td><strong>Protections de Windows</strong></td><td>C’est toi qui décides.</td><td>Dépend du pack : à vérifier toi-même avant de le lancer.</td><td>Jamais coupées par un pack, seulement à la main, une par une, avec un avertissement.</td></tr>
-        <tr><td><strong>Mesurer</strong></td><td>Avec des outils séparés.</td><td>Pas de mesure.</td><td>Latence des pilotes, surveillance, test réseau et stress test dans l’app.</td></tr>
-        <tr><td><strong>Ce que tu exécutes</strong></td><td>Les outils de Windows.</td><td>Un fichier d’origine variable, lancé en administrateur.</td><td>Un installeur signé, des mises à jour vérifiées avant installation.</td></tr>
-        <tr><td><strong>Temps</strong></td><td>Long : une recherche par réglage.</td><td>Rapide.</td><td>Rapide avec un pack, ou réglage par réglage en mode expert.</td></tr>
-        <tr><td><strong>Prix</strong></td><td>Gratuit.</td><td>Souvent gratuit.</td><td>50 € une fois, mises à jour comprises.</td></tr>
-      </tbody>
-    </table></div>
+<section class="cx-s" aria-labelledby="t-chemins">
+  <div class="cx-w">
+    <div class="cx-tete">
+      <span class="cx-k">Le même réglage</span>
+      <h2 id="t-chemins" data-titre>Trois chemins.</h2>
+      <p>Activer la planification GPU accélérée, de trois façons. Le résultat dans Windows est le même ; ce qui change, c’est ce que tu sais avant et ce qu’il te reste pour revenir en arrière.</p>
+    </div>
+    <div class="cx-trio" data-cascade="120">
+      <div class="mx-carte cx-ch">
+        <h3>À la main</h3>
+        <pre>regedit
+HKLM\SYSTEM\CurrentControlSet\
+  Control\GraphicsDrivers
+HwSchMode = 2
+(note l’ancienne valeur avant)</pre>
+        <p>Tu sais ce que tu fais, à condition d’avoir cherché. Le retour arrière, c’est ta note.</p>
+      </div>
+      <div class="mx-carte cx-ch">
+        <h3>Pack de tweaks</h3>
+        <pre>reg add "HKLM\…\GraphicsDrivers"
+  /v HwSchMode /t REG_DWORD /d 2 /f
+:: retour arrière : pas prévu</pre>
+        <p>Une ligne parmi des centaines, lancée en administrateur, souvent sans explication.</p>
+      </div>
+      <div class="mx-carte cx-ch cx-ch-x">
+        <h3>ClutchX</h3>
+        <div class="cx-reglage">
+          <div><b>Planification GPU accélérée</b><span class="mx-imp">Impact léger</span></div>
+          <i class="mx-sw mx-on" aria-hidden="true"></i>
+        </div>
+        <p>Ce qu’il change, son impact et son risque sont affichés. L’ancienne valeur est sauvegardée, l’Historique l’annule.</p>
+        <span class="mx-ex">exemple</span>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow prose">
-    <h2 id="quand">Quand ClutchX n’est pas utile</h2>
-    <p>Si tu aimes comprendre et régler chaque chose toi-même, tu n’as pas besoin de nous : nos <a href="guides.html">guides</a> sont gratuits et expliquent les mêmes réglages, avec la façon de revenir en arrière. ClutchX sert à aller plus vite sans perdre ce retour arrière.</p>
-    <p>Avant d’acheter, lis aussi <a href="securite.html">Sécurité et confiance</a> et <a href="methode.html">Notre méthode</a>, ou <a href="essayer.html">essaie l’app dans ton navigateur</a>.</p>
+<section class="cx-s cx-s2" aria-labelledby="t-detail">
+  <div class="cx-w">
+    <div class="cx-tete">
+      <span class="cx-k">Côte à côte</span>
+      <h2 id="t-detail" data-titre>Le détail, <em>ligne par ligne.</em></h2>
+    </div>
+    <div class="cx-table" data-apparition>
+      <table>
+        <thead><tr><th><span class="cx-cache">Critère</span></th><th>À la main</th><th>Pack de tweaks à télécharger</th><th class="cx-col-x">ClutchX</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Savoir ce que fait chaque réglage</th><td data-m="À la main">Oui, si tu te documentes pour chacun.</td><td data-m="Pack de tweaks">Rarement : un script ou un fichier de registre, souvent sans explication.</td><td data-m="ClutchX" class="cx-col-x">Chaque réglage dit ce qu’il change, avec une étiquette d’impact et de risque.</td></tr>
+          <tr><th scope="row">Revenir en arrière</th><td data-m="À la main">À toi de noter les valeurs d’origine avant de les changer.</td><td data-m="Pack de tweaks">Dépend du pack : souvent pas prévu, ou des valeurs par défaut écrites en dur.</td><td data-m="ClutchX" class="cx-col-x">L’état exact est sauvegardé avant chaque changement, et l’Historique annule tout ou partie.</td></tr>
+          <tr><th scope="row">Adapté à ton PC</th><td data-m="À la main">Oui, si tu sais quoi choisir pour ton matériel.</td><td data-m="Pack de tweaks">Le même fichier pour tout le monde.</td><td data-m="ClutchX" class="cx-col-x">Des recommandations selon le processeur, la carte graphique et le Windows détectés.</td></tr>
+          <tr><th scope="row">Protections de Windows</th><td data-m="À la main">C’est toi qui décides.</td><td data-m="Pack de tweaks">Dépend du pack : à vérifier toi-même avant de le lancer.</td><td data-m="ClutchX" class="cx-col-x">Jamais coupées par un pack, seulement à la main, une par une, avec un avertissement.</td></tr>
+          <tr><th scope="row">Mesurer</th><td data-m="À la main">Avec des outils séparés.</td><td data-m="Pack de tweaks">Pas de mesure.</td><td data-m="ClutchX" class="cx-col-x">Latence des pilotes, surveillance, test réseau et stress test dans l’app.</td></tr>
+          <tr><th scope="row">Ce que tu exécutes</th><td data-m="À la main">Les outils de Windows.</td><td data-m="Pack de tweaks">Un fichier d’origine variable, lancé en administrateur.</td><td data-m="ClutchX" class="cx-col-x">Un installeur signé, des mises à jour vérifiées avant installation.</td></tr>
+          <tr><th scope="row">Temps</th><td data-m="À la main">Long : une recherche par réglage.</td><td data-m="Pack de tweaks">Rapide.</td><td data-m="ClutchX" class="cx-col-x">Rapide avec un pack, ou réglage par réglage en mode expert.</td></tr>
+          <tr><th scope="row">Prix</th><td data-m="À la main">Gratuit.</td><td data-m="Pack de tweaks">Souvent gratuit.</td><td data-m="ClutchX" class="cx-col-x">{{price_fr}} une fois, mises à jour comprises.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
+
+<section class="cx-s" aria-labelledby="quand">
+  <div class="cx-w cx-deux">
+    <div>
+      <span class="cx-k">En toute franchise</span>
+      <h2 id="quand" data-titre>Quand ClutchX <em>n’est pas utile.</em></h2>
+    </div>
+    <div data-apparition>
+      <p>Si tu aimes comprendre et régler chaque chose toi-même, tu n’as pas besoin de nous : nos <a href="guides.html">guides</a> sont gratuits et expliquent les mêmes réglages, avec la façon de revenir en arrière.</p>
+      <p>ClutchX sert à aller plus vite sans perdre ce retour arrière. Avant d’acheter, lis aussi <a href="securite.html">Sécurité et confiance</a> et <a href="methode.html">Notre méthode</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cx-fin" data-fond="grille grain" aria-labelledby="t-fin">
+  <div class="cx-w">
+    <span class="cx-k">À toi de voir</span>
+    <h2 id="t-fin" data-titre>Vois la différence <em>toi-même.</em></h2>
+    <p data-apparition>La démo tourne dans ton navigateur : coche des réglages, choisis un pack, regarde le score bouger. Rien n’est modifié sur ton PC.</p>
+    <div class="cx-cta" data-apparition data-delai="150">
+      <a class="mx-btn mx-pri mx-gd" href="essayer.html">Essayer la démo</a>
+<!--si vente_ouverte-->
+      <a class="mx-btn mx-sec mx-gd" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
+<!--sinon-->
+      <a class="mx-btn mx-sec mx-gd" href="prix.html#attente">Préviens-moi de la sortie</a>
+<!--fin-->
+    </div>
+  </div>
+</section>
+</div>

@@ -127,3 +127,6 @@
   .sx-chiffres{margin-top:40px}
   .sx-chiffres>div{padding:20px 4px}
 }
+
+/* titre centré : le trait rouge de data-titre se centre aussi */
+.sx-fin [data-titre]::after{left:50%;margin-left:-28px;transform-origin:center}
