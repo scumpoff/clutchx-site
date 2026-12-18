@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Contrôles statiques du site généré (dist/) : liens internes et ancres, images sans texte
 alternatif, variables {{…}} oubliées, identifiants en double, titres et descriptions, liens qui
-visent encore une ancienne adresse (page de redirection), adresses du plan du site.
+visent encore une ancienne adresse (page de redirection), adresses du plan du site, pages
+orphelines (non atteintes depuis l'accueil) et guides absents du hub /guides/.
 Les pages de redirection (<html data-redirection>) ne sont contrôlées que sur leur cible ;
 outils/redirections.py les vérifie une par une.
 
@@ -122,6 +123,37 @@ def main() -> int:
             erreurs.append(f"sitemap.xml : adresse absente ou redirigée {loc}")
         elif 'name="robots" content="noindex"' in cible.read_text(encoding="utf-8"):
             erreurs.append(f"sitemap.xml : page noindex au plan du site {loc}")
+    # Pages orphelines : chaque page du plan du site doit être atteinte en suivant les liens depuis
+    # l'accueil (FR ou EN) ; chaque guide (problème ou réglage) doit être lié directement depuis /guides/.
+    def cible_de(p, lien):
+        u = urlparse(lien)
+        if u.scheme or u.netloc or lien.startswith(("mailto:", "#", "data:")):
+            return None
+        chemin = urlparse("https://x" + lien).path if lien.startswith("/") else None
+        c = DIST / chemin.lstrip("/") if chemin is not None else (p.parent / u.path).resolve()
+        if c.is_dir():
+            c = c / "index.html"
+        return c if c in pages else None
+    atteintes, file = set(), [DIST / "index.html", DIST / "en" / "index.html"]
+    while file:
+        p = file.pop()
+        if p in atteintes or p not in pages:
+            continue
+        atteintes.add(p)
+        if p in redirections:
+            continue
+        file.extend(c for c in (cible_de(p, l) for l in pages[p].liens) if c and c not in atteintes)
+    for loc in re.findall(r"<loc>([^<]+)</loc>", plan):
+        chemin = urlparse(loc).path
+        c = DIST / chemin.lstrip("/") / ("index.html" if chemin.endswith("/") else "")
+        if c in pages and c not in atteintes:
+            erreurs.append(f"page orpheline (aucun lien depuis l'accueil) : {loc}")
+    hub = DIST / "guides" / "index.html"
+    if hub in pages:
+        lies = {cible_de(hub, l) for l in pages[hub].liens}
+        for g in sorted((DIST / "guides").rglob("index.html")):
+            if g != hub and g.parent != DIST / "guides" / "reglages" and g not in redirections and g not in lies:
+                erreurs.append(f"{g.relative_to(DIST)} : guide absent du hub /guides/")
     for e in erreurs:
         print("ERREUR", e)
     print(f"{len(pages)} pages vérifiées, {len(erreurs)} problème(s).")

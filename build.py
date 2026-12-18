@@ -129,35 +129,26 @@ ACTION = {"fr": ("prix.html#attente", "Préviens-moi à la sortie", "Préviens-m
           "en": ("pricing.html#waitlist", "Notify me at launch", "Notify me", "one-time", "First release coming")}
 COMPTE = {"fr": ("account", "compte.html", "Mon compte"), "en": ("account", "account.html", "My account")}
 
+# Pied de page allégé (QCM du 18/12/2026) : 4 colonnes courtes. Les guides par problème et les réglages
+# ne sont plus listés ici : ils sont tous liés depuis le hub /guides/ (outils/verifier.py contrôle
+# qu'aucune page du plan du site n'est orpheline). Un lien peut être un nom de fichier source (traduit
+# par la réécriture des liens), une adresse depuis la racine (« /aide/ ») ou une adresse externe.
+DISCORD = "https://discord.gg/knnXjyn68N"
 PIED = {
-    "fr": [("Produit", [("fonctionnalites.html", "Fonctionnalités"), ("securite.html", "Sécurité et confiance"),
-                        ("comparatif.html", "Comparatif"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger"),
-                        ("essayer.html", "Essayer en ligne"), ("nouveautes.html", "Nouveautés"), ("methode.html", "Notre méthode")]),
-           ("Par jeu", [("par-jeu.html", "Tous les jeux"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
-                        ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
-           ("Problèmes", [("guides.html", "Tous les guides"), ("optimiser-pc-gamer.html", "Optimiser son PC gamer"), ("augmenter-fps.html", "Augmenter ses FPS"),
-                          ("fps-qui-chutent.html", "FPS qui chutent"), ("saccades-windows-11.html", "Jeu qui saccade"), ("ping-eleve.html", "Ping élevé"),
-                          ("input-lag.html", "Input lag"), ("latence-dpc.html", "Latence DPC"), ("frametime-1-low.html", "Frametime et 1 % low"),
-                          ("glossaire.html", "Glossaire")]),
-           ("Réglages", [("reglage-isolation-noyau.html", "Isolation du noyau"), ("reglage-mode-jeu.html", "Mode jeu"),
-                         ("reglage-planification-gpu.html", "Planification GPU"), ("reglage-hpet.html", "HPET"),
-                         ("reglage-timer-resolution.html", "Timer resolution"), ("reglage-game-bar.html", "Game Bar et Game DVR"),
-                         ("reglage-plan-alimentation.html", "Plan d’alimentation"), ("reglage-services-windows.html", "Services Windows"),
-                         ("reglage-mode-msi.html", "Mode MSI"), ("reglage-xmp-expo.html", "XMP et EXPO")]),
-           ("Aide", [("compte.html", "Mon compte"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Guide antivirus"),
-                     ("reparation.html", "Guide de réparation"), ("kit-reparation.html", "Kit de réparation")]),
-           ("Légal", [("cgu.html", "CGU"), ("mentions-legales.html", "Mentions légales"), ("confidentialite.html", "Confidentialité"),
-                      ("remboursement.html", "Remboursement et rétractation")])],
-    "en": [("Product", [("features.html", "Features"), ("security.html", "Security and trust"),
-                        ("comparison.html", "Comparison"), ("pricing.html", "Pricing"), ("download.html", "Download"),
-                        ("try.html", "Try it online"), ("changelog.html", "Changelog")]),
-           ("By game", [("by-game.html", "All games"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
-                        ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
-           ("Guides", [("guides.html", "All guides"), ("fr:glossaire.html", "Glossary (French)"), ("fr:methode.html", "Our method (French)")]),
-           ("Help", [("account.html", "My account"), ("faq.html", "FAQ"), ("support.html", "Support"), ("antivirus.html", "Antivirus guide"),
-                     ("repair.html", "Repair guide"), ("repair-kit.html", "Repair kit")]),
-           ("Legal", [("terms.html", "Terms of Use"), ("legal-notice.html", "Legal notice"), ("privacy.html", "Privacy"),
-                      ("refund.html", "Refunds and withdrawal")])],
+    "fr": [("Logiciel", [("fonctionnalites.html", "Fonctionnalités"), ("securite.html", "Sécurité"),
+                         ("comparatif.html", "Comparatif"), ("essayer.html", "Essayer la démo")]),
+           ("Jeux", [("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"), ("fps-fortnite.html", "Fortnite"),
+                     ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
+           ("Aide", [("guides.html", "Guides"), ("/aide/", "Aide"), ("compte.html", "Mon compte"), (DISCORD, "Discord")]),
+           ("Légal", [("cgu.html", "CGU"), ("confidentialite.html", "Confidentialité"), ("mentions-legales.html", "Mentions légales"),
+                      ("remboursement.html", "Remboursement")])],
+    "en": [("Software", [("features.html", "Features"), ("security.html", "Security"),
+                         ("comparison.html", "Comparison"), ("try.html", "Try the demo")]),
+           ("Games", [("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"), ("fps-fortnite.html", "Fortnite"),
+                      ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
+           ("Help", [("guides.html", "Guides"), ("/en/help/", "Help"), ("account.html", "My account"), (DISCORD, "Discord")]),
+           ("Legal", [("terms.html", "Terms of Use"), ("privacy.html", "Privacy"), ("legal-notice.html", "Legal notice"),
+                      ("refund.html", "Refunds")])],
 }
 
 TEXTES = {
@@ -548,6 +539,8 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     desc = meta["description"]
     actif = meta.get("nav", "")
     def lien(f: str) -> str:
+        if f.startswith(("/", "https://")):
+            return f
         return (r + f[3:]) if f.startswith("fr:") else ici + f
     fleche = '<svg class="i dd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
     elements = []
@@ -583,7 +576,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
         bouton_court = f'<a class="btn pri gx-attente" href="{ici}{act[0]}">{act[2]}</a>'
     pied = "".join(
         f'<div><h2>{tit}</h2><ul>' + "".join(
-            f'<li><a href="{lien(f)}"{" hreflang=fr" if f.startswith("fr:") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
+            f'<li><a href="{lien(f)}"{" hreflang=fr" if f.startswith("fr:") else ""}{" rel=noopener" if f.startswith("https://") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
         for tit, liens in pied_avec_blog(lang))
     image = meta.get("_image") or base + "assets/img/og-" + lang + ".jpg"
     ldjson = ""
@@ -1159,7 +1152,8 @@ def construire() -> None:
     for c, r in ARBRE.get("rubriques", {}).items():
         if c in PAGES:
             sys.exit(f"Rubrique /{c} : une page source occupe déjà cette adresse")
-        PAGES[c] = {"lang": r["lang"], "h1": r["h1"], "description": r["description"], "noindex": False, "alt": r.get("alt")}
+        PAGES[c] = {"lang": r["lang"], "h1": r["h1"], "description": r["description"],
+                    "noindex": r.get("indexer") is False, "alt": r.get("alt")}
     for lang in ("fr", "en"):
         if publies(lang, True):
             b = BLOG[lang]
@@ -1239,11 +1233,14 @@ def construire() -> None:
         meta = {"title": r["title"], "description": r["description"], "nav": r.get("nav", ""), "crumb": "1",
                 "crumb_titre": ARBRE.get("libelles", {}).get(lang, {}).get(c, r["h1"]),
                 "_alt": r.get("alt") if r.get("alt") in PAGES else None}
+        if r.get("indexer") is False:   # page-liste qu'aucun lien du site n'atteint : hors plan du site
+            meta["noindex"] = "1"
         corps = corps_rubrique(r, c)
         corps = insecables(corps) if lang == "fr" else corps
         (DIST / c).mkdir(parents=True, exist_ok=True)
         (DIST / c / "index.html").write_text(page(lang, c, meta, corps, cfg), encoding="utf-8")
-        sitemap.append((c, meta["_alt"], date.today().isoformat()))
+        if not meta.get("noindex"):
+            sitemap.append((c, meta["_alt"] if not PAGES.get(meta["_alt"] or "", {}).get("noindex") else None, date.today().isoformat()))
 
     # 5. Redirections depuis les anciennes adresses .html
     for ancienne, c in ANCIENNES.items():
