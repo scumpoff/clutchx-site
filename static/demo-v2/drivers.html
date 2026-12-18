@@ -1,0 +1,942 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><title>Tweaks</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0E0E0E;--s1:#161616;--s2:#1E1E1E;--s3:#272727;--ln:rgba(255,255,255,.06);--ink:#F6F6F1;--ink2:#A9A9A2;--ink3:#76766F;--l:#FF1438;--on:#1D1D1D;
+--f:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Inter',sans-serif}
+html,body{background:var(--bg);color:var(--ink);font:13px/1.45 var(--f);-webkit-font-smoothing:antialiased}
+.win{width:1460px;height:900px;display:grid;grid-template-rows:40px 1fr;overflow:hidden;background:var(--bg)}
+.tb{display:flex;align-items:center;justify-content:space-between;padding-left:16px}
+.tb .br{display:flex;align-items:center;gap:10px;font:600 13px var(--f)}
+.tb .br span{width:22px;height:22px;border-radius:7px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23000%22/%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%235A0614%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3123A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M1.5%201.5H76.5L98.5%2023.5V98.5H23.5L1.5%2076.5Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23FF1438%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22miter%22/%3E%3Cg%20transform%3D%22translate%2825%2025%29%20scale%28.5%29%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M44%2020h18l28%2030-28%2030H44l28-30z%22/%3E%3Cpath%20d%3D%22M12%2020h18l28%2030-28%2030H12l28-30z%22/%3E%3C/g%3E%3C/svg%3E") center/cover}
+.tb .wb{display:flex;color:#9A9A94} .tb .wb b{width:46px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:15px}
+.main{display:grid;min-height:0} .full .main{grid-template-columns:236px 1fr} .rail .main{grid-template-columns:84px 1fr}
+.side{display:flex;flex-direction:column;padding:10px 12px 14px;min-height:0}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1}
+.it{height:46px;border-radius:15px;display:flex;align-items:center;gap:12px;padding:0 7px;color:var(--ink2);font-size:13.5px}
+.it .tl{width:32px;height:32px} .it.on{background:#191919;color:var(--ink);font-weight:500} .it.on .tl{background:var(--l)} .it.on .tl .i{stroke:var(--on)}
+.it .n{margin-left:auto;font-size:11px;color:var(--ink3)}
+.sep{height:1px;background:var(--ln);margin:8px 10px}
+.rail .side{align-items:center;padding:14px 0} .rail .it{width:48px;height:48px;justify-content:center;padding:0} .rail .it .tl{width:44px;height:44px;border-radius:14px} .rail .it .tx,.rail .it .n{display:none}
+.rail .it.on{background:none}
+.user{display:flex;align-items:center;gap:11px;padding:10px 8px 0} .user .av{width:34px;height:34px;border-radius:50%;background:url(data:image/png;base64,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) center/cover;flex:none}
+.user b{display:block;font-weight:500;font-size:13px} .user em{font-style:normal;font-size:11.5px;color:var(--ink3)}
+.rail .user{padding:0} .rail .user div{display:none}
+.ct{padding:22px 30px 26px 14px;overflow:hidden;display:flex;flex-direction:column;gap:16px;min-height:0} .rail .ct{padding-left:8px}
+.tl{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:#232323;flex:none}
+.tl .i{width:17px;height:17px} .tl.lime{background:var(--l)} .tl.lime .i{stroke:var(--on)} .tl.g .i{stroke:var(--l)}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.c{background:radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.045),rgba(255,255,255,0) 55%),var(--s1);border:1px solid rgba(255,255,255,.05);border-radius:24px;padding:20px 22px;position:relative;overflow:hidden;min-width:0}
+.hero{background:radial-gradient(110% 160% at 12% 0%,#FF6B80 0%,#FF1438 45%,#F0102F 100%);color:var(--on);border:0}
+.hero .mk{position:absolute;background:rgba(29,29,29,.09);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M44%2020h18l28%2030-28%2030H44l28-30z%22/%3E%3Cpath%20d%3D%22M12%2020h18l28%2030-28%2030H12l28-30z%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-12deg)}
+.glow{}
+.h1{font:700 26px/1.15 var(--f);letter-spacing:-.025em} .h2{font:600 15px var(--f)} .mut{color:var(--ink2)} .mut3{color:var(--ink3)}
+.big{font:700 34px/1 var(--f);letter-spacing:-.03em} .big small{font-size:15px;font-weight:500;color:var(--ink3);margin-left:3px;letter-spacing:0}
+.huge{font:700 64px/1 var(--f);letter-spacing:-.04em}
+.row{display:flex;align-items:center;gap:10px} .sp{flex:1} .col{display:flex;flex-direction:column}
+.btn{height:38px;padding:0 17px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:600 13px var(--f);white-space:nowrap;border:1px solid transparent}
+.btn.pri{background:var(--l);color:var(--on)} .btn.pri .i{stroke:var(--on);stroke-width:2.1}
+.btn.dark{background:var(--on);color:var(--l)} .btn.dark .i{stroke:var(--l)}
+.btn.sec{background:var(--s2);border-color:var(--ln);color:var(--ink);font-weight:500} .btn.gh{color:var(--ink2);font-weight:500;padding:0 10px}
+.btn.onl{background:rgba(29,29,29,.10);border-color:rgba(29,29,29,.16);color:var(--on);font-weight:500}
+.rb{width:40px;height:40px;border-radius:50%;background:var(--s2);border:1px solid var(--ln);display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.fld{height:40px;border-radius:999px;background:var(--s1);border:1px solid var(--ln);display:flex;align-items:center;gap:9px;padding:0 16px;color:var(--ink3);font-size:13px}
+.chip{height:24px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font:500 11.5px var(--f);background:var(--s3);color:var(--ink2);white-space:nowrap}
+.chip.ok{background:#262626;color:var(--l)} .chip.dk{background:rgba(29,29,29,.12);color:var(--on)} .chip.warn{background:rgba(242,179,61,.12);color:#F2B33D}
+.pills{display:flex;gap:6px;flex-wrap:nowrap} .pill{height:36px;padding:0 15px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;background:var(--s1);border:1px solid var(--ln);color:var(--ink2);font:500 12.5px var(--f);white-space:nowrap}
+.pill b{font-weight:500;color:var(--ink3);font-size:11.5px} .pill.on{background:var(--l);color:var(--on);border-color:var(--l);font-weight:600} .pill.on b{color:rgba(29,29,29,.6)}
+.seg{display:inline-flex;padding:4px;gap:2px;border-radius:999px;background:var(--s1);border:1px solid var(--ln)} .seg span{padding:6px 14px;border-radius:999px;color:var(--ink2);font-size:12.5px} .seg span.on{background:var(--l);color:var(--on);font-weight:600}
+.bar{height:7px;border-radius:4px;background:var(--s3);overflow:hidden} .bar i{display:block;height:100%;border-radius:4px;background:var(--l)} .bar.w i{background:#CFCFC8}
+.ring{position:relative;display:inline-flex;flex:none} .ring svg{width:100%;height:100%} .ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 15px var(--f)}
+.sw{width:40px;height:23px;border-radius:12px;background:var(--s3);position:relative;flex:none} .sw::after{content:"";position:absolute;top:3.5px;left:4px;width:16px;height:16px;border-radius:50%;background:#8F8F89}
+.sw.on{background:var(--l)} .sw.on::after{left:20px;background:var(--on)}
+.imp{display:inline-flex;gap:3px} .imp i{width:12px;height:4px;border-radius:2px;background:#333} .imp i.f{background:var(--l)}
+.area{display:block;width:100%;height:100%}
+.pbars{display:flex;gap:12px;align-items:stretch} .pb{flex:1;display:flex;flex-direction:column;gap:8px;align-items:center}
+.pbt{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center} .pb i{display:block;width:100%;max-width:38px;border-radius:999px;background:#2E2E2E;position:relative}
+.pb.hi i{background:var(--l)} .pb span{font-size:11px;color:var(--ink3)} .pb.hi span{color:var(--ink)}
+.pb em{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#F6F6F1;color:var(--on);font:700 11px var(--f);font-style:normal;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--ln);font-size:12.5px;color:var(--ink2)} .kv b{color:var(--ink);font-weight:500}
+.mono{font-family:Consolas,'SF Mono',monospace;font-size:11.5px}
+
+.col>.chip{align-self:flex-start}
+.rad{width:18px;height:18px;border-radius:50%;border:1.5px solid #444;flex:none;position:relative}.rad.on{border-color:var(--l)}.rad.on::after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--l)}
+.tag{font:600 10.5px var(--f);letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+</style><style>
+.win2{width:1460px;height:900px;display:grid;grid-template-rows:68px 1fr;overflow:hidden;background:var(--bg)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 0 0 20px}
+.top .br{display:flex;align-items:center;gap:10px;font:700 15px var(--f)} .top .br span{width:30px;height:30px;border-radius:9px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23000%22/%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%235A0614%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3123A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M1.5%201.5H76.5L98.5%2023.5V98.5H23.5L1.5%2076.5Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23FF1438%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22miter%22/%3E%3Cg%20transform%3D%22translate%2825%2025%29%20scale%28.5%29%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M44%2020h18l28%2030-28%2030H44l28-30z%22/%3E%3Cpath%20d%3D%22M12%2020h18l28%2030-28%2030H12l28-30z%22/%3E%3C/g%3E%3C/svg%3E") center/cover}
+.tnav{display:flex;gap:2px;padding:5px;border-radius:999px;background:#141414;border:1px solid var(--ln)}
+.tnav a{height:38px;padding:0 13px;border-radius:999px;display:flex;align-items:center;gap:7px;color:var(--ink2);font:500 13px var(--f);white-space:nowrap}
+.tnav a.on{background:var(--l);color:var(--on);font-weight:600}
+.tr{display:flex;align-items:center;justify-content:flex-end;gap:8px} .tr .rb{width:38px;height:38px}
+.tr .av{width:38px;height:38px;border-radius:50%;background:url(data:image/png;base64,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) center/cover;margin-left:4px}
+.wbx{display:flex;color:#8E8E88;margin-left:10px;align-self:flex-start} .wbx b{width:44px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:14px}
+.body{display:grid;min-height:0} .body.p-open{grid-template-columns:248px 1fr} .body.p-closed{grid-template-columns:76px 1fr} .body.p-none{grid-template-columns:1fr}
+.pan{margin:4px 0 22px 20px;border-radius:24px;background:#131313;border:1px solid var(--ln);display:flex;flex-direction:column;padding:16px 12px;min-height:0}
+.pan .ph{display:flex;align-items:center;gap:10px;padding:2px 6px 4px} .pan .ph b{font:700 16px var(--f);flex:1}
+.pan .fold{width:30px;height:30px;border-radius:10px;background:#1E1E1E;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.pan p{font-size:12px;color:var(--ink3);padding:0 6px 12px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+.pan .it{height:44px;border-radius:14px;display:flex;align-items:center;gap:11px;padding:0 6px;color:var(--ink2);font-size:13.5px}
+.pan .it .tl{width:32px;height:32px} .pan .it.on{background:#1C1C1C;color:var(--ink);font-weight:500} .pan .it.on .tl{background:var(--l)} .pan .it.on .tl .i{stroke:var(--on)}
+.p-closed .pan{padding:14px 9px;align-items:center} .p-closed .pan .ph b,.p-closed .pan p,.p-closed .pan .it span.tx{display:none} .p-closed .pan .ph{padding:0 0 10px;border-bottom:1px solid var(--ln);margin-bottom:8px}
+.p-closed .pan .it{padding:0;justify-content:center;width:46px} .p-closed .pan .it .tl{width:40px;height:40px;border-radius:13px}
+.calm .c.hero{background:radial-gradient(110% 160% at 12% 0%,#FF6B80 0%,#FF1438 45%,#F0102F 100%)}
+.ct2{padding:4px 26px 24px 20px;overflow:hidden;display:flex;flex-direction:column;gap:16px;min-height:0}
+</style><style>.calm .c{background:var(--s1)}.calm .sw.on{background:#EDEDE6}.calm .sw.on::after{background:#1D1D1D}
+.ck{width:22px;height:22px;border-radius:7px;border:1.5px solid #3A3A3A;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ck:not(.on) .i{display:none}.ck.on{background:#EDEDE6;border-color:#EDEDE6}.ck.on .i{stroke:#1D1D1D;width:14px;height:14px;stroke-width:2.6}
+.gain{font:600 12px var(--f);color:var(--ink)}.gain small{color:var(--ink3);font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--l);display:inline-block;flex:none}
+.step{display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:13px}.step b{width:26px;height:26px;border-radius:50%;border:1.5px solid #333;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.step.on{color:var(--ink)}.step.on b{background:#EDEDE6;border-color:#EDEDE6;color:#1D1D1D}.step.done b{border-color:var(--l);color:var(--l)}
+.lvl{display:inline-flex;padding:4px;border-radius:999px;background:#111;border:1px solid var(--ln)}.lvl span{padding:7px 14px;border-radius:999px;color:var(--ink3);font-size:12.5px}
+.lvl span.on{background:#2A2A2A;color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.meter{height:6px;border-radius:3px;background:#262626;overflow:hidden}.meter i{display:block;height:100%;border-radius:3px;background:#DCDCD5}
+</style><style>
+/* barre du haut : tout centré verticalement, un seul logo lime */
+.top{padding:0 0 0 24px}.wbx{align-self:center;margin-left:6px}
+.tr .av{background:#232323;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font:600 12.5px var(--f);color:var(--ink2)}
+/* panneau : même hauteur de départ que le titre, élément actif neutre */
+.pan{margin:0 0 24px 24px;padding:14px 10px}.pan .ph{padding:4px 8px 12px;border-bottom:1px solid var(--ln);margin-bottom:8px}.pan .ph b{font:600 14px var(--f)}
+.pan p{display:none}.pan .it{padding:0 8px}.pan .it.on{background:#1E1E1E}.pan .it.on .tl{background:#2E2E2E}.pan .it.on .tl .i{stroke:var(--ink)}
+.p-closed .pan .ph{padding:4px 0 12px}
+.ct2{padding:0 24px 24px 24px;gap:16px}
+.body.p-none .ct2{padding-left:24px}
+/* moins de lime : icônes et sélecteurs neutres, le lime reste pour la carte héros, les données et l'action principale */
+.tl.g .i{stroke:var(--ink)} .seg span.on{background:#2C2C2C;color:var(--ink);font-weight:500}
+.c{padding:22px 24px} .calm .c{background:var(--s1)}
+.hd{display:flex;align-items:flex-end;gap:10px;min-height:56px}.hd .h1{font-size:26px}.hd .mut{font-size:13px;margin-top:4px;display:block}
+.hrow{grid-auto-rows:220px}.hz{height:100%;padding:0 28px;display:flex;align-items:center}.hz .mk{right:-34px;top:-44px;width:236px;height:274px}
+.ht{font:700 25px/1.15 var(--f);letter-spacing:-.025em}.hs{color:rgba(29,29,29,.7);font-size:13.5px}
+.cardh{display:flex;align-items:center;gap:10px;height:34px}.cardh .h2{flex:1}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lst .row{gap:14px;padding:0;height:52px;border-top:1px solid var(--ln)}
+.fill{flex:1;min-height:0;display:flex;flex-direction:column}
+</style><style>
+/* ── échelle d'arrondis : 24 cartes et panneau · 14 éléments dans une carte · 12 tuiles · 8 cases · pilule pour tout ce qui se clique ── */
+.c,.pan{border-radius:24px}
+.pan .it{border-radius:14px}
+.tl,.p-closed .pan .it .tl{width:34px;height:34px;border-radius:12px}
+.top .br span{border-radius:10px}
+.ck{border-radius:8px}
+.meter,.meter i{border-radius:999px}
+.pan .fold{border-radius:999px}
+.stepbar{border-radius:999px;padding:12px 26px}
+/* ── grille verticale : barre 68 · en-tête 56 · gouttière 16 ; panneau et en-tête partent du même point ── */
+.ct2{padding:0 24px 24px 24px;gap:16px}
+.pan{margin:0 0 24px 24px;padding:0 10px 12px}
+.pan .ph{height:56px;padding:0 6px 0 10px;margin:0 0 8px;align-items:center;border-bottom:1px solid var(--ln)}
+.p-closed .pan .ph{padding:0;justify-content:center}
+.hd{height:56px;min-height:0;align-items:center}
+.hd .chip{height:38px;padding:0 14px;font-size:12.5px}
+.cardh{height:34px}
+.c{padding:22px 24px}
+/* listes : premier trait aligné sur le titre, colonnes alignées à droite */
+.lst .row:last-child{border-bottom:0}
+</style><style>
+.strip{display:grid;grid-template-columns:repeat(4,1fr);padding:0}.strip>div{padding:22px 26px;border-left:1px solid var(--ln)}.strip>div:first-child{border-left:0}
+.lbl{font-size:12.5px;color:var(--ink3)}.xl{font:700 40px/1 var(--f);letter-spacing:-.035em}.xl small{font-size:15px;font-weight:500;color:var(--ink3);margin-left:4px;letter-spacing:0}
+.lst.tall .row{height:64px}.hero .xl small{color:rgba(29,29,29,.55)}.hero .lbl{color:rgba(29,29,29,.6)}
+.vs{width:1px;align-self:stretch;background:rgba(29,29,29,.14)}
+.leg{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2)}.leg i{width:14px;height:3px;border-radius:2px;background:var(--l)}
+</style><style>
+.tnav a.on{background:#EDEDE6;color:#141414}
+.win2{background:#080808}.calm .c:not(.hero),.pan,.calm .c.hero.dk{background:#151515!important;border:0}
+.ct2{gap:20px}.ct2 div[style*="grid"]{gap:20px!important}
+.hd{height:84px}.hd .h1{font-size:42px;letter-spacing:-.04em}.hd .mut{font-size:14px}
+.big{font-size:44px}.big small{font-size:17px}.xl{font-size:44px}.h2{font-size:17px}.cardh .mut{font-size:14px;color:var(--ink)}.ht{font-size:30px}
+.pan .ph{height:84px}.pan .ph b{font-size:17px}
+</style><style>
+.hero{background:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.06),rgba(255,255,255,0) 55%),#151515!important;color:var(--ink);border:0}
+.hero .chip.dk{background:#262626;color:var(--ink2)}.hero .hs,.hero .lbl,.hero .xl small{color:var(--ink3)}.hero .vs{background:rgba(255,255,255,.08)}
+.hero svg circle:first-child{stroke:#262626}.hero svg circle:last-child{stroke:#FF1438}
+.hero .btn.dark{background:var(--l);color:var(--on)}.hero .btn.dark .i{stroke:var(--on)}.hero .btn.onl{background:var(--s2);border-color:var(--ln);color:var(--ink)}
+.hero .mk{background:rgba(255,255,255,.03)}
+</style><style>
+.stepbar{border-radius:24px!important;padding:16px 24px!important}
+.btn.cta{height:46px;padding:0 24px;font-size:14px}
+.pk .kv:first-of-type{border-top:1px solid var(--ln)}
+</style><style>
+/* colonne gauche = 248 px : le logo est sur l'axe des icônes du panneau ; le menu principal démarre au bord du contenu */
+.top{grid-template-columns:248px 1fr auto;padding:0}
+.top .br{padding-left:42px}
+.tnav{justify-self:start;margin-left:24px}
+.tr{padding-right:0}
+</style><style>.pan{position:relative;overflow:hidden}.pan>*{position:relative;z-index:1}.pan::after{content:"";position:absolute;left:-40px;bottom:-110px;width:300px;height:350px;background:rgba(255,255,255,0.07);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M44%2020h18l28%2030-28%2030H44l28-30z%22/%3E%3Cpath%20d%3D%22M12%2020h18l28%2030-28%2030H12l28-30z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M44%2020h18l28%2030-28%2030H44l28-30z%22/%3E%3Cpath%20d%3D%22M12%2020h18l28%2030-28%2030H12l28-30z%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-10deg);pointer-events:none;z-index:0}.hero .mk{display:none!important}</style><style>
+.topb{display:grid;grid-template-columns:248px 1fr auto;align-items:center;height:68px}
+.topb .br{padding-left:42px;display:flex;align-items:center;gap:10px;font:700 15px var(--f)}.topb .br span{width:30px;height:30px;border-radius:10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%23000%22/%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%235A0614%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3123A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M1.5%201.5H76.5L98.5%2023.5V98.5H23.5L1.5%2076.5Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23FF1438%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22miter%22/%3E%3Cg%20transform%3D%22translate%2825%2025%29%20scale%28.5%29%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M44%2020h18l28%2030-28%2030H44l28-30z%22/%3E%3Cpath%20d%3D%22M12%2020h18l28%2030-28%2030H12l28-30z%22/%3E%3C/g%3E%3C/svg%3E") center/cover}
+.topb .fld{justify-self:start;margin-left:24px;width:380px;height:40px}
+.topb .tr{display:flex;align-items:center;gap:8px}.topb .av{width:38px;height:38px;border-radius:50%;background:#232323;display:flex;align-items:center;justify-content:center;font:600 12.5px var(--f);color:var(--ink2)}
+.nav .it{height:44px;border-radius:14px;display:flex;align-items:center;gap:11px;padding:0 8px;color:var(--ink2);font-size:14px}
+.nav .it.on{background:#1E1E1E;color:var(--ink);font-weight:500}.nav .it.on .tl{background:#2E2E2E}.nav .it.on .tl .i{stroke:var(--ink)}
+.nav .it .n{margin-left:auto;font-size:11.5px;color:var(--ink3)}.nav hr{border:0;border-top:1px solid var(--ln);margin:8px 6px}
+.pan.nav{padding:12px 10px}
+.tabs{display:inline-flex;align-self:flex-start;gap:2px;padding:5px;border-radius:999px;background:#151515}
+.tabs a{height:36px;padding:0 15px;border-radius:999px;display:flex;align-items:center;color:var(--ink2);font:500 13px var(--f)}.tabs a.on{background:#EDEDE6;color:#141414;font-weight:600}
+.subs{margin:2px 0 6px 25px;padding-left:16px;border-left:1px solid #2A2A2A;display:flex;flex-direction:column;gap:2px}
+.subs a{height:34px;border-radius:10px;display:flex;align-items:center;padding:0 12px;color:var(--ink3);font-size:13px}.subs a.on{background:#1E1E1E;color:var(--ink);font-weight:500}
+.mega{position:absolute;top:62px;left:330px;width:600px;padding:14px;border-radius:24px;background:#1A1A1A;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);display:grid;grid-template-columns:1fr 1fr;gap:4px;z-index:5}
+.mega .mi{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px}.mega .mi.on{background:#242424}.mega .mi b{font-weight:500;display:block}.mega .mi span.d{font-size:12px;color:var(--ink3)}
+.shade{position:absolute;inset:68px 0 0 0;background:rgba(0,0,0,.45);z-index:4}
+</style><style>.pan.nav{position:relative;overflow:hidden}.pan.nav>*{position:relative;z-index:1}.pan.nav::after{left:auto!important;right:-34px;bottom:-58px!important;width:160px!important;height:186px!important}</style><style>
+@keyframes fxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxPulse{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.2)}}
+@keyframes fxReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxSheen{0%{transform:translateX(-130%) skewX(-18deg)}22%,100%{transform:translateX(230%) skewX(-18deg)}}
+body.fx .ct2 .fxi{animation:fxUp .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
+body.fx svg.area{animation:fxReveal 1.1s cubic-bezier(.3,.6,.2,1) both .25s}
+/* cartes : liseré de lumière en haut, élévation et reflet qui suit la souris */
+.calm .c{transition:transform .25s ease,box-shadow .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.calm .c:not(.hero):hover,.calm .c.hov{background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),rgba(255,255,255,0) 45%),#151515!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px rgba(0,0,0,.45);transform:translateY(-2px)}
+/* lignes de liste */
+.lst .row{margin:0 -12px;padding:0 12px;border-radius:12px;transition:background .15s}.lst .row:hover,.lst .row.hov{background:rgba(255,255,255,.035)}
+/* boutons : anneau net au survol, léger enfoncement au clic */
+.btn{transition:box-shadow .2s,transform .12s,background .2s}
+.btn.pri:hover,.btn.pri.hov,.hero .btn.dark:hover,.hero .btn.dark.hov{box-shadow:0 0 0 2px #151515,0 0 0 3.5px #FF1438;transform:translateY(-1px)}
+.btn.sec:hover,.btn.sec.hov{background:#2A2A2A}.btn:active{transform:scale(.97)}
+/* menu : survol doux, repère lime sur la page active */
+.nav .it{transition:background .2s,color .2s}.nav .it:not(.on):hover,.nav .it.hov{background:#1A1A1A;color:var(--ink)}
+.subs a{position:relative;transition:color .2s}.subs a:not(.on):hover,.subs a.hov{color:var(--ink)}
+.subs a.on::before{content:"";position:absolute;left:-17.5px;top:9px;bottom:9px;width:2px;border-radius:2px;background:#FF1438}
+/* « en direct » qui respire, point lumineux au bout des courbes */
+.dot{position:relative}.dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #FF1438;animation:fxPulse 1.8s ease-out infinite}
+.fxend{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF1438;box-shadow:0 0 0 3px #151515;z-index:2;pointer-events:none}
+.fxend::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #FF1438;animation:fxPulse 1.8s ease-out infinite}
+/* texture : grain très fin sur toute la fenêtre */
+.win2::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+@keyframes fxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxPulse{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.2)}}
+@keyframes fxReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxSheen{0%{transform:translateX(-130%) skewX(-18deg)}22%,100%{transform:translateX(230%) skewX(-18deg)}}
+body.fx .ct2 .fxi{animation:fxUp .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
+body.fx svg.area{animation:fxReveal 1.1s cubic-bezier(.3,.6,.2,1) both .25s}
+/* cartes : liseré de lumière en haut, élévation et reflet qui suit la souris */
+.calm .c{transition:transform .25s ease,box-shadow .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.calm .c:not(.hero):hover,.calm .c.hov{background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),rgba(255,255,255,0) 45%),#151515!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px rgba(0,0,0,.45);transform:translateY(-2px)}
+/* lignes de liste */
+.lst .row{margin:0 -12px;padding:0 12px;border-radius:12px;transition:background .15s}.lst .row:hover,.lst .row.hov{background:rgba(255,255,255,.035)}
+/* boutons : anneau net au survol, léger enfoncement au clic */
+.btn{transition:box-shadow .2s,transform .12s,background .2s}
+.btn.pri:hover,.btn.pri.hov,.hero .btn.dark:hover,.hero .btn.dark.hov{box-shadow:0 0 0 2px #151515,0 0 0 3.5px #FF1438;transform:translateY(-1px)}
+.btn.sec:hover,.btn.sec.hov{background:#2A2A2A}.btn:active{transform:scale(.97)}
+/* menu : survol doux, repère lime sur la page active */
+.nav .it{transition:background .2s,color .2s}.nav .it:not(.on):hover,.nav .it.hov{background:#1A1A1A;color:var(--ink)}
+.subs a{position:relative;transition:color .2s}.subs a:not(.on):hover,.subs a.hov{color:var(--ink)}
+.subs a.on::before{content:"";position:absolute;left:-17.5px;top:9px;bottom:9px;width:2px;border-radius:2px;background:#FF1438}
+/* « en direct » qui respire, point lumineux au bout des courbes */
+.hd .dot{position:relative}.hd .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #FF1438;animation:fxPulse 1.8s ease-out infinite}
+.fxend{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF1438;box-shadow:0 0 0 3px #151515;z-index:2;pointer-events:none}
+.fxend::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #FF1438;animation:fxPulse 1.8s ease-out infinite}
+/* texture : grain très fin sur toute la fenêtre */
+.win2::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+@keyframes fxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fxPulse{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(2.2)}}
+@keyframes fxReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxSheen{0%{transform:translateX(-130%) skewX(-18deg)}22%,100%{transform:translateX(230%) skewX(-18deg)}}
+body.fx .ct2 .fxi{animation:fxUp .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
+body.fx svg.area{animation:fxReveal 1.1s cubic-bezier(.3,.6,.2,1) both .25s}
+/* cartes : liseré de lumière en haut, élévation et reflet qui suit la souris */
+.calm .c{transition:transform .25s ease,box-shadow .25s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.calm .c:not(.hero):hover,.calm .c.hov{background:radial-gradient(440px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.07),rgba(255,255,255,0) 45%),#151515!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px rgba(0,0,0,.45);transform:translateY(-2px)}
+/* lignes de liste */
+.lst .row{margin:0 -12px;padding:0 12px;border-radius:12px;transition:background .15s}.lst .row:hover,.lst .row.hov{background:rgba(255,255,255,.035)}
+/* boutons : anneau net au survol, léger enfoncement au clic */
+.btn{transition:box-shadow .2s,transform .12s,background .2s}
+.btn.pri:hover,.btn.pri.hov,.hero .btn.dark:hover,.hero .btn.dark.hov{box-shadow:0 0 0 2px #151515,0 0 0 3.5px #FF1438;transform:translateY(-1px)}
+.btn.sec:hover,.btn.sec.hov{background:#2A2A2A}.btn:active{transform:scale(.97)}
+/* menu : survol doux, repère lime sur la page active */
+.nav .it{transition:background .2s,color .2s}.nav .it:not(.on):hover,.nav .it.hov{background:#1A1A1A;color:var(--ink)}
+.subs a{position:relative;transition:color .2s}.subs a:not(.on):hover,.subs a.hov{color:var(--ink)}
+.subs a.on::before{content:"";position:absolute;left:-17.5px;top:9px;bottom:9px;width:2px;border-radius:2px;background:#FF1438}
+/* « en direct » qui respire, point lumineux au bout des courbes */
+.hd .dot{position:relative}.hd .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #FF1438;animation:fxPulse 1.8s ease-out infinite}
+.fxend{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#FF1438;box-shadow:0 0 0 3px #151515;z-index:2;pointer-events:none}
+.fxend::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid #FF1438;animation:fxPulse 1.8s ease-out infinite}
+/* texture : grain très fin sur toute la fenêtre */
+.win2::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style id="fx2">
+@property --fxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes fxSpin{to{--fxa:360deg}}
+@keyframes fxPop{from{transform:scale(0)}}
+@keyframes fxPop2{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes fxDraw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes fxRip{from{opacity:.7;transform:scale(.6)}to{opacity:0;transform:scale(2.4)}}
+@keyframes fxShim{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes fxBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes fxRot{to{transform:rotate(360deg)}}
+/* 1. navigation : pilule qui glisse, page qui change en fondu */
+.pan.nav>.fxpill{position:absolute!important;z-index:0!important;left:0;top:0;border-radius:14px;background:#1E1E1E;transition:transform .45s cubic-bezier(.3,1.25,.5,1),height .3s}
+.pan.nav.fxp .it.on{background:transparent}.nav .it,.subs a{cursor:pointer}
+.ct2{transition:opacity .25s ease,transform .25s ease,filter .25s ease}.ct2.fxout{opacity:0;transform:translateY(8px);filter:blur(4px)}
+/* 2. palette de commandes en verre dépoli */
+.topb .fld{cursor:text}.topb .fld::after{content:"Ctrl K";margin-left:auto;font-size:11px;color:#8A8A84;border:1px solid #2C2C2C;border-radius:7px;padding:2px 7px}
+.fxk{position:absolute;inset:0;z-index:60;display:flex;justify-content:center;align-items:flex-start;padding-top:96px;background:rgba(8,8,8,.66);backdrop-filter:blur(14px) saturate(.4);opacity:0;pointer-events:none;transition:opacity .2s}
+.fxk.on{opacity:1;pointer-events:auto}
+.fxkp{width:640px;background:rgba(30,30,30,.86);backdrop-filter:blur(26px) saturate(0);border:1px solid rgba(255,255,255,.09);border-radius:24px;box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.09);transform:translateY(-10px) scale(.98);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.fxk.on .fxkp{transform:none}
+.fxki{display:flex;align-items:center;gap:12px;height:62px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fxki .i{width:18px;height:18px;stroke:#9A9A94}.fxki input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:500 16px var(--f)}
+.fxki input::placeholder{color:#77776F}.fxki kbd,.fxkf kbd{font:11px var(--f);color:#8A8A84;border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:2px 7px}
+.fxkl{padding:8px 10px 6px;max-height:430px;overflow:auto}.fxkg{font-size:11.5px;color:#7A7A74;padding:12px 12px 6px;letter-spacing:.02em}
+.fxkr{display:flex;align-items:center;gap:12px;height:54px;padding:0 12px;border-radius:14px;cursor:pointer}.fxkr.on{background:rgba(255,255,255,.07)}
+.fxkr .col{flex:1;min-width:0}.fxkr b{font-weight:500;font-size:14px}.fxkr small{font-size:12px;color:#8A8A84}.fxkr mark{background:none;color:#FF1438}
+.fxkr em{font-style:normal;font-size:11.5px;color:#8A8A84}.fxkr.on em::after{content:"  ↵";color:var(--ink)}
+.fxkf{display:flex;gap:16px;align-items:center;height:44px;padding:0 20px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:#7A7A74}
+/* 3. survol des courbes */
+.fxx{position:absolute;width:1px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.28) 20%,rgba(255,255,255,.28) 80%,rgba(255,255,255,0));pointer-events:none;z-index:3;opacity:0;transition:opacity .15s}
+.fxxd{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#FF1438;box-shadow:0 0 0 3px #151515,0 0 0 4.5px rgba(255,255,255,.25);pointer-events:none;z-index:4;opacity:0;transition:opacity .15s}
+.fxxb{position:absolute;transform:translate(-50%,calc(-100% - 16px));background:#242424;border:1px solid #333;border-radius:12px;padding:7px 11px;font-size:12px;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.5);pointer-events:none;z-index:5;opacity:0;transition:opacity .15s;display:flex;gap:8px;align-items:baseline}
+.fxxb b{font:700 15px var(--f);color:var(--ink)}.fxxb span{color:#8A8A84}
+.fxh .fxx,.fxh .fxxd,.fxh .fxxb{opacity:1}
+/* 4. lumière qui tourne autour de la carte du pack */
+.fxbeam{position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--fxa),rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 230deg,rgba(255,255,255,.18) 290deg,rgba(255,255,255,.85) 340deg,rgba(255,255,255,0) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:fxSpin 7s linear infinite}
+/* 5. relief 3D et sélection des packs */
+.pk{cursor:pointer;transition:transform .18s ease-out,box-shadow .25s!important;will-change:transform}
+.pk.sel{box-shadow:inset 0 0 0 1.5px #EDEDE6,0 22px 44px rgba(0,0,0,.45)!important}
+.rad.on::after{animation:fxPop .4s cubic-bezier(.3,1.7,.5,1)}
+.btn.fxgo{background:#FF1438!important;color:#1D1D1D!important;transition:background .3s,color .3s}.btn.fxgo .i{stroke:#1D1D1D!important}
+/* 6. cases animées */
+.lst .ck{position:relative;cursor:pointer}.ck.on{animation:fxPop2 .32s ease}.ck.on .i{stroke-dasharray:24;animation:fxDraw .35s ease .05s both}
+.fxrip{position:absolute;inset:-2px;border-radius:10px;border:1.5px solid #EDEDE6;pointer-events:none;animation:fxRip .5s ease-out forwards}
+/* 7. notifications et boutons qui chargent */
+.fxt{position:absolute;right:24px;bottom:24px;z-index:61;width:390px;padding:16px 16px 20px;border-radius:20px;background:rgba(36,36,36,.82);backdrop-filter:blur(24px) saturate(0);
+  border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.09);display:flex;gap:12px;align-items:flex-start;
+  transform:translateY(18px) scale(.98);opacity:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.fxt.on{opacity:1;transform:none}.fxt .ok{width:34px;height:34px;border-radius:12px;background:#FF1438;display:flex;align-items:center;justify-content:center;flex:none}
+.fxt .ok svg{width:16px;height:16px}.fxt .col{flex:1;min-width:0;gap:2px}.fxt b{font-weight:600;font-size:14px}.fxt small{font-size:12.5px;color:#9A9A94;line-height:1.4}
+.fxt .btn{height:30px}.fxt>i{position:absolute;left:16px;right:16px;bottom:9px;height:2px;border-radius:2px;background:rgba(255,255,255,.10);overflow:hidden}
+.fxt>i::after{content:"";position:absolute;inset:0;background:#EDEDE6;transform-origin:left;animation:fxBar 6s linear forwards}
+.btn.fxload{pointer-events:none}.fxspin{width:15px;height:15px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:fxRot .7s linear infinite;flex:none}
+/* 8. squelettes pendant l'analyse */
+.lst.fxsk>.row{position:relative;pointer-events:none}.lst.fxsk>.row>*{visibility:hidden}
+.lst.fxsk>.row::before{content:"";position:absolute;left:12px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:12px;background:#1E1E1E}
+.lst.fxsk>.row::after{content:"";position:absolute;left:58px;right:34%;top:50%;height:10px;margin-top:-5px;border-radius:6px;
+  background:linear-gradient(90deg,#1D1D1D 0%,#1D1D1D 30%,#2C2C2C 50%,#1D1D1D 70%,#1D1D1D 100%);background-size:200% 100%;animation:fxShim 1.3s linear infinite}
+.lst.fxsk>.row:nth-child(2n)::after{right:46%}.lst.fxsk>.row:nth-child(3n)::after{right:40%}
+@media (prefers-reduced-motion:reduce){.fxbeam{display:none}}
+</style><style id="fx3">
+@keyframes fxTick{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes fxIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.fxtick{display:inline-block;animation:fxTick .45s cubic-bezier(.2,.8,.2,1)}
+/* fond qui recule quand un panneau s'ouvre */
+.win2>.topb,.win2>.body{transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+.win2.fxback>.topb,.win2.fxback>.body{transform:scale(.985);filter:brightness(.42) saturate(0)}
+.fxov{position:absolute;inset:0;z-index:58;opacity:0;pointer-events:none;transition:opacity .3s}.fxov.on{opacity:1;pointer-events:auto}
+/* application d'un pack */
+.fxm{position:absolute;left:50%;top:50%;z-index:62;width:540px;transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s;
+  background:#191919;border:1px solid #262626;border-radius:24px;box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);padding:26px 28px}
+.fxm.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.fxm h3{font:700 22px var(--f);letter-spacing:-.015em;margin:0}.fxm .sub{font-size:13px;color:#9A9A94;margin-top:4px}
+.fxst{display:flex;align-items:center;gap:12px;height:44px;border-bottom:1px solid #232323;font-size:13.5px;color:#7A7A74}.fxst:last-child{border:0}
+.fxst .ic{width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex:none}.fxst .ic i{width:7px;height:7px;border-radius:50%;background:#3A3A3A}
+.fxst.done{color:var(--ink)}.fxst.done .ic{border-radius:50%;background:#FF1438}.fxst.done .ic svg{width:12px;height:12px}.fxst.act{color:var(--ink);font-weight:500}.fxst .n{margin-left:auto;font-size:12px;color:#8A8A84}
+.fxbar{height:6px;border-radius:6px;background:#262626;overflow:hidden;margin:18px 0 10px}.fxbar i{display:block;height:100%;border-radius:6px;background:#FF1438;transition:width .5s cubic-bezier(.3,.6,.2,1)}
+.fxfin{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 2px;animation:fxIn .45s cubic-bezier(.2,.8,.2,1)}
+/* panneau de détail */
+.fxd{position:absolute;top:12px;right:12px;bottom:12px;width:520px;z-index:62;background:#161616;border:1px solid #252525;border-radius:24px;box-shadow:-30px 0 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+  transform:translateX(calc(100% + 24px));transition:transform .45s cubic-bezier(.2,.85,.2,1);display:flex;flex-direction:column;padding:22px 24px}
+.fxd.on{transform:none}.fxd .hdr{display:flex;align-items:center;gap:12px}.fxd .x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#9A9A94}
+.fxd .lstd{flex:1;overflow:auto;margin:14px -12px 0;padding:0 12px}.fxd .rw{display:flex;align-items:center;gap:12px;min-height:62px;border-bottom:1px solid #222;margin:0 -12px;padding:0 12px;border-radius:12px;transition:background .15s}
+.fxd .rw:hover{background:rgba(255,255,255,.03)}.fxd .rw .col{flex:1;min-width:0;gap:2px}.fxd .rw b{font-weight:500;font-size:13.5px}.fxd .rw small{font-size:12px;color:#8A8A84}
+.fxd .ft{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid #232323;margin-top:6px;min-height:46px}
+.sw{cursor:pointer;transition:background .25s}.sw::after{transition:left .35s cubic-bezier(.3,1.5,.5,1),background .25s,width .2s}.sw:active::after{width:20px}
+/* infobulle riche */
+.fxtip{position:absolute;z-index:63;width:300px;background:#1E1E1E;border:1px solid #2E2E2E;border-radius:18px;padding:16px;box-shadow:0 24px 50px rgba(0,0,0,.55);
+  opacity:0;transform:translateY(6px);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fxtip.on{opacity:1;transform:none;pointer-events:auto}.fxtip::before{content:"";position:absolute;top:-6px;right:44px;width:12px;height:12px;background:#1E1E1E;border-left:1px solid #2E2E2E;border-top:1px solid #2E2E2E;transform:rotate(45deg)}
+.fxtip .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+/* menu clic droit */
+.fxcm{position:absolute;z-index:64;width:250px;padding:6px;background:rgba(30,30,30,.9);backdrop-filter:blur(22px) saturate(0);border:1px solid rgba(255,255,255,.09);border-radius:16px;
+  box-shadow:0 24px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);transform-origin:top left;animation:fxIn .18s cubic-bezier(.2,.8,.2,1)}
+.fxcm a{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:10px;font-size:13px;color:var(--ink);cursor:pointer}.fxcm a:hover,.fxcm a.hov{background:rgba(255,255,255,.07)}
+.fxcm a kbd{margin-left:auto;font:11px var(--f);color:#7A7A74}.fxcm hr{border:0;border-top:1px solid rgba(255,255,255,.07);margin:5px 6px}.fxcm a.warn{color:#F2B33D}
+/* speed test en direct */
+.fxdim{opacity:.35;transition:opacity .3s}.fxact .xl{color:var(--ink)}
+/* maintenir pour confirmer */
+.btn.fxhold{position:relative;overflow:hidden;background:#262626!important;color:var(--ink)!important;user-select:none;cursor:pointer}
+.btn.fxhold .fl{position:absolute;inset:0;background:#FF1438;color:#1D1D1D;display:flex;align-items:center;justify-content:center;gap:8px;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.fxwarn{font-size:12.5px;color:#F2B33D;margin-right:6px}
+/* démarrage */
+.topb .br{cursor:pointer}
+</style><style id="fx4">
+/* ===== aucun contour, partout ===== */
+.c,.pan,.fld,.seg,.btn,.rb,.tr .av,.lvl,.pill,.tnav,.step b,.fxkp,.fxt,.fxcm,.fxm,.fxd,.fxtip,.fxxb,.fxtip::before{border-color:transparent!important}
+.fxkp,.fxt,.fxcm,.fxm,.fxd,.fxtip,.fxxb,.fxtip::before{border:0!important}
+.fld,.seg,.rb,.tr .av{background:#151515!important}.pan{background:#111!important}.step:not(.on):not(.done) b{background:#262626!important}
+.lvl span.on{box-shadow:none!important}.mega{box-shadow:0 30px 80px rgba(0,0,0,.6)!important}
+.fxkp{box-shadow:0 40px 90px rgba(0,0,0,.6)!important}.fxt{box-shadow:0 30px 70px rgba(0,0,0,.6)!important}.fxcm{box-shadow:0 24px 50px rgba(0,0,0,.55)!important}
+.fxm{box-shadow:0 40px 90px rgba(0,0,0,.65)!important}.fxd{box-shadow:-30px 0 80px rgba(0,0,0,.55)!important}.fxtip{background:#222!important}.fxtip::before{background:#222!important}
+.fxki kbd,.fxkf kbd,.topb .fld::after{border:0!important;background:rgba(255,255,255,.07)}
+.calm .c{box-shadow:none!important}.calm .c:not(.hero):hover,.calm .c.hov{box-shadow:0 22px 44px rgba(0,0,0,.45)!important}
+.calm .c.pk.sel,.calm .c.pk.sel:hover{box-shadow:0 22px 44px rgba(0,0,0,.45)!important;background:#1E1E1E!important}
+.btn.pri:hover,.btn.pri.hov,.hero .btn.dark:hover,.hero .btn.dark.hov{box-shadow:0 12px 26px rgba(0,0,0,.45)!important;filter:brightness(1.08)}
+.ck{border:0!important;background:#2A2A2A}.ck.on{background:#EDEDE6}
+.rad{border:0!important;background:#2A2A2A}.rad.on{background:#FF1438}.rad.on::after{inset:5.5px!important;background:#1D1D1D!important}
+.fxrip{border:0!important;background:rgba(237,237,230,.22);border-radius:50%!important}
+.fxxd{box-shadow:0 0 0 3px #151515!important}
+.fxend::after,.dot::after,.hd .dot::after{display:none!important}
+@keyframes fxBreath{50%{transform:scale(1.35)}}.fxend,.hd .dot{animation:fxBreath 1.8s ease-in-out infinite}
+/* ===== série 4 ===== */
+@keyframes fxPopIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fxBadge{0%{transform:scale(0)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes fxBlink{50%{opacity:0}}
+/* avant / après */
+.fxcmp{position:relative;height:210px;border-radius:16px;background:#111;overflow:hidden;margin-top:16px;cursor:ew-resize;user-select:none}
+.fxcmp svg{position:absolute;inset:18px 0 18px 0;width:100%;height:calc(100% - 36px)}.fxcmp .l1{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.fxcmp .l2{clip-path:inset(0 0 0 var(--x))}
+.fxcmp .hd2{position:absolute;top:0;bottom:0;left:var(--x);width:1px;background:rgba(255,255,255,.22)}
+.fxcmp .kn{position:absolute;top:50%;left:var(--x);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#EDEDE6;color:#1D1D1D;display:flex;align-items:center;justify-content:center;font:700 13px var(--f);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.fxcmp .tg{position:absolute;top:12px;font-size:11.5px;color:#8A8A84;background:#1C1C1C;border-radius:999px;padding:3px 10px}
+.fxba{display:flex;align-items:center;gap:10px;height:50px;border-bottom:1px solid #222;font-size:13.5px}.fxba .a{color:#7A7A74;text-decoration:line-through;text-decoration-color:#444}.fxba .b{font-weight:600}
+/* fenêtres déroulantes (notifications, profil) */
+.fxpop{position:absolute;top:62px;z-index:63;width:360px;background:#1C1C1C;border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.6);padding:8px;animation:fxPopIn .22s cubic-bezier(.2,.8,.2,1);transform-origin:top right}
+.fxpop .ph{display:flex;align-items:center;padding:10px 12px 8px}.fxpop .ph b{font:700 15px var(--f)}
+.fxpop .ni{display:flex;gap:12px;padding:10px 12px;border-radius:14px;position:relative;cursor:pointer}.fxpop .ni:hover{background:rgba(255,255,255,.04)}
+.fxpop .ni .col{flex:1;gap:2px}.fxpop .ni b{font-weight:500;font-size:13.5px}.fxpop .ni small{font-size:12px;color:#8A8A84;line-height:1.4}.fxpop .ni em{font-style:normal;font-size:11px;color:#6E6E68;white-space:nowrap}
+.fxpop .ni .u{position:absolute;right:12px;top:34px;width:8px;height:8px;border-radius:50%;background:#FF1438;transition:transform .3s,opacity .3s}.fxpop.read .ni .u{transform:scale(0);opacity:0}
+.fxpop .mi{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:12px;font-size:13.5px;cursor:pointer}.fxpop .mi:hover{background:rgba(255,255,255,.05)}.fxpop .mi kbd{margin-left:auto;font:11px var(--f);color:#7A7A74}
+.fxpop hr{border:0;border-top:1px solid #262626;margin:6px 8px}
+.rb{position:relative;cursor:pointer}.tr .av{cursor:pointer}.fxbd{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:9px;background:#FF1438;color:#1D1D1D;font:700 10.5px/17px var(--f);text-align:center;padding:0 4px;animation:fxBadge .45s cubic-bezier(.3,1.6,.5,1) both;transition:transform .3s}
+.fxbd.gone{transform:scale(0)}
+/* raccourcis Ctrl */
+.nav .it{position:relative}.fxkb{position:absolute;right:10px;top:50%;margin-top:-11px;min-width:22px;height:22px;border-radius:7px;background:#EDEDE6;color:#1D1D1D;font:700 11.5px/22px var(--f);text-align:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+body.fxkeys .fxkb{opacity:1;transform:none}body.fxkeys .nav .it .n{opacity:0}
+.fxkhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);z-index:63;background:#1C1C1C;border-radius:999px;padding:9px 16px;font-size:12.5px;color:#9A9A94;box-shadow:0 20px 40px rgba(0,0,0,.5);opacity:0;transition:.2s;pointer-events:none}
+body.fxkeys .fxkhint{opacity:1;transform:translateX(-50%)}.fxkhint b{color:var(--ink);font-weight:600}
+/* mode jeu compact */
+.win2>.topb,.win2>.body{transform-origin:92% 4%}
+.win2.fxmini>.topb,.win2.fxmini>.body{transform:scale(.22);opacity:0;filter:blur(6px);transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .45s,filter .45s;pointer-events:none}
+.win2.fxmini{background:radial-gradient(900px 600px at 30% 60%,#141414,#060606)!important}
+.fxw{position:absolute;top:22px;right:22px;z-index:65;width:340px;white-space:nowrap;background:rgba(22,22,22,.92);backdrop-filter:blur(20px) saturate(0);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6);padding:16px 18px;
+  opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .3s .25s,transform .45s cubic-bezier(.3,1.3,.5,1) .2s;pointer-events:none}
+.win2.fxmini .fxw{opacity:1;transform:none;pointer-events:auto}.fxw .lg{width:22px;height:22px;border-radius:7px}
+.fxw .g4{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}.fxw .g4 span{font-size:11.5px;color:#8A8A84;display:block}.fxw .g4 b{font:700 17px var(--f)}
+.fxgame-bg{position:absolute;left:0;right:0;top:50%;text-align:center;color:#3A3A36;font:600 15px var(--f);opacity:0;transition:opacity .4s .3s}.win2.fxmini .fxgame-bg{opacity:1}
+/* analyse qui s'écrit */
+.fxcaret{display:inline-block;width:2px;height:1em;background:#FF1438;margin-left:2px;vertical-align:-2px;animation:fxBlink .9s steps(1) infinite}
+/* sélection sur la courbe */
+.fxsel{position:absolute;background:rgba(255,255,255,.06);border-radius:10px;pointer-events:none;z-index:2}
+.fxselb{position:absolute;transform:translate(-50%,-100%);background:#242424;border-radius:12px;padding:7px 12px;font-size:12px;white-space:nowrap;box-shadow:0 12px 28px rgba(0,0,0,.5);z-index:6;pointer-events:none}
+.fxselb b{font-weight:700;color:var(--ink)}.fxselb span{color:#8A8A84}
+/* glisser-déposer */
+.fxlift{z-index:20;box-shadow:0 34px 70px rgba(0,0,0,.65)!important;cursor:grabbing!important;transition:none!important}
+</style><style>
+.ct2{overflow-y:auto;scrollbar-width:none}.ct2::-webkit-scrollbar{display:none}.ct2>*{flex:none}
+.sech{display:flex;align-items:baseline;gap:12px;margin:10px 0 -4px}.sech .h2{font:700 21px var(--f);letter-spacing:-.02em;flex:none}.sech .sp{flex:1}.sech>.seg,.sech>.btn{align-self:center}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px!important}
+.tcard{display:flex;flex-direction:column;gap:12px;min-height:150px;padding:26px 28px 24px!important}
+.tcard .th{display:flex;align-items:flex-start;gap:18px}.tcard .th b{flex:1;font:600 15.5px/1.4 var(--f);letter-spacing:-.005em}
+.tcard p{margin:0;font-size:13px;line-height:1.6;color:var(--ink3);max-width:440px}.tcard .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.tcard .tags .chip{height:24px;font-size:11.5px;padding:0 11px}.tcard .sw{flex:none;margin-top:1px}
+.sech{margin:22px 0 -2px}
+/* grandes surfaces sobres, petits éléments en pilule */
+.ct2 .c{border-radius:14px!important}.ct2 .c .c{border-radius:12px!important}
+/* état actif et sélection : lime, jamais blanc */
+.sw.on{background:#FF1438!important}.sw.on::after{background:#1D1D1D!important}
+.ct2 .seg span.on{background:#FF1438!important;color:#1D1D1D!important;font-weight:600}
+.spd.on{background:#FF1438!important;color:#1D1D1D!important}.spd.on small{color:#4A0612!important}
+.nd.hi{background:#FF1438!important;color:#1D1D1D}.nd.hi .col span{color:#4A0612!important}
+.chip.ink{background:#2A2A2A;color:var(--ink)}.chip.amb{background:#2A2418;color:#F2B33D}
+.ct2 .note{font-size:12.5px;color:var(--ink3)!important;line-height:1.55}.warn{color:#F2B33D}
+.big2{font:700 30px/1 var(--f);letter-spacing:-.03em}
+.pwcard{min-height:128px}.pwcard .th{align-items:center}.pwcard .col b{font:600 15px/1.35 var(--f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghrow{display:flex;align-items:center;gap:16px;height:80px;border-top:1px solid var(--ln)}.ghrow:first-child{border-top:0}.ghrow .col b{font-weight:500;font-size:14px}.ghrow .col span{font-size:12.5px;color:var(--ink3)}.ghrow .btn{height:34px}</style><style id="ui2">.topb .fld{width:600px!important;height:48px!important;font-size:14px!important;padding:0 22px!important;gap:12px!important}.topb .fld .i{width:18px;height:18px}.topb .fld::after{font-size:11.5px!important;padding:3px 9px!important}.stepbar{position:relative;overflow:hidden;background:linear-gradient(180deg,#161616,#0F0F0F)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.35)}.stepbar::before{content:"";position:absolute;width:420px;height:160px;left:50%;top:-80px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,20,56,.13),transparent);pointer-events:none}.stepbar .row{gap:16px!important;width:100%;align-items:stretch!important;position:relative}.stepbar .row>span:not(.step){display:none!important}.step{flex:1;position:relative;flex-direction:column!important;align-items:flex-start!important;gap:0!important;padding-bottom:18px;font:600 12.5px var(--f)!important}.step b{display:none!important}.step.on{color:var(--ink)!important}.step::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:9px;background:#1F1F1F;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}.step::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:0;border-radius:9px;background:linear-gradient(90deg,#C70F2C,#FF1438);box-shadow:0 0 14px rgba(255,20,56,.45),0 0 2px rgba(255,20,56,.8)}.step.done::after{width:100%}.step.on::after{width:55%;animation:sgf 1.4s cubic-bezier(.2,.8,.2,1)}@keyframes sgf{from{width:0}}.ct2 .c{border-radius:14px!important}.ct2 .c .c{border-radius:12px!important}.ct2 .seg span.on{background:#FF1438!important;color:#1D1D1D!important;font-weight:600}.sw.on{background:#FF1438!important}.sw.on::after{background:#1D1D1D!important}.ct2 .note{color:var(--ink3)!important}body[data-page=accueil] .hero{position:relative;box-shadow:0 24px 90px -18px rgba(255,20,56,.38),0 0 0 1px rgba(255,255,255,.06) inset!important;background-image:radial-gradient(120% 140% at 0% 0%,rgba(255,255,255,.34),transparent 46%),linear-gradient(135deg,#FF3A55,#E30E2E)!important}body[data-page=accueil] .hero::before{content:"";position:absolute;inset:-60px -40px auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);pointer-events:none}.ct2 .c:not(.hero):not(.abres){background-color:#141414;background-image:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 60%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 0 rgba(0,0,0,.5),0 18px 40px -26px rgba(0,0,0,.9)!important;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.ct2 .c .c:not(.hero){box-shadow:inset 0 1px 0 rgba(255,255,255,.04)!important}.ct2 > * > .c:not(.hero):hover,.ct2 .tgrid > .c:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.5),0 26px 50px -24px rgba(0,0,0,.95)!important}.btn{transition:transform .12s ease,filter .2s,background-color .2s!important}.btn:active{transform:scale(.965)}.btn.pri{box-shadow:0 6px 22px -10px rgba(255,20,56,.55),inset 0 1px 0 rgba(255,255,255,.35)}.btn.pri:hover{filter:brightness(1.06)}.sw::after{transition:transform .38s cubic-bezier(.34,1.56,.64,1),left .38s cubic-bezier(.34,1.56,.64,1),background .2s!important}.sw.on{box-shadow:0 0 14px -2px rgba(255,20,56,.45)}.ct2 svg path[stroke="#FF1438"]{filter:drop-shadow(0 0 5px rgba(255,20,56,.35))}.ct2 .ring svg circle[stroke="#FF1438"]{filter:drop-shadow(0 0 4px rgba(255,20,56,.4))}.pan.nav .it.on{background:linear-gradient(90deg,#1E1E1E,#171717)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}.pan.nav .it.on .tl{box-shadow:none!important}.pan.nav .it{transition:background .2s}.pan.nav .it:not(.on):hover{background:#161616}.ct2 .c:not(.hero):not(.abres):hover{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.055),transparent 50%),linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 60%)!important}.tcard:has(>.th>.sw){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"b tg sw" "p p p";align-items:center;column-gap:12px;row-gap:5px;min-height:0!important;padding:16px 20px 16px 22px!important}.tcard:has(>.th>.sw)>.th{display:contents}.tcard:has(>.th>.sw)>.th>b{grid-area:b;font:600 14px/1.35 var(--f)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:330px}.tcard:has(>.th>.sw)>.th>.sw{grid-area:sw;margin:0!important}.tcard:has(>.th>.sw)>.tags{grid-area:tg;margin:0!important;padding:0!important;flex-wrap:nowrap;overflow:hidden;gap:6px}.tcard:has(>.th>.sw)>.tags .chip{height:20px!important;font-size:10.5px!important;padding:0 8px!important}.tcard:has(>.th>.sw)>p{grid-area:p;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none!important;font-size:12.5px!important;line-height:1.4!important;padding-right:56px}.c.tcard.tcard.tcard[style*="display: none"]{display:none!important}.tgrid:has(>.tcard>.th>.sw){gap:12px!important}.fx5g{position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27><filter id=%27n%27><feTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/><feColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0%27/></filter><rect width=%27100%%27 height=%27100%%27 filter=%27url(%23n)%27/></svg>")}.fx5l{position:fixed;left:50%;top:-260px;width:1100px;height:520px;transform:translateX(-30%);pointer-events:none;z-index:9997;background:radial-gradient(closest-side,rgba(255,20,56,.05),transparent);mix-blend-mode:screen}.pan.nav::after{right:-22px!important;bottom:-34px!important;width:108px!important;height:126px!important}</style><style id="fx6">/* Effets choisis le 15/12 : page A (fondu glissé), squelettes A, onde, bouton qui se remplit, cascade, dialogue flou, notification, menu déployé */
+body.fx .ct2 .fxi{animation:none!important}
+body.fx .ct2{animation:fx6in .45s cubic-bezier(.2,.8,.2,1) both}
+.ct2.fxout{opacity:0!important;transform:translateY(-8px)!important;filter:none!important;transition:opacity .26s ease,transform .3s ease!important}
+@keyframes fx6in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* squelettes au chargement */
+.fx6sk{position:absolute;inset:0;z-index:6;border-radius:inherit;pointer-events:none;background-color:#151515;overflow:hidden;transition:opacity .35s ease}
+.fx6sk::before{content:"";position:absolute;left:26px;top:26px;width:38%;height:11px;border-radius:6px;background:#212121;box-shadow:0 22px 0 -1px #1D1D1D,0 52px 0 6px #1E1E1E}
+.fx6sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.045) 50%,transparent 70%);background-size:250% 100%;animation:fx6sh 1.1s linear infinite}
+.fx6sk.off{opacity:0}
+@keyframes fx6sh{from{background-position:130% 0}to{background-position:-30% 0}}
+/* onde de confirmation */
+.fx6wv{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:-1}.ct2 .c:has(>.fx6wv){isolation:isolate}
+.fx6wv i{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,20,56,.7),transparent);animation:fx6wave 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fx6wave{from{transform:scale(0);opacity:.6}to{transform:scale(22);opacity:0}}
+.sw.fx6pop{animation:fx6pop .4s cubic-bezier(.34,1.56,.64,1)}@keyframes fx6pop{50%{transform:scale(1.12)}}
+/* bouton qui se remplit */
+.btn.fx6fill{position:relative;overflow:hidden;pointer-events:none;background:#232323!important;color:var(--ink,#EDEDE6)!important;justify-content:center}
+.btn.fx6fill .fx6f{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#C70F2C,#FF1438);box-shadow:0 0 16px rgba(255,20,56,.45);overflow:hidden}
+.btn.fx6fill .fx6t{position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn.fx6fill .fx6f .fx6t{position:absolute;left:0;top:0;height:100%;justify-content:center;color:#1D1D1D}
+.btn.fx6done{background:#FF1438!important;color:#1D1D1D!important;box-shadow:0 8px 26px -8px rgba(255,20,56,.6);animation:fx6pulse .45s ease}
+.btn.fx6done svg{stroke:#1D1D1D}@keyframes fx6pulse{50%{transform:scale(1.04)}}
+/* cascade */
+.fx6cs{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(6,6,6,.6);backdrop-filter:blur(8px) saturate(.4);animation:fx6veil .3s ease both}
+.fx6cs.out{opacity:0;transition:opacity .3s}
+.fx6box{width:560px;padding:28px;border-radius:18px;background:#1A1A1A;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 90px -10px rgba(0,0,0,.9);display:grid;grid-template-columns:1fr 150px;gap:28px;align-items:center;animation:fx6dlg .45s cubic-bezier(.2,.8,.2,1) both}
+.fx6box h4{grid-column:1/-1;margin:0;font:700 19px var(--f)}.fx6box h4 small{display:block;margin-top:4px;font:400 12.5px var(--f);color:var(--ink3,#76766F)}
+.fx6l{display:flex;flex-direction:column;gap:8px}.fx6r{--k:0;display:flex;align-items:center;gap:12px;height:36px;padding:0 14px;border-radius:10px;background:#151515;font:500 12.5px var(--f);color:#76766F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx6r.on{color:#EDEDE6}.fx6c{flex:none;width:20px;height:20px;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;position:relative}
+.fx6c::before{content:"";position:absolute;inset:0;border-radius:50%;background:#FF1438;transform:scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 10px rgba(255,20,56,.5)}
+.fx6r.on .fx6c::before{transform:scale(1)}.fx6c svg{position:relative;width:11px;height:11px;fill:none;stroke:#1D1D1D;stroke-width:2.8;opacity:0;transition:opacity .2s .1s}.fx6r.on .fx6c svg{opacity:1}
+.fx6g{position:relative;width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center}.fx6g svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.fx6g circle{fill:none;stroke-width:9}.fx6g .a{stroke:#232323}.fx6g .b{stroke:#FF1438;stroke-linecap:round;stroke-dasharray:0 314;transition:stroke-dasharray .35s ease;filter:drop-shadow(0 0 5px rgba(255,20,56,.45))}
+.fx6g b{font:700 40px/1 var(--f);letter-spacing:-.03em}.fx6g small{font-size:12px;color:#76766F}
+/* dialogues : fond flouté, fenêtre qui monte */
+.dmod,.umod{backdrop-filter:blur(8px) saturate(.4)!important;animation:fx6veil .32s ease both}
+.dmod>*,.umod>*{animation:fx6dlg .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fx6veil{from{opacity:0}to{opacity:1}}@keyframes fx6dlg{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:none}}
+/* notification : arrive du bas, barre de temps lime */
+.fxt{transform:translateY(40px) scale(.98)}.fxt>i::after{background:#FF1438!important}
+/* menu qui se déploie : lignes une à une */
+.fwrap.open .fmenu>*{animation:fx6it .32s cubic-bezier(.2,.8,.2,1) both}
+.fwrap.open .fmenu>*:nth-child(2){animation-delay:.04s}.fwrap.open .fmenu>*:nth-child(3){animation-delay:.08s}.fwrap.open .fmenu>*:nth-child(4){animation-delay:.12s}.fwrap.open .fmenu>*:nth-child(5){animation-delay:.16s}.fwrap.open .fmenu>*:nth-child(6){animation-delay:.2s}
+.fmenu{transform-origin:top left}@keyframes fx6it{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+</style><script>window.FX_STATIC=true</script><style>*,*::before,*::after{animation:none!important;transition:none!important}.it,.subs a,.sw,.seg>*,.btn{cursor:pointer}</style></head><body data-page="drivers" class="calm"><div class="win2" style="position:relative"><div class="topb"><div class="br"><span></span><b class="lgt">Clutch<i></i></b></div><div class="fld"><svg class="i " viewBox="0 0 24 24"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg>Rechercher un tweak, une page…</div><div class="tr"><span class="rb"><svg class="i " viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="av">PG</span><div class="wbx"><b>–</b><b>▢</b><b>✕</b></div></div></div><div class="body p-open"><aside class="pan nav"><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Accueil</span></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Optimisations</span></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg></span><span>Réseau</span></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span><span>Système</span></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span>BIOS</span></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span>Nettoyage</span></div><div class="it on"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span>Réparation</span></div><div class="subs"><a class="">Réparations</a><a class="on">Périphériques</a></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span>Diagnostic</span></div><hr><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span><span>Presets</span></div><div class="it"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><span>Historique</span></div><span class="sp"></span></aside><main class="ct2"><div class="hd"><div><div class="h1">Périphériques Windows</div><span class="mut">Coupe les économies d’énergie (latence de réveil), supprime les périphériques inutiles. Tout est réversible.</span></div><span class="sp"></span><div class="row" style="gap:8px"><span class="btn sec" data-toast="Analyse des périphériques…"><svg class="i " viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg>Re-scanner</span></div></div>
+<div class="c strip" style="grid-template-columns:repeat(3,1fr);height:128px"><div><div><span class="lbl">Économies actives</span><div class="xl" style="margin-top:10px">6<small>/8</small></div><span class="mut3" style="font-size:12px;margin-top:8px;display:block">Windows peut les éteindre</span></div></div><div><div><span class="lbl">Inutiles</span><div class="xl" style="margin-top:10px">5<small></small></div><span class="mut3" style="font-size:12px;margin-top:8px;display:block">périphériques déconnectés</span></div></div><div><div><span class="lbl">En erreur</span><div class="xl" style="margin-top:10px">0<small></small></div><span class="mut3" style="font-size:12px;margin-top:8px;display:block">tout fonctionne</span></div></div></div>
+<div class="sech"><span class="h2">Économies d’énergie</span><span class="mut3" style="font-size:13px">interrupteur actif = réactivité constante, Windows ne l’éteint plus</span><span class="sp"></span><span class="btn pri" data-toast="Économies coupées sur 6 périphériques" data-sub="Réversible depuis cette page."><svg class="i " viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Couper sur tout (6)</span></div>
+<div class="note" style="margin:-6px 0 0 2px">Coupe-les sur ta souris, ton clavier, ta manette et ta carte réseau pour une réactivité constante. Tes périphériques de jeu sont en tête.</div>
+<div class="tgrid"><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v8a6 6 0 0 0 12 0V8a6 6 0 0 0-6-6zM12 6v4"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Souris HID Logitech G Pro X Superlight</b><span class="mut3" style="font-size:12.5px">USB · souris</span></div><span class="sw on" data-toast="Économie d’énergie réactivée"></span></div><div class="tags"><span class="chip ink">Jeu</span><span class="chip ">Coupée · réactivité constante</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7z"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Clavier HID Wooting 60HE</b><span class="mut3" style="font-size:12.5px">USB · clavier</span></div><span class="sw on" data-toast="Économie d’énergie réactivée"></span></div><div class="tags"><span class="chip ink">Jeu</span><span class="chip ">Coupée · réactivité constante</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.3 5H6.7a4 4 0 0 0-4 3.6L2 15a3 3 0 0 0 5.4 2L9 15h6l1.6 2A3 3 0 0 0 22 15l-.7-6.4A4 4 0 0 0 17.3 5z"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Manette Xbox Wireless</b><span class="mut3" style="font-size:12.5px">USB · manette</span></div><span class="sw" data-toast="Économie d’énergie coupée"></span></div><div class="tags"><span class="chip ink">Jeu</span><span class="chip amb">Windows peut l’éteindre</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Realtek PCIe 2.5GbE Family Controller</b><span class="mut3" style="font-size:12.5px">PCIe · carte réseau</span></div><span class="sw" data-toast="Économie d’énergie coupée"></span></div><div class="tags"><span class="chip ink">Jeu</span><span class="chip amb">Windows peut l’éteindre</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M10 7h4v6h-4zM12 13v8M8 21h8M9 3h6v4H9z"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Concentrateur USB racine (USB 3.2)</b><span class="mut3" style="font-size:12.5px">Contrôleur USB</span></div><span class="sw" data-toast="Économie d’énergie coupée"></span></div><div class="tags"><span class="chip amb">Windows peut l’éteindre</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M10 7h4v6h-4zM12 13v8M8 21h8M9 3h6v4H9z"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Concentrateur USB générique</b><span class="mut3" style="font-size:12.5px">Contrôleur USB</span></div><span class="sw" data-toast="Économie d’énergie coupée"></span></div><div class="tags"><span class="chip amb">Windows peut l’éteindre</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Intel Wi-Fi 6E AX211</b><span class="mut3" style="font-size:12.5px">PCIe · Wi-Fi</span></div><span class="sw" data-toast="Économie d’énergie coupée"></span></div><div class="tags"><span class="chip amb">Windows peut l’éteindre</span></div></div><div class="c tcard pwcard"><div class="th"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/></svg></span><div class="col" style="flex:1;min-width:0"><b>Casque HyperX Cloud II</b><span class="mut3" style="font-size:12.5px">USB · audio</span></div><span class="sw" data-toast="Économie d’énergie coupée"></span></div><div class="tags"><span class="chip amb">Windows peut l’éteindre</span></div></div></div>
+<div class="sech"><span class="h2">Périphériques inutiles</span><span class="mut3" style="font-size:13px">5 anciens périphériques encore enregistrés</span><span class="sp"></span><span class="btn sec" data-toast="Supprimer les 5 périphériques ?" data-sub="Ils se réinstallent automatiquement au rebranchement."><svg class="i " viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Tout supprimer (5)</span></div>
+<div class="note" style="margin:-6px 0 0 2px">Ancien GPU, casques Bluetooth, doublons USB : les supprimer évite les conflits.</div>
+<div class="c" style="padding:6px 28px!important"><div class="ghrow"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M2 7h20v10H2zM6 17v3M10 17v3M14 17v3M8 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0M16 10h2M16 14h2"/></svg></span><div class="col" style="flex:1"><b>NVIDIA GeForce GTX 1080</b><span>Ancienne carte graphique · vu il y a 8 mois</span></div><span class="chip ">Déconnecté</span><span class="btn sec" data-toast="« NVIDIA GeForce GTX 1080 » supprimé" data-sub="Il se réinstalle tout seul s’il est rebranché.">Supprimer</span></div><div class="ghrow"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z"/></svg></span><div class="col" style="flex:1"><b>Casque Bluetooth WH-1000XM4</b><span>Audio Bluetooth · vu il y a 3 mois</span></div><span class="chip ">Déconnecté</span><span class="btn sec" data-toast="« Casque Bluetooth WH-1000XM4 » supprimé" data-sub="Il se réinstalle tout seul s’il est rebranché.">Supprimer</span></div><div class="ghrow"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M10 7h4v6h-4zM12 13v8M8 21h8M9 3h6v4H9z"/></svg></span><div class="col" style="flex:1"><b>Périphérique de stockage USB (×3)</b><span>Doublons de clés USB · vu il y a 2 sem.</span></div><span class="chip ">Déconnecté</span><span class="btn sec" data-toast="« Périphérique de stockage USB (×3) » supprimé" data-sub="Il se réinstalle tout seul s’il est rebranché.">Supprimer</span></div><div class="ghrow"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v8a6 6 0 0 0 12 0V8a6 6 0 0 0-6-6zM12 6v4"/></svg></span><div class="col" style="flex:1"><b>Souris HID Razer DeathAdder</b><span>Ancienne souris · vu il y a 5 mois</span></div><span class="chip ">Déconnecté</span><span class="btn sec" data-toast="« Souris HID Razer DeathAdder » supprimé" data-sub="Il se réinstalle tout seul s’il est rebranché.">Supprimer</span></div><div class="ghrow"><span class="tl "><svg class="i " viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg></span><div class="col" style="flex:1"><b>Moniteur PnP générique</b><span>Ancien écran · vu il y a 1 an</span></div><span class="chip ">Déconnecté</span><span class="btn sec" data-toast="« Moniteur PnP générique » supprimé" data-sub="Il se réinstalle tout seul s’il est rebranché.">Supprimer</span></div></div></main></div></div><script>
+(function(){
+const S = window.FX_STATIC; const b = document.body; if(!S) b.classList.add('fx');
+let i = 0; document.querySelectorAll('.ct2 .c, .ct2 > .hd, .ct2 > .row, .ct2 > .col').forEach(el => {el.classList.add('fxi'); el.style.setProperty('--i', i++);});
+document.querySelectorAll('.c').forEach(c => c.addEventListener('mousemove', e => {const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');}));
+// point au bout des courbes
+document.querySelectorAll('svg.area').forEach(sv => {const p = sv.querySelectorAll('path')[1]; if(!p) return; const L = p.getTotalLength(), pt = p.getPointAtLength(L), vb = sv.viewBox.baseVal;
+  const host = sv.parentElement; host.style.position = 'relative'; const d = document.createElement('span'); d.className = 'fxend';
+  const hr = host.getBoundingClientRect(), sr = sv.getBoundingClientRect(); d.style.left = (sr.left - hr.left + pt.x / vb.width * sr.width) + 'px'; d.style.top = (sr.top - hr.top + pt.y / vb.height * sr.height) + 'px'; host.appendChild(d);});
+if(S) return;
+// anneaux qui se remplissent
+document.querySelectorAll('.ring svg circle:last-child').forEach(c => {const v = c.getAttribute('stroke-dasharray'); const C = v.split(' ')[1];
+  c.style.strokeDasharray = '0 ' + C; c.getBoundingClientRect(); c.style.transition = 'stroke-dasharray 1.1s cubic-bezier(.3,.6,.2,1) .3s'; requestAnimationFrame(() => c.style.strokeDasharray = v);});
+// chiffres qui montent
+document.querySelectorAll('.big, .xl, .ring b span').forEach(el => {const t = el.firstChild; if(!t || t.nodeType !== 3) return; const m = t.nodeValue.trim().match(/^(\d+)(?:,(\d+))?$/); if(!m) return;
+  const dec = m[2] ? m[2].length : 0, end = parseFloat(m[1] + '.' + (m[2] || '0')), t0 = performance.now() + 250;
+  const f = now => {const k = Math.min(1, Math.max(0, (now - t0) / 900)), e = 1 - Math.pow(1 - k, 3); t.nodeValue = (end * e).toFixed(dec).replace('.', ','); if(k < 1) requestAnimationFrame(f);}; requestAnimationFrame(f);});
+})();
+</script><script id="fx2js">
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const win=$('.win2'), main=$('.ct2'), PAGE=(location.pathname.match(/(\w+)\.html/)||[])[1]||document.body.dataset.page;
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1D" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const norm=t=>t.replace(/[’']/g,"'").replace(/\s+\d+$/,'').trim();
+const ROUTES={"Accueil":"accueil","Vue d'ensemble":"accueil","Optimisations":"tweaks","Tweaks":"tweaks","Optimiser mon PC":"accueil","Diagnostic":"surveillance","Surveillance":"surveillance","Nettoyage":"nettoyage","Fichiers inutiles":"nettoyage","Nettoyer":"nettoyage","Réseau":"speedtest","Speed test":"speedtest","Carte graphique":"gpu","Souris & clavier":"devices","Manette":"controller","Audio":"audio","Écran":"ecran","Tweaks réseau":"reseau","Carte réseau":"cartereseau","Ping & DNS":"dns","Système":"services","Services":"services","Fonctionnalités":"features","BIOS":"bios","Démarrage":"demarrage","Apps Microsoft":"debloat","Désinstalleur":"uninstall","Réparation":"reparations","Réparations":"reparations","Périphériques Windows":"drivers","Périphériques":"drivers","Latence DPC":"dpc","Stress test":"stress","Ma configuration":"config","Presets":"presets","Historique":"historique","Points de restauration":"historique"};
+const FX2=window.FX2={};
+/* 1. navigation */
+const nav=$('.pan.nav');
+const go=lbl=>{const p=ROUTES[norm(lbl)]; main.classList.add('fxout'); setTimeout(()=>{if(p&&p!==PAGE) location.href=p+'.html'; else main.classList.remove('fxout');},300);};
+if(nav){const pill=document.createElement('span'); pill.className='fxpill'; nav.prepend(pill);
+  const place=el=>{pill.style.transform=`translate(${el.offsetLeft}px,${el.offsetTop}px)`; pill.style.width=el.offsetWidth+'px'; pill.style.height=el.offsetHeight+'px';};
+  FX2.place=place; const on=$('.it.on',nav); if(on){place(on); nav.classList.add('fxp');}
+  $$('.it',nav).forEach(el=>el.addEventListener('click',()=>{$$('.it.on',nav).forEach(x=>x.classList.remove('on')); el.classList.add('on'); place(el); go(el.textContent);}));
+  $$('.subs a',nav).forEach(el=>el.addEventListener('click',()=>{$$('.subs a.on',nav).forEach(x=>x.classList.remove('on')); el.classList.add('on'); go(el.textContent);}));}
+/* 2. palette */
+const tiles=$$('.pan.nav .it .tl'), tl=i=>tiles[i]?tiles[i].outerHTML:'';
+const ITEMS=[["Tweaks", "Résolution du timer à 0,5 ms", "Processeur · impact moyen", "Tweak", 1], ["Tweaks", "ACK TCP immédiat", "Réseau · impact moyen", "Tweak", 2], ["Tweaks", "Désactiver la suspension sélective USB", "Souris & clavier · impact moyen", "Tweak", 1], ["Pages", "Latence DPC", "Diagnostic", "Page", 7], ["Pages", "Ping & DNS", "Réseau", "Page", 2], ["Actions", "Appliquer le pack Latence", "Tweaks adaptés à ce PC · redémarrage", "Action", 0], ["Actions", "Créer un point de restauration", "Réparation", "Action", 6]];
+const pal=document.createElement('div'); pal.className='fxk';
+pal.innerHTML=`<div class="fxkp"><div class="fxki"><svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Rechercher un tweak, une page, une action…"><kbd>Échap</kbd></div><div class="fxkl"></div><div class="fxkf"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span style="margin-left:auto">258 tweaks · 26 pages</span></div></div>`;
+win.appendChild(pal); const inp=$('input',pal), list=$('.fxkl',pal); let sel=0;
+const hl=(t,q)=>{if(!q) return t; const i=t.toLowerCase().indexOf(q.toLowerCase()); return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length);};
+const render=()=>{const q=inp.value.trim(); const r=ITEMS.filter(x=>!q||(x[1]+' '+x[2]).toLowerCase().includes(q.toLowerCase())); let g='',h='';
+  r.forEach((x,i)=>{if(x[0]!==g){g=x[0]; h+=`<div class="fxkg">${g}</div>`;} h+=`<div class="fxkr${i===sel?' on':''}" data-i="${i}">${tl(x[4])}<div class="col"><b>${hl(x[1],q)}</b><small>${x[2]}</small></div><em>${x[3]}</em></div>`;});
+  list.innerHTML=h||'<div class="fxkg">Aucun résultat</div>'; $$('.fxkr',list).forEach(el=>el.addEventListener('mouseenter',()=>{sel=+el.dataset.i; $$('.fxkr',list).forEach(z=>z.classList.toggle('on',z===el));}));};
+FX2.palette=(q)=>{pal.classList.add('on'); inp.value=q||''; sel=0; render(); setTimeout(()=>inp.focus(),30);};
+const close=()=>pal.classList.remove('on');
+inp.addEventListener('input',()=>{sel=0; render();});
+pal.addEventListener('mousedown',e=>{if(e.target===pal) close();});
+const fld=$('.topb .fld'); if(fld) fld.addEventListener('click',()=>FX2.palette(''));
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault(); FX2.palette('');}
+  if(!pal.classList.contains('on')) return; const n=$$('.fxkr',list).length;
+  if(e.key==='Escape') close(); if(e.key==='ArrowDown'){sel=(sel+1)%n; render(); e.preventDefault();} if(e.key==='ArrowUp'){sel=(sel-1+n)%n; render(); e.preventDefault();}
+  if(e.key==='Enter'){close(); FX2.toast('Ouvert', 'Dans l’app, Entrée ouvre l’élément choisi.');}});
+/* 3. survol des courbes */
+const CH={accueil:[[.30,.95,v=>v.toFixed(2).replace('.',','),'ms'],[45,66,v=>Math.round(v),'°C']],surveillance:[[20,100,v=>Math.round(v),'%']],speedtest:[[16,8,v=>Math.round(v),'ms']]};
+$$('.ct2 svg.area').forEach((sv,k)=>{const p=sv.querySelectorAll('path')[1]; if(!p) return; const host=sv.parentElement; host.style.position='relative';
+  const cfg=(CH[PAGE]||[])[k]||[0,100,v=>Math.round(v),'']; const [lo,hi,fmt,unit]=cfg;
+  const ln=document.createElement('span'); ln.className='fxx'; const dt=document.createElement('span'); dt.className='fxxd'; const bb=document.createElement('span'); bb.className='fxxb'; host.append(ln,dt,bb);
+  const L=p.getTotalLength(), vb=sv.viewBox.baseVal;
+  const at=r=>{const tx=r*vb.width; let a=0,b=L; for(let j=0;j<22;j++){const m=(a+b)/2; if(p.getPointAtLength(m).x<tx) a=m; else b=m;} return p.getPointAtLength(a);};
+  const show=r=>{r=Math.max(0,Math.min(1,r)); const hr=host.getBoundingClientRect(), sr=sv.getBoundingClientRect(), pt=at(r);
+    const x=sr.left-hr.left+pt.x/vb.width*sr.width, y=sr.top-hr.top+pt.y/vb.height*sr.height;
+    ln.style.left=x+'px'; ln.style.top=(sr.top-hr.top)+'px'; ln.style.height=sr.height+'px'; dt.style.left=x+'px'; dt.style.top=y+'px';
+    bb.style.left=Math.max(60,Math.min(hr.width-60,x))+'px'; bb.style.top=y+'px'; const v=lo+(1-pt.y/vb.height)*(hi-lo); const s=Math.round((1-r)*(PAGE==='surveillance'?300:600));
+    bb.innerHTML=`<b>${fmt(v)} <small style="font:500 11px var(--f);color:#8A8A84">${unit}</small></b><span>${s?'il y a '+(s>=60?Math.floor(s/60)+' min '+(s%60?s%60+' s':''):s+' s'):'maintenant'}</span>`; host.classList.add('fxh');};
+  FX2['chart'+k]=show;
+  sv.addEventListener('mousemove',e=>{const sr=sv.getBoundingClientRect(); show((e.clientX-sr.left)/sr.width);}); sv.addEventListener('mouseleave',()=>host.classList.remove('fxh'));});
+/* 4. lumière tournante */
+
+/* 5. relief 3D et sélection */
+const cont=$$('.btn.cta').find(b=>b.textContent.includes('Continuer'));
+FX2.pick=pk=>{$$('.pk').forEach(x=>{x.classList.toggle('sel',x===pk); const r=$('.rad',x); if(r) r.classList.toggle('on',x===pk);}); if(cont) cont.classList.add('fxgo');};
+$$('.pk').forEach(pk=>{pk.addEventListener('mousemove',e=>{const r=pk.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    pk.style.transform=`perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateY(-3px)`;});
+  pk.addEventListener('mouseleave',()=>pk.style.transform=''); pk.addEventListener('click',()=>FX2.pick(pk));});
+if(cont) cont.addEventListener('click',()=>{const s=$('.pk.sel'); if(s) FX2.toast('Pack '+$('div[style*="21px"]',s).textContent+' prêt', 'Étape 3 : vérifie la liste, puis applique. Un point de restauration sera créé.');});
+/* 6. cases et total du nettoyage */
+const ringNum=$('.ct2 .ring b span'), cleanBtn=$$('.btn.pri').find(b=>/Nettoyer/.test(b.textContent));
+const size=row=>{const t=($('b[style*="width:70px"]',row)||{}).textContent||'0'; const v=parseFloat(t.replace(',','.')); return /Mo/.test(t)?v/1024:v;};
+const fr=v=>v.toFixed(1).replace('.',',');
+FX2.recount=(anim=true)=>{if(!ringNum) return; const rows=$$('.lst .row').filter(r=>$('.ck',r)); let tot=0,n=0; rows.forEach(r=>{if($('.ck',r).classList.contains('on')){tot+=size(r); n++;}});
+  const from=parseFloat(ringNum.textContent.replace(',','.'))||0, t0=performance.now();
+  const f=now=>{const k=anim?Math.min(1,(now-t0)/500):1, e=1-Math.pow(1-k,3); ringNum.textContent=fr(from+(tot-from)*e); if(k<1) requestAnimationFrame(f);}; requestAnimationFrame(f);
+  const c=$('.ct2 .ring svg circle:last-child'); if(c){const C=c.getAttribute('stroke-dasharray').split(' ')[1]; c.style.transition='stroke-dasharray .6s cubic-bezier(.3,.6,.2,1)'; c.style.strokeDasharray=(C*Math.min(1,tot/7.3))+' '+C;}
+  const pp=$$('.ct2 p').find(x=>/catégories? cochée/.test(x.textContent)); if(pp) pp.textContent=n+(n>1?' catégories cochées':' catégorie cochée')+', sans risque pour tes jeux ni tes fichiers.';
+  if(cleanBtn){const tn=[...cleanBtn.childNodes].find(x=>x.nodeType===3); if(tn) tn.nodeValue='Nettoyer '+fr(tot)+' Go';}};
+$$('.lst .ck').forEach(ck=>{const row=ck.closest('.row'); row.style.cursor='pointer'; row.addEventListener('click',()=>{ck.classList.toggle('on'); if(ck.classList.contains('on')){const r=document.createElement('span'); r.className='fxrip'; ck.appendChild(r); setTimeout(()=>r.remove(),600);} FX2.recount();});});
+/* 7. notifications et boutons qui chargent */
+let tt; FX2.toast=(t,s,undo=true)=>{let el=$('.fxt'); if(el) el.remove(); el=document.createElement('div'); el.className='fxt';
+  el.innerHTML=`<span class="ok">${CHECK}</span><div class="col"><b>${t}</b><small>${s}</small></div>${undo?'<span class="btn gh">Annuler</span>':''}<i></i>`; win.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on'))); clearTimeout(tt); tt=setTimeout(()=>{el.classList.remove('on'); setTimeout(()=>el.remove(),400);},6000); $('.btn',el)&&$('.btn',el).addEventListener('click',()=>el.classList.remove('on'));};
+FX2.load=(b,txt,done,cb)=>{const html=b.innerHTML; b.classList.add('fxload'); b.innerHTML=`<span class="fxspin"></span>${txt}`; setTimeout(()=>{b.innerHTML=CHECK.replace('#1D1D1D','currentColor').replace('<svg','<svg style="width:16px;height:16px"')+done; cb&&cb();
+  setTimeout(()=>{b.innerHTML=html; b.classList.remove('fxload');},2200);},1300);};
+$$('.btn').forEach(b=>{const t=b.textContent.trim();
+  if(/^Nettoyer/.test(t)) b.addEventListener('click',()=>{const v=ringNum?ringNum.textContent:'6,2'; FX2.load(b,'Nettoyage…',v+' Go libérés',()=>FX2.toast(v+' Go libérés','Fichiers temporaires, cache de shaders et mises à jour Windows.',false));});
+  else if(/Optimiser maintenant/.test(t)) b.addEventListener('click',()=>FX2.load(b,'Application…','Appliqué',()=>FX2.toast('3 optimisations appliquées','Point de restauration créé. Réversible depuis Historique.')));
+  else if(/Relancer le test/.test(t)) b.addEventListener('click',()=>FX2.load(b,'Test en cours…','Terminé',()=>FX2.toast('Test terminé','941 Mb/s en téléchargement · ping 12 ms.',false)));
+  else if(t==='Activer') b.addEventListener('click',()=>{const n=b.closest('.row')||b.parentElement; const name=(n.querySelector('b')||{}).textContent||'Tweak'; b.textContent='Actif'; b.classList.add('fxgo'); FX2.toast(name+' activé','Appliqué seul, ton pack ne change pas. Réversible à tout moment.');});
+  else if(t==='Basculer') b.addEventListener('click',()=>{const n=b.closest('.row'); const name=(n&&n.querySelector('b')||{}).textContent||''; FX2.toast('Pack '+name+' activé','L’ancien pack a été restauré avant. Point de restauration créé.');});
+  else if(/Changer de pack/.test(t)) b.addEventListener('click',()=>go('Optimiser mon PC'));
+  else if(/Voir les 258/.test(t)) b.addEventListener('click',()=>go('Tweaks'));
+  else if(/Analyser à nouveau/.test(t)) b.addEventListener('click',()=>FX2.skel(1500));});
+/* 8. squelettes */
+FX2.skel=ms=>{const l=$('.ct2 .lst'); if(!l) return; l.classList.add('fxsk'); if(ms) setTimeout(()=>l.classList.remove('fxsk'),ms);};
+})();
+</script><script id="fx3js">
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const win=$('.win2'), PAGE=document.body.dataset.page, FX2=window.FX2||{}, FX3=window.FX3={}, ST=!!window.FX_STATIC;
+const CHECK=c=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const tiles=$$('.pan.nav .it .tl'), tl=i=>tiles[i]?tiles[i].outerHTML:'';
+const over=(b,fn)=>b&&b.addEventListener('click',e=>{e.stopImmediatePropagation(); fn(e);},true);
+const ov=document.createElement('div'); ov.className='fxov'; win.appendChild(ov);
+const back=on=>{win.classList.toggle('fxback',on); ov.classList.toggle('on',on);};
+let closers=[]; ov.addEventListener('click',()=>{closers.forEach(f=>f()); closers=[];});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closers.forEach(f=>f()); closers=[]; $('.fxcm')&&$('.fxcm').remove();}});
+/* démarrage : clic sur le logo */
+const br=$('.topb .br'); 
+/* 1. application d'un pack */
+const m=document.createElement('div'); m.className='fxm'; win.appendChild(m);
+const PACKS={"Latence": {"n": 35, "r": 21, "s": [["Point de restauration créé", 1], ["Processeur", 9], ["Carte graphique", 8], ["Réseau", 7], ["Windows", 11]]}, "Stabilité": {"n": 48, "r": 18, "s": [["Point de restauration créé", 1], ["Processeur", 6], ["Carte graphique", 10], ["Windows", 32]]}, "Performance": {"n": 49, "r": 32, "s": [["Point de restauration créé", 1], ["Processeur", 9], ["Carte graphique", 23], ["Windows", 17]]}}; let STEPS=PACKS['Latence'].s;
+FX3.applyAt=(name,k,sub)=>{ // k = étape en cours (0..5), sub = avancement dans l'étape (0..1)
+  if(k>=STEPS.length){m.innerHTML=`<div class="fxfin"><span class="ring" style="width:132px;height:132px;position:relative;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 132 132" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="66" cy="66" r="58" fill="none" stroke="#262626" stroke-width="10"/><circle class="fc" cx="66" cy="66" r="58" fill="none" stroke="#FF1438" stroke-width="10" stroke-linecap="round" stroke-dasharray="${364.4*.72} 364.4" style="transition:stroke-dasharray 1.2s cubic-bezier(.3,.6,.2,1)"/></svg><b class="fn" style="font:700 44px/1 var(--f);letter-spacing:-.03em">72</b></span>
+    <span class="chip ok" style="margin-top:18px">+14 points</span><h3 style="margin-top:12px">C’est appliqué.</h3><div class="sub">Pack ${name} actif · ${(PACKS[name]||PACKS['Latence']).n} tweaks · ${(PACKS[name]||PACKS['Latence']).r} avec redémarrage. Redémarre le PC pour finir.</div>
+    <div class="row" style="gap:10px;margin-top:22px"><span class="btn sec">Voir le détail</span><span class="btn pri fxclose">Fermer</span></div></div>`;
+    const fc=$('.fc',m), fn=$('.fn',m), t0=performance.now()+150; requestAnimationFrame(()=>requestAnimationFrame(()=>fc.style.strokeDasharray=(364.4*.86)+' 364.4'));
+    const f=now=>{const q=Math.min(1,Math.max(0,(now-t0)/1200)), e=1-Math.pow(1-q,3); fn.textContent=Math.round(72+14*e); if(q<1) requestAnimationFrame(f);}; ST?(fn.textContent='86',fc.style.strokeDasharray=(364.4*.86)+' 364.4'):requestAnimationFrame(f);
+    $('.fxclose',m).addEventListener('click',FX3.closeApply); return;}
+  const tot=STEPS.reduce((a,s)=>a+s[1],0), doneN=STEPS.slice(0,k).reduce((a,s)=>a+s[1],0)+STEPS[k][1]*sub;
+  m.innerHTML=`<div class="row" style="gap:14px;align-items:flex-start"><div class="col" style="flex:1"><h3>Application du pack ${name}</h3><div class="sub">Quelques secondes. Tu pourras tout annuler depuis Historique.</div></div><b style="font:700 26px var(--f)">${Math.round(doneN/tot*100)}<small style="font-size:13px;color:#8A8A84"> %</small></b></div>
+   <div class="fxbar"><i style="width:${doneN/tot*100}%"></i></div><div>`+STEPS.map((s,i)=>{const st=i<k?'done':i===k?'act':'';
+   const ic=i<k?CHECK('#1D1D1D'):i===k?'<span class="fxspin"></span>':'<i></i>'; const n=s[1]>1?(i<k?s[1]+' réglages':i===k?Math.floor(s[1]*sub)+' / '+s[1]:s[1]+' réglages'):'';
+   return `<div class="fxst ${st}"><span class="ic">${ic}</span>${s[0]}<span class="n">${n}</span></div>`;}).join('')+`</div>`;};
+FX3.apply=name=>{STEPS=(PACKS[name]||PACKS['Latence']).s; m.classList.add('on'); back(true); closers.push(FX3.closeApply); let k=0,s=0; FX3.applyAt(name,0,0);
+  const it=setInterval(()=>{s+=.34; if(s>=1){s=0;k++;} FX3.applyAt(name,k,s); if(k>=STEPS.length) clearInterval(it);},260);};
+FX3.closeApply=()=>{m.classList.remove('on'); back(false);};
+$$('.btn').forEach(b=>{const t=b.textContent.trim(); if(/Optimiser maintenant/.test(t)) over(b,()=>FX3.apply('Latence'));
+  if(t==='Basculer') over(b,()=>{const r=b.closest('.row'); FX3.apply((r&&r.querySelector('b')||{}).textContent||'');});});
+/* 2. maintenir pour confirmer (Optimiser mon PC) */
+const cont=$$('.btn.cta').find(b=>b.textContent.includes('Continuer'));
+if(cont){const orig=cont.innerHTML; let hold=false, p=0, raf, name='';
+  const setHold=on=>{hold=on; let w=$('.fxwarn'); if(on){cont.classList.add('fxhold'); cont.innerHTML='Maintenir pour appliquer<span class="fl">Maintenir pour appliquer</span>'; if(!w){w=document.createElement('span'); w.className='fxwarn'; w.textContent='Ce pack désactive des protections Windows.'; cont.parentElement.insertBefore(w,cont.previousElementSibling);}}
+    else {cont.classList.remove('fxhold'); cont.innerHTML=orig; w&&w.remove();}};
+  FX3.holdAt=v=>cont.style.setProperty('--p',v*100+'%');
+  const op=FX2.pick; FX2.pick=pk=>{op&&op(pk); name=($('div[style*="21px"]',pk)||{}).textContent||''; setHold(/Oui/.test(pk.textContent)&&/Désactive/.test(pk.textContent));};
+  const step=()=>{p=Math.min(1,p+.022); FX3.holdAt(p); if(p<1) raf=requestAnimationFrame(step); else {setHold(false); cont.classList.add('fxgo'); FX3.apply(name);}};
+  const rel=()=>{cancelAnimationFrame(raf); if(!hold) return; const r=()=>{p=Math.max(0,p-.06); FX3.holdAt(p); if(p>0) raf=requestAnimationFrame(r);}; r();};
+  cont.addEventListener('mousedown',()=>{if(!hold) return; cancelAnimationFrame(raf); step();}); cont.addEventListener('mouseup',rel); cont.addEventListener('mouseleave',rel);
+  over(cont,()=>{if(hold) return; const s=$('.pk.sel'); if(s) FX3.apply(name);});}
+/* 3. panneau de détail des tweaks */
+const DETS={"Processeur": [["Réactivité multimédia (MMCSS)", "Valeur ramenée par Windows à son défaut : sans effet.", "Impact léger", 1, 0], ["Tick plateforme forcé (timer stable)", "Option de débogage Microsoft, effet non démontré en jeu.", "Impact léger", 1, 0], ["Jeux déclarés « sensibles à la latence » (MMCSS)", "Valeur non documentée, effet non démontré.", "Impact léger", 1, 0], ["Désactiver Intel TSX", "Coupe TSX (Intel), gain non mesurable.", "Impact léger", 1, 0], ["Désactiver le parking des cœurs CPU", "Tous les cœurs restent actifs, sauf conseil X3D.", "Impact fort", 1, 0], ["Désactiver la limitation CPU", "Processeur à 100 % sur secteur, sans montée en fréquence.", "Impact fort", 1, 0], ["Turbo Boost agressif", "Turbo du processeur en mode « Agressif ».", "Impact léger", 0, 1], ["Priorité au premier plan (valeur Windows)", "Rétablit la priorité par défaut du premier plan.", "Impact léger", 0, 1], ["Résolution du timer à 0,5 ms", "Timer à 0,5 ms tant que ClutchX est ouvert.", "Impact moyen", 1, 0], ["Requêtes globales de résolution du timer", "Le timer fin s’applique à tout le système.", "Impact moyen", 1, 0], ["Désactiver le Modern Standby", "Veille classique S3 à la place de la veille moderne.", "Impact léger", 0, 0], ["Répartir les timers système", "Valeur non documentée, effet non démontré.", "Impact léger", 1, 0], ["Désactiver le Power Throttling", "Windows ne bride plus les threads d’arrière-plan.", "Impact léger", 1, 0], ["Priorité jeu MMCSS", "Tâche « Jeux » de Windows en catégorie haute.", "Impact léger", 1, 0], ["Désactiver les états de repos CPU", "Cœurs jamais au repos : plus de chaleur et de conso.", "Impact fort", 0, 0], ["Désactiver le tick dynamique", "Tick fixe : option de débogage, effet non démontré en jeu.", "Impact léger", 0, 0], ["Politique de synchro TSC améliorée", "Synchro TSC forcée : option de débogage, effet non démontré.", "Impact léger", 0, 0], ["Expiration des timers en série", "Valeur non documentée, effet non démontré.", "Impact léger", 1, 0], ["Désactiver le chien de garde DPC", "Sans chien de garde DPC : un blocage fige le PC.", "Impact léger", 0, 0], ["Priorité de l’IRQ horloge temps-réel (IRQ8)", "Valeur non documentée, effet non démontré.", "Impact léger", 0, 0], ["Exécuter les DPC au niveau DISPATCH", "DPC hors des threads, effet non démontré.", "Impact léger", 1, 0]], "Performance": [["Désactiver les mitigations Spectre/Meltdown", "Retire les protections Spectre et Meltdown : moins de sécurité.", "Impact moyen", 0, 0], ["Désactiver l’isolation du noyau (VBS)", "Coupe l’isolation du noyau : gain variable, moins de sécurité.", "Impact fort", 0, 0], ["Désactiver l’hyperviseur (VBS)", "Coupe l’hyperviseur : plus de WSL 2 ni d’Hyper-V.", "Impact fort", 0, 0], ["Activer x2APIC (interruptions)", "Active x2APIC, souvent déjà actif.", "Impact léger", 1, 0], ["Désactiver le mode sécurisé virtuel (VSM)", "Coupe le mode sécurisé virtuel : moins de sécurité.", "Impact fort", 0, 0]], "Mémoire": [["Garder le noyau en RAM", "Le noyau et les pilotes restent en mémoire vive.", "Impact moyen", 1, 0], ["Désactiver Prefetch / SuperFetch", "Plus de préchargement en fond, lent sur disque dur.", "Impact moyen", 1, 0], ["Désactiver la compression mémoire", "Plus de compression mémoire : à éviter avec 16 Go ou moins.", "Impact moyen", 1, 0], ["Désactiver la combinaison de pages mémoire", "Plus de fusion de pages mémoire en arrière-plan.", "Impact moyen", 0, 0], ["Cache système privilégié (serveur de fichiers)", "Plus de cache fichier, moins de mémoire pour les jeux.", "Impact léger", 0, 1], ["Limite de pages I/O verrouillables relevée", "Paramètre obsolète, effet non démontré.", "Impact léger", 0, 1], ["Tas du bureau agrandi (SharedSection)", "Plus de mémoire pour les bureaux des services Windows.", "Impact léger", 0, 1], ["Ne pas effacer le fichier d’échange à l’arrêt", "Déjà le défaut : n’efface plus le fichier d’échange.", "Impact léger", 0, 1]], "Stockage": [["SSD NVMe sans veille D3 en veille moderne", "SSD NVMe sans état D3 pendant la veille moderne.", "Impact léger", 1, 0], ["Désactiver l’horodatage du dernier accès NTFS", "Plus d’horodatage à la lecture, souvent déjà fait.", "Impact léger", 1, 0], ["Désactiver l’économie d’énergie PCIe (ASPM)", "Le bus PCIe reste à pleine puissance sur secteur.", "Impact moyen", 1, 0], ["Cache NTFS plus grand", "Plus de cache NTFS, sans effet sur les FPS.", "Impact léger", 1, 0], ["Désactiver les noms courts 8.3", "Plus de noms courts DOS dans les nouveaux fichiers.", "Impact léger", 1, 0], ["Réserver de l’espace pour la table NTFS (MFT)", "Table des fichiers moins fragmentée sur les gros disques.", "Impact léger", 0, 0], ["Désactiver le vidage mémoire sur incident", "Plus de vidage mémoire, donc plus de diagnostic.", "Impact léger", 0, 0], ["Désactiver l’éco-énergie du stockage (AHCI)", "Le lien SATA ne se met plus en veille sur secteur.", "Impact léger", 0, 1], ["Activer les chemins longs (> 260 caractères)", "Autorise les chemins de plus de 260 caractères.", "Impact léger", 0, 1], ["Libérer le stockage réservé (~7 Go)", "Récupère environ 7 Go, au risque de bloquer une mise à jour.", "Impact léger", 0, 1]], "Alimentation": [["Couper l’estimation d’énergie (SleepStudy)", "Arrête le suivi permanent de la consommation.", "Impact léger", 1, 0], ["Plan d’alimentation Performances ultimes", "Active le plan d’alimentation Performances ultimes.", "Impact fort", 1, 0], ["Désactiver le Connected Standby", "Demande la veille S3 : effet incertain sur Windows récent.", "Impact léger", 1, 0], ["Désactiver le démarrage rapide", "Démarrage complet à chaque fois, sans démarrage rapide.", "Impact moyen", 1, 0], ["Désactiver la mise en veille prolongée", "Plus de veille prolongée, plusieurs Go libérés.", "Impact léger", 1, 0], ["Ne jamais arrêter le disque", "Le disque dur ne s’arrête plus sur secteur (pas un SSD).", "Impact léger", 1, 0], ["Désactiver les minuteurs de réveil", "Les tâches programmées ne réveillent plus le PC.", "Impact léger", 1, 0], ["Montée en fréquence instantanée", "Montée en fréquence dès une faible charge.", "Impact léger", 1, 0], ["Seuil de baisse de fréquence à 100 %", "Seuil de baisse à 100 %, effet probablement inverse.", "Impact léger", 1, 0], ["Refroidissement actif (anti-bridage)", "Le ventilateur accélère avant de brider le processeur.", "Impact léger", 0, 1], ["Contrôle manuel des fréquences (HWP désactivé)", "Windows choisit les fréquences, souvent moins réactif.", "Impact léger", 0, 0], ["Décisions de fréquence instantanées", "Historique de performance à 0, valeur peut-être refusée.", "Impact léger", 0, 1], ["Politique de boost « Rocket »", "Montée en fréquence la plus rapide possible.", "Impact léger", 0, 1], ["Pleine fréquence sur batterie", "Pleine fréquence sur batterie : chaleur et autonomie en baisse.", "Impact moyen", 0, 1], ["Garder les fréquences hautes plus longtemps", "Le processeur garde ses fréquences hautes plus longtemps.", "Impact léger", 0, 1], ["Montée en fréquence sans délai", "Délai de montée en fréquence à 0, valeur peut-être refusée.", "Impact léger", 0, 1], ["Pleine perf pour les apps sensibles à la latence", "Pleine puissance pour les apps sensibles, effet minime.", "Impact léger", 0, 1], ["Descente de fréquence « Ideal »", "Politique de baisse de fréquence « Ideal ».", "Impact léger", 0, 1]], "Interface": [["Courbes souris linéaires (MarkC)", "Souris 1:1 même si un jeu réactive l’accélération.", "Impact léger", 1, 0], ["Menu contextuel classique (Windows 10)", "Retour du menu clic droit complet de Windows 10.", "Impact léger", 1, 0], ["Secondes dans l’horloge", "L’horloge de la barre des tâches affiche les secondes.", "Impact léger", 1, 0], ["Désactiver Snap Assist", "Plus de suggestions en déplaçant une fenêtre.", "Impact léger", 1, 0], ["DWM : entrées via port d’achèvement I/O", "Valeur non documentée, effet non démontré.", "Impact léger", 1, 0], ["DWM : résolution de timer fine", "Valeur non documentée, effet non démontré.", "Impact léger", 1, 0], ["Masquer le bouton People", "Retire l’icône Contacts (Windows 10 uniquement).", "Impact léger", 1, 0], ["Désactiver l’espace de travail stylet", "Retire l’espace Windows Ink, inutile sans stylet.", "Impact léger", 1, 0], ["Effets visuels : meilleures performances", "Choisit « meilleures performances », effet réel incertain.", "Impact léger", 1, 0], ["Désactiver les animations de fenêtres", "Plus d’animation en réduisant ou agrandissant.", "Impact léger", 1, 0], ["Désactiver les effets de transparence", "Plus de transparence : moins de travail graphique.", "Impact léger", 1, 0], ["Délai d’ouverture des menus nul", "Les menus s’ouvrent instantanément.", "Impact léger", 1, 0], ["Bascule instantanée au premier plan", "Toute application prend le focus sans délai.", "Impact léger", 1, 0], ["Masquer la zone de recherche de la barre des tâches", "Retire la recherche de la barre des tâches.", "Impact léger", 1, 0], ["Masquer le bouton Affichage des tâches", "Retire le bouton Affichage des tâches.", "Impact léger", 0, 1], ["Désactiver Aero Shake", "Secouer une fenêtre ne réduit plus les autres.", "Impact léger", 0, 1], ["Déplacement de fenêtre allégé", "Seul le contour s’affiche en déplaçant une fenêtre.", "Impact léger", 0, 1], ["Raccourcir les délais de fermeture des applis", "Arrêt plus rapide, sans demande d’enregistrement.", "Impact léger", 0, 1], ["Couper l’animation de la barre des tâches", "Plus d’animation de la barre des tâches.", "Impact léger", 0, 1], ["Supprimer l’ombre des libellés d’icônes", "Plus d’ombre sous le texte des icônes du bureau.", "Impact léger", 0, 1], ["Supprimer la sélection translucide", "Sélection opaque dans l’Explorateur, plus légère.", "Impact léger", 0, 1], ["Désactiver l’Aero Peek", "Coupe l’aperçu du bureau Aero Peek.", "Impact léger", 0, 1], ["Aperçus de la barre des tâches instantanés", "Les miniatures de la barre des tâches sont instantanées.", "Impact léger", 0, 1], ["Agrandir le cache d’icônes", "Cache d’icônes agrandi : Explorateur plus fluide.", "Impact léger", 0, 1], ["Explorateur en processus séparés", "Chaque dossier s’ouvre dans son propre processus.", "Impact léger", 0, 1], ["« Terminer la tâche » dans la barre des tâches", "Ferme un jeu figé depuis la barre des tâches.", "Impact léger", 0, 1]], "Confidentialité": [["Couper les traces réseau permanentes (ETW)", "Coupe trois traces réseau qui tournent en continu.", "Impact léger", 1, 0], ["Désactiver Recall (capture IA)", "Coupe Recall et ses captures d’écran continues.", "Impact léger", 1, 0], ["Désactiver Copilot", "Retire Copilot de la barre des tâches (anciennes versions).", "Impact léger", 1, 0], ["Couper l’historique du presse-papiers", "Ce que tu copies n’est plus gardé en historique.", "Impact léger", 1, 0], ["Couper l’autorisation de localisation", "Les applications n’ont plus accès à ta position.", "Impact léger", 1, 0], ["Désactiver les Widgets & Actualités", "Coupe les Widgets et Actualités en arrière-plan.", "Impact léger", 1, 0], ["Désactiver la télémétrie (stratégie)", "Collecte de données au minimum permis par ton édition.", "Impact léger", 1, 0], ["Désactiver Cortana", "Coupe Cortana là où elle existe encore.", "Impact léger", 1, 0], ["Désactiver l’historique d’activité", "Windows ne garde plus ton historique d’activité.", "Impact léger", 1, 0], ["Désactiver le suivi des lancements d’apps", "Windows ne suit plus les apps que tu ouvres.", "Impact léger", 1, 0], ["Couper l’autologger de télémétrie", "Coupe le journal de télémétrie lancé au démarrage.", "Impact léger", 1, 0], ["Couper la collecte écriture/frappe", "Windows ne collecte plus ce que tu écris ou tapes.", "Impact léger", 1, 0], ["Désactiver l’Assistance à distance", "Coupe l’Assistance à distance de Windows.", "Impact léger", 0, 1], ["Couper la reconnaissance vocale en ligne", "Ta voix n’est plus envoyée au cloud Microsoft.", "Impact léger", 0, 1], ["Désactiver le suivi de localisation", "Plus aucune app ne peut suivre ta position.", "Impact léger", 0, 1], ["Couper la recherche web dans le menu Démarrer", "Recherche locale seule dans le menu Démarrer.", "Impact léger", 0, 1], ["Désactiver la télémétrie de compatibilité (AppCompat)", "Windows n’inventorie plus tes programmes en fond.", "Impact moyen", 0, 0], ["Désactiver Wi-Fi Sense", "Wi-Fi Sense coupé, sans effet sur Windows récent.", "Impact léger", 0, 1], ["Couper le partage P2P des mises à jour (Delivery Optimization)", "Ton PC ne relaie plus les mises à jour des autres.", "Impact léger", 0, 1], ["Couper la télémétrie NVIDIA", "Coupe la télémétrie NVIDIA des anciens pilotes.", "Impact léger", 0, 1], ["Désactiver l’évaluateur de compatibilité", "Coupe une tâche qui peut charger le processeur en fond.", "Impact léger", 0, 1], ["Désactiver les tâches de télémétrie", "Coupe les tâches de télémétrie qui se réveillent en fond.", "Impact léger", 0, 1], ["Couper le presse-papiers cloud", "Ce que tu copies n’est plus envoyé au cloud.", "Impact léger", 0, 1]], "Publicité": [["Masquer « Recommandé » (menu Démarrer)", "Retire « Recommandé » du menu Démarrer (éditions Pro).", "Impact léger", 1, 0], ["Couper les suggestions de recherche", "Plus de suggestions web dans la recherche Windows.", "Impact léger", 1, 0], ["Désactiver la barre latérale Edge", "Retire la barre latérale de Microsoft Edge.", "Impact léger", 1, 0], ["Pas d’écran « Tirez le meilleur de Windows »", "Plus d’écran de configuration après les mises à jour.", "Impact léger", 1, 0], ["Couper les conseils en ligne (Paramètres)", "Paramètres ne télécharge plus de conseils en ligne.", "Impact léger", 1, 0], ["Désactiver l’identifiant de publicité", "Coupe l’identifiant qui te suit entre les apps.", "Impact léger", 1, 0], ["Désactiver les expériences personnalisées", "Plus de conseils basés sur tes données.", "Impact léger", 1, 0], ["Désactiver les conseils de Windows", "Coupe les conseils et suggestions de Windows.", "Impact léger", 1, 0], ["Désactiver les pubs de l’écran de verrouillage", "Plus de pubs sur l’écran de verrouillage.", "Impact léger", 1, 0], ["Désactiver les suggestions du menu Démarrer", "Plus d’apps suggérées dans le menu Démarrer.", "Impact léger", 1, 0], ["Désactiver les pubs de l’Explorateur", "Plus de pubs dans l’Explorateur de fichiers.", "Impact léger", 0, 1], ["Masquer l’icône Chat de la barre des tâches", "Retire l’icône Chat (sans effet depuis Windows 11 23H2).", "Impact léger", 0, 1], ["Désactiver les temps forts de la recherche", "Retire le contenu dynamique de la recherche.", "Impact léger", 0, 1], ["Couper les sondages de feedback", "Plus d’invites « Donnez votre avis » de Windows.", "Impact léger", 0, 1], ["Bloquer les demandes de feedback Windows", "Windows ne te demande plus ton avis.", "Impact léger", 0, 1], ["Couper les suggestions/pubs tierces", "Plus de contenu sponsorisé ni d’apps suggérées.", "Impact léger", 0, 1], ["Bloquer les apps promues auto-installées", "Bloque les apps sponsorisées, selon l’édition de Windows.", "Impact léger", 0, 1]], "Système": [["Pas d’image de fond à la connexion", "Écran de connexion uni, ouverture un peu plus rapide.", "Impact léger", 1, 0], ["Menu de démarrage legacy (plus rapide)", "Menu de démarrage texte, plus rapide à afficher.", "Impact léger", 1, 0], ["Délai d’attente disque relevé (anti-blocage)", "Windows attend 200 s avant de déclarer un disque bloqué.", "Impact léger", 1, 0], ["Pas de flou à l’écran de connexion", "Plus de flou à l’écran de connexion.", "Impact léger", 1, 0], ["Désactiver le pilote NDU (usage réseau)", "Coupe le pilote d’usage réseau : plus de statistiques.", "Impact moyen", 1, 0], ["Désactiver le Fault Tolerant Heap", "Windows n’applique plus le tas tolérant aux pannes.", "Impact moyen", 1, 0], ["Désactiver les apps UWP en arrière-plan", "Apps du Store bloquées en fond (sans effet sur Windows 11).", "Impact léger", 0, 1], ["Délai des apps de démarrage nul", "Tes apps de démarrage se lancent sans attendre.", "Impact léger", 0, 1], ["Regrouper les processus Service Host", "Seuil de 4 Go : sans effet au-delà de 4 Go de mémoire.", "Impact léger", 0, 0], ["Désactiver les alertes de disque plein", "Plus d’alertes de disque plein en arrière-plan.", "Impact léger", 0, 1], ["Désactiver les bulles de notification", "Plus de bulles de notification qui volent le focus.", "Impact léger", 0, 1], ["Passer le logo de démarrage animé", "Démarrage sans animation, un peu plus rapide.", "Impact léger", 0, 1], ["Désactiver l’exécution automatique", "Plus d’invite à chaque branchement de clé ou disque.", "Impact léger", 0, 1], ["Raccourcir le délai d’arrêt des services", "Arrêt plus rapide, services coupés au bout de 2 s.", "Impact léger", 0, 1], ["Désactiver les notifications toast", "Plus de notifications qui surgissent en jeu.", "Impact léger", 0, 1], ["Ne plus historiser les documents récents", "Windows ne garde plus la liste des fichiers récents.", "Impact léger", 0, 1], ["Allonger le délai de démarrage des services", "Les services ont plus de temps pour démarrer.", "Impact léger", 0, 1], ["Pas de redémarrage auto pendant l’utilisation", "Limite les redémarrages automatiques de Windows Update.", "Impact léger", 0, 1], ["Couper les processus de fond d’Edge", "Edge ne tourne plus en arrière-plan.", "Impact léger", 1, 0], ["Désactiver l’assistant de stockage", "Plus de nettoyage disque automatique en arrière-plan.", "Impact moyen", 0, 1], ["Désactiver la maintenance automatique", "Plus de maintenance automatique, même au repos.", "Impact léger", 0, 1]], "Jeu": [["Désactiver GameDVR (machine)", "Coupe GameDVR et son processus de fond.", "Impact léger", 1, 0], ["Activer le Mode Jeu de Windows", "Rétablit le Mode Jeu, actif par défaut.", "Impact léger", 1, 0], ["Désactiver Game DVR / l’enregistrement en arrière-plan", "Coupe l’enregistrement de fond de la Game Bar, s’il est actif.", "Impact léger", 1, 0]]}; let DET=DETS['Processeur'];
+const d=document.createElement('div'); d.className='fxd'; win.appendChild(d); let pend=0;
+const foot=()=>{const f=$('.ft',d); f.innerHTML=pend?`<span class="mut" style="font-size:13px">${pend} changement${pend>1?'s':''} en attente</span><span class="sp"></span><span class="btn gh fxcancel">Annuler</span><span class="btn pri fxok">Appliquer</span>`:'<span class="mut3" style="font-size:13px">Tout est à jour · réversible à tout moment</span>';
+  if(pend){$('.fxok',d).addEventListener('click',()=>{FX3.closeDet(); FX2.toast&&FX2.toast(pend+' changement'+(pend>1?'s':'')+' appliqué'+(pend>1?'s':''),'Réversible à tout moment.'); pend=0;}); $('.fxcancel',d).addEventListener('click',()=>FX3.openDet(FX3.cur));}};
+FX3.openDet=(name,ix)=>{FX3.cur=name; pend=0; DET=DETS[name]||DETS['Processeur']; const on=DET.filter(x=>x[3]).length, nrec=DET.filter(x=>x[4]).length;
+  d.innerHTML=`<div class="hdr">${tl(ix||1)}<div class="col"><b style="font:700 20px var(--f);letter-spacing:-.01em">${name}</b><span class="mut3" style="font-size:12.5px">${on} actifs sur ${DET.length} · ${nrec?nrec+(nrec>1?' recommandations':' recommandation'):'bien réglé'}</span></div><span class="x">✕</span></div>
+   <div class="seg" style="margin-top:18px;align-self:flex-start"><span class="on">Tous</span><span>Actifs</span><span>Recommandés</span></div>
+   <div class="lstd">`+DET.map((x,i)=>`<div class="rw">${'<div class="col"><b>'+x[0]+(x[4]?' <span class="chip ok" style="height:20px;margin-left:6px">Recommandé</span>':'')+'</b><small>'+x[1]+'</small></div>'}<span class="chip">${x[2]}</span><span class="sw${x[3]?' on':''}" data-i="${i}"></span></div>`).join('')+`</div><div class="ft"></div>`;
+  foot(); $('.x',d).addEventListener('click',FX3.closeDet);
+  $$('.sw',d).forEach(s=>{const init=s.classList.contains('on'); s.addEventListener('click',e=>{e.stopPropagation(); s.classList.toggle('on'); pend=$$('.sw',d).filter(z=>z.classList.contains('on')!==!!DET[+z.dataset.i][3]).length; foot();});});
+  d.classList.add('on'); back(true); closers.push(FX3.closeDet);};
+FX3.closeDet=()=>{d.classList.remove('on'); back(false);};
+const trows=PAGE==='tweaks'?$$('.ct2 .c.fill .lst > .row'):[];
+trows.forEach((r,i)=>{r.style.cursor='pointer'; r.addEventListener('click',()=>FX3.openDet(r.querySelector('b').textContent,1));});
+/* 4. infobulle riche sur « 1 recommandation » */
+const tip=document.createElement('div'); tip.className='fxtip'; win.appendChild(tip); let tipT;
+const TIPS={"Processeur": ["Turbo Boost agressif", "Turbo du processeur en mode « Agressif ».", "Impact léger", "Risque faible", "Sans redémarrage"], "Mémoire": ["Ne pas effacer le fichier d’échange à l’arrêt", "Déjà le défaut : n’efface plus le fichier d’échange.", "Impact léger", "Risque faible", "Sans redémarrage"], "Stockage": ["Désactiver l’éco-énergie du stockage (AHCI)", "Le lien SATA ne se met plus en veille sur secteur.", "Impact léger", "Risque faible", "Sans redémarrage"], "Alimentation": ["Pleine fréquence sur batterie", "Pleine fréquence sur batterie : chaleur et autonomie en baisse.", "Impact moyen", "Risque moyen", "Sans redémarrage"], "Interface": ["Masquer le bouton Affichage des tâches", "Retire le bouton Affichage des tâches.", "Impact léger", "Risque faible", "Sans redémarrage"], "Confidentialité": ["Désactiver l’Assistance à distance", "Coupe l’Assistance à distance de Windows.", "Impact léger", "Risque faible", "Sans redémarrage"], "Publicité": ["Désactiver les pubs de l’Explorateur", "Plus de pubs dans l’Explorateur de fichiers.", "Impact léger", "Risque faible", "Sans redémarrage"], "Système": ["Désactiver l’assistant de stockage", "Plus de nettoyage disque automatique en arrière-plan.", "Impact moyen", "Risque faible", "Sans redémarrage"]};
+FX3.tipAt=el=>{const r=el.parentElement.closest('.row'), k=r.querySelector('b').textContent, t=TIPS[k]||TIPS['Processeur'];
+  tip.innerHTML=`<span class="lbl">Recommandé pour toi</span><div style="font:700 15px var(--f);margin-top:6px">${t[0]}</div><p class="mut" style="font-size:12.5px;margin-top:5px;line-height:1.45">${t[1]}</p>
+   <div class="tags"><span class="chip">${t[2]}</span><span class="chip">${t[3]}</span><span class="chip">${t[4]}</span></div><div class="row" style="gap:8px"><span class="btn pri" style="height:32px">Activer</span><span class="btn gh" style="height:32px">En savoir plus</span></div>`;
+  const wr=win.getBoundingClientRect(), er=el.getBoundingClientRect(); tip.style.left=(er.right-wr.left-300+30)+'px'; tip.style.top=(er.bottom-wr.top+12)+'px'; tip.classList.add('on');
+  $('.btn.pri',tip).addEventListener('click',e=>{e.stopPropagation(); tip.classList.remove('on'); FX2.toast&&FX2.toast(t[0]+' activé','Appliqué seul, ton pack ne change pas. Réversible à tout moment.');});};
+$$('.ct2 .lst .row .dot').forEach(dt=>{const el=dt.parentElement; el.style.cursor='help';
+  el.addEventListener('mouseenter',()=>{clearTimeout(tipT); tipT=setTimeout(()=>FX3.tipAt(el),140);}); el.addEventListener('mouseleave',()=>{clearTimeout(tipT); tipT=setTimeout(()=>tip.classList.remove('on'),220);}); el.addEventListener('click',e=>e.stopPropagation());});
+tip.addEventListener('mouseenter',()=>clearTimeout(tipT)); tip.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+/* 5. menu clic droit */
+FX3.menuAt=(x,y,name)=>{$('.fxcm')&&$('.fxcm').remove(); const c=document.createElement('div'); c.className='fxcm';
+  c.innerHTML=`<a data-a="d">Voir le détail<kbd>Entrée</kbd></a><a data-a="r">Activer les recommandations</a><a>Ajouter aux favoris<kbd>F</kbd></a><a>Copier le nom<kbd>Ctrl C</kbd></a><hr><a class="warn" data-a="z">Réinitialiser ${name.toLowerCase()}</a>`;
+  win.appendChild(c); const wr=win.getBoundingClientRect(); c.style.left=Math.min(x-wr.left,wr.width-262)+'px'; c.style.top=Math.min(y-wr.top,wr.height-250)+'px';
+  $$('a',c).forEach(a=>a.addEventListener('click',()=>{c.remove(); if(a.dataset.a==='d') FX3.openDet(name,1); if(a.dataset.a==='r') FX2.toast&&FX2.toast('Recommandations activées',name+' · tweaks fiables appliqués.'); if(a.dataset.a==='z') FX2.toast&&FX2.toast(name+' réinitialisé','Valeurs Windows par défaut restaurées.');})); return c;};
+trows.forEach(r=>r.addEventListener('contextmenu',e=>{e.preventDefault(); FX3.menuAt(e.clientX,e.clientY,r.querySelector('b').textContent);}));
+addEventListener('mousedown',e=>{const c=$('.fxcm'); if(c&&!c.contains(e.target)) c.remove();});
+/* 6. speed test en direct */
+if(PAGE==='speedtest'){const hero=$('.ct2 .hero'), ring=$('.ring',hero), rb=$('b',ring), circ=$('svg circle:last-child',ring), chip=$('.chip.dk',hero), ht=$('.ht',hero), hs=$('.hs',hero);
+  const cols=$$('.row > .col',hero), xs=cols.map(c=>$('.xl',c)), btn=$$('.btn',hero).find(b=>/Relancer/.test(b.textContent));
+  const save={rb:rb.innerHTML, da:circ.getAttribute('stroke-dasharray'), chip:chip.textContent, ht:ht.textContent, hs:hs.textContent, xs:xs.map(x=>x.firstChild.nodeValue), btn:btn.innerHTML};
+  const C=+save.da.split(' ')[1]; const ease=q=>1-Math.pow(1-Math.min(1,Math.max(0,q)),3);
+  FX3.speedAt=t=>{const j=Math.sin(t*17)*14+Math.sin(t*7)*9; const dl=t<2.6?ease(t/2.6)*941+j*(t<2.6):941, ul=t<2.6?null:t<4.6?ease((t-2.6)/2)*618+j:618, pg=t<4.6?null:11;
+    const ph=t<2.6?0:t<4.6?1:2, val=[dl,ul,pg][ph], frac=ph<2?Math.max(0,val)/1000:Math.min(1,(t-4.6)/1);
+    circ.style.transition='none'; circ.style.strokeDasharray=(C*frac)+' '+C; chip.textContent='Test en cours';
+    ht.textContent=['Mesure du téléchargement…','Mesure de l’envoi…','Mesure du ping…'][ph]; hs.textContent='Serveur : Cloudflare · ne lance pas de téléchargement pendant le test.';
+    rb.innerHTML=`<div class="col" style="align-items:center"><span style="font:700 40px/1 var(--f);letter-spacing:-.03em">${Math.round(Math.max(0,val))}</span><span class="mut3" style="font-size:12px;margin-top:5px">${ph<2?'Mb/s':'ms'}</span></div>`;
+    [dl,ul,pg].forEach((v,i)=>{xs[i].firstChild.nodeValue=v==null?'—':Math.round(v); cols[i].classList.toggle('fxdim',i!==ph);});};
+  FX3.speedEnd=()=>{rb.innerHTML=save.rb; circ.style.transition='stroke-dasharray .8s cubic-bezier(.3,.6,.2,1)'; circ.style.strokeDasharray=save.da; chip.textContent=save.chip; ht.textContent=save.ht; hs.textContent='Ping stable, aucune perte de paquets. Meilleur résultat de la semaine.';
+    xs.forEach((x,i)=>x.firstChild.nodeValue=['941','618','11'][i]); cols.forEach(c=>c.classList.remove('fxdim')); btn.innerHTML=save.btn; btn.classList.remove('fxload'); FX2.toast&&FX2.toast('Test terminé','941 Mb/s en téléchargement · 618 en envoi · ping 11 ms.',false);};
+  over(btn,()=>{btn.classList.add('fxload'); btn.innerHTML='<span class="fxspin"></span>Test en cours…'; const t0=performance.now(); const f=now=>{const t=(now-t0)/1000; if(t<5.7){FX3.speedAt(t); requestAnimationFrame(f);} else FX3.speedEnd();}; requestAnimationFrame(f);});}
+/* 7. surveillance en direct : la courbe défile, les chiffres changent */
+const smooth=P=>{let s=`M${P[0][0]} ${P[0][1]}`; for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c; s+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`;} return s;};
+if(PAGE==='surveillance'){
+  const xls=$$('.ct2 .strip .xl'); const BASE=[38,86,15.0,69], AMP=[4,3,.3,1];
+  const tickNums=()=>xls.forEach((x,i)=>{const n=x.firstChild; const v=BASE[i]+(Math.random()-.5)*2*AMP[i]; const s=i===2?v.toFixed(1).replace('.',','):String(Math.round(v)); if(n.nodeValue===s) return;
+    const sp=document.createElement('span'); sp.className='fxtick'; sp.textContent=s; n.nodeValue=''; const old=x.querySelector('.fxtick'); old&&old.remove(); x.insertBefore(sp,x.firstChild.nextSibling);});
+  FX3.tickNums=tickNums;
+  const sv=$('.ct2 svg.area'); if(sv&&!ST){const [ar,ln]=sv.querySelectorAll('path'), vb=sv.viewBox.baseVal, W=vb.width, H=vb.height, N=26, dx=W/(N-1);
+    const sample=r=>{const L=ln.getTotalLength(), tx=r*W; let a=0,b=L; for(let j=0;j<22;j++){const mm=(a+b)/2; if(ln.getPointAtLength(mm).x<tx) a=mm; else b=mm;} return ln.getPointAtLength(a).y;};
+    const ys=[...Array(N)].map((_,i)=>sample(i/(N-1))); const nxt=()=>{let y=ys[ys.length-1]+(Math.random()-.52)*H*.14; return Math.max(H*.1,Math.min(H*.85,y));}; ys.push(nxt());
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g'); sv.insertBefore(g,ar); g.append(ar,ln);
+    const draw=()=>{const s=smooth(ys.map((y,i)=>[i*dx,y])); ln.setAttribute('d',s); ar.setAttribute('d',s+` L${N*dx} ${H} L0 ${H}Z`);}; draw();
+    const host=sv.parentElement, dot=()=>host.querySelector('.fxend');
+    const tick=()=>{const de=dot(); if(de){const hr=host.getBoundingClientRect(), sr=sv.getBoundingClientRect(); de.style.transition='top 1s linear'; de.style.top=(sr.top-hr.top+ys[N]/H*sr.height)+'px';}
+      g.style.transition='transform 1s linear'; g.style.transform=`translateX(${-dx}px)`;
+      setTimeout(()=>{g.style.transition='none'; g.style.transform='none'; ys.shift(); ys.push(nxt()); draw(); tickNums();},1000);};
+    setTimeout(()=>{tick(); setInterval(tick,1000);},1400);}}
+})();
+</script><script id="fx4js">
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const win=$('.win2'), PAGE=document.body.dataset.page, FX2=window.FX2||{}, FX3=window.FX3||{}, FX4=window.FX4={}, ST=!!window.FX_STATIC;
+const tiles=$$('.pan.nav .it .tl'), tl=i=>tiles[i]?tiles[i].outerHTML:'';
+const toast=(a,b,u)=>FX2.toast&&FX2.toast(a,b,u);
+const smooth=P=>{let s=`M${P[0][0]} ${P[0][1]}`; for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c; s+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`;} return s;};
+const ov=$('.fxov'); const back=on=>{win.classList.toggle('fxback',on); ov&&ov.classList.toggle('on',on);};
+/* 1. avant / après (Accueil, « Voir le détail ») */
+const dr=document.createElement('div'); dr.className='fxd'; win.appendChild(dr);
+const curve=(n,base,amp,seed)=>{const P=[]; for(let i=0;i<n;i++){const v=base+Math.sin(i*.9+seed)*amp*.5+Math.sin(i*2.3+seed*2)*amp*.35+Math.sin(i*5.1)*amp*.15; P.push([i*(1000/(n-1)),v]);} return smooth(P);};
+FX4.openCmp=(x=.5)=>{dr.innerHTML=`<div class="hdr">${tl(0)}<div class="col"><b style="font:700 20px var(--f);letter-spacing:-.01em">Ce que ClutchX a changé</b><span class="mut3" style="font-size:12.5px">Depuis le 2 déc. · pack Latence · 35 tweaks</span></div><span class="x">✕</span></div>
+  <div class="fxcmp" style="--x:${x*100}%"><svg class="l1" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="${curve(30,70,70,1)}" fill="none" stroke="#6E6E68" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
+  <svg class="l2" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="${curve(30,140,26,1)}" fill="none" stroke="#FF1438" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
+  <span class="tg" style="left:12px">Avant · 0,18 %</span><span class="tg" style="right:12px">Après · 0,11 %</span><span class="hd2"></span><span class="kn">‹ ›</span></div>
+  <span class="mut3" style="font-size:12px;margin-top:8px">Temps processeur pris par les pilotes (DPC) · glisse pour comparer</span>
+  <div style="margin-top:14px">`+[['Latence DPC (temps DPC)','0,18 %','0,11 %','−39 %'],['Ping','18 ms','13 ms','−28 %']]
+  .map(r=>`<div class="fxba"><span style="flex:1;color:#B5B5AE">${r[0]}</span><span class="a">${r[1]}</span><span style="color:#55554F">→</span><span class="b">${r[2]}</span><span class="chip ok" style="margin-left:8px;min-width:52px;justify-content:center">${r[3]}</span></div>`).join('')+
+  `</div><span class="sp" style="flex:1"></span><div class="ft"><span class="btn gh" style="color:#F2B33D">Tout annuler</span><span class="sp" style="flex:1"></span><span class="btn sec">Exporter le rapport</span></div>`;
+  const box=$('.fxcmp',dr); const set=e=>{const r=box.getBoundingClientRect(); box.style.setProperty('--x',Math.max(4,Math.min(96,(e.clientX-r.left)/r.width*100))+'%');};
+  box.addEventListener('pointerdown',e=>{box.setPointerCapture(e.pointerId); set(e); box.onpointermove=set;}); box.addEventListener('pointerup',()=>box.onpointermove=null);
+  $('.x',dr).addEventListener('click',FX4.closeCmp); dr.classList.add('on'); back(true);
+  if(!ST){let t=0; const a=()=>{t+=.02; box.style.setProperty('--x',(50+Math.sin(t*3)*18*(1-t))+'%'); if(t<1) requestAnimationFrame(a);}; setTimeout(()=>requestAnimationFrame(a),500);}};
+FX4.closeCmp=()=>{dr.classList.remove('on'); back(false);};
+ov&&ov.addEventListener('click',FX4.closeCmp);
+$$('.btn').forEach(b=>{if(/Voir le détail/.test(b.textContent)&&b.closest('.hero')) b.addEventListener('click',e=>{e.stopImmediatePropagation(); FX4.openCmp();},true);});
+/* 2 et 3. notifications et profil */
+const bell=$('.topb .rb'), av=$('.topb .av'); let pop=null;
+const closePop=()=>{pop&&pop.remove(); pop=null;};
+const place=(el,anchor)=>{const wr=win.getBoundingClientRect(), ar=anchor.getBoundingClientRect(); el.style.right=(wr.right-ar.right-8)+'px';};
+let unread=3; const bd=document.createElement('span'); bd.className='fxbd'; bd.textContent=unread; if(bell){bell.appendChild(bd); if(!ST){bd.style.animationDelay='1.6s';}}
+FX4.bell=()=>{closePop(); pop=document.createElement('div'); pop.className='fxpop';
+  pop.innerHTML=`<div class="ph"><b>Notifications</b><span class="btn gh fxread" style="margin-left:auto;height:28px">Tout marquer comme lu</span></div>`+
+  [[7,'Processeur chaud','Processeur chaud (86 °C). Le pack Stabilité limite la chauffe.','2 min',1],[7,'Mémoire élevée','Mémoire élevée (88 %). Pense à fermer les apps en arrière-plan avant de jouer.','1 h',1],[7,'Carte graphique chaude','Carte graphique chaude (86 °C). Surveille la ventilation pendant les longues sessions.','hier',1],[0,'Pack Latence appliqué','35 tweaks · point de restauration créé.','2 déc.',0]]
+  .map(n=>`<div class="ni">${tl(n[0])}<div class="col"><b>${n[1]}</b><small>${n[2]}</small></div><em>${n[3]}</em>${n[4]?'<span class="u"></span>':''}</div>`).join('');
+  win.appendChild(pop); place(pop,bell); $('.fxread',pop).addEventListener('click',e=>{e.stopPropagation(); pop.classList.add('read'); bd.classList.add('gone');});};
+FX4.profile=()=>{closePop(); pop=document.createElement('div'); pop.className='fxpop'; pop.style.width='300px';
+  pop.innerHTML=`<div class="ph" style="gap:12px"><span class="av" style="width:40px;height:40px;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;font:700 13px var(--f)">PG</span><div class="col"><b>PC-GAMER</b><span class="mut3" style="font-size:12px">Licence à vie · 1 PC</span></div><span class="chip ok" style="margin-left:auto">Active</span></div><hr>
+  <div class="mi">Paramètres<kbd>Ctrl ,</kbd></div><div class="mi">Raccourcis clavier<kbd>Ctrl /</kbd></div><div class="mi">Vérifier les mises à jour</div><div class="mi">Aide et communauté Discord</div>`;
+  win.appendChild(pop); place(pop,av);};
+bell&&bell.addEventListener('click',e=>{e.stopPropagation(); pop&&pop.querySelector('.fxread')?closePop():FX4.bell();});
+av&&av.addEventListener('click',e=>{e.stopPropagation(); pop&&!pop.querySelector('.fxread')?closePop():FX4.profile();});
+addEventListener('mousedown',e=>{if(pop&&!pop.contains(e.target)&&!(bell&&bell.contains(e.target))&&!(av&&av.contains(e.target))) closePop();});
+/* 4. raccourcis : maintenir Ctrl */
+const its=$$('.pan.nav .it'); its.forEach((it,i)=>{const k=document.createElement('span'); k.className='fxkb'; k.textContent=i+1; it.appendChild(k);});
+const hint=document.createElement('div'); hint.className='fxkhint'; hint.innerHTML='<b>Ctrl + 1…9</b> pour changer de section · <b>Ctrl + K</b> pour chercher'; win.appendChild(hint);
+let kt; FX4.keys=on=>document.body.classList.toggle('fxkeys',on);
+addEventListener('keydown',e=>{if(e.key==='Control'||e.key==='Meta'){clearTimeout(kt); kt=setTimeout(()=>FX4.keys(true),350);} else if((e.ctrlKey||e.metaKey)&&/^[1-9]$/.test(e.key)&&its[e.key-1]){e.preventDefault(); FX4.keys(false); its[e.key-1].click();} else clearTimeout(kt);});
+addEventListener('keyup',e=>{if(e.key==='Control'||e.key==='Meta'){clearTimeout(kt); FX4.keys(false);}}); addEventListener('blur',()=>FX4.keys(false));
+/* 5. mode jeu compact */
+const tr=$('.topb .tr');
+if(tr&&bell){const gb=document.createElement('span'); gb.className='rb fxgamebtn'; gb.title='Mode jeu'; gb.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#B5B5AE" stroke-width="1.8" stroke-linecap="round"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1 5A3 3 0 0 0 4.7 17c.9 0 1.7-.5 2.2-1.2L8 14h8l1.1 1.8c.5.7 1.3 1.2 2.2 1.2a3 3 0 0 0 2.9-3.8l-1-5A4 4 0 0 0 17.3 5z"/></svg>';
+  gb.style.cssText='display:flex;align-items:center;justify-content:center'; tr.insertBefore(gb,bell);
+  const logo=getComputedStyle($('.topb .br span')).backgroundImage;
+  const w=document.createElement('div'); w.className='fxw';
+  w.innerHTML=`<div class="row" style="gap:10px"><span class="lg"></span><b style="font:600 13px var(--f)">Mode jeu</b><span class="chip" style="height:22px"><span class="dot"></span>En direct</span><span class="btn gh fxbig" style="margin-left:auto;height:28px">Agrandir</span></div>
+   <div class="row" style="align-items:baseline;gap:8px;margin-top:14px"><b class="fps" style="font:700 44px/1 var(--f);letter-spacing:-.03em">12</b><span class="mut3" style="font-size:13px">ms de ping</span></div>
+   <div class="g4"><div><span>Latence système</span><b class="w1">0,11 %</b></div><div><span>Charge processeur</span><b class="w2">38 %</b></div><div><span>Processeur</span><b class="w3">61 °C</b></div><div><span>Carte graphique</span><b class="w4">68 °C</b></div></div>
+   <div class="mut3" style="font-size:11.5px;margin-top:14px">Ctrl + Maj + F pour masquer · reste au-dessus du jeu</div>`;
+  const lgE=$('.lg',w); lgE.style.backgroundImage=logo; lgE.style.backgroundSize='cover'; lgE.style.flex='none'; win.appendChild(w); const bg=document.createElement('div'); bg.className='fxgame-bg'; bg.textContent='Ton jeu reste au premier plan. ClutchX veille dans le coin.'; win.appendChild(bg);
+  let iv; FX4.mini=on=>{win.classList.toggle('fxmini',on); clearInterval(iv); if(on&&!ST) iv=setInterval(()=>{const f=$('.fps',w); f.textContent=Math.round(11+Math.random()*3); f.classList.remove('fxtick'); void f.offsetWidth; f.classList.add('fxtick'); $('.w2',w).textContent=Math.round(34+Math.random()*8)+' %';},1000);};
+  gb.addEventListener('click',()=>FX4.mini(true)); $('.fxbig',w).addEventListener('click',()=>FX4.mini(false));}
+/* 6. analyse qui s'écrit (Surveillance) */
+if(PAGE==='surveillance'){const card=$$('.ct2 .c').find(c=>/Analyse en direct/.test(c.textContent)); if(card){const tt=$('div[style*="20px"]',card), pp=$('p',card);
+  const MS=[['Limité par la carte graphique : idéal en jeu.','La carte graphique est le facteur limitant et le processeur reste libre. Rien à corriger.'],['Fluide sous charge','Utilisation moyenne et saine sur l’ensemble.'],['Surveillance en direct','Tout est réactif, avec une large marge disponible.']];
+  FX4.typeAt=(i,n)=>{const [a,b]=MS[i]; const s=a+'\u0000'+b, k=Math.min(n,s.length); const ta=s.slice(0,k).split('\u0000'); tt.innerHTML=ta[0]+(ta.length===1?'<span class="fxcaret"></span>':''); pp.innerHTML=ta.length>1?ta[1]+'<span class="fxcaret"></span>':'';};
+  if(!ST){let i=0; const run=()=>{let n=0; const L=MS[i][0].length+1+MS[i][1].length; const it=setInterval(()=>{n+=1; FX4.typeAt(i,n); if(n>=L){clearInterval(it); setTimeout(()=>{i=(i+1)%MS.length; run();},5000);}},28);}; setTimeout(run,6000);}}}
+/* 7. sélection sur la courbe */
+$$('.ct2 svg.area').forEach(sv=>{if(PAGE!=='surveillance') return; const host=sv.parentElement, ln=sv.querySelectorAll('path')[1]; let sx=null, band=null, bub=null;
+  const yAt=r=>{const vb=sv.viewBox.baseVal, L=ln.getTotalLength(), tx=r*vb.width; let a=0,b=L; for(let j=0;j<18;j++){const m=(a+b)/2; if(ln.getPointAtLength(m).x<tx) a=m; else b=m;} return 1-ln.getPointAtLength(a).y/vb.height;};
+  FX4.select=(r0,r1)=>{const hr=host.getBoundingClientRect(), sr=sv.getBoundingClientRect(); if(!band){band=document.createElement('span'); band.className='fxsel'; bub=document.createElement('span'); bub.className='fxselb'; host.append(band,bub);}
+    const a=Math.min(r0,r1), b=Math.max(r0,r1); band.style.left=(sr.left-hr.left+a*sr.width)+'px'; band.style.width=((b-a)*sr.width)+'px'; band.style.top=(sr.top-hr.top)+'px'; band.style.height=sr.height+'px';
+    let s=0,mx=0; for(let k=0;k<=12;k++){const v=20+yAt(a+(b-a)*k/12)*80; s+=v; mx=Math.max(mx,v);} const sec=Math.round((b-a)*300);
+    bub.style.left=(sr.left-hr.left+(a+b)/2*sr.width)+'px'; bub.style.top=(sr.top-hr.top-6)+'px'; bub.innerHTML=`<span>${sec>=60?Math.floor(sec/60)+' min '+(sec%60)+' s':sec+' s'} sélectionnées · </span><b>moyenne ${Math.round(s/13)} %</b><span> · pic ${Math.round(mx)} %</span>`;};
+  const rr=e=>{const r=sv.getBoundingClientRect(); return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));};
+  sv.addEventListener('pointerdown',e=>{sx=rr(e); band&&band.remove(); bub&&bub.remove(); band=null;}); sv.addEventListener('pointermove',e=>{if(sx!==null&&Math.abs(rr(e)-sx)>.01) FX4.select(sx,rr(e));});
+  addEventListener('pointerup',()=>{sx=null;}); addEventListener('mousedown',e=>{if(band&&!host.contains(e.target)){band.remove(); bub.remove(); band=null;}});});
+/* 8. glisser-déposer des cartes de l'Accueil */
+const c0=$$('.ct2 .c').find(c=>/Processeur/.test(c.textContent)&&c.parentElement.children.length===4);
+if(c0){const row=c0.parentElement;
+  [...row.children].forEach(c=>{c.style.cursor='grab'; c.addEventListener('pointerdown',e=>{if(e.button!==0) return; let sx=e.clientX, sy=e.clientY, drag=false;
+    const mv=ev=>{const dx=ev.clientX-sx, dy=ev.clientY-sy; if(!drag&&Math.hypot(dx,dy)>6){drag=true; c.classList.add('fxlift');}
+      if(!drag) return; c.style.transform=`translate(${dx}px,${dy}px) rotate(1.5deg) scale(1.03)`;
+      const sib=[...row.children].filter(x=>x!==c); let idx=sib.findIndex(x=>{const r=x.getBoundingClientRect(); return ev.clientX<r.left+r.width/2;}); if(idx<0) idx=sib.length;
+      const cur=[...row.children].indexOf(c); if(idx!==cur){const before=new Map(sib.map(x=>[x,x.getBoundingClientRect().left])); const ol=c.offsetLeft;
+        row.insertBefore(c,sib[idx]||null); sx+=c.offsetLeft-ol; c.style.transform=`translate(${ev.clientX-sx}px,${ev.clientY-sy}px) rotate(1.5deg) scale(1.03)`;
+        sib.forEach(x=>{const d=before.get(x)-x.getBoundingClientRect().left; if(!d) return; x.style.transition='none'; x.style.transform=`translateX(${d}px)`; x.getBoundingClientRect(); x.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)'; x.style.transform='';});}};
+    const up=()=>{removeEventListener('pointermove',mv); removeEventListener('pointerup',up); if(!drag) return; c.classList.remove('fxlift'); c.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)'; c.style.transform=''; setTimeout(()=>c.style.transition='',320);};
+    addEventListener('pointermove',mv); addEventListener('pointerup',up);});});}
+})();
+</script><script id="pgjs">
+(function(){const $$=(s,r=document)=>[...r.querySelectorAll(s)], T=(a,b)=>window.FX2&&FX2.toast&&FX2.toast(a,b);
+$$('.ct2 .sw').forEach(s=>{s.style.cursor='pointer'; s.addEventListener('click',e=>{e.stopPropagation(); s.classList.toggle('on'); const r=s.closest('.row,.c'); const n=r&&(r.querySelector('b')||{}).textContent||'Réglage';
+  T(n+(s.classList.contains('on')?' activé':' désactivé'), s.dataset.reboot?'Effet complet au prochain redémarrage.':'Réversible à tout moment.');});});
+$$('.ct2 .seg').forEach(g=>$$('span',g).forEach((x,i)=>{x.style.cursor='pointer'; x.addEventListener('click',()=>{$$('span',g).forEach(y=>y.classList.remove('on')); x.classList.add('on');
+  if(g.dataset.tabs) $$('[data-tab="'+g.dataset.tabs+'"]').forEach((p,k)=>p.style.display=k===i?'':'none'); if(x.dataset.toast) T(x.dataset.toast, x.dataset.sub||'');});}));
+$$('.ct2 [data-toast]').forEach(b=>{if(b.closest('.seg')) return; b.style.cursor='pointer'; b.addEventListener('click',()=>T(b.dataset.toast,b.dataset.sub||''));});
+})();
+</script><script id="fx5">(function(){const g=document.createElement('div');g.className='fx5g';const l=document.createElement('div');l.className='fx5l';document.body.append(l,g);
+document.querySelectorAll('.ct2 .c').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));if(/[?&]n=/.test(location.search)||document.body.dataset.page==='accueil')return;document.querySelectorAll('.ct2 svg.area').forEach((sv,i)=>{const p=sv.querySelectorAll('path')[1];if(!p||!p.getTotalLength)return;const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.3s cubic-bezier(.3,.6,.2,1) '+(150+i*90)+'ms';requestAnimationFrame(()=>p.style.strokeDashoffset=0);});
+document.querySelectorAll('.ct2 .ring svg circle[stroke-dasharray]').forEach((c,i)=>{const d=c.getAttribute('stroke-dasharray').split(' ');c.style.transition='none';c.setAttribute('stroke-dasharray','0 '+d[1]);requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='stroke-dasharray 1s cubic-bezier(.2,.8,.2,1) '+(i*70)+'ms';c.setAttribute('stroke-dasharray',d.join(' '));}));});
+const N=[...document.querySelectorAll('.ct2 .xl,.ct2 .big2,.ct2 .stat b,.ct2 .huge span')].filter(e=>e.children.length<=1&&/^[≈~−-]?\s?[\d\s]+([,.]\d+)?/.test(e.firstChild&&e.firstChild.nodeValue||''));
+N.forEach(e=>{const t=e.firstChild,raw=t.nodeValue,m=raw.match(/([\d\s]+)([,.](\d+))?/);if(!m)return;const dec=m[3]?m[3].length:0,val=parseFloat(m[0].replace(/\s/g,'').replace(',','.'));if(!isFinite(val)||val===0)return;
+const pre=raw.slice(0,m.index),post=raw.slice(m.index+m[0].length),t0=performance.now(),D=900;const f=x=>{let s=x.toFixed(dec).replace('.',',');if(val>=1000)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return s;};
+const step=n=>{const k=Math.min(1,(n-t0)/D),e2=1-Math.pow(1-k,3);t.nodeValue=pre+f(val*e2)+post;if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+})();</script><script id="fx6">(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const STATIC=/[?&]n=/.test(location.search)||window.FX_STATIC;
+const CK='<svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6L9 17l-5-5"/></svg>';
+const host=$('.win2')||document.body;
+/* 1. squelettes pendant le chargement de la page */
+if(!STATIC&&!/onb-|dlg-|pop|visite/.test(location.pathname)){
+  const cards=$$('.ct2 .c').filter(c=>!c.classList.contains('hero')&&!c.closest('.c .c')&&c.getBoundingClientRect().top<innerHeight);
+  cards.forEach(c=>{if(getComputedStyle(c).position==='static')c.style.position='relative';const k=document.createElement('span');k.className='fx6sk';c.appendChild(k);});
+  setTimeout(()=>$$('.fx6sk').forEach((k,i)=>setTimeout(()=>{k.classList.add('off');setTimeout(()=>k.remove(),400);},i*40)),520);
+}
+/* 2. onde de confirmation quand on active un interrupteur */
+document.addEventListener('click',e=>{const s=e.target.closest('.ct2 .sw');if(!s)return;
+  setTimeout(()=>{if(!s.classList.contains('on'))return;s.classList.remove('fx6pop');void s.offsetWidth;s.classList.add('fx6pop');
+    const c=s.closest('.c');if(!c)return;if(getComputedStyle(c).position==='static')c.style.position='relative';
+    const w=document.createElement('span');w.className='fx6wv';const i=document.createElement('i');const cr=c.getBoundingClientRect(),sr=s.getBoundingClientRect();
+    i.style.left=(sr.left+sr.width/2-cr.left)+'px';i.style.top=(sr.top+sr.height/2-cr.top)+'px';w.appendChild(i);c.appendChild(w);setTimeout(()=>w.remove(),1050);},0);},true);
+/* 3. bouton qui se remplit (remplace le petit rond de chargement) */
+function fill(b,txt,done,cb,dur){if(b.classList.contains('fx6fill'))return;const html=b.innerHTML,w=b.offsetWidth;b.style.minWidth=w+'px';b.classList.add('fx6fill');
+  b.innerHTML=`<span class="fx6t">${txt}</span><span class="fx6f"><span class="fx6t" style="width:${w}px">${txt}</span></span>`;const f=$('.fx6f',b),ts=$$('.fx6t',b),t0=performance.now(),D=dur||1300;
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);f.style.width=(e*100)+'%';ts.forEach(t=>t.textContent=txt+' '+Math.round(e*100)+' %');
+    if(k<1)requestAnimationFrame(step);else{b.classList.remove('fx6fill');b.classList.add('fx6done');b.innerHTML=CK+done;cb&&cb();
+      setTimeout(()=>{b.classList.remove('fx6done');b.innerHTML=html;b.style.minWidth='';},2200);}};requestAnimationFrame(step);}
+window.FX6={fill};
+if(window.FX2&&FX2.load)FX2.load=(b,txt,done,cb)=>fill(b,txt.replace(/…$/,''),done,cb);
+$$('.ct2 .btn').filter(b=>/^Basculer$/.test(b.textContent.trim())).forEach(b=>b.addEventListener('click',()=>fill(b,'Application','Actif',null,1500),true));
+/* 4. cascade quand on applique plusieurs tweaks d'un coup */
+function cascade(title,names,done){const n=Math.min(6,names.length);if(!n){done&&done(0);return;}
+  const o=document.createElement('div');o.className='fx6cs';
+  o.innerHTML=`<div class="fx6box"><h4>${title}<small>Point de restauration créé · tout reste réversible</small></h4><div class="fx6l">${names.slice(0,n).map(t=>`<div class="fx6r"><span class="fx6c"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>${t}</div>`).join('')}</div>
+  <div class="fx6g"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="a"/><circle cx="60" cy="60" r="50" class="b"/></svg><b>0</b><small>sur ${n}</small></div></div>`;
+  host.appendChild(o);const rows=$$('.fx6r',o),ring=$('.fx6g .b',o),num=$('.fx6g b',o);
+  rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('on');num.textContent=i+1;ring.style.strokeDasharray=(314*(i+1)/n)+' 314';},420+i*230));
+  setTimeout(()=>{o.classList.add('out');setTimeout(()=>o.remove(),320);done&&done(n);},420+n*230+700);}
+window.FX6.cascade=cascade;
+$$('.ct2 .hd .btn.pri, .ct2 > .row .btn.pri').filter(b=>/^Optimiser$/.test(b.textContent.trim())).forEach(b=>b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();
+  const off=$$('.ct2 .tcard').filter(c=>{const s=$('.sw',c);return s&&!s.classList.contains('on');});
+  cascade('Application des tweaks recommandés',off.map(c=>($('b',c)||{}).textContent||'Tweak'),n=>{off.slice(0,n).forEach(c=>$('.sw',c).classList.add('on'));
+    window.FX2&&FX2.toast&&FX2.toast(n+' tweaks appliqués','Point de restauration créé. Réversible depuis Historique.');});},true));
+})();
+</script><style id="gamer">
+body.calm,body{background:#050505!important}
+main.ct2{background:radial-gradient(60% 300px at 55% -60px,rgba(255,20,56,.30),rgba(120,6,24,.12) 50%,transparent 80%) no-repeat,
+ linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/40px 40px!important}
+.ct2 .h1{font-weight:800!important;letter-spacing:-.045em!important;position:relative}
+.ct2 .hd .h1::after{content:"";display:block;width:34px;height:3px;margin-top:8px;background:#FF1438;box-shadow:0 0 12px rgba(255,20,56,.8)}
+.ct2 .c,.ct2 .c.hero{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.ct2 .c:not(.hero){background-image:linear-gradient(90deg,#FF1438,rgba(255,20,56,0) 38%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 50%)!important;background-size:100% 1px,100% 100%!important;background-repeat:no-repeat!important}
+.ct2 .c.hero{background-image:repeating-linear-gradient(115deg,rgba(0,0,0,.10) 0 2px,transparent 2px 11px),radial-gradient(70% 120% at 100% 100%,#FF4A64,transparent 60%),linear-gradient(135deg,#FF1438,#B80E2A)!important}
+.ct2 .c.hero .ht,.ct2 .c.hero .hs,.ct2 .c.hero .ring b{color:#fff!important}
+.ct2 .c.hero .btn.dark{background:#0A0A0A!important;color:#fff!important;border-radius:0!important;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.ct2 .c.hero .btn.onl{border-radius:0!important;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);background:rgba(0,0,0,.28)!important;color:#fff!important}
+.ct2 .c.hero .chip{background:rgba(0,0,0,.3)!important;color:#fff!important}
+.pan{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.btn.pri{border-radius:0!important;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);background:linear-gradient(180deg,#FF2A4A,#E3102F)!important;color:#fff!important}
+.btn.pri *{color:#fff!important;stroke:#fff!important}
+.pan.nav .it.on{background:linear-gradient(90deg,rgba(255,20,56,.24),rgba(255,20,56,.04) 70%,transparent)!important;border-radius:0!important;box-shadow:inset 3px 0 0 #FF1438!important;color:#fff!important}
+.pan.nav.fxp .it.on{background:linear-gradient(90deg,rgba(255,20,56,.24),rgba(255,20,56,.04) 70%,transparent)!important}
+.pan.nav>.fxpill{display:none!important}
+.pan.nav .it.on .tl{background:#FF1438!important;color:#fff!important;box-shadow:none!important}
+.pan.nav .it.on .tl *{color:#fff!important;stroke:#fff!important}
+.ring,.ring svg,.ring svg circle,.ct2 svg circle{filter:none!important}.chip,.btn,.btn.sec,.btn.onl,.tl,.seg,.seg span,.ct2 .seg span.on,.topb .fld::after,.av,.rb,.br span,.lo span,.sw,.lvl span,.ck,.pan.nav .it,.ct2 .c .c,.mega,.fxkp,.fxt,.fxm,.fxd,.fxtip,.fxcm{border-radius:0!important}.chip,.tl,.seg span,.topb .fld::after,.av,.rb,.ck,.lvl span{clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px))}.btn,.btn.sec,.seg,.pan.nav .it,.sw{clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}.topb .fld,.ct2 .c .c,.fxcm,.fxtip{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}.mega,.fxkp,.fxt,.fxm,.fxd{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}.sw::after{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,4px 100%,0 calc(100% - 4px))}.br span,.lo span{border-radius:0!important}.topb .fld,.topb .fld.fld{border-radius:0!important}
+.ct2 .big{text-shadow:0 0 28px rgba(255,20,56,.18)}
+.seg span.on,.ct2 .seg span.on{border-radius:3px!important;box-shadow:0 0 14px rgba(255,20,56,.45)!important}
+.sw.on{box-shadow:0 0 12px rgba(255,20,56,.55)!important}
+.topb .br{font-weight:800!important;letter-spacing:-.02em}
+</style><!-- style rouge plus : début --><style id="rouge-plus">
+/* Style rouge plus (16/12/2026, docs/reprise/DECISIONS.md « Couleurs de l'app ») : en-tête du menu = icône
+   carrée de 32 px puis logotype « Clutch » + X rouge à 21 px (LogoX.IconeCarree, LogoX.Logotype) ;
+   icônes du menu en rouge, blanches sur la pastille rouge de la section active ; trait rouge sous les titres. */
+.topb .br{gap:11px!important;font:800 21px/1 var(--f)!important;letter-spacing:0!important}
+.topb .br span{width:32px!important;height:32px!important;border-radius:0!important;clip-path:none!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220.25%22%20stop-color%3D%22%23000000%22%2F%3E%3Cstop%20offset%3D%220.62%22%20stop-color%3D%22%235A0614%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E3123A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M1.5%201.5L76.5%201.5L98.5%2023.5L98.5%2098.5L23.5%2098.5L1.5%2076.5Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%23FF1438%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22miter%22%2F%3E%3Cpath%20d%3D%22M24%2C31%20L41.33%2C31%20L50.07%2C41.02%20L32.73%2C41.02%20Z%20M32.73%2C61.3%20L50.07%2C61.3%20L41.33%2C71.45%20L24%2C71.45%20Z%20M58.67%2C31%20L76%2C31%20L58.67%2C51.29%20L76%2C71.45%20L58.67%2C71.45%20L41.33%2C51.29%20Z%22%20fill%3D%22%23F2F2F2%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important}
+.topb .br .lgt{display:inline-flex;align-items:baseline;gap:.1071em;color:#F2F2F2;white-space:nowrap}
+.topb .br .lgt i{display:inline-block;flex:none;height:.62em;width:.797em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20405%20315%22%3E%3Cpath%20d%3D%22M0%2C0%20L135%2C0%20L203%2C78%20L68%2C78%20Z%20M68%2C236%20L203%2C236%20L135%2C315%20L0%2C315%20Z%20M270%2C0%20L405%2C0%20L270%2C158%20L405%2C315%20L270%2C315%20L135%2C158%20Z%22%20fill%3D%22%23FF1438%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.pan.nav .it .tl .i,.pan.nav .it:hover .tl .i{stroke:#FF1438!important}
+.pan.nav .it.on .tl .i{stroke:#FFFFFF!important}
+.pan::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M0%2C11.11%20L33.33%2C11.11%20L50.12%2C30.37%20L16.79%2C30.37%20Z%20M16.79%2C69.38%20L50.12%2C69.38%20L33.33%2C88.89%20L0%2C88.89%20Z%20M66.67%2C11.11%20L100%2C11.11%20L66.67%2C50.12%20L100%2C88.89%20L66.67%2C88.89%20L33.33%2C50.12%20Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M0%2C11.11%20L33.33%2C11.11%20L50.12%2C30.37%20L16.79%2C30.37%20Z%20M16.79%2C69.38%20L50.12%2C69.38%20L33.33%2C88.89%20L0%2C88.89%20Z%20M66.67%2C11.11%20L100%2C11.11%20L66.67%2C50.12%20L100%2C88.89%20L66.67%2C88.89%20L33.33%2C50.12%20Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E")!important}
+.ct2 .hd .h1::after{background:#FF1438!important}
+</style><!-- style rouge plus : fin --><style id="etats-neutres">
+/* États actifs et « bons » en blanc cassé #F6F6F1 (texte #1D1D1D), comme l’app (décision du 16/12/2026,
+   confirmée le 18/12). Le rouge reste au logo, aux boutons d’action principaux, au menu actif, aux courbes,
+   à l’arc des anneaux de score et aux alertes. */
+.sw.on,.ct2 .sw.on{background:#F6F6F1!important;box-shadow:none!important}
+.sw.on::after{background:#1D1D1D!important}
+.ck.on{background:#F6F6F1!important;border-color:#F6F6F1!important}
+.seg span.on,.ct2 .seg span.on,.seg>.on{background:#F6F6F1!important;color:#1D1D1D!important;box-shadow:none!important}
+.spd.on,.pill.on,.tnav a.on{background:#F6F6F1!important;color:#1D1D1D!important;border-color:#F6F6F1!important}
+.rad.on{background:#F6F6F1!important;border-color:#F6F6F1!important}
+.chip.ok,.ok{color:#F6F6F1!important}
+.ct2 .c.hero .chip.ok{color:#fff!important}
+.bar i,.imp i.f,.pb.hi i,.fxbar i,.lvl i.on,.st.g,.meter i.g,.pdot.on,.ul.ok .ud,.ures .tl,.fxst.done .ic,.fxt .ok,.fxbd,.fxpop .ni .u,.dot,.vd .dot,.ln i,.fxcaret,.fx6c::before{background:#F6F6F1!important}
+.fx6c::before{box-shadow:none!important}
+.fxt>i::after{background:#F6F6F1!important}
+.dot::after,.hd .dot::after{border-color:#F6F6F1!important}
+.vd .dot{box-shadow:0 0 0 6px rgba(246,246,241,.12)!important}
+.ul.n .ud::after{border-color:#F6F6F1!important;border-right-color:transparent!important}
+.fx6g .b{stroke:#F6F6F1!important;filter:none!important}
+.fx6wv i{background:radial-gradient(closest-side,rgba(246,246,241,.45),transparent)!important}
+.nd.hi{background:#272727!important;color:var(--ink)!important}
+.nd.hi .col span{color:#A9A9A2!important}
+.nd.hi .tl{background:#1D1D1D!important}
+.nd.hi .tl .i{stroke:#F6F6F1!important}
+.abres{background:#F6F6F1!important;color:#1D1D1D!important}
+.abres .note{color:#5A5A55!important}
+.btn.fxgo,.btn.fx6done{background:#F6F6F1!important;color:#1D1D1D!important;box-shadow:none!important}
+.jd.on .i,.jd.pack .i{color:#F6F6F1!important;stroke:#F6F6F1!important}
+</style>
+<script>(()=>{const M={"Accueil": "accueil", "Optimisations": "tweaks", "Réseau": "reseau", "Système": "services", "BIOS": "bios", "Nettoyage": "nettoyage", "Réparation": "reparations", "Diagnostic": "surveillance", "Presets": "presets", "Historique": "historique"},S={"Tweaks": "tweaks", "Carte graphique": "gpu", "Souris & clavier": "devices", "Manette": "controller", "Audio": "audio", "Écran": "ecran", "Tweaks réseau": "reseau", "Carte réseau": "cartereseau", "Ping & DNS": "dns", "Speed test": "speedtest", "Services": "services", "Fonctionnalités": "features", "Fichiers inutiles": "nettoyage", "Démarrage": "demarrage", "Apps Microsoft": "debloat", "Désinstalleur": "uninstall", "Réparations": "reparations", "Périphériques": "drivers", "Surveillance": "surveillance", "Latence DPC": "dpc", "Stress test": "stress", "Ma configuration": "config"};
+const go=p=>{location.href=p+'.html'};
+document.querySelectorAll('aside.nav .it').forEach(e=>{const t=e.textContent.trim().replace(/\d+$/,'');if(M[t])e.onclick=()=>go(M[t])});
+document.querySelectorAll('.subs a').forEach(e=>{const t=e.textContent.trim();if(S[t])e.onclick=()=>go(S[t])});
+document.addEventListener('click',ev=>{const sw=ev.target.closest('.sw');if(sw){sw.classList.toggle('on');return}
+ const sg=ev.target.closest('.seg>*');if(sg){[...sg.parentElement.children].forEach(x=>x.classList.toggle('on',x===sg));const k=sg.parentElement.dataset.tabs;if(k){const i=[...sg.parentElement.children].indexOf(sg);document.querySelectorAll('[data-tab="'+k+'"]').forEach((p,j,a)=>{if(a.length>1)p.style.display=j===i?'':'none'})}return}
+ const b=ev.target.closest('.btn');if(b&&!b.closest('aside')){const T={'Activer':'Activé','Appliquer':'Appliqué','Basculer':'Actif','Lancer':'En cours…','Nettoyer':'Nettoyé','Réparer':'Réparé','Exporter':'Exporté','Importer':'Importé','Annuler':'Annulé','Désinstaller':'Désinstallé','Tester':'En cours…'};
+   const tn=[...b.childNodes].reverse().find(n=>n.nodeType===3&&n.nodeValue.trim());if(!tn)return;const v=tn.nodeValue.trim();
+   if(b.dataset.o){tn.nodeValue=b.dataset.o;delete b.dataset.o;b.style.opacity=''}else if(T[v]){b.dataset.o=v;tn.nodeValue=T[v];b.style.opacity='.75'}}
+});})();</script></body></html>

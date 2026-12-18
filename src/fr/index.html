@@ -4,166 +4,76 @@ description: ClutchX règle Windows pour le jeu : latence, réseau, services, ne
 nav: home
 alt: index.html
 schema: app
+js: accueil-v2
 -->
-<section class="ph hx" aria-labelledby="t-hero">
-  <div class="wrap hx-in">
-    <div class="hx-txt">
-      <h1 class="h1" id="t-hero">Windows réglé pour le jeu. <span>Sois prêt à clutch.</span></h1>
-      <p class="lead">ClutchX trouve ce qui freine ton PC et le règle, réglage par réglage.</p>
-      <ul class="pts" aria-label="En bref">
-        <li>258 réglages, chacun expliqué</li>
-        <li>Annulable en un clic</li>
-        <li>Windows 10 et 11</li>
-      </ul>
-      <div class="btns">
-        <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
-        <a class="lien" href="#probleme">Trouver mon problème <span class="arr">{{icon:arrow}}</span></a>
-      </div>
-    </div>
-    <div class="hx-vis">
-      <!--si visuels_officiels--><div class="hx-bg" aria-hidden="true"><div class="duo nat p1"><img src="{{r}}media/jeux/fonds/valorant-960.jpg" alt="" decoding="async"></div><div class="duo nat epic p2"><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" alt="" decoding="async"></div><div class="duo nat epic p3"><img src="{{r}}media/jeux/fonds/rocketleague-960.jpg" alt="" decoding="async"></div></div><!--fin-->
-      <figure class="ph-shot">
-        <div class="frame"><img src="assets/img/app-accueil.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 640px" width="1440" height="900" alt="Accueil de ClutchX : score de performance, latence système, processeur, carte graphique, mémoire et choix du pack." fetchpriority="high"></div>
-      </figure>
-    </div>
+<link rel="stylesheet" href="assets/css/accueil-v2.css">
+<div class="v2">
+<section class="hero"><div class="jf"><!--si visuels_officiels--><img src="media/jeux/fonds/cod-mw3.jpg" alt=""><!--fin--><i class="grain"></i></div><div class="w">
+  <div class="texte">
+    <span class="tag"><i></i>Optimisation PC · 258 réglages · 7 modules</span>
+    <h1>Tout ton PC,<br>réglé pour clutch.</h1>
+    <p class="sub">Un seul logiciel pour optimiser Windows de A à Z : processeur, carte graphique, réseau, BIOS. Tout s’annule en un clic.</p>
+    <div class="cta"><a class="btn pri lg" href="{{purchase_url}}" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7z"/></svg>Acheter ClutchX · 50 €</a><a class="btn sec lg" id="voir-video" href="media/showroom-16x9.mp4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>La vidéo · 1 min 41</a></div>
+    <div class="modules"><span>Optimisations</span><span>Réseau</span><span>Système</span><span>BIOS</span><span>Nettoyage</span><span>Réparation</span><span>Diagnostic</span></div>
+    <div class="meta"><span>Windows 10 et 11</span><span>Paiement unique, sans abonnement</span><span>Tout s’annule</span></div>
   </div>
-  <div class="wrap">
-    {{inc:jeux}}  </div>
-</section>
+  <div class="scene" aria-hidden="true"><img class="app" src="assets/img/v2/app-accueil-hd.jpg" alt=""><div class="fcard c-lat"><img src="assets/img/v2/ui/latence.png" alt=""></div><div class="fcard c-gpu"><img src="assets/img/v2/ui/gpu.png" alt=""></div><div class="fcard c-pack"><img src="assets/img/v2/ui/pack.png" alt=""></div><div class="toast t-hero"><i>✓</i><div><b>Pack Latence appliqué</b><span>Point de restauration créé · exemple</span></div></div></div>
+</div></section>
 
-<section class="sec cp fond2" id="probleme" aria-labelledby="t-pb">
-  <!--si visuels_officiels--><div class="duo assombri droite"><img src="{{r}}media/jeux/fonds/valorant-action-960.jpg" srcset="{{r}}media/jeux/fonds/valorant-action-960.jpg 960w, {{r}}media/jeux/fonds/valorant-action.jpg 1920w" sizes="(max-width: 960px) 100vw, 64vw" alt="" loading="lazy" decoding="async"></div><!--fin-->
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Ton problème</span>
-      <h2 class="h2" id="t-pb">Ça saccade, ça lag ? On trouve la cause.</h2>
-      <p class="lead">Aucun chiffre promis : l’app mesure avant et après.</p>
-    </div>
-    <div class="pb" data-pb>
-      <div class="pb-seg" role="group" aria-label="Choisir ton problème"></div>
-      <article class="pb-p" data-label="Ça saccade" aria-labelledby="pb1">
-        <div>
-          <span class="lab">Ça saccade</span>
-          <h3 id="pb1">FPS correct, mais l’image accroche.</h3>
-          <ul class="pts">
-            <li>Cause : un pilote qui bloque</li>
-            <li>Latence des pilotes mesurée</li>
-            <li>Pack Stabilité contre les à-coups</li>
-          </ul>
-          <a class="lien" href="saccades-windows-11.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
-        </div>
-        <figure class="frame"><img src="assets/img/app-dpc-720.jpg" srcset="assets/img/app-dpc-720.jpg 720w, assets/img/app-dpc.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Mesure de la latence DPC dans ClutchX : verdict, temps passé dans les pilotes et pilotes à surveiller." loading="lazy"></figure>
-      </article>
-      <article class="pb-p" data-label="Mes clics répondent mal" aria-labelledby="pb2">
-        <div>
-          <span class="lab">Mes clics répondent mal</span>
-          <h3 id="pb2">Tu flick, le viseur suit en retard.</h3>
-          <ul class="pts">
-            <li>Cause : planification et alimentation</li>
-            <li>Pack Latence, redémarrage requis</li>
-            <li>Annulable en un clic</li>
-          </ul>
-          <a class="lien" href="input-lag.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
-        </div>
-        <figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Tweaks de ClutchX : les catégories de réglages, le pack actif et les réglages recommandés." loading="lazy"></figure>
-      </article>
-      <article class="pb-p" data-label="Mon ping grimpe" aria-labelledby="pb3">
-        <div>
-          <span class="lab">Mon ping grimpe</span>
-          <h3 id="pb3">Le ping s’envole en plein fight.</h3>
-          <ul class="pts">
-            <li>Cause : carte réseau, TCP, DNS</li>
-            <li>Réglages réseau et test DNS</li>
-            <li>Ping mesuré avant et après</li>
-          </ul>
-          <a class="lien" href="ping-eleve.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
-        </div>
-        <figure class="frame"><img src="assets/img/app-reseau-720.jpg" srcset="assets/img/app-reseau-720.jpg 720w, assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Tweaks réseau de ClutchX : réglages TCP et latence, chacun expliqué." loading="lazy"></figure>
-      </article>
-      <article class="pb-p" data-label="Pas assez de FPS" aria-labelledby="pb4">
-        <div>
-          <span class="lab">Pas assez de FPS</span>
-          <h3 id="pb4">Ta config vaut mieux que ça.</h3>
-          <ul class="pts">
-            <li>Cause : alimentation trop sage</li>
-            <li>Pack Performance, pleine puissance</li>
-            <li>Le PC chauffe davantage</li>
-          </ul>
-          <a class="lien" href="fps-qui-chutent.html">En savoir plus <span class="arr">{{icon:arrow}}</span></a>
-        </div>
-        <figure class="frame"><img src="assets/img/app-accueil-720.jpg" srcset="assets/img/app-accueil-720.jpg 720w, assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Accueil de ClutchX avec le choix des packs Latence, Stabilité et Performance." loading="lazy"></figure>
-      </article>
-    </div>
+<!--si visuels_officiels--><section class="fps" aria-label="Jeux"><p class="lab">Pensé pour les <b>FPS</b> compétitifs</p><div class="rail"><img src="media/jeux/logos/cod.png" alt="" class="lgo-30"><img src="media/jeux/logos/valorant.svg" alt="" class="lgo-46"><img src="media/jeux/logos/r6.png" alt="" class="lgo-30"><img src="media/jeux/logos/finals.png" alt="" class="lgo-44"><img src="media/jeux/logos/apex.png" alt="" class="lgo-36"><img src="media/jeux/logos/bf.png" alt="" class="lgo-30"><img src="media/jeux/logos/pubg.png" alt="" class="lgo-44"><img src="media/jeux/logos/overwatch2.png" alt="" class="lgo-40"><img src="media/jeux/logos/doom.png" alt="" class="lgo-48"><img src="media/jeux/logos/cod.png" alt="" class="lgo-30"><img src="media/jeux/logos/valorant.svg" alt="" class="lgo-46"><img src="media/jeux/logos/r6.png" alt="" class="lgo-30"><img src="media/jeux/logos/finals.png" alt="" class="lgo-44"><img src="media/jeux/logos/apex.png" alt="" class="lgo-36"><img src="media/jeux/logos/bf.png" alt="" class="lgo-30"><img src="media/jeux/logos/pubg.png" alt="" class="lgo-44"><img src="media/jeux/logos/overwatch2.png" alt="" class="lgo-40"><img src="media/jeux/logos/doom.png" alt="" class="lgo-48"></div><p class="lab mq">Marques, logos et visuels appartenant à leurs propriétaires respectifs. ClutchX n’est affilié à aucun éditeur.</p></section><!--fin-->
+<section id="prix" class="pc"><div class="pt"><span class="eti">Licence et téléchargement</span><h2>Prêt à jouer <em>en cinq minutes.</em></h2></div><div class="dl2"><div class="cd">
+ <span class="eti">Licence ClutchX</span>
+ <div class="px">50 €</div>
+ <p class="px2">Une fois. À vie. Sans abonnement.</p>
+ <ul><li>Tous les modules, sans option payante</li><li>Mises à jour à vie</li><li>Réinstallations illimitées</li><li>Clé envoyée par e-mail</li></ul>
+ <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · 50 €</a>
+ <div class="pm">
+<span title="Visa"><svg viewBox="0 0 48 16"><text x="24" y="13" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-style="italic" font-size="14" fill="#fff">VISA</text></svg></span>
+<span title="Mastercard"><svg viewBox="0 0 40 24"><circle cx="15" cy="12" r="9" fill="#EB001B"/><circle cx="25" cy="12" r="9" fill="#F79E1B"/><path d="M20 5a9 9 0 0 1 0 14a9 9 0 0 1 0-14z" fill="#FF5F00"/></svg></span>
+<span title="American Express"><svg viewBox="0 0 48 16"><text x="24" y="12" text-anchor="middle" font-family="Arial" font-weight="800" font-size="9" fill="#fff">AMEX</text></svg></span>
+<span title="Apple Pay"><svg viewBox="0 0 56 20"><path d="M11.2 6.1c-.6.7-1.5 1.2-2.4 1.1-.1-.9.3-1.9.9-2.5.6-.7 1.6-1.2 2.4-1.2.1 1-.3 1.9-.9 2.6zm.9 1.3c-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4 0 0-2.2-.9-2.2-3.4 0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6z" fill="#fff"/><text x="17" y="15" font-family="Arial" font-weight="600" font-size="12" fill="#fff">Pay</text></svg></span>
+<span title="Google Pay"><svg viewBox="0 0 56 20"><text x="2" y="15" font-family="Arial" font-weight="700" font-size="13"><tspan fill="#4285F4">G</tspan></text><text x="14" y="15" font-family="Arial" font-weight="600" font-size="12" fill="#fff">Pay</text></svg></span>
+</div>
+ <div class="sec2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Paiement sécurisé</div>
+</div>
+<div class="zst">
+ <ol>
+  <li><span class="zn">1</span><div><b class="zb">Tu paies sur Polar</b><p>Carte ou portefeuille mobile. Polar gère le paiement et t’envoie la facture.</p></div></li>
+  <li><span class="zn">2</span><div><b class="zb">Ta clé arrive par e-mail</b><p>Juste après le paiement, à l’adresse que tu as donnée.</p></div></li>
+  <li><span class="zn">3</span><div><b class="zb">Tu télécharges et tu actives</b><p>Installe ClutchX, colle ta clé, l’analyse de ton PC démarre.</p></div></li>
+ </ol>
+ <div class="zfi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg></span><div><b class="zb">ClutchX pour Windows</b><small>Windows 10 et 11 · 64 bits</small></div><a class="dlb" href="telecharger.html">Télécharger</a></div>
+</div>
+</div></section>
+
+<section class="bloc essai fili" id="essai">
+  <div class="sfond" aria-hidden="true"><!--si visuels_officiels--><img src="media/jeux/fonds/cod-warzone.jpg" alt=""><!--fin--></div>
+  <div class="fili-txt" aria-hidden="true">Clutch<img src="assets/img/v2/logotype-x.svg" alt=""></div>
+  <div class="tete">
+    <div><span class="eti"><b>01</b>L’app</span><h2>Essaie-la.<br><em>Clique dedans.</em></h2></div>
+  </div>
+  <div class="vitrine"><div class="ecran app-live"><iframe src="demo-v2/accueil.html" title="Démo de ClutchX" scrolling="no"></iframe></div></div>
+  <div class="bas"><p>Tout est cliquable : le menu, les sous-menus, les interrupteurs, les onglets et les boutons. Valeurs d’exemple.</p>
+    <div class="aide"><button class="rejouer">Revenir à l’accueil</button></div>
   </div>
 </section>
 
-<section class="sec cp" id="app" aria-labelledby="t-how">
-  <link rel="stylesheet" href="{{r}}essayer/page.css">
-  <div class="wrap">
-    <div class="sec-h">
-      <span class="ey">Comment ça marche</span>
-      <h2 class="h2" id="t-how">Analyse. Choisis. Annule si tu veux.</h2>
-      <p class="lead">Rien ne change sur ton PC sans ton clic.</p>
-    </div>
-    <ol class="gal" data-gal>
-      <li><figure class="frame"><img src="assets/img/app-analyse-720.jpg" srcset="assets/img/app-analyse-720.jpg 720w, assets/img/app-analyse.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Écran d’analyse de ClutchX : score du PC et points à corriger." loading="lazy"></figure><h3>Analyse</h3><p>Un score sur 100, causes expliquées.</p></li>
-      <li><figure class="frame"><img src="assets/img/app-tweaks-720.jpg" srcset="assets/img/app-tweaks-720.jpg 720w, assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Tweaks de ClutchX : les catégories de réglages et les réglages recommandés." loading="lazy"></figure><h3>Tu choisis</h3><p>Un pack, ou réglage par réglage.</p></li>
-      <li><figure class="frame"><img src="assets/img/app-historique-720.jpg" srcset="assets/img/app-historique-720.jpg 720w, assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 92vw, 600px" width="1440" height="900" alt="Page Historique de ClutchX : chaque action datée, avec ses filtres." loading="lazy"></figure><h3>Tu annules si tu veux</h3><p>Une action, ou tout d’un coup.</p></li>
-    </ol>
-    <div class="btns how-btns">
-      <a class="btn sec" href="{{fr:essayer.html}}" data-demo="essayer" aria-controls="essayer" aria-expanded="false">{{icon:gamepad}} Essayer la démo</a>
-      <a class="btn sec" href="media/showroom-16x9.mp4" data-video="video-app" aria-controls="video-app" aria-expanded="false">{{icon:play}} Voir en vidéo</a>
-      <a class="lien" href="fonctionnalites.html">Les 10 sections en détail <span class="arr">{{icon:arrow}}</span></a>
-    </div>
-    <div class="demo-app" id="essayer" hidden>
-      <div class="demo-cadre frame"><iframe data-src="{{r}}essayer/app.html?apercu=1" title="Démo jouable de ClutchX (simulation)"></iframe></div>
-      <p class="small">Simulation : rien n’est mesuré ni modifié sur ton PC. <a href="{{fr:essayer.html}}">Ouvrir en grand</a></p>
-    </div>
-    <div class="showroom video-app" id="video-app" hidden data-src="media/showroom-16x9.mp4" data-src-vertical="media/showroom-9x16.mp4">
-      <video preload="none" playsinline data-poster="assets/img/app-analyse.jpg" aria-label="Vidéo de présentation de ClutchX"></video>
-      <p class="soon" hidden>{{icon:play}} Vidéo de présentation bientôt en ligne</p>
-    </div>
-  </div>
+
+<div class="p1">
+<section id="atouts" class="at2">
+
+<div class="aA"><div class="bgi"><!--si visuels_officiels--><img src="media/jeux/fonds/cod-mw3.jpg" alt=""><!--fin--></div><div class="w">
+ <div><span class="eti">Latence</span><h2>Chaque milliseconde<br><em>compte.</em></h2>
+ <div class="big">0,25<small>% DPC</small></div><p class="lb">Latence des pilotes mesurée en direct dans ClutchX · exemple</p></div>
+ <div class="flo"><img class="f1" src="assets/img/v2/ui/latence.png" alt=""><img class="f2" src="assets/img/v2/ui/temp.png" alt=""></div>
+</div></div>
+
+<div class="aD"><div class="bgi"><!--si visuels_officiels--><img src="media/jeux/fonds/cs2.jpg" alt=""><!--fin--></div><div class="w">
+ <span class="eti">Réseau</span><h2>Ton ping,<br><em>au millimètre.</em></h2><p class="s">ClutchX teste les DNS depuis chez toi et garde le plus rapide. Retour à l’origine en un clic.</p>
+ <div class="score"><div class="win"><small>1er · Cloudflare</small><b>11<span>ms</span></b><em>Choisi pour toi</em></div><div><small>2e · Google</small><b>14<span>ms</span></b><em>+3 ms</em></div><div><small>3e · Ton FAI</small><b>23<span>ms</span></b><em>+12 ms</em></div></div>
+ <p class="nb">Valeurs d’exemple.</p>
+</div></div>
 </section>
 
-<section class="sec cp rayons filigrane" id="prix" aria-labelledby="t-price">
-  <div class="grand-x" aria-hidden="true"></div>
-  <div class="wrap pr">
-    <div>
-      <div class="sec-h">
-        <span class="ey">Zéro risque, prix unique</span>
-        <h2 class="h2" id="t-price">{{price_fr}} une fois. Tout reste annulable.</h2>
-        <p class="lead">Pas d’abonnement, mises à jour à vie.</p>
-      </div>
-      <ul class="gar">
-        <li>{{icon:undo}}<b>Valeur d’origine gardée</b></li>
-        <li>{{icon:shield}}<b>Point de restauration automatique</b></li>
-        <li>{{icon:gamepad}}<b>Rien d’injecté dans tes jeux</b></li>
-      </ul>
-      <p class="liens"><a class="lien" href="prix.html">Détails de l’offre <span class="arr">{{icon:arrow}}</span></a><a class="lien" href="faq.html">Questions fréquentes <span class="arr">{{icon:arrow}}</span></a></p>
-    </div>
-    <div class="pr-card">
-      <p class="price"><b>{{price_fr}}</b><span>une seule fois</span></p>
-      <ul>
-        <li>10 sections, 258 réglages, 3 packs</li>
-        <li>Licence à vie pour ton PC</li>
-        <li>Mises à jour et support inclus</li>
-      </ul>
-      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
-      <small>Paiement sécurisé par Polar · clé affichée juste après.</small>
-    </div>
-  </div>
-</section>
-
-<section class="end cp ambiance" aria-labelledby="t-end">
-  <div class="photo-fond" aria-hidden="true"><img src="{{r}}media/ambiance/setup-960.jpg" srcset="{{r}}media/ambiance/setup-960.jpg 960w, {{r}}media/ambiance/setup.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
-  <div class="wrap">
-    <h2 class="h2" id="t-end">Ton prochain clutch se joue avant la partie.</h2>
-    <div class="btns">
-      <a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
-      <a class="lien" href="par-jeu.html">Ce qu’il règle pour ton jeu <span class="arr">{{icon:arrow}}</span></a>
-    </div>
-  </div>
-</section>
-
-<div class="stick" data-stick><span><b>ClutchX</b> · {{price_fr}}, une seule fois</span><a class="btn pri sm" href="{{purchase_url}}" rel="noopener">Acheter</a></div>
+</div>
+</div>
