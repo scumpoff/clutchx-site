@@ -1261,3 +1261,59 @@ body:has(.end.cp) .foot{margin-top:0}
 .flt a[aria-current]{background:var(--red);color:#fff}
 .flt-n{margin:0 0 18px;font-size:14px}
 .flt-g [hidden]{display:none!important}
+
+/* ===== Menu C : barre « gaming » (18/12/2026). Prix et action toujours visibles ;
+   sous-menu Logiciel en rangée de cartes à captures ; sur téléphone, barre d'action en bas. ===== */
+.top.gx{background:rgba(5,5,5,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--ln)}
+.gx .top-in{gap:18px;height:64px}
+.gx .nav{margin-left:8px;margin-right:auto}
+.gx .nav>ul{gap:2px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--ln);padding:4px}
+.gx .nav ul a,.gx .dd-b{height:34px;padding:0 13px;font-size:14px;color:var(--ink2);border-radius:0}
+.gx .nav ul a:hover,.gx .dd-b:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.gx .nav ul a[aria-current],.gx .dd.on>.dd-b{color:var(--ink);background:rgba(255,20,56,.14);box-shadow:inset 0 -2px 0 var(--red)}
+.gx .lang{height:34px;min-width:40px;font-size:13px}
+.gx-act{display:flex;align-items:center;gap:14px;flex:none}
+.gx-prix{font-size:13.5px;color:var(--ink3);white-space:nowrap}
+.gx-prix b{color:var(--ink);font-size:16px;font-weight:700;margin-right:2px}
+.gx-act .btn{min-height:40px;padding:0 16px;font-size:14px;white-space:nowrap}
+.gx-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.gx-prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--red3),var(--red));box-shadow:0 0 12px var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+/* sous-menu à cartes */
+.gx .nav .dd-m.gx-cartes{flex-direction:row;flex-wrap:wrap;gap:8px;min-width:0;width:min(860px,calc(100vw - 48px));padding:10px;background:rgba(12,12,12,.97);left:-40px}
+.gx .gx-cartes>li{flex:1 1 0;min-width:0}
+.gx .gx-cartes>li:not(.gx-c){flex:0 0 100%;order:9}
+.gx .gx-cartes a{height:auto!important;display:flex!important;flex-direction:column;align-items:flex-start!important;gap:2px;padding:8px!important;clip-path:var(--cut10)!important;background:var(--s2)!important;box-shadow:none!important}
+.gx .gx-cartes a img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;margin-bottom:8px;clip-path:var(--cut6);transition:transform .35s;filter:saturate(.9)}
+.gx .gx-cartes a:hover img,.gx .gx-cartes a:focus-visible img{transform:scale(1.04);filter:none}
+.gx .gx-cartes a b{color:var(--ink);font-size:14.5px;font-weight:650}
+.gx .gx-cartes a small{color:var(--ink3);font-size:12.5px;font-weight:400}
+.gx .gx-cartes a[aria-current]{box-shadow:inset 0 0 0 1px var(--red)!important}
+.gx .gx-cartes>li:not(.gx-c) a{flex-direction:row;padding:10px 12px!important;background:none!important}
+.gx .gx-cartes>li:not(.gx-c) a small{display:none}
+.gx-bas{display:none}
+@media (max-width:1180px){.gx-prix{display:none}}
+@media (max-width:960px){
+  .gx .top-in{height:58px;gap:10px}
+  .gx .nav{top:58px;margin:0;max-height:calc(100vh - 58px - 68px)}
+  .gx .nav ul{background:none;box-shadow:none;padding:0;clip-path:none}
+  .gx .nav ul a,.gx .dd-b{height:48px;font-size:16px}
+  .gx .nav .dd-m.gx-cartes{width:auto;padding:4px 0 10px;left:auto;flex-wrap:wrap;background:none}
+  .gx .gx-cartes>li.gx-c{flex:1 1 calc(50% - 4px)}
+  .gx .gx-cartes a b{font-size:14px}
+  .gx .gx-cartes a small{font-size:12px}
+  .gx-act{margin-left:auto}
+  .gx-act .btn{display:none}
+  .gx .burger{margin-left:0}
+  .gx-bas{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:48;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,8,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--ln2)}
+  .gx-bas span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .gx-bas b{font-size:15px}
+  .gx-bas small{font-size:12.5px;color:var(--ink3)}
+  .gx-bas .btn{min-height:44px;padding:0 18px;flex:none}
+  body{padding-bottom:72px}
+  .stick{display:none!important}
+}
+@media (max-width:960px) and (min-width:600px){.gx-act .gx-prix{display:inline}}
+@media print{.gx-bas,.gx-prog{display:none}}
+@media (prefers-reduced-motion:reduce){.gx-prog{display:none}.gx .gx-cartes a img{transition:none}}
+.dl-state .sha{word-break:break-all;font-size:12.5px}

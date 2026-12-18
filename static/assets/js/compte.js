@@ -2,7 +2,8 @@
  *
  * Connexion par e-mail et mot de passe (Supabase Auth, REST direct avec la clé publique : pas de
  * bibliothèque tierce, CSP stricte), mot de passe oublié (code ou lien reçu par e-mail), changement
- * de mot de passe, puis la fonction « compte » pour la clé, le PC et le déplacement de la licence.
+ * de mot de passe, puis la fonction « compte » pour la clé, le PC, le déplacement de la licence et la
+ * suppression du compte (mot de passe ressaisi juste avant, phrase tapée, vérifiés par le serveur).
  * La session ne vit que dans l'onglet (sessionStorage) ; aucune donnée n'est mise dans l'adresse.
  * Le jeton du lien de récupération arrive dans l'ancre (#recuperation=… / #recovery=…), jamais
  * envoyée au serveur du site ; elle est effacée dès sa lecture.
@@ -59,6 +60,12 @@
     licence_invalide: 'Cette licence est désactivée : elle ne peut pas être déplacée.',
     cle_indispo: 'Impossible d’afficher la clé pour l’instant. Elle est aussi dans ton espace client Polar.',
     indispo: 'Service momentanément indisponible. Réessaie dans quelques minutes.',
+    phrase: 'SUPPRIMER',
+    phrase_fausse: 'Tape SUPPRIMER pour confirmer.',
+    mdp_requis: 'Saisis ton mot de passe.',
+    confirmation: 'Tape SUPPRIMER pour confirmer.',
+    reauth: 'Ressaisis ton mot de passe et réessaie.',
+    staff: 'Ce compte fait partie de l’équipe : il doit d’abord être retiré du staff.',
     chargement: 'Chargement…'
   } : {
     identifiants: 'Wrong e-mail or password.',
@@ -99,6 +106,12 @@
     licence_invalide: 'This license is disabled: it cannot be moved.',
     cle_indispo: 'Cannot show the key right now. It is also in your Polar customer portal.',
     indispo: 'Service temporarily unavailable. Try again in a few minutes.',
+    phrase: 'DELETE',
+    phrase_fausse: 'Type DELETE to confirm.',
+    mdp_requis: 'Enter your password.',
+    confirmation: 'Type DELETE to confirm.',
+    reauth: 'Enter your password again and retry.',
+    staff: 'This account belongs to the team: it must be removed from the staff first.',
     chargement: 'Loading…'
   };
 
@@ -389,6 +402,43 @@
       fChanger.reset();
       message(m, T.mdp_change, false);
     }, function (e) { message(m, e.message, true); }).then(function () { occupe(fChanger, false); });
+  });
+
+  // ── Espace : supprimer le compte (mot de passe vérifié juste avant, phrase tapée) ──
+  var fSupprimer = $('[data-form="supprimer"]');
+  var ouvrirSuppr = $('[data-supprimer-ouvrir]');
+  function fermerSuppression() {
+    fSupprimer.reset(); fSupprimer.hidden = true; ouvrirSuppr.hidden = false;
+    message($('[data-msg]', fSupprimer), '');
+  }
+  $('button', ouvrirSuppr).addEventListener('click', function () {
+    ouvrirSuppr.hidden = true; fSupprimer.hidden = false; fSupprimer.password.focus();
+  });
+  $('[data-supprimer-annuler]', fSupprimer).addEventListener('click', function () {
+    fermerSuppression(); $('button', ouvrirSuppr).focus();
+  });
+  fSupprimer.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var mdp = fSupprimer.password.value, m = $('[data-msg]', fSupprimer);
+    var phrase = fSupprimer.confirmation.value.replace(/\s+/g, ' ').trim().toUpperCase();
+    if (!mdp) { message(m, T.mdp_requis, true); return; }
+    if (phrase !== T.phrase) { message(m, T.phrase_fausse, true); return; }
+    if (!session) { sessionPerdue({ status: 401 }); return; }
+    var email = session.email;
+    message(m, ''); occupe(fSupprimer, true);
+    // Nouvelle connexion par mot de passe : le serveur exige qu'elle date de moins de 5 minutes.
+    auth('/token?grant_type=password', { email: email, password: mdp }).then(function (j) {
+      garderSession(j, email);
+      return appelCompte({ action: 'supprimer', confirmation: phrase });
+    }, function (e) { throw new Error(e.message === T.identifiants ? T.mdp_actuel : e.message); }).then(function () {
+      oublierSession();
+      occupe(fSupprimer, false);
+      fermerSuppression();
+      vue('supprime');
+    }, function (e) {
+      occupe(fSupprimer, false);
+      if (!sessionPerdue(e)) message(m, e.message, true);
+    });
   });
 
   $('[data-deconnexion]').addEventListener('click', function () {

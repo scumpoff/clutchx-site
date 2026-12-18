@@ -1,0 +1,27 @@
+<!--
+title: Confirmer ton inscription
+description: Confirme ton adresse pour être prévenu à la sortie de ClutchX.
+alt: waitlist-confirm.html
+chemin: /liste-attente/confirmer/
+noindex: 1
+css: ui-v2
+js: ui-v2
+-->
+<div class="ux">
+<section class="o-h conf" aria-labelledby="t-conf" data-confirmer data-api="{{attente_api}}">
+  <div class="fx-fond" aria-hidden="true"></div>
+  <div class="in">
+    <span class="k">Liste d’attente</span>
+    <h1 id="t-conf">Préviens-moi.</h1>
+    <div class="conf-etat" aria-live="polite">
+      <p class="sub" data-etat="attente">Confirmation en cours…</p>
+      <div data-etat="confirme" hidden><p class="sub"><b>C’est confirmé.</b> Tu recevras un e-mail à la sortie de ClutchX, et rien d’autre que ses nouvelles importantes.</p><div class="btns action-btns"><a class="btn pri lg" href="essayer.html">Essayer la démo en attendant</a><a class="btn sec lg" href="{{discord_url}}" rel="noopener">Rejoindre le Discord</a></div></div>
+      <div data-etat="expire" hidden><p class="sub">Ce lien a plus de 7 jours et n’est plus valable. Réinscris-toi : un nouvel e-mail de confirmation partira.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div></div>
+      <div data-etat="desinscrit" hidden><p class="sub">Cette adresse s’est désinscrite. Pour être de nouveau prévenu, réinscris-toi.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div></div>
+      <div data-etat="inconnu" hidden><p class="sub">Ce lien de confirmation n’est pas reconnu. Copie le lien complet depuis l’e-mail, ou réinscris-toi.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div></div>
+      <div data-etat="erreur" hidden><p class="sub">La confirmation n’a pas abouti. Rouvre le lien de l’e-mail dans un moment.</p></div>
+    </div>
+    <noscript><p class="sub">Active JavaScript pour confirmer ton adresse : la confirmation passe par un envoi sécurisé.</p></noscript>
+  </div>
+</section>
+</div>

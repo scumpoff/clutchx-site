@@ -87,6 +87,25 @@ js: compte
           <div class="btns"><button class="btn pri" type="submit">Change password</button></div>
         </form>
       </div>
+
+      <div class="card compte-bloc">
+        <h2 class="h3">Delete my account</h2>
+        <p class="muted">Your account and its sign-in data are permanently erased. Your license stays valid on the PC where it is activated: to manage it again, create an account in ClutchX on that PC and it links to it. Your orders and invoices stay in your Polar customer portal.</p>
+        <div class="btns" data-supprimer-ouvrir><button class="btn sec" type="button">Delete my account</button></div>
+        <form class="compte-form" data-form="supprimer" novalidate hidden>
+          <input type="email" name="username" autocomplete="username" hidden>
+          <p>This is permanent: the account cannot be recovered. Enter your password, then type <strong>DELETE</strong> to confirm.</p>
+          <label class="champ"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <label class="champ"><span>Type DELETE</span><input name="confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+          <p class="compte-msg" data-msg role="alert" hidden></p>
+          <div class="btns"><button class="btn pri" type="submit">Delete permanently</button><button class="btn sec" type="button" data-supprimer-annuler>Cancel</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div data-vue="supprime" hidden>
+      <h2 class="h3">Account deleted</h2>
+      <p class="muted">Your account and its sign-in data are erased. Your license stays valid on your PC; to manage it again, create an account in ClutchX on that PC.</p>
     </div>
   </div>
 </section>
@@ -98,9 +117,9 @@ js: compte
       <details><summary>I don’t have an account yet</summary><div class="ans"><p>It is created in ClutchX on first launch: your e-mail, a password, the confirmation code sent by e-mail, then your key, entered once. After that, your e-mail and password are enough, even after a reinstall. If your license was already activated before accounts existed, ClutchX offers to link it with the update, without losing anything.</p></div></details>
       <details><summary>I forgot my password</summary><div class="ans"><p>Click “Forgot password” here or in the app. You will receive a 6-digit code and a link from support@clutchx.fr, valid for one hour. Check your spam folder too.</p></div></details>
       <details><summary>I’m changing my PC or motherboard</summary><div class="ans"><p>Sign in here and choose “Move to a new PC”. The old PC goes back to non-activated mode at its next check, and ClutchX reverts its settings there. Then open ClutchX on the new PC and sign in: the license activates there. You can move your license once per 12-month period. Beyond that, contact <a href="support.html">support</a>.</p></div></details>
-      <details><summary>Where is my key?</summary><div class="ans"><p>In “My license”, masked: the “Show key” button reveals it in full. It is also on the order confirmation page and in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. A key can only be linked to one account.</p></div></details>
+      <details><summary>Where is my key?</summary><div class="ans"><p>In “My license”, masked: the “Show key” button reveals it in full. It is also waiting in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>: right after payment, Polar sends you a confirmation e-mail with the link. A key can only be linked to one account.</p></div></details>
       <details><summary>My key leaked, what should I do?</summary><div class="ans"><p>Contact <a href="support.html">support</a> right away. A key already linked to your account cannot be linked to another one, and your license stays tied to your PC’s motherboard.</p></div></details>
-      <details><summary>How do I delete my account?</summary><div class="ans"><p>Write to <a href="mailto:{{contact_email}}">{{contact_email}}</a> from your account address. We delete the account and its sign-in data. Your license stays valid on your PC: you can link it to a new account from that PC. Details in the <a href="privacy.html">privacy policy</a>.</p></div></details>
+      <details><summary>How do I delete my account?</summary><div class="ans"><p>Sign in here, then choose “Delete my account” at the bottom of the page: you enter your password again and type DELETE. The account and its sign-in data are erased right away. Your license stays valid on your PC: you can link it to a new account from that PC. Your orders and invoices stay with Polar, our reseller. If you can no longer access the account, write to <a href="mailto:{{contact_email}}">{{contact_email}}</a> from the account address. Details in the <a href="privacy.html">privacy policy</a>.</p></div></details>
     </div>
   </div>
 </section>

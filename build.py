@@ -100,19 +100,33 @@ def icone(nom: str) -> str:
 # Menu : (clé, fichier, libellé) pour un lien, (clé, libellé, [(clés actives, fichier, libellé), …]) pour un sous-menu.
 # Un fichier qui commence par « fr: » vise la page française depuis les pages anglaises (guides pas encore traduits).
 NAV = {
-    "fr": [("app", "L’app", [("features", "fonctionnalites.html", "Fonctionnalités"), ("trust", "securite.html", "Sécurité et confiance"), ("changelog", "nouveautes.html", "Nouveautés")]),
+    # Menu C (barre « gaming ») : un sous-menu peut donner pour chaque lien une image et une ligne
+    # (clé, fichier, libellé, image, ligne) : il s'affiche alors en rangée de cartes à captures.
+    "fr": [("app", "Logiciel", [("features", "fonctionnalites.html", "Fonctionnalités", "app-tweaks-720.jpg", "258 réglages, 10 sections"),
+                                ("trust", "securite.html", "Sécurité", "app-historique-720.jpg", "Tout s’annule, en un clic"),
+                                ("", "comparatif.html", "Comparatif", "app-presets-720.jpg", "À la main, pack ou ClutchX"),
+                                ("", "essayer.html", "Essayer la démo", "app-accueil-720.jpg", "Sans rien installer"),
+                                ("changelog", "nouveautes.html", "Nouveautés", "", "")]),
            ("guides", "Guides", [("", "guides.html#problemes", "Problèmes"), ("", "guides.html#reglages", "Réglages"),
                                  ("", "glossaire.html", "Glossaire")]),
-           ("pricing", "prix.html", "Prix"),
+           ("games", "par-jeu.html", "Jeux"),
+           ("blog", "blog/", "Blog"),
            ("help", "Aide", [("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
                              ("repairkit", "kit-reparation.html", "Kit de réparation")])],
-    "en": [("app", "The app", [("features", "features.html", "Features"), ("trust", "security.html", "Security and trust"), ("changelog", "changelog.html", "Changelog")]),
+    "en": [("app", "Software", [("features", "features.html", "Features", "app-tweaks-720.jpg", "258 settings, 10 sections"),
+                                ("trust", "security.html", "Security", "app-historique-720.jpg", "Everything undoes, in one click"),
+                                ("", "comparison.html", "Comparison", "app-presets-720.jpg", "By hand, tweak pack or ClutchX"),
+                                ("", "try.html", "Try the demo", "app-accueil-720.jpg", "Nothing to install"),
+                                ("changelog", "changelog.html", "Changelog", "", "")]),
            ("guides", "Guides", [("", "guides.html#problems", "Problems"), ("", "guides.html#settings", "Settings"),
                                  ("", "fr:glossaire.html", "Glossary (French)")]),
-           ("pricing", "pricing.html", "Pricing"),
+           ("games", "by-game.html", "Games"),
            ("help", "Help", [("faq", "faq.html", "FAQ"), ("support", "support.html", "Support"),
                              ("repairkit", "repair-kit.html", "Repair kit")])],
 }
+# Action de la barre : achat quand la vente est ouverte, sinon liste d'attente (page Obtenir, ancre #attente).
+ACTION = {"fr": ("prix.html#attente", "Préviens-moi à la sortie", "Préviens-moi", "une fois", "Première version à venir"),
+          "en": ("pricing.html#waitlist", "Notify me at launch", "Notify me", "one-time", "First release coming")}
 COMPTE = {"fr": ("account", "compte.html", "Mon compte"), "en": ("account", "account.html", "My account")}
 
 PIED = {
@@ -334,6 +348,8 @@ def remplacer(contenu: str, lang: str, r: str, plat: dict, etiquettes: dict) -> 
             return journal(lang, VERSIONS, plat)
         if cle == "version_actuelle":
             return version_actuelle(lang, VERSIONS)
+        if cle == "attente_api":   # fonction de liste d'attente (session 10) : vide tant qu'elle n'est pas en ligne
+            return html.escape(str(plat.get("attente_api") or ""), quote=True)
         if cle == "email_link":
             email = plat.get("contact_email", "")
             if email:
@@ -371,7 +387,7 @@ def origine_api(cfg: dict) -> str:
     """Origines appelées par les pages (désinscription, espace client : Supabase Auth et fonction compte),
     ajoutées au connect-src du CSP. Seulement en https, sans doublon."""
     origines = []
-    for cle in ("desinscription_api", "supabase_url"):
+    for cle in ("desinscription_api", "supabase_url", "attente_api"):
         u = urlparse(cfg.get(cle, ""))
         o = f"{u.scheme}://{u.netloc}"
         if u.scheme == "https" and u.netloc and o not in origines:
@@ -538,19 +554,33 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     for ent in NAV[lang]:
         if isinstance(ent[2], list):
             cle, lib, sous = ent
-            actif_g = cle == actif or any(k and k == actif for k, _, _ in sous)
-            items = "".join(
-                f'<li><a href="{lien(f)}"{" aria-current=page" if k and k == actif else ""}'
-                f'{" hreflang=fr" if f.startswith("fr:") else ""}>{l}</a></li>' for k, f, l in sous)
+            actif_g = cle == actif or any(x[0] and x[0] == actif for x in sous)
+            cartes = any(len(x) > 3 for x in sous)
+            def item(x):
+                k, f, l = x[:3]
+                img, ligne = (x[3], x[4]) if len(x) > 3 else ("", "")
+                vis = (f'<img src="{r}assets/img/{img}" alt="" loading="lazy" width="720" height="450">' if img else "")
+                txt = f'<b>{l}</b><small>{ligne}</small>' if cartes else l
+                return (f'<li{" class=gx-c" if img else ""}><a href="{lien(f)}"{" aria-current=page" if k and k == actif else ""}'
+                        f'{" hreflang=fr" if f.startswith("fr:") else ""}>{vis}{txt}</a></li>')
+            items = "".join(item(x) for x in sous)
             elements.append(
                 f'<li class="dd{" on" if actif_g else ""}"><button class="dd-b" type="button" aria-expanded="false" '
-                f'aria-controls="dd-{cle}">{lib}{fleche}</button><ul class="dd-m" id="dd-{cle}">{items}</ul></li>')
+                f'aria-controls="dd-{cle}">{lib}{fleche}</button><ul class="dd-m{" gx-cartes" if cartes else ""}" id="dd-{cle}">{items}</ul></li>')
         else:
             k, f, lib = ent
             elements.append(f'<li><a href="{lien(f)}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>')
     k, f, lib = COMPTE[lang]
     elements.append(f'<li class="nav-compte"><a href="{ici}{f}"{" aria-current=page" if k == actif else ""}>{lib}</a></li>')
     nav = "".join(elements)
+    act = ACTION[lang]
+    if vente_ouverte():
+        achat = html.escape(cfg['purchase_url'], quote=True)
+        bouton_action = f'<a class="btn pri sm" href="{achat}" rel="noopener">{t["buy"]} · {html.escape(cfg["price_" + lang])}</a>'
+        bouton_court = f'<a class="btn pri" href="{achat}" rel="noopener">{t["buy"]}</a>'
+    else:
+        bouton_action = f'<a class="btn pri gx-attente" href="{ici}{act[0]}">{act[1]}</a>'
+        bouton_court = f'<a class="btn pri gx-attente" href="{ici}{act[0]}">{act[2]}</a>'
     pied = "".join(
         f'<div><h2>{tit}</h2><ul>' + "".join(
             f'<li><a href="{lien(f)}"{" hreflang=fr" if f.startswith("fr:") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
@@ -641,17 +671,19 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 </head>
 <body>
 <a class="skip" href="#contenu">{t["skip"]}</a>
-<header class="top">
+<header class="top gx">
   <div class="wrap top-in">
     <a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">{icone("menu")}<span>{t["menu"]}</span></button>
     <nav id="nav" class="nav" aria-label="{t['nav_label']}">
       <ul>{nav}</ul>
       <a class="lang" href="{lien_alt}" hreflang="{autre}" lang="{autre}" aria-label="{t['lang_label']}">{t["lang_code_other"]}</a>
-      <a class="btn pri sm" href="{html.escape(cfg['purchase_url'], quote=True)}" rel="noopener">{t["buy"]} · {html.escape(cfg["price_" + lang])}</a>
     </nav>
+    <div class="gx-act"><span class="gx-prix"><b>{html.escape(cfg["price_" + lang])}</b> {act[3]}</span>{bouton_action}</div>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">{icone("menu")}<span>{t["menu"]}</span></button>
   </div>
+  <div class="gx-prog" aria-hidden="true"><i></i></div>
 </header>
+<div class="gx-bas"><span><b>ClutchX · {html.escape(cfg["price_" + lang])}</b><small>{act[3] if vente_ouverte() else act[4]}</small></span>{bouton_court}</div>
 <main id="contenu" tabindex="-1">
 {corps}
 </main>
@@ -1092,6 +1124,7 @@ def construire() -> None:
     verifier_production(cfg)
     etiquettes = cfg.get("_etiquettes", {})
     plat = aplatir(cfg)
+    plat["vente_ouverte"] = vente_ouverte()
     base = cfg["base_url"]
     if DIST.exists():
         shutil.rmtree(DIST)

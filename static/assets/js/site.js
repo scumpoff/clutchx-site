@@ -165,10 +165,16 @@
 
     // ── En-tête : filet visible dès qu'on a défilé ──
     var haut = document.querySelector('.top');
+    var prog = document.querySelector('.gx-prog i');
     var stick = document.querySelector('[data-stick]');
     var prix = document.getElementById('prix');
     var auDefilement = function () {
       if (haut) haut.classList.toggle('sc', window.scrollY > 10);
+      if (prog) {
+        // menu C : filet rouge de lecture sous la barre
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0');
+      }
       if (stick && prix) {
         // barre d'achat mobile : après le héros, cachée quand la carte de prix est à l'écran
         var r = prix.getBoundingClientRect();
@@ -587,6 +593,7 @@
         champ('version').textContent = info.version;
         champ('date').textContent = new Date(info.publiee_le).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
         champ('size').textContent = (info.taille / 1048576).toLocaleString(fr ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 1 }) + (fr ? ' Mo' : ' MB');
+        if (champ('sha')) champ('sha').textContent = info.sha256 || '?';
         etat.setAttribute('data-state', 'ok');
       }).catch(function (e) {
         if (e.message === 'aucune') {

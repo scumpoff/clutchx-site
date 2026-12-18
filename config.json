@@ -10,6 +10,7 @@
   "stockage_versions": "scumpoff/clutchx-dist",
   "desinscription_api": "https://lcsncjfykuiqwtybnubz.supabase.co/functions/v1/desinscription",
   "supabase_url": "https://lcsncjfykuiqwtybnubz.supabase.co",
+  "attente_api": "https://lcsncjfykuiqwtybnubz.supabase.co/functions/v1/liste-attente",
   "supabase_publishable_key": "sb_publishable_rig8S4sOWKD6bI1NkzeCsw_W6K-B4zr",
   "repair_url": "https://clutchx.fr/telechargement/ClutchX-Reparation.exe",
   "price_amount": "50.00",

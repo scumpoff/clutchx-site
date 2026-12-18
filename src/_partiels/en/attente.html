@@ -1,0 +1,13 @@
+<form class="attente-f" data-attente data-api="{{attente_api}}" data-langue="en" data-source="obtenir" novalidate
+  data-m-ok="Check your inbox to confirm your sign-up. Without that click, you will get nothing."
+  data-m-invalide="This e-mail address does not look valid."
+  data-m-consentement="Tick the box to agree to receive the launch e-mail."
+  data-m-limite="Too many tries at once. Try again in a few minutes."
+  data-m-erreur="Sign-up did not go through. Try again in a moment, or join the Discord."
+  data-m-indisponible="Sign-up is unavailable right now. Try again later, or join the Discord."
+  data-m-bientot="The waitlist opens very soon. Meanwhile, join the Discord: the launch will be announced there.">
+  <div class="attente"><label class="vh" for="attente-email">Your e-mail address</label><input id="attente-email" type="email" name="email" autocomplete="email" placeholder="you@email.com" required><button class="btn pri lg" type="submit">Notify me at launch</button></div>
+  <label class="consent"><input type="checkbox" name="accepte" value="2026-12-18"><span>I agree to receive an e-mail from ClutchX when version 1.0 launches, and its important news. I can unsubscribe at any time. <a href="privacy.html">Privacy policy</a></span></label>
+  <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="piege" tabindex="-1" autocomplete="off"></label></div>
+  <p class="retour" aria-live="polite"></p>
+</form>
