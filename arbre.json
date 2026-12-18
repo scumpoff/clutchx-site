@@ -31,8 +31,7 @@
     "reglage-xmp-expo.html": "guides/reglages/xmp-expo/",
     "prix.html": "obtenir/",
     "telecharger.html": "obtenir/telecharger/",
-    "faq.html": "aide/faq/",
-    "support.html": "aide/support/",
+    "faq.html": "aide/",
     "kit-reparation.html": "aide/kit-reparation/",
     "reparation.html": "aide/reparation/",
     "antivirus.html": "aide/antivirus/",
@@ -55,8 +54,7 @@
     "guides.html": "en/guides/",
     "pricing.html": "en/get/",
     "download.html": "en/get/download/",
-    "faq.html": "en/help/faq/",
-    "support.html": "en/help/support/",
+    "faq.html": "en/help/",
     "repair-kit.html": "en/help/repair-kit/",
     "repair.html": "en/help/repair/",
     "antivirus.html": "en/help/antivirus/",
@@ -69,14 +67,18 @@
   },
   "fusions": {
     "methode.html": "logiciel/securite/#methode",
-    "logiciel/methode/": "logiciel/securite/#methode"
+    "logiciel/methode/": "logiciel/securite/#methode",
+    "support.html": "aide/#contact",
+    "aide/support/": "aide/#contact",
+    "aide/faq/": "aide/#questions",
+    "en/support.html": "en/help/#contact",
+    "en/help/support/": "en/help/#contact",
+    "en/help/faq/": "en/help/#questions"
   },
   "rubriques": {
     "guides/reglages/": {"lang": "fr", "nav": "guides", "title": "Réglages Windows pour jouer : ce que vaut chacun", "h1": "Réglages Windows", "description": "HPET, mode MSI, plan d’alimentation, planification GPU, Game Bar… Ce que fait chaque réglage Windows pour le jeu, quand l’activer et quand ne pas y toucher.", "lead": "Un guide par réglage : ce qu’il fait vraiment, ce qu’on peut en attendre, et quand il vaut mieux ne pas y toucher."},
-    "aide/": {"lang": "fr", "nav": "help", "alt": "en/help/", "title": "Aide", "h1": "Aide", "description": "Questions fréquentes, support, antivirus, réparation et glossaire : tout pour installer, utiliser et dépanner ClutchX.", "lead": "Installer, utiliser, dépanner : les réponses et les guides de réparation."},
     "legal/": {"lang": "fr", "indexer": false, "alt": "en/legal/", "title": "Informations légales", "h1": "Informations légales", "description": "Conditions générales d’utilisation, politique de confidentialité, mentions légales, remboursement et droit de rétractation de ClutchX.", "lead": "Les documents qui encadrent l’achat et l’utilisation de ClutchX."},
     "en/software/": {"lang": "en", "indexer": false, "nav": "app", "title": "The ClutchX software", "h1": "The software", "description": "All about ClutchX: what it tunes, how it protects your PC, how it compares with other ways to optimize, and what is new.", "lead": "What ClutchX does, how it keeps every change undoable, and what is new."},
-    "en/help/": {"lang": "en", "nav": "help", "alt": "aide/", "title": "Help", "h1": "Help", "description": "Frequently asked questions, support, antivirus and repair guides: everything to install, use and troubleshoot ClutchX.", "lead": "Install, use, troubleshoot: answers and repair guides."},
     "en/legal/": {"lang": "en", "indexer": false, "alt": "legal/", "title": "Legal information", "h1": "Legal information", "description": "ClutchX terms of use, privacy policy, legal notice, refunds and right of withdrawal.", "lead": "The documents that govern buying and using ClutchX."}
   },
   "libelles": {

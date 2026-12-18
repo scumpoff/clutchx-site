@@ -2,19 +2,28 @@
 title: Try ClutchX in your browser
 description: The playable ClutchX demo: toggle tweaks, pick a pack, watch the score move. A simulation with nothing to install: nothing changes on your PC.
 nav: features
+css: motion, essayer
+js: motion
 alt: essayer.html
 -->
 <link rel="stylesheet" href="{{r}}essayer/page.css">
-<section class="page-hero">
-  <div class="wrap">
-    <h1 class="page-h">Try ClutchX, nothing to install</h1>
-    <p class="lead">The app replayed in your browser, with the same tweaks, packs and texts as the latest release. It is a simulation: nothing on your PC is measured, read or changed, and the readings shown are made up. No gain is promised: the app measures before and after, on your own PC.</p>
+<div class="ex">
+<section class="ex-h" data-fond="circuit lueurs grain" aria-labelledby="t-demo">
+  <div class="ex-w">
+    <span class="ex-k" data-apparition>Demo</span>
+    <h1 id="t-demo" data-titre>Try ClutchX, <em>nothing to install.</em></h1>
+    <p class="ex-lead" data-apparition data-delai="300">The app replayed in your browser, with the same tweaks, packs and texts as the latest release. It is a simulation: nothing on your PC is measured, read or changed, and the readings shown are made up. No gain is promised: the app measures before and after, on your own PC.</p>
+    <ul class="ex-pts" data-cascade="90" data-delai="400">
+        <li>A simulation in your browser</li>
+        <li>Nothing on your PC is read or changed</li>
+        <li>The readings shown are made up</li>
+    </ul>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="wrap">
-    <div class="demo-cadre frame"><iframe src="{{r}}essayer/app.html?lang=en" title="Playable ClutchX demo (simulation)" loading="lazy"></iframe></div>
+<section class="ex-demo">
+  <div class="ex-w">
+    <div class="demo-cadre frame ex-cadre" data-apparition="coupe"><iframe src="{{r}}essayer/app.html?lang=en" title="Playable ClutchX demo (simulation)" loading="lazy"></iframe></div>
     <p class="small demo-aide">Try <strong>Optimize now</strong> on the Home page, the <strong>Tweaks</strong> categories, the search at the top and <strong>Monitoring</strong>. The other pages show a real screenshot of the app (French interface). <a href="{{r}}essayer/app.html?lang=en" target="_blank" rel="noopener">Open the demo full screen</a></p>
     <div class="demo-mobile">
       <p class="lead">The playable demo opens on a computer. Meanwhile, here are real screenshots of the app (French interface), taken by our automated tests on Windows.</p>
@@ -32,3 +41,21 @@ alt: essayer.html
     </div>
   </div>
 </section>
+
+<section class="ex-fin" data-fond="grille grain" aria-labelledby="t-fin">
+  <div class="ex-w">
+    <span class="ex-k">What next</span>
+    <h2 id="t-fin" data-titre>You have seen the app. <em>Here is the rest.</em></h2>
+    <p data-apparition>What each section does, and how ClutchX compares with other ways to optimize.</p>
+    <div class="ex-cta" data-apparition data-delai="150">
+<!--si vente_ouverte-->
+      <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
+<!--sinon-->
+      <a class="mx-btn mx-pri mx-gd" href="pricing.html#waitlist">Tell me when it launches</a>
+<!--fin-->
+      <a class="mx-btn mx-sec mx-gd" href="features.html">The features</a>
+      <a class="mx-btn mx-fant mx-gd" href="comparison.html">The comparison</a>
+    </div>
+  </div>
+</section>
+</div>

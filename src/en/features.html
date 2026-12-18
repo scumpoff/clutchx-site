@@ -3,189 +3,105 @@ title: Features
 description: ClutchX’s ten sections: home and score, 258 tweaks, network, system, BIOS, cleanup, repair, diagnostics, presets and history. Everything is reversible.
 nav: features
 alt: fonctionnalites.html
+css: motion, fonctionnalites
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <h1 class="page-h">Features</h1>
-    <p class="lead">Ten sections, the same as in the app’s menu. Every screenshot is real: they are taken automatically on our Windows test machine, which has no dedicated graphics card, so some values are low or missing. The app is shown in French; it is fully available in English.</p>
-{{inc:chiffres}}
-    <div class="grid g5 sections">
-      <a class="card hov" href="#home"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:home}}</span><h3 class="h3">Home</h3><p class="muted">Measured score, latency, temperatures, packs.</p></a>
-      <a class="card hov" href="#optimizations"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:sliders}}</span><h3 class="h3">Optimizations</h3><p class="muted">258 tweaks, graphics card, mouse, audio, display.</p></a>
-      <a class="card hov" href="#network"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wifi}}</span><h3 class="h3">Network</h3><p class="muted">TCP settings, network adapter, ping, DNS, speed.</p></a>
-      <a class="card hov" href="#system"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:cog}}</span><h3 class="h3">System</h3><p class="muted">Windows services and features, original value kept.</p></a>
-      <a class="card hov" href="#bios"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:chip}}</span><h3 class="h3">BIOS</h3><p class="muted">Read and write when your board allows it, otherwise a guide.</p></a>
-      <a class="card hov" href="#cleanup"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:trash}}</span><h3 class="h3">Cleanup</h3><p class="muted">Junk files, startup, Microsoft apps, uninstaller.</p></a>
-      <a class="card hov" href="#repair"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:wrench}}</span><h3 class="h3">Repair</h3><p class="muted">Sound, mic, Internet, system files, devices.</p></a>
-      <a class="card hov" href="#diagnostics"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:pulse}}</span><h3 class="h3">Diagnostics</h3><p class="muted">Monitoring, DPC latency, stress test, configuration.</p></a>
-      <a class="card hov" href="#presets"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:layers}}</span><h3 class="h3">Presets</h3><p class="muted">Export your selection, import it on another PC.</p></a>
-      <a class="card hov" href="#history"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:clock}}</span><h3 class="h3">History</h3><p class="muted">Every action dated, undoable, exportable.</p></a>
+<div class="fx">
+<div class="mx-prog" data-progression aria-hidden="true"><i></i></div>
+
+<section class="fx-h" data-fond="circuit lueurs grain" aria-labelledby="t-fonc">
+  <div class="fx-w">
+    <span class="fx-k" data-apparition>Features</span>
+    <h1 id="t-fonc" data-titre>Ten sections. <em>Everything undoes.</em></h1>
+    <p class="fx-lead" data-apparition data-delai="300">Ten sections, the same as in the app’s menu. Every screenshot is real: they are taken automatically on our Windows test machine, which has no dedicated graphics card, so some values are low or missing. The app is shown in French; it is fully available in English.</p>
+    <div class="fx-chiffres" data-cascade="90" data-delai="400">
+      <div><b data-compteur="258">258</b><span>settings, each explained in one sentence</span></div>
+      <div><b data-compteur="10">10</b><span>sections, the same as in the app</span></div>
+      <div><b data-compteur="3">3</b><span>ready-made packs: Latency, Stability, Performance</span></div>
+    </div>
+    <nav class="fx-som" aria-label="Jump to a section" data-cascade="40" data-delai="500">
+      <a href="#home"><span class="mx-tl">{{icon:home}}</span><span><b>Home</b><small>Measured score, latency, temperatures, packs.</small></span><i>01</i></a>
+      <a href="#optimizations"><span class="mx-tl">{{icon:sliders}}</span><span><b>Optimizations</b><small>258 tweaks, graphics card, mouse, audio, display.</small></span><i>02</i></a>
+      <a href="#network"><span class="mx-tl">{{icon:wifi}}</span><span><b>Network</b><small>TCP settings, network adapter, ping, DNS, speed.</small></span><i>03</i></a>
+      <a href="#system"><span class="mx-tl">{{icon:cog}}</span><span><b>System</b><small>Windows services and features, original value kept.</small></span><i>04</i></a>
+      <a href="#bios"><span class="mx-tl">{{icon:chip}}</span><span><b>BIOS</b><small>Read and write when your board allows it, otherwise a guide.</small></span><i>05</i></a>
+      <a href="#cleanup"><span class="mx-tl">{{icon:trash}}</span><span><b>Cleanup</b><small>Junk files, startup, Microsoft apps, uninstaller.</small></span><i>06</i></a>
+      <a href="#repair"><span class="mx-tl">{{icon:wrench}}</span><span><b>Repair</b><small>Sound, mic, Internet, system files, devices.</small></span><i>07</i></a>
+      <a href="#diagnostics"><span class="mx-tl">{{icon:pulse}}</span><span><b>Diagnostics</b><small>Monitoring, DPC latency, stress test, configuration.</small></span><i>08</i></a>
+      <a href="#presets"><span class="mx-tl">{{icon:layers}}</span><span><b>Presets</b><small>Export your selection, import it on another PC.</small></span><i>09</i></a>
+      <a href="#history"><span class="mx-tl">{{icon:clock}}</span><span><b>History</b><small>Every action dated, undoable, exportable.</small></span><i>10</i></a>
+    </nav>
+  </div>
+</section>
+
+<section class="fx-s" aria-labelledby="t-det">
+  <div class="fx-w">
+    <div class="fx-tete">
+      <span class="fx-k">Section by section</span>
+      <h2 id="t-det" data-titre>What <em>each section does.</em></h2>
+    </div>
+    <div class="mx-scene fx-scene" data-scene>
+      <div class="mx-scene-visuel">
+        <figure><img src="{{r}}assets/img/app-accueil.jpg" srcset="{{r}}assets/img/app-accueil-720.jpg 720w, {{r}}assets/img/app-accueil.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX home screen: score, system latency, hardware, temperature and packs."></figure>
+        <figure><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX Tweaks page: tweak categories, the active pack and recommended tweaks."></figure>
+        <figure><img src="{{r}}assets/img/app-reseau.jpg" srcset="{{r}}assets/img/app-reseau-720.jpg 720w, {{r}}assets/img/app-reseau.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX network tweaks page: TCP and latency."></figure>
+        <figure><img src="{{r}}assets/img/app-services.jpg" srcset="{{r}}assets/img/app-services-720.jpg 720w, {{r}}assets/img/app-services.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX Services page."></figure>
+        <figure><img src="{{r}}assets/img/app-bios.jpg" srcset="{{r}}assets/img/app-bios-720.jpg 720w, {{r}}assets/img/app-bios.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX BIOS page."></figure>
+        <figure><img src="{{r}}assets/img/app-nettoyage.jpg" srcset="{{r}}assets/img/app-nettoyage-720.jpg 720w, {{r}}assets/img/app-nettoyage.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX junk files page."></figure>
+        <figure><img src="{{r}}assets/img/app-reparations.jpg" srcset="{{r}}assets/img/app-reparations-720.jpg 720w, {{r}}assets/img/app-reparations.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX Repairs page."></figure>
+        <figure><img src="{{r}}assets/img/app-surveillance.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX Monitoring page with the load curve."></figure>
+        <figure><img src="{{r}}assets/img/app-presets.jpg" srcset="{{r}}assets/img/app-presets-720.jpg 720w, {{r}}assets/img/app-presets.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX Presets page: export and import."></figure>
+        <figure><img src="{{r}}assets/img/app-historique.jpg" srcset="{{r}}assets/img/app-historique-720.jpg 720w, {{r}}assets/img/app-historique.jpg 1440w" sizes="(max-width: 820px) 100vw, 58vw" width="1440" height="900" loading="lazy" alt="ClutchX History page."></figure>
+      </div>
+      <div class="mx-scene-textes">
+        <div class="mx-scene-num" data-scene-num aria-hidden="true"></div>
+        <article class="fx-etape" data-etape id="home"><span class="fx-k">{{icon:home}} 1 of 10</span><h2 id="f1">Home: where your PC stands</h2><p>A score out of 100 computed from real measurements, system latency (time taken by drivers), the state of your processor, graphics card, memory and disk, and the temperature curve.</p><ul class="fx-ticks"><li>Three ready-made packs: Latency, Stability, Performance. Only one active at a time.</li><li>“Optimize now” starts a guided flow: scan, pack choice, check.</li><li>A restore point is created before every pack change.</li></ul></article>
+        <article class="fx-etape" data-etape id="optimizations"><span class="fx-k">{{icon:sliders}} 2 of 10</span><h2 id="f2">Optimizations: 258 explained tweaks</h2><p>Tweaks are sorted by category (processor, memory, storage, power, interface, privacy, gaming…). Each one has a short sentence under its name and a full explanation on hover.</p><ul class="fx-ticks"><li>All, Active and Recommended filters, plus search with Ctrl K.</li><li>Dedicated pages: graphics card, mouse and keyboard, controller, audio, display.</li><li>Impact and whether a restart is needed are shown before you apply.</li></ul><p class="fx-note">Not every tweak suits every PC: the app marks the ones it recommends for your machine, and you remain free to enable nothing.</p></article>
+        <article class="fx-etape" data-etape id="network"><span class="fx-k">{{icon:wifi}} 3 of 10</span><h2 id="f3">Network: less waiting between you and the server</h2><p>TCP and network adapter settings, public DNS servers compared by their response time from your home, and a speed test.</p><ul class="fx-ticks"><li>Every network change is reversible.</li><li>DNS returns exactly to its original configuration.</li><li>The speed test uses Cloudflare’s public servers.</li></ul><p class="fx-note">ClutchX can’t fix a bad connection: if your router or Wi-Fi is the cause, the app shows it rather than hiding it.</p></article>
+        <article class="fx-etape" data-etape id="system"><span class="fx-k">{{icon:cog}} 4 of 10</span><h2 id="f4">System: Windows services and features</h2><p>Services running for no reason and Windows features useless for gaming, presented one by one with what they do.</p><ul class="fx-ticks"><li>Each service’s original value is kept and restored.</li><li>Sensitive services require ticking “I understand” and create a restore point.</li></ul></article>
+        <article class="fx-etape" data-etape id="bios"><span class="fx-k">{{icon:chip}} 5 of 10</span><h2 id="f5">BIOS: settings closest to the hardware</h2><p>On compatible motherboards, ClutchX reads and changes BIOS settings from Windows, with a backup before every write and a trial mode. On others, it shows a clear manual guide instead of pretending.</p><p class="fx-note">BIOS settings carry a real hardware risk. Read section 5 of the <a href="terms.html">Terms of Use</a> before using them, and keep the <a href="repair.html">repair guide</a> at hand.</p></article>
+        <article class="fx-etape" data-etape id="cleanup"><span class="fx-k">{{icon:trash}} 6 of 10</span><h2 id="f6">Cleanup: more space, less background noise</h2><p>Junk files, startup programs, preinstalled Microsoft apps and a full uninstaller.</p><ul class="fx-ticks"><li>Everything that will be deleted is listed before you confirm.</li><li>No fake success: the app shows what was really deleted, and what couldn’t be.</li></ul></article>
+        <article class="fx-etape" data-etape id="repair"><span class="fx-k">{{icon:wrench}} 7 of 10</span><h2 id="f7">Repair: when Windows acts up</h2><p>No sound, muted mic, Internet down, unstable Windows: the right repair starts on its own. System files (SFC), system image (DISM), disk check, and Windows devices.</p><ul class="fx-ticks"><li>Estimated duration shown, real result read at the end.</li><li>USB device power saving can be turned off and back on.</li></ul></article>
+        <article class="fx-etape" data-etape id="diagnostics"><span class="fx-k">{{icon:pulse}} 8 of 10</span><h2 id="f8">Diagnostics: measurements, not impressions</h2><p>Live monitoring (load, temperatures, memory), driver DPC latency, stress test and a full sheet of your configuration.</p><ul class="fx-ticks"><li>Select a range on the curve to see average and peak.</li><li>When a sensor doesn’t respond, the app says “unavailable” instead of making something up.</li><li>Adjustable alerts when temperature or memory cross a threshold.</li></ul></article>
+        <article class="fx-etape" data-etape id="presets"><span class="fx-k">{{icon:layers}} 9 of 10</span><h2 id="f9">Presets: your selection, anywhere</h2><p>Export your tweaks to a file and import them again after reinstalling Windows, or share them with a friend who also has ClutchX.</p><ul class="fx-ticks"><li>Full preview of what a preset will change before importing it.</li></ul></article>
+        <article class="fx-etape" data-etape id="history"><span class="fx-k">{{icon:clock}} 10 of 10</span><h2 id="f10">History: everything is logged, everything can be undone</h2><p>Every tweak applied or removed, every pack, cleanup, repair and restore, with date and result.</p><ul class="fx-ticks"><li>Undo button on the latest change of each tweak.</li><li>“Remove all” puts Windows back as it was, failures included.</li><li>Filters, search and log export.</li></ul></article>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="feat" id="home" aria-labelledby="f1">
-    <div class="feat-txt">
-      <span class="num">{{icon:home}} 1 of 10</span>
-      <h2 id="f1">Home: where your PC stands</h2>
-      <p class="muted">A score out of 100 computed from real measurements, system latency (time taken by drivers), the state of your processor, graphics card, memory and disk, and the temperature curve.</p>
-      <ul class="ticks">
-        <li>Three ready-made packs: Latency, Stability, Performance. Only one active at a time.</li>
-        <li>“Optimize now” starts a guided flow: scan, pack choice, check.</li>
-        <li>A restore point is created before every pack change.</li>
-      </ul>
+<section class="fx-s fx-plus" aria-labelledby="t-plus">
+  <div class="fx-w">
+    <div class="fx-tete">
+      <span class="fx-k">And also</span>
+      <h2 id="t-plus" data-titre>The rest, <em>in short.</em></h2>
     </div>
-    <figure><div class="shot"><img src="../assets/img/app-accueil-720.jpg" srcset="../assets/img/app-accueil-720.jpg 720w, ../assets/img/app-accueil.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX home screen: score, system latency, hardware, temperature and packs."></div></figure>
-  </section>
+    <div class="fx-quatre" data-cascade="90">
+      <div class="mx-carte fx-c"><span class="mx-tl">{{icon:gamepad}}</span><h3>Game mode</h3><p>A small window with ping, load and temperatures while you play (Ctrl Shift F).</p></div>
+      <div class="mx-carte fx-c"><span class="mx-tl">{{icon:bell}}</span><h3>Notifications</h3><p>Machine alerts, updates and security, kept 30 days, adjustable by family.</p></div>
+      <div class="mx-carte fx-c"><span class="mx-tl">{{icon:refresh}}</span><h3>Updates</h3><p>Checked at launch and installed from the app, for life.</p></div>
+      <div class="mx-carte fx-c"><span class="mx-tl">{{icon:globe}}</span><h3>French and English</h3><p>The full interface in both languages.</p></div>
+    </div>
+    <div class="fx-liens" data-cascade="90">
+      <a class="mx-carte fx-lien" href="comparison.html" data-incline><span class="mx-tl">{{icon:list}}</span><span><b>Comparison</b><small>ClutchX next to tuning by hand and downloadable tweak packs.</small></span><span class="fx-fl" aria-hidden="true">→</span></a>
+      <a class="mx-carte fx-lien" href="security.html" data-incline><span class="mx-tl">{{icon:shield}}</span><span><b>Security and trust</b><small>What ClutchX does before every change, and how to go back.</small></span><span class="fx-fl" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
 
-  <section class="feat" id="optimizations" aria-labelledby="f2">
-    <div class="feat-txt">
-      <span class="num">{{icon:sliders}} 2 of 10</span>
-      <h2 id="f2">Optimizations: 258 explained tweaks</h2>
-      <p class="muted">Tweaks are sorted by category (processor, memory, storage, power, interface, privacy, gaming…). Each one has a short sentence under its name and a full explanation on hover.</p>
-      <ul class="ticks">
-        <li>All, Active and Recommended filters, plus search with Ctrl K.</li>
-        <li>Dedicated pages: graphics card, mouse and keyboard, controller, audio, display.</li>
-        <li>Impact and whether a restart is needed are shown before you apply.</li>
-      </ul>
-      <p class="note">Not every tweak suits every PC: the app marks the ones it recommends for your machine, and you remain free to enable nothing.</p>
+<section class="fx-fin" data-fond="grille grain" aria-labelledby="t-fin">
+  <div class="fx-w">
+    <span class="fx-k">Once</span>
+    <h2 id="t-fin" data-titre>All of this for {{price_en}}, <em>once.</em></h2>
+    <p data-apparition>Every section, every update, for your PC, for life.</p>
+    <div class="fx-cta" data-apparition data-delai="150">
+<!--si vente_ouverte-->
+      <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
+<!--sinon-->
+      <a class="mx-btn mx-pri mx-gd" href="pricing.html#waitlist">Tell me when it launches</a>
+<!--fin-->
+      <a class="mx-btn mx-sec mx-gd" href="pricing.html">See the offer</a>
     </div>
-    <figure><div class="shot"><img src="../assets/img/app-tweaks-720.jpg" srcset="../assets/img/app-tweaks-720.jpg 720w, ../assets/img/app-tweaks.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX Tweaks page: tweak categories, the active pack and recommended tweaks."></div></figure>
-  </section>
-
-  <section class="feat" id="network" aria-labelledby="f3">
-    <div class="feat-txt">
-      <span class="num">{{icon:wifi}} 3 of 10</span>
-      <h2 id="f3">Network: less waiting between you and the server</h2>
-      <p class="muted">TCP and network adapter settings, public DNS servers compared by their response time from your home, and a speed test.</p>
-      <ul class="ticks">
-        <li>Every network change is reversible.</li>
-        <li>DNS returns exactly to its original configuration.</li>
-        <li>The speed test uses Cloudflare’s public servers.</li>
-      </ul>
-      <p class="note">ClutchX can’t fix a bad connection: if your router or Wi-Fi is the cause, the app shows it rather than hiding it.</p>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-reseau-720.jpg" srcset="../assets/img/app-reseau-720.jpg 720w, ../assets/img/app-reseau.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX network tweaks page: TCP and latency."></div></figure>
-  </section>
-
-  <section class="feat" id="system" aria-labelledby="f4">
-    <div class="feat-txt">
-      <span class="num">{{icon:cog}} 4 of 10</span>
-      <h2 id="f4">System: Windows services and features</h2>
-      <p class="muted">Services running for no reason and Windows features useless for gaming, presented one by one with what they do.</p>
-      <ul class="ticks">
-        <li>Each service’s original value is kept and restored.</li>
-        <li>Sensitive services require ticking “I understand” and create a restore point.</li>
-      </ul>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-services-720.jpg" srcset="../assets/img/app-services-720.jpg 720w, ../assets/img/app-services.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX Services page."></div></figure>
-  </section>
-
-  <section class="feat" id="bios" aria-labelledby="f5">
-    <div class="feat-txt">
-      <span class="num">{{icon:chip}} 5 of 10</span>
-      <h2 id="f5">BIOS: settings closest to the hardware</h2>
-      <p class="muted">On compatible motherboards, ClutchX reads and changes BIOS settings from Windows, with a backup before every write and a trial mode. On others, it shows a clear manual guide instead of pretending.</p>
-      <p class="note">BIOS settings carry a real hardware risk. Read section 5 of the <a href="terms.html">Terms of Use</a> before using them, and keep the <a href="repair.html">repair guide</a> at hand.</p>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-bios-720.jpg" srcset="../assets/img/app-bios-720.jpg 720w, ../assets/img/app-bios.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX BIOS page."></div></figure>
-  </section>
-
-  <section class="feat" id="cleanup" aria-labelledby="f6">
-    <div class="feat-txt">
-      <span class="num">{{icon:trash}} 6 of 10</span>
-      <h2 id="f6">Cleanup: more space, less background noise</h2>
-      <p class="muted">Junk files, startup programs, preinstalled Microsoft apps and a full uninstaller.</p>
-      <ul class="ticks">
-        <li>Everything that will be deleted is listed before you confirm.</li>
-        <li>No fake success: the app shows what was really deleted, and what couldn’t be.</li>
-      </ul>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-nettoyage-720.jpg" srcset="../assets/img/app-nettoyage-720.jpg 720w, ../assets/img/app-nettoyage.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX junk files page."></div></figure>
-  </section>
-
-  <section class="feat" id="repair" aria-labelledby="f7">
-    <div class="feat-txt">
-      <span class="num">{{icon:wrench}} 7 of 10</span>
-      <h2 id="f7">Repair: when Windows acts up</h2>
-      <p class="muted">No sound, muted mic, Internet down, unstable Windows: the right repair starts on its own. System files (SFC), system image (DISM), disk check, and Windows devices.</p>
-      <ul class="ticks">
-        <li>Estimated duration shown, real result read at the end.</li>
-        <li>USB device power saving can be turned off and back on.</li>
-      </ul>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-reparations-720.jpg" srcset="../assets/img/app-reparations-720.jpg 720w, ../assets/img/app-reparations.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX Repairs page."></div></figure>
-  </section>
-
-  <section class="feat" id="diagnostics" aria-labelledby="f8">
-    <div class="feat-txt">
-      <span class="num">{{icon:pulse}} 8 of 10</span>
-      <h2 id="f8">Diagnostics: measurements, not impressions</h2>
-      <p class="muted">Live monitoring (load, temperatures, memory), driver DPC latency, stress test and a full sheet of your configuration.</p>
-      <ul class="ticks">
-        <li>Select a range on the curve to see average and peak.</li>
-        <li>When a sensor doesn’t respond, the app says “unavailable” instead of making something up.</li>
-        <li>Adjustable alerts when temperature or memory cross a threshold.</li>
-      </ul>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-surveillance-720.jpg" srcset="../assets/img/app-surveillance-720.jpg 720w, ../assets/img/app-surveillance.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX Monitoring page with the load curve."></div></figure>
-  </section>
-
-  <section class="feat" id="presets" aria-labelledby="f9">
-    <div class="feat-txt">
-      <span class="num">{{icon:layers}} 9 of 10</span>
-      <h2 id="f9">Presets: your selection, anywhere</h2>
-      <p class="muted">Export your tweaks to a file and import them again after reinstalling Windows, or share them with a friend who also has ClutchX.</p>
-      <ul class="ticks">
-        <li>Full preview of what a preset will change before importing it.</li>
-      </ul>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-presets-720.jpg" srcset="../assets/img/app-presets-720.jpg 720w, ../assets/img/app-presets.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX Presets page: export and import."></div></figure>
-  </section>
-
-  <section class="feat" id="history" aria-labelledby="f10">
-    <div class="feat-txt">
-      <span class="num">{{icon:clock}} 10 of 10</span>
-      <h2 id="f10">History: everything is logged, everything can be undone</h2>
-      <p class="muted">Every tweak applied or removed, every pack, cleanup, repair and restore, with date and result.</p>
-      <ul class="ticks">
-        <li>Undo button on the latest change of each tweak.</li>
-        <li>“Remove all” puts Windows back as it was, failures included.</li>
-        <li>Filters, search and log export.</li>
-      </ul>
-    </div>
-    <figure><div class="shot"><img src="../assets/img/app-historique-720.jpg" srcset="../assets/img/app-historique-720.jpg 720w, ../assets/img/app-historique.jpg 1440w" sizes="(max-width: 960px) 100vw, 640px" width="1440" height="900" loading="lazy" alt="ClutchX History page."></div></figure>
-  </section>
+  </div>
+</section>
 </div>
-
-<section class="sec" aria-labelledby="t-plus">
-  <div class="wrap">
-    <div class="sec-h rv"><h2 class="h2 bar" id="t-plus">And also</h2></div>
-    <div class="grid g4">
-      <div class="card"><span class="tl">{{icon:gamepad}}</span><h3 class="h3">Game mode</h3><p class="muted">A small window with ping, load and temperatures while you play (Ctrl Shift F).</p></div>
-      <div class="card"><span class="tl">{{icon:bell}}</span><h3 class="h3">Notifications</h3><p class="muted">Machine alerts, updates and security, kept 30 days, adjustable by family.</p></div>
-      <div class="card"><span class="tl">{{icon:refresh}}</span><h3 class="h3">Updates</h3><p class="muted">Checked at launch and installed from the app, for life.</p></div>
-      <div class="card"><span class="tl">{{icon:globe}}</span><h3 class="h3">French and English</h3><p class="muted">The full interface in both languages.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight">
-  <div class="wrap">
-    <div class="grid g2">
-      <a class="card hov" href="comparison.html"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:list}}</span><h2 class="h3">Comparison</h2><p class="muted">ClutchX next to tuning by hand and downloadable tweak packs.</p></a>
-      <a class="card hov" href="security.html"><span class="go">{{icon:arrow}}</span><span class="tl">{{icon:shield}}</span><h2 class="h3">Security and trust</h2><p class="muted">What ClutchX does before every change, and how to go back.</p></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec tight">
-  <div class="wrap">
-    <div class="band">
-      <h2 class="h2">All of this for {{price_en}}, once.</h2>
-      <p>Every section, every update, for your PC, for life.</p>
-      <div class="btns"><a class="btn dark lg" href="{{purchase_url}}" rel="noopener">{{icon:bolt}} Buy ClutchX</a><a class="btn sec lg" href="pricing.html">See the offer</a></div>
-    </div>
-  </div>
-</section>

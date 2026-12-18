@@ -387,13 +387,17 @@ def origine_api(cfg: dict) -> str:
 
 
 def script_page(meta: dict, r: str) -> str:
-    """Script propre à une page (métadonnée « js: compte » → assets/js/compte.js), chargé en 'self'."""
-    nom = meta.get("js", "")
-    if not nom:
-        return ""
-    if not re.fullmatch(r"[a-z0-9-]+", nom) or not (ICI / "static" / "assets" / "js" / f"{nom}.js").exists():
-        sys.exit(f"Script de page introuvable : {nom}")
-    return f'<script src="{r}assets/js/{nom}.js" defer></script>\n'
+    """Scripts propres à une page, chargés en 'self' dans l'ordre écrit : « js: compte » → assets/js/compte.js ;
+    plusieurs noms séparés par des virgules (« js: motion, pages-guides »), comme pour « css: »."""
+    sortie, vus = "", set()
+    for nom in filter(None, (x.strip() for x in meta.get("js", "").split(","))):
+        if not re.fullmatch(r"[a-z0-9-]+", nom) or not (ICI / "static" / "assets" / "js" / f"{nom}.js").exists():
+            sys.exit(f"Script de page introuvable : {nom}")
+        if nom in vus:
+            continue
+        vus.add(nom)
+        sortie += f'<script src="{r}assets/js/{nom}.js" defer></script>\n'
+    return sortie
 
 
 

@@ -1,0 +1,58 @@
+/* Page Nouveautés (/logiciel/nouveautes/ et /en/software/changelog/).
+   Mise en page seulement : les effets viennent de ClutchMotion (motion.css, préfixe mx-).
+   Le journal ({{journal}} dans build.py) garde son balisage .rel-list : il est restylé ici, sous .nv. */
+
+.nv{color:var(--mx-ink);background:var(--mx-bg);overflow-x:clip}
+.nv-w{max-width:1200px;margin:0 auto;padding:0 28px;position:relative}
+.nv h1,.nv h2{letter-spacing:-.035em;line-height:1.05;font-weight:800}
+.nv h1 em{font-style:normal;color:var(--mx-ink3);display:block}
+.nv p{line-height:1.6}
+.nv a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.nv a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
+.nv-k{display:inline-block;font-size:13px;font-weight:600;color:var(--mx-red);margin-bottom:14px}
+.nv-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.nv-h{padding:88px 0 80px}
+.nv-h h1{font-size:clamp(44px,6vw,88px);line-height:.95;max-width:14ch}
+.nv-lead{font-size:17px;color:var(--mx-ink2);margin-top:22px;max-width:56ch}
+
+.nv-s{padding:20px 0 130px}
+.nv-g{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start}
+
+/* journal : une frise, une version par cran */
+.nv-journal>p.muted{margin:0;padding:26px 28px;background:var(--mx-c);clip-path:var(--mx-cut);border-left:3px solid var(--mx-red);color:var(--mx-ink2);font-size:15.5px}
+.nv .rel-list{list-style:none;margin:0;padding:0 0 0 30px;position:relative;display:grid;gap:22px}
+.nv .rel-list::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--mx-red),var(--mx-ln) 30%)}
+.nv .rel-list>li{position:relative;isolation:isolate;padding:24px 26px;scroll-margin-top:90px}
+.nv .rel-list>li::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--mx-c);clip-path:var(--mx-cut)}
+.nv .rel-list>li::before{content:"";position:absolute;left:-30px;top:30px;width:14px;height:14px;background:var(--mx-c3);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.nv .rel-list>li:first-child::before{background:var(--mx-red)}
+.nv .rel-list>li:first-child::after{background:linear-gradient(180deg,rgba(255,20,56,.12),var(--mx-c) 70%)}
+.nv .rel-list h2{font-size:22px;letter-spacing:-.02em}
+.nv .rel-list h2+p{color:var(--mx-ink3);font-size:13px;margin:4px 0 0}
+.nv .rel-body ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.nv .rel-body li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:14.5px;color:var(--mx-ink2)}
+.nv .rel-body li::before{content:"";width:6px;height:6px;margin-top:9px;background:var(--mx-red)}
+.nv-bas{color:var(--mx-ink3);font-size:14px;margin:22px 0 0}
+
+/* comment arrive une mise à jour */
+.nv-comment{padding:26px;position:sticky;top:96px}
+.nv-comment h2{font-size:20px;letter-spacing:-.02em;margin-bottom:16px}
+.nv-comment ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:14px;counter-reset:nv}
+.nv-comment li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;counter-increment:nv}
+.nv-comment li::before{content:counter(nv);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;background:var(--mx-c3);color:var(--mx-ink);font-weight:800;font-size:13px;clip-path:var(--mx-cut-s)}
+.nv-comment li:first-child::before{background:var(--mx-red);color:#fff}
+.nv-comment b{font-size:15px}
+.nv-comment li span{color:var(--mx-ink2);font-size:13.5px;line-height:1.5}
+.nv-comment>a{font-size:14px}
+
+@media (max-width:900px){
+  .nv-g{grid-template-columns:1fr;gap:28px}
+  .nv-comment{position:static}
+}
+@media (max-width:820px){
+  .nv-w{padding:0 20px}
+  .nv-h{padding:48px 0 48px}
+  .nv-s{padding:8px 0 88px}
+  .nv .rel-list>li{padding:20px}
+}

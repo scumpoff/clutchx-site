@@ -28,7 +28,7 @@ import build  # noqa: E402
 
 # Adresses citées hors du site (e-mails déjà envoyés, anciennes versions de l'app, bot, documents) :
 # elles doivent toujours aboutir. GitHub Pages sert « /x » avec le fichier « x.html ».
-CITEES = ["telecharger.html", "telecharger", "support.html", "en/support.html", "compte.html", "compte",
+CITEES = ["telecharger.html", "telecharger", "support.html", "en/support.html", "aide/support/", "en/help/support/", "aide/faq/", "en/help/faq/", "compte.html", "compte",
           "en/account.html", "desinscription.html", "en/unsubscribe.html", "nouveautes.html", "en/changelog.html",
           "en/download.html", "antivirus.html", "antivirus", "en/antivirus.html", "kit-reparation", "prix.html",
           "cgu.html", "confidentialite.html", "mentions-legales.html", "remboursement.html"]

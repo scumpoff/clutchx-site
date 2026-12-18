@@ -1,0 +1,136 @@
+/* Aide (/aide/, /en/help/) et ses guides (antivirus, kit de réparation, réparation) : maquette v3 « Aide » (18/12/2026).
+   Se charge après site.css et motion.css (métadonnée « css: motion, pages-aide »). Tout taillé, aucun arrondi.
+   Mouvement : seulement par motion.js (data-titre, data-cascade, data-apparition), coupé par prefers-reduced-motion. */
+
+.v3{--v3-bg2:#080808;--v3-c1:#0e0e0e;--v3-c2:#101010;--v3-c3:#161616;--v3-c4:#1c1c1c}
+.v3 h2 em,.v3 h3 em{font-style:normal;color:var(--ink3)}
+.v3-k{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:var(--red);margin-bottom:12px}
+a.v3-k{text-decoration:none}
+a.v3-k:hover{color:var(--ink)}
+.v3-k::before{content:"";width:8px;height:8px;background:var(--red)}
+.v3-sec{padding:clamp(56px,8vw,96px) 0;position:relative}
+.v3-sec.s{background:var(--v3-bg2)}
+.v3-sec h2{font-size:clamp(30px,4.2vw,52px);font-weight:780;line-height:1.02;letter-spacing:-.035em;max-width:18ch}
+
+/* ── Haut de page : titre, recherche ── */
+.a3-h{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(64px,9vw,110px) 0 28px}
+.a3-lueur{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.a3-lueur::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:38%;top:-55%;background:radial-gradient(closest-side,rgba(255,20,56,.42),transparent);filter:blur(30px)}
+.a3-lueur::after{content:"";position:absolute;inset:0;opacity:.14;background-image:radial-gradient(rgba(255,255,255,.4) .6px,transparent .7px);background-size:3px 3px}
+.a3-h h1{font-size:clamp(44px,7vw,88px);font-weight:800;line-height:.92;letter-spacing:-.045em}
+.a3-lead{color:var(--ink2);font-size:clamp(17px,1.6vw,19px);margin:18px auto 0;max-width:46ch}
+.a3-srch{position:relative;max-width:620px;margin:30px auto 0;display:flex;align-items:center;gap:12px;background:#111;box-shadow:inset 0 0 0 1px var(--ln2);clip-path:var(--cut10);padding:0 18px;cursor:text}
+.a3-srch[hidden]{display:none}
+.a3-srch .i{color:var(--ink3);width:20px;height:20px}
+.a3-srch input{flex:1;min-width:0;font:inherit;font-size:17px;background:none;border:0;color:var(--ink);padding:16px 0;outline:none}
+.a3-srch input::placeholder{color:var(--ink3)}
+.a3-srch:focus-within{box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* ── Catégories ── */
+.a3-corps{padding:14px 0 clamp(48px,6vw,72px)}
+.a3-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:960px;margin:0 auto 22px}
+.a3-cats[hidden]{display:none}
+.a3-cats button{font:inherit;color:var(--ink);background:var(--v3-c2);border:0;clip-path:var(--cut10);padding:16px;text-align:left;cursor:pointer;min-height:96px;display:flex;flex-direction:column;gap:4px;transition:background .25s}
+.a3-cats button .i{color:var(--red);width:20px;height:20px;margin-bottom:4px}
+.a3-cats button b{font-size:15.5px;font-weight:650}
+.a3-cats button small{color:var(--ink3);font-size:12.5px;line-height:1.35}
+.a3-cats button:hover{background:var(--v3-c3)}
+.a3-cats button[aria-pressed=true]{background:linear-gradient(160deg,rgba(255,20,56,.25),var(--v3-c2) 70%);box-shadow:inset 0 0 0 1px rgba(255,20,56,.5)}
+.a3-cats button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ── Questions ── */
+.a3-qs{max-width:960px;margin-inline:auto}
+.a3-qs details{background:var(--v3-c1);clip-path:var(--cut10);margin-bottom:6px;transition:background .3s}
+.a3-qs details[open]{background:linear-gradient(90deg,rgba(255,20,56,.1),var(--v3-c1) 60%)}
+.a3-qs summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:17px 20px;font-weight:600;font-size:16px}
+.a3-qs summary::-webkit-details-marker{display:none}
+.a3-qs summary::before{content:"+";order:3;flex:none;width:22px;text-align:center;color:var(--red);font-weight:700;font-size:20px;line-height:1;transition:transform .25s}
+.a3-qs details[open]>summary::before{transform:rotate(45deg)}
+.a3-qs summary::after{order:2;margin-left:auto;flex:none;font-size:12px;font-weight:500;padding:4px 9px;background:var(--v3-c4);color:var(--ink2);clip-path:var(--cut5)}
+.a3-qs summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.a3-qs details[data-c=achat]>summary::after{content:"Achat"}
+.a3-qs details[data-c=licence]>summary::after{content:"Licence"}
+.a3-qs details[data-c=install]>summary::after{content:"Installation"}
+.a3-qs details[data-c=secu]>summary::after{content:"Sécurité"}
+.a3-qs details[data-c=effi]>summary::after{content:"Efficacité"}
+.a3-qs:lang(en) details[data-c=achat]>summary::after{content:"Purchase"}
+.a3-qs:lang(en) details[data-c=licence]>summary::after{content:"Licence"}
+.a3-qs:lang(en) details[data-c=install]>summary::after{content:"Install"}
+.a3-qs:lang(en) details[data-c=secu]>summary::after{content:"Safety"}
+.a3-qs:lang(en) details[data-c=effi]>summary::after{content:"Results"}
+.a3-r{padding:0 20px 18px}
+.a3-r p{color:var(--ink2);font-size:15.5px;line-height:1.65;margin:0 0 10px;max-width:72ch}
+.a3-r p:last-child{margin-bottom:0}
+.a3-r a{color:var(--ink)}
+.a3-vide{color:var(--ink3);padding:22px 4px;margin:0}
+.a3-vide a{color:var(--ink)}
+
+/* ── Trois canaux de contact ── */
+.a3-can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.a3-can>div{display:flex;flex-direction:column;align-items:flex-start;background:var(--v3-c2);clip-path:var(--cut16);padding:24px;box-shadow:inset 0 0 0 1px var(--ln)}
+.a3-can>div.p{background:linear-gradient(160deg,rgba(255,20,56,.2),var(--v3-c2) 60%);box-shadow:inset 0 0 0 1px rgba(255,20,56,.45)}
+.a3-can h3{display:flex;align-items:center;gap:10px;font-size:21px;margin:12px 0 8px}
+.a3-can h3 .i{color:var(--red);width:22px;height:22px}
+.a3-can p{color:var(--ink2);font-size:14.5px;margin:0 0 10px}
+.a3-can p a{color:var(--ink);overflow-wrap:anywhere}
+.a3-can .a3-pt{font-size:13px;color:var(--ink3)}
+.a3-can .btn{margin-top:auto}
+.a3-et{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink3)}
+.a3-et i{width:8px;height:8px;background:var(--ink)}
+.a3-can .p .a3-et i{background:var(--red)}
+.a3-vite{margin-top:12px;background:var(--v3-c1);clip-path:var(--cut16);box-shadow:inset 0 0 0 1px var(--ln);padding:22px 24px}
+.a3-vite h3{font-size:17px;margin:0 0 12px}
+.a3-vite ol{margin:0;padding:0;list-style:none;counter-reset:v;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.a3-vite li{counter-increment:v;position:relative;padding-left:34px;font-size:14.5px;color:var(--ink2)}
+.a3-vite li::before{content:counter(v);position:absolute;left:0;top:-2px;width:24px;height:24px;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:13px;clip-path:var(--cut5)}
+
+/* ── Guides de dépannage ── */
+.a3-guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;margin:30px 0 0;padding:0}
+.a3-guides a{height:100%;display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--v3-c2);clip-path:var(--cut16);text-decoration:none;color:var(--ink);transition:background .25s,transform .3s}
+.a3-guides a:hover{background:var(--v3-c3);transform:translateY(-3px);color:var(--ink)}
+.a3-ic{width:38px;height:38px;display:grid;place-items:center;background:var(--v3-c4);color:var(--red);clip-path:var(--cut5);margin-bottom:6px}
+.a3-ic .i{width:20px;height:20px}
+.a3-guides b{font-size:17px;line-height:1.25}
+.a3-guides small{color:var(--ink2);font-size:14px;line-height:1.5}
+.a3-plus{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:600}
+.a3-plus .i{width:16px;height:16px;transition:transform .25s}
+.a3-guides a:hover .a3-plus .i{transform:translateX(4px)}
+
+/* ── Guides d’aide (antivirus, kit, réparation) : même esprit ── */
+.a3-sub .a3-h{text-align:left;padding-bottom:clamp(36px,5vw,56px)}
+.a3-sub .a3-h h1{font-size:clamp(40px,6vw,76px);max-width:16ch}
+.a3-sub .a3-lead{margin-left:0;max-width:60ch}
+.a3-sub .a3-lead strong{color:var(--ink)}
+.a3-sub .a3-h .btns{margin-top:24px}
+.a3-sub .sec.tight{padding-block:clamp(28px,4vw,48px)}
+.a3-sub .callout{background:linear-gradient(90deg,rgba(255,20,56,.1),var(--v3-c1) 65%);border-left-color:var(--red)}
+.a3-sub .callout.warn{background:linear-gradient(90deg,rgba(242,179,61,.12),var(--v3-c1) 65%);border-left-color:var(--warn)}
+.a3-sub .callout strong{color:var(--ink)}
+.a3-sub .card{background:var(--v3-c2);box-shadow:inset 0 0 0 1px var(--ln)}
+.a3-sub .prose h2{display:flex;align-items:baseline;gap:12px}
+.a3-sub .prose h2::before{content:"";flex:none;width:8px;height:8px;background:var(--red);transform:translateY(-.2em)}
+.a3-sub .steps li.on::before{background:var(--red)}
+.a3-sub .av-nav a{background:var(--v3-c2);box-shadow:inset 0 0 0 1px var(--ln)}
+.a3-sub .av-nav a:hover{background:var(--v3-c3)}
+.a3-sub .av-nav .i{color:var(--red)}
+
+@media (max-width:1000px){
+  .a3-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .a3-guides{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .a3-can,.a3-vite ol{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .a3-cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .a3-cats button{min-height:0;padding:13px 14px}
+  .a3-cats button small{display:none}
+  .a3-guides{grid-template-columns:minmax(0,1fr)}
+  .a3-qs summary{padding:15px 16px;font-size:15.5px;justify-content:space-between}
+  .a3-qs summary::after{display:none}
+  .a3-r{padding:0 16px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .a3-cats button,.a3-qs details,.a3-qs summary::before,.a3-guides a,.a3-plus .i{transition:none}
+  .a3-guides a:hover{transform:none}
+}

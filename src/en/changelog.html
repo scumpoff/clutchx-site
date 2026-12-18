@@ -3,17 +3,35 @@ title: Changelog: every ClutchX version
 description: Every ClutchX version, with the settings added, removed or fixed. Updated with each release.
 nav: changelog
 alt: nouveautes.html
+css: motion, nouveautes
+js: motion
 -->
-<section class="page-hero">
-  <div class="wrap">
-    <h1 class="page-h">Changelog</h1>
-    <p class="lead">Every ClutchX version, with what was added, removed or fixed. Updates are included for life and install from the app.</p>
+<div class="nv">
+<section class="nv-h" data-fond="circuit lueurs grain" aria-labelledby="t-nv">
+  <div class="nv-w">
+    <span class="nv-k" data-apparition>Changelog</span>
+    <h1 id="t-nv" data-titre>Every version, <em>in black and white.</em></h1>
+    <p class="nv-lead" data-apparition data-delai="300">Every ClutchX version, with what was added, removed or fixed. Updates are included for life and install from the app.</p>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow">
-    {{journal}}
-    <p class="small">Get the latest version on the <a href="{{en:download.html}}">Download</a> page.</p>
+<section class="nv-s" aria-labelledby="t-journal">
+  <div class="nv-w nv-g">
+    <div class="nv-journal" data-apparition>
+      <h2 id="t-journal" class="nv-cache">Version history</h2>
+      {{journal}}
+      <p class="nv-bas">Get the latest version on the <a href="{{en:download.html}}">Download</a> page.</p>
+    </div>
+    <aside class="mx-carte nv-comment" aria-labelledby="t-comment" data-apparition data-delai="150">
+      <h2 id="t-comment">How an update arrives</h2>
+      <ul>
+        <li><b>Checked at launch</b><span>The app looks for a new version and offers it to you.</span></li>
+        <li><b>Signature checked</b><span>The file is verified before it installs, and only comes from our official address.</span></li>
+        <li><b>Included for life</b><span>No subscription: every version is part of the purchase.</span></li>
+        <li><b>Settings tracked</b><span>A setting that became useless leaves the packs, changes label or is retired, and it is written here.</span></li>
+      </ul>
+      <a href="security.html#updates">Our method for updates</a>
+    </aside>
   </div>
 </section>
+</div>

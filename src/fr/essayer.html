@@ -2,19 +2,28 @@
 title: Essayer ClutchX dans ton navigateur
 description: La démo jouable de ClutchX : coche des tweaks, choisis un pack, regarde le score bouger. Une simulation sans installation : rien n’est modifié sur ton PC.
 nav: features
+css: motion, essayer
+js: motion
 alt: try.html
 -->
 <link rel="stylesheet" href="{{r}}essayer/page.css">
-<section class="page-hero">
-  <div class="wrap">
-    <h1 class="page-h">Essaie ClutchX, sans rien installer</h1>
-    <p class="lead">L’app rejouée dans ton navigateur, avec les mêmes tweaks, les mêmes packs et les mêmes textes que la dernière version. C’est une simulation : rien n’est mesuré, lu ni modifié sur ton PC, et les mesures affichées sont inventées. Aucun gain n’est promis : l’app mesure avant et après, sur ton propre PC.</p>
+<div class="ex">
+<section class="ex-h" data-fond="circuit lueurs grain" aria-labelledby="t-demo">
+  <div class="ex-w">
+    <span class="ex-k" data-apparition>Démo</span>
+    <h1 id="t-demo" data-titre>Essaie ClutchX, <em>sans rien installer.</em></h1>
+    <p class="ex-lead" data-apparition data-delai="300">L’app rejouée dans ton navigateur, avec les mêmes tweaks, les mêmes packs et les mêmes textes que la dernière version. C’est une simulation : rien n’est mesuré, lu ni modifié sur ton PC, et les mesures affichées sont inventées. Aucun gain n’est promis : l’app mesure avant et après, sur ton propre PC.</p>
+    <ul class="ex-pts" data-cascade="90" data-delai="400">
+        <li>Une simulation dans ton navigateur</li>
+        <li>Rien n’est lu ni modifié sur ton PC</li>
+        <li>Les mesures affichées sont inventées</li>
+    </ul>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="wrap">
-    <div class="demo-cadre frame"><iframe src="{{r}}essayer/app.html" title="Démo jouable de ClutchX (simulation)" loading="lazy"></iframe></div>
+<section class="ex-demo">
+  <div class="ex-w">
+    <div class="demo-cadre frame ex-cadre" data-apparition="coupe"><iframe src="{{r}}essayer/app.html" title="Démo jouable de ClutchX (simulation)" loading="lazy"></iframe></div>
     <p class="small demo-aide">À essayer : <strong>Optimiser maintenant</strong> sur l’Accueil, les catégories de <strong>Tweaks</strong>, la recherche en haut et la <strong>Surveillance</strong>. Les autres pages montrent une capture réelle de l’app. <a href="{{r}}essayer/app.html" target="_blank" rel="noopener">Ouvrir la démo en plein écran</a></p>
     <div class="demo-mobile">
       <p class="lead">La démo jouable s’ouvre sur un ordinateur. En attendant, voici les vraies captures de l’app, prises par nos tests automatiques sous Windows.</p>
@@ -32,3 +41,21 @@ alt: try.html
     </div>
   </div>
 </section>
+
+<section class="ex-fin" data-fond="grille grain" aria-labelledby="t-fin">
+  <div class="ex-w">
+    <span class="ex-k">Et après</span>
+    <h2 id="t-fin" data-titre>Tu as vu l’app. <em>Voici le reste.</em></h2>
+    <p data-apparition>Ce que fait chaque section, et comment ClutchX se compare aux autres façons d’optimiser.</p>
+    <div class="ex-cta" data-apparition data-delai="150">
+<!--si vente_ouverte-->
+      <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
+<!--sinon-->
+      <a class="mx-btn mx-pri mx-gd" href="prix.html#attente">Préviens-moi de la sortie</a>
+<!--fin-->
+      <a class="mx-btn mx-sec mx-gd" href="fonctionnalites.html">Les fonctionnalités</a>
+      <a class="mx-btn mx-fant mx-gd" href="comparatif.html">Le comparatif</a>
+    </div>
+  </div>
+</section>
+</div>

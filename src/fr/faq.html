@@ -1,82 +1,141 @@
 <!--
-title: Questions fréquentes
-description: FPS, réversibilité, anti-triche, licence, hors ligne, antivirus, remboursement, données : les réponses honnêtes aux questions sur ClutchX.
+title: Aide : questions fréquentes et support
+description: Licence, achat, installation, antivirus, annulation, FPS : les réponses honnêtes sur ClutchX. Et si la tienne n’y est pas, Discord, e-mail ou kit de réparation.
 nav: faq
 alt: faq.html
 schema: faq
+css: motion, pages-aide
+js: motion
 -->
-<section class="page-hero">
-  <div class="narrow">
-    <h1 class="page-h">Questions fréquentes</h1>
-    <p class="lead">Des réponses directes. Si la tienne n’y est pas, passe sur le <a href="support.html">support</a>.</p>
+<script src="{{r}}assets/js/pages-aide.js" defer></script>
+<div class="v3 a3">
+<section class="a3-h" aria-labelledby="t-h">
+  <div class="a3-lueur" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="v3-k">Aide</span>
+    <h1 id="t-h" data-titre="nu">On t’écoute.</h1>
+    <p class="a3-lead">Des réponses directes. Si la tienne n’y est pas, une vraie personne te répond.</p>
+    <label class="a3-srch" data-aide-recherche hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="a3-q" type="search" placeholder="clé, antivirus, remboursement…" aria-label="Chercher dans l’aide" autocomplete="off"></label>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="narrow faq">
-    <h2 id="efficacite">Efficacité</h2>
-    <details><summary>Est-ce que ça va augmenter mes FPS ?</summary><div class="ans">
-      <p>On ne te promet pas de chiffre. ClutchX agit surtout sur la réactivité de Windows : latence des pilotes, planification du processeur, alimentation, réseau, tâches en arrière-plan. Sur certains PC, ça se sent nettement ; sur un PC déjà bien réglé, beaucoup moins.</p>
-      <p>Ce que ClutchX te montre, ce sont des mesures sur ta propre machine : latence système, températures, charge, score. Méfie-toi de tout logiciel qui annonce « +80 FPS » sans connaître ton PC.</p>
-    </div></details>
-    <details><summary>C’est quoi, le score sur 100 ?</summary><div class="ans">
-      <p>Une note calculée à partir de mesures et de réglages réels de ton PC (latence, réglages d’alimentation, minuteur, planification graphique…). Il sert de repère pour voir ce qui reste à corriger, pas de mesure de tes FPS.</p>
-    </div></details>
-    <details><summary>Mon PC est un portable, ça marche ?</summary><div class="ans">
-      <p>Oui, tant qu’il tourne sous Windows 10 ou 11 en 64 bits. Certains réglages (alimentation, BIOS) dépendent du constructeur : l’app indique ce qui s’applique à ta machine. Sur batterie, les réglages de performance peuvent réduire l’autonomie.</p>
-    </div></details>
-
-    <h2 id="securite">Sécurité</h2>
-    <details><summary>Est-ce que je peux revenir en arrière ?</summary><div class="ans">
-      <p>Oui. Avant de changer un réglage, ClutchX lit et garde sa valeur exacte. L’Historique permet d’annuler un changement ou de tout retirer d’un coup. Un point de restauration Windows est aussi créé avant les changements importants. Voir le <a href="reparation.html">guide de réparation</a>.</p>
-    </div></details>
-    <details><summary>Est-ce que je risque un bannissement dans mes jeux ?</summary><div class="ans">
-      <p>ClutchX ne touche à aucun jeu en mémoire, n’injecte rien et ne modifie pas les fichiers des jeux sans ta demande. Il règle Windows, comme tu pourrais le faire à la main dans les paramètres. Nous ne sommes toutefois affiliés à aucun éditeur ni anti-triche et ne pouvons pas parler en leur nom : le respect des règles de chaque jeu reste de ta responsabilité (section 6 des <a href="cgu.html">CGU</a>).</p>
-    </div></details>
-    <details><summary>Mon antivirus dit que ClutchX est dangereux. Pourquoi ?</summary><div class="ans">
-      <p>Un logiciel qui modifie le registre, les services et l’alimentation ressemble, pour certains antivirus, à un comportement suspect. C’est un faux positif. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX et signaler l’erreur à l’éditeur de l’antivirus. Ne désactive jamais ta protection.</p>
-    </div></details>
-    <details><summary>Et le BIOS, c’est risqué ?</summary><div class="ans">
-      <p>Oui, plus que le reste. Une mauvaise valeur dans le BIOS peut empêcher le PC de démarrer. ClutchX sauvegarde avant chaque écriture et propose un mode essai, mais si tu n’es pas sûr de toi, laisse cette section de côté. En cas de problème, le <a href="reparation.html">guide de réparation</a> explique comment remettre le BIOS par défaut.</p>
-    </div></details>
-
-    <h2 id="licence">Licence</h2>
-    <details><summary>Je peux l’installer sur plusieurs PC ?</summary><div class="ans">
-      <p>Non : une licence vaut pour un PC à la fois, reconnu par sa carte mère, à vie. Pour un deuxième PC, il faut une deuxième licence. Si tu changes de PC, tu peux déplacer ta licence depuis ton <a href="compte.html">compte</a>.</p>
-    </div></details>
-    <details><summary>Je réinstalle Windows ou je change de carte graphique : je perds ma licence ?</summary><div class="ans">
-      <p>Non. Formatage, réinstallation, nouveau disque, nouvelle carte graphique, plus de mémoire : la licence reste. Seul un changement de carte mère change l’identité du PC. Dans ce cas, déplace ta licence depuis ton <a href="compte.html">compte</a> : 1 fois par période de 12 mois. Au-delà (panne, par exemple), contacte le <a href="support.html">support</a> avec une preuve : on examine chaque demande.</p>
-    </div></details>
-    <details><summary>Pourquoi un compte ClutchX ?</summary><div class="ans">
-      <p>Pour ne saisir ta clé qu’une fois. Au premier lancement, tu crées ton compte dans l’app (e-mail, mot de passe, code de confirmation reçu par e-mail), puis tu saisis ta clé : elle est liée à ton compte. Ensuite, même après une réinstallation, l’e-mail et le mot de passe suffisent. Sur ton <a href="compte.html">compte</a>, tu retrouves ta clé, ton PC, tes factures, et tu peux déplacer ta licence. Mot de passe oublié ? Un code t’est envoyé par e-mail.</p>
-    </div></details>
-    <details><summary>Faut-il être connecté à Internet ?</summary><div class="ans">
-      <p>Pour l’activation, oui. Ensuite, la licence est revérifiée au démarrage. Sans connexion, ClutchX fonctionne encore 30 jours après la dernière vérification réussie ; au-delà, il te demande de te reconnecter, sans rien annuler sur ton PC.</p>
-    </div></details>
-    <details><summary>Il y a une version d’essai ?</summary><div class="ans">
-      <p>Non. Pour te faire une idée avant d’acheter, regarde les <a href="fonctionnalites.html">fonctionnalités</a> avec les captures réelles, ou pose tes questions sur le <a href="{{discord_url}}" rel="noopener">Discord</a>.</p>
-    </div></details>
-    <details><summary>Les mises à jour sont vraiment gratuites ?</summary><div class="ans">
-      <p>Oui, à vie, pour la licence que tu as achetée. L’app les vérifie au lancement et les installe pour toi.</p>
-    </div></details>
-
-    <h2 id="achat">Achat</h2>
-    <details><summary>Qui encaisse le paiement ?</summary><div class="ans">
-      <p>Polar, notre revendeur officiel. Polar gère le paiement, la TVA et la facture. Ta clé t’attend dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a> : juste après le paiement, Polar t’envoie un e-mail de confirmation avec le lien. Une fois activée, tu la retrouves aussi dans ton <a href="compte.html">compte</a>. Nous ne voyons jamais tes données bancaires.</p>
-    </div></details>
-    <details><summary>Je peux être remboursé ?</summary><div class="ans">
-      <p>ClutchX est un contenu numérique livré tout de suite : au moment du paiement, tu demandes l’accès immédiat et tu renonces à ton droit de rétractation. Les garanties légales restent valables si le logiciel ne fonctionne pas comme décrit. Tout est expliqué dans la <a href="remboursement.html">politique de remboursement</a>.</p>
-    </div></details>
-    <details><summary>Je n’ai pas reçu ma clé.</summary><div class="ans">
-      <p>Ta clé t’attend dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a>. Juste après le paiement, Polar t’envoie un e-mail de confirmation avec le lien, à l’adresse saisie lors du paiement : regarde aussi dans tes courriers indésirables. Toujours rien après quelques minutes ? Ouvre un ticket sur le <a href="support.html">support</a> avec la date et l’e-mail utilisés.</p>
-    </div></details>
-
-    <h2 id="donnees">Données</h2>
-    <details><summary>Qu’est-ce que ClutchX envoie sur Internet ?</summary><div class="ans">
-      <p>Le strict nécessaire : ta clé et une empreinte hachée (non réversible) de ta carte mère au serveur de licences, la vérification des mises à jour, et les tests réseau que tu lances toi-même (ping, débit). Aucun fichier personnel, aucun historique de navigation, aucune publicité. Le détail est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
-    </div></details>
-    <details><summary>ClutchX existe sur Mac ou Linux ?</summary><div class="ans">
-      <p>Non. ClutchX règle Windows ; il ne fonctionne que sur Windows 10 et 11, 64 bits.</p>
-    </div></details>
+<section class="a3-corps" id="questions" aria-labelledby="t-questions">
+  <div class="wrap">
+    <h2 id="t-questions" class="vh">Questions fréquentes</h2>
+    <div class="a3-cats" role="group" aria-label="Catégories de questions" data-aide-cats hidden>
+      <button type="button" aria-pressed="true" data-c="tout">{{icon:list}}<b>Tout</b><small>Toutes les questions</small></button>
+      <button type="button" aria-pressed="false" data-c="achat">{{icon:card}}<b>Achat</b><small>Paiement, clé, remboursement</small></button>
+      <button type="button" aria-pressed="false" data-c="licence">{{icon:key}}<b>Licence</b><small>Compte, changer de PC</small></button>
+      <button type="button" aria-pressed="false" data-c="install">{{icon:download}}<b>Installation</b><small>Antivirus, portable, système</small></button>
+      <button type="button" aria-pressed="false" data-c="secu">{{icon:shield}}<b>Sécurité</b><small>Annuler, BIOS, données</small></button>
+      <button type="button" aria-pressed="false" data-c="effi">{{icon:gauge}}<b>Efficacité</b><small>FPS, score</small></button>
+    </div>
+    <div class="a3-qs" data-aide-liste>
+      <details data-c="achat" open><summary>Où est ma clé ?</summary><div class="a3-r">
+        <p>Ta clé t’attend dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a>. Juste après le paiement, Polar t’envoie un e-mail de confirmation avec le lien. Il part à l’adresse saisie lors du paiement : regarde aussi dans tes courriers indésirables. Toujours rien après quelques minutes ? <a href="#contact">Écris-nous</a> avec la date et l’e-mail utilisés.</p>
+      </div></details>
+      <details data-c="achat"><summary>Qui encaisse le paiement ?</summary><div class="a3-r">
+        <p>Polar, notre revendeur officiel. Polar gère le paiement, la TVA et la facture. Ta clé t’attend dans ton <a href="{{portal_url}}?locale=fr" rel="noopener">espace client Polar</a> : juste après le paiement, Polar t’envoie un e-mail de confirmation avec le lien. Une fois activée, tu la retrouves aussi dans ton <a href="compte.html">compte</a>. Nous ne voyons jamais tes données bancaires.</p>
+      </div></details>
+      <details data-c="achat"><summary>Je peux être remboursé ?</summary><div class="a3-r">
+        <p>ClutchX est un contenu numérique livré tout de suite : au moment du paiement, tu demandes l’accès immédiat et tu renonces à ton droit de rétractation. Les garanties légales restent valables si le logiciel ne fonctionne pas comme décrit. Tout est expliqué dans la <a href="remboursement.html">politique de remboursement</a>.</p>
+      </div></details>
+      <details data-c="licence"><summary>Je peux l’installer sur plusieurs PC ?</summary><div class="a3-r">
+        <p>Non : une licence vaut pour un PC à la fois, reconnu par sa carte mère, à vie. Pour un deuxième PC, il faut une deuxième licence. Si tu changes de PC, tu peux déplacer ta licence depuis ton <a href="compte.html">compte</a>.</p>
+      </div></details>
+      <details data-c="licence"><summary>Je réinstalle Windows ou je change de carte graphique : je perds ma licence ?</summary><div class="a3-r">
+        <p>Non. Formatage, réinstallation, nouveau disque, nouvelle carte graphique, plus de mémoire : la licence reste. Seul un changement de carte mère change l’identité du PC. Dans ce cas, déplace ta licence depuis ton <a href="compte.html">compte</a> : 1 fois par période de 12 mois. Au-delà (panne, par exemple), <a href="#contact">contacte-nous</a> avec une preuve : on examine chaque demande.</p>
+      </div></details>
+      <details data-c="licence"><summary>Pourquoi un compte ClutchX ?</summary><div class="a3-r">
+        <p>Pour ne saisir ta clé qu’une fois. Au premier lancement, tu crées ton compte dans l’app (e-mail, mot de passe, code de confirmation reçu par e-mail), puis tu saisis ta clé : elle est liée à ton compte. Ensuite, même après une réinstallation, l’e-mail et le mot de passe suffisent. Sur ton <a href="compte.html">compte</a>, tu retrouves ta clé, ton PC, tes factures, et tu peux déplacer ta licence. Mot de passe oublié ? Un code t’est envoyé par e-mail.</p>
+      </div></details>
+      <details data-c="licence"><summary>Faut-il être connecté à Internet ?</summary><div class="a3-r">
+        <p>Pour l’activation, oui. Ensuite, la licence est revérifiée au démarrage. Sans connexion, ClutchX fonctionne encore 30 jours après la dernière vérification réussie ; au-delà, il te demande de te reconnecter, sans rien annuler sur ton PC.</p>
+      </div></details>
+      <details data-c="licence"><summary>Il y a une version d’essai ?</summary><div class="a3-r">
+        <p>Non. Pour te faire une idée avant d’acheter, regarde les <a href="fonctionnalites.html">fonctionnalités</a> avec les captures réelles, ou pose tes questions sur le <a href="{{discord_url}}" rel="noopener">Discord</a>.</p>
+      </div></details>
+      <details data-c="licence"><summary>Les mises à jour sont vraiment gratuites ?</summary><div class="a3-r">
+        <p>Oui, à vie, pour la licence que tu as achetée. L’app les vérifie au lancement et les installe pour toi.</p>
+      </div></details>
+      <details data-c="install"><summary>Mon antivirus dit que ClutchX est dangereux. Pourquoi ?</summary><div class="a3-r">
+        <p>Un logiciel qui modifie le registre, les services et l’alimentation ressemble, pour certains antivirus, à un comportement suspect. C’est un faux positif. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX et signaler l’erreur à l’éditeur de l’antivirus. Ne désactive jamais ta protection.</p>
+      </div></details>
+      <details data-c="install"><summary>Mon PC est un portable, ça marche ?</summary><div class="a3-r">
+        <p>Oui, tant qu’il tourne sous Windows 10 ou 11 en 64 bits. Certains réglages (alimentation, BIOS) dépendent du constructeur : l’app indique ce qui s’applique à ta machine. Sur batterie, les réglages de performance peuvent réduire l’autonomie.</p>
+      </div></details>
+      <details data-c="install"><summary>ClutchX existe sur Mac ou Linux ?</summary><div class="a3-r">
+        <p>Non. ClutchX règle Windows ; il ne fonctionne que sur Windows 10 et 11, 64 bits.</p>
+      </div></details>
+      <details data-c="secu"><summary>Est-ce que je peux revenir en arrière ?</summary><div class="a3-r">
+        <p>Oui. Avant de changer un réglage, ClutchX lit et garde sa valeur exacte. L’Historique permet d’annuler un changement ou de tout retirer d’un coup. Un point de restauration Windows est aussi créé avant les changements importants. Voir le <a href="reparation.html">guide de réparation</a>.</p>
+      </div></details>
+      <details data-c="secu"><summary>Est-ce que je risque un bannissement dans mes jeux ?</summary><div class="a3-r">
+        <p>ClutchX ne touche à aucun jeu en mémoire, n’injecte rien et ne modifie pas les fichiers des jeux sans ta demande. Il règle Windows, comme tu pourrais le faire à la main dans les paramètres. Nous ne sommes toutefois affiliés à aucun éditeur ni anti-triche et ne pouvons pas parler en leur nom : le respect des règles de chaque jeu reste de ta responsabilité (section 6 des <a href="cgu.html">CGU</a>).</p>
+      </div></details>
+      <details data-c="secu"><summary>Et le BIOS, c’est risqué ?</summary><div class="a3-r">
+        <p>Oui, plus que le reste. Une mauvaise valeur dans le BIOS peut empêcher le PC de démarrer. ClutchX sauvegarde avant chaque écriture et propose un mode essai, mais si tu n’es pas sûr de toi, laisse cette section de côté. En cas de problème, le <a href="reparation.html">guide de réparation</a> explique comment remettre le BIOS par défaut.</p>
+      </div></details>
+      <details data-c="secu"><summary>Qu’est-ce que ClutchX envoie sur Internet ?</summary><div class="a3-r">
+        <p>Le strict nécessaire : ta clé et une empreinte hachée (non réversible) de ta carte mère au serveur de licences, la vérification des mises à jour, et les tests réseau que tu lances toi-même (ping, débit). Aucun fichier personnel, aucun historique de navigation, aucune publicité. Le détail est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+      </div></details>
+      <details data-c="effi"><summary>Est-ce que ça va augmenter mes FPS ?</summary><div class="a3-r">
+        <p>On ne te promet pas de chiffre. ClutchX agit surtout sur la réactivité de Windows : latence des pilotes, planification du processeur, alimentation, réseau, tâches en arrière-plan. Sur certains PC, ça se sent nettement ; sur un PC déjà bien réglé, beaucoup moins.</p>
+        <p>Ce que ClutchX te montre, ce sont des mesures sur ta propre machine : latence système, températures, charge, score. Méfie-toi de tout logiciel qui annonce « +80 FPS » sans connaître ton PC.</p>
+      </div></details>
+      <details data-c="effi"><summary>C’est quoi, le score sur 100 ?</summary><div class="a3-r">
+        <p>Une note calculée à partir de mesures et de réglages réels de ton PC (latence, réglages d’alimentation, minuteur, planification graphique…). Il sert de repère pour voir ce qui reste à corriger, pas de mesure de tes FPS.</p>
+      </div></details>
+      <p class="a3-vide" data-aide-vide hidden>Rien trouvé. <a href="#contact">Écris-nous</a> : une vraie personne te répond.</p>
+    </div>
   </div>
 </section>
+
+<section class="v3-sec s" id="contact" aria-labelledby="t-contact">
+  <div class="wrap">
+    <span class="v3-k">Toujours bloqué ?</span>
+    <h2 id="t-contact" data-titre>Parle à quelqu’un.</h2>
+    <div class="a3-can" data-cascade="100">
+      <div class="p">
+        <span class="a3-et"><i></i>Le plus rapide</span>
+        <h3>{{icon:chat}}Discord</h3>
+        <p>Pose ta question dans les salons publics ou ouvre un ticket privé pour tout ce qui touche à ta licence (changement de carte mère, clé non reçue).</p>
+        <a class="btn pri" href="{{discord_url}}" rel="noopener">Rejoindre le Discord</a>
+      </div>
+      <div>
+        <span class="a3-et"><i></i>Facture, licence, données</span>
+        <h3>{{icon:mail}}E-mail</h3>
+        <p>Pour la facturation, la licence ou une demande liée à tes données personnelles : {{email_link}}</p>
+        <p class="a3-pt">Indique l’adresse utilisée lors de l’achat. Ne nous envoie jamais ta clé de licence en entier : les 5 derniers caractères suffisent.</p>
+      </div>
+      <div>
+        <span class="a3-et"><i></i>Si ClutchX ne démarre plus</span>
+        <h3>{{icon:wrench}}Kit de réparation</h3>
+        <p>Un petit outil à part qui remet les réglages d’origine, même quand ClutchX est cassé ou désinstallé.</p>
+        <a class="btn sec" href="kit-reparation.html">Voir le kit</a>
+      </div>
+    </div>
+    <div class="a3-vite" data-apparition>
+      <h3>Pour une réponse rapide</h3>
+      <ol>
+        <li>Ta version de ClutchX (Réglages › À propos) et ta version de Windows.</li>
+        <li>Ce que tu as fait juste avant le problème (le pack, le tweak ou la page concernés).</li>
+        <li>Si possible, l’export de l’Historique (Historique › Exporter) : il liste tes changements, sans aucune donnée personnelle.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="v3-sec" id="guides" aria-labelledby="t-guides">
+  <div class="wrap">
+    <span class="v3-k">Dépannage</span>
+    <h2 id="t-guides" data-titre>Les guides, <em>pas à pas.</em></h2>
+    <ul class="a3-guides" data-cascade="90">
+      <li><a href="antivirus.html"><span class="a3-ic">{{icon:shield}}</span><b>Mon antivirus bloque ClutchX</b><small>Autoriser seulement le dossier de ClutchX dans Windows Defender, Avast, AVG, Norton, Kaspersky, Bitdefender ou ESET, et signaler le faux positif.</small><span class="a3-plus">Lire le guide {{icon:arrow}}</span></a></li>
+      <li><a href="reparation.html"><span class="a3-ic">{{icon:undo}}</span><b>Quelque chose ne va plus</b><small>Annuler un réglage, revenir à un point de restauration, remettre le BIOS par défaut.</small><span class="a3-plus">Lire le guide {{icon:arrow}}</span></a></li>
+      <li><a href="kit-reparation.html"><span class="a3-ic">{{icon:wrench}}</span><b>Kit de réparation</b><small>Remettre les réglages d’origine et préparer un rapport, même si ClutchX ne s’ouvre plus.</small><span class="a3-plus">Voir le kit {{icon:arrow}}</span></a></li>
+      <li><a href="glossaire.html"><span class="a3-ic">{{icon:list}}</span><b>Glossaire</b><small>FPS, 1 % low, input lag, latence DPC, HPET, XMP : chaque terme expliqué simplement.</small><span class="a3-plus">Ouvrir le glossaire {{icon:arrow}}</span></a></li>
+    </ul>
+  </div>
+</section>
+</div>
