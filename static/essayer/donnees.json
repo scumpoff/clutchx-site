@@ -529,8 +529,8 @@
     {
       "id": "adv_nic_power_saving_off",
       "nom": {
-        "fr": "Désactiver le mode économie d’énergie de la carte",
-        "en": "Disable card power-saving mode"
+        "fr": "Désactiver l’économie d’énergie réseau",
+        "en": "Disable network card power saving"
       },
       "court": {
         "fr": "Plus d’économie d’énergie sur la carte réseau.",
@@ -705,12 +705,12 @@
     {
       "id": "cpu_parking",
       "nom": {
-        "fr": "Désactiver le parking des cœurs CPU",
-        "en": "Disable CPU core parking"
+        "fr": "Désactiver le parking des cœurs",
+        "en": "Disable core parking"
       },
       "court": {
-        "fr": "Tous les cœurs restent actifs, sauf conseil X3D.",
-        "en": "All cores stay awake, except on dual-chip X3D."
+        "fr": "Tous les cœurs restent actifs sur secteur. À éviter sur Ryzen 9 X3D.",
+        "en": "All cores stay awake on AC power. Avoid on Ryzen 9 X3D."
       },
       "famille": "Cpu",
       "sousGroupe": {
@@ -881,8 +881,8 @@
     {
       "id": "cpu_vbs_off",
       "nom": {
-        "fr": "Désactiver l’intégrité de la mémoire",
-        "en": "Disable Memory Integrity"
+        "fr": "Désactiver l’intégrité de la mémoire (HVCI)",
+        "en": "Disable Memory Integrity (HVCI)"
       },
       "court": {
         "fr": "Coupe l’intégrité de la mémoire : gain variable, moins de sécurité.",
@@ -947,7 +947,7 @@
     {
       "id": "cpu_distribute_timers",
       "nom": {
-        "fr": "Répartir les timers système",
+        "fr": "Répartir les minuteries système",
         "en": "Distribute system timers"
       },
       "court": {
@@ -1237,8 +1237,8 @@
         "en": "Disable Multi-Plane Overlay (MPO)"
       },
       "court": {
-        "fr": "Corrige scintillements et saccades sur les PC touchés.",
-        "en": "Fixes flicker and stutter on affected PCs."
+        "fr": "Peut corriger scintillements et saccades sur les PC touchés.",
+        "en": "Can fix flicker and stutter on affected PCs."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -1479,8 +1479,8 @@
         "en": "Disable Recall (AI snapshots)"
       },
       "court": {
-        "fr": "Coupe Recall et ses captures d’écran continues.",
-        "en": "Turns off Recall and its constant screenshots."
+        "fr": "Empêche Recall d’enregistrer ton écran et efface ses captures.",
+        "en": "Stops Recall from saving your screen and deletes its snapshots."
       },
       "famille": "Privacy",
       "sousGroupe": {
@@ -1541,12 +1541,12 @@
     {
       "id": "priv_sensors_off",
       "nom": {
-        "fr": "Couper l’autorisation de localisation",
-        "en": "Disable location permission"
+        "fr": "Couper l’accès des apps à ta position",
+        "en": "Block app access to your location"
       },
       "court": {
-        "fr": "Les applications n’ont plus accès à ta position.",
-        "en": "Apps can no longer access your location."
+        "fr": "Vise l’accès des apps à ta position, effet non garanti.",
+        "en": "Targets app access to your location, effect not guaranteed."
       },
       "famille": "Privacy",
       "sousGroupe": {
@@ -1567,8 +1567,8 @@
         "en": "No logon background image"
       },
       "court": {
-        "fr": "Écran de connexion uni, ouverture un peu plus rapide.",
-        "en": "Plain sign-in screen, slightly faster sign-in."
+        "fr": "Écran de connexion sur fond uni, sans image.",
+        "en": "Plain sign-in screen, no background image."
       },
       "famille": "System",
       "sousGroupe": {
@@ -1633,8 +1633,8 @@
         "en": "Disable Snap Assist"
       },
       "court": {
-        "fr": "Plus de suggestions en déplaçant une fenêtre.",
-        "en": "No suggestions when you move a window."
+        "fr": "Plus de suggestions après l’ancrage d’une fenêtre.",
+        "en": "No suggestions after you snap a window."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -1695,12 +1695,12 @@
     {
       "id": "gamedvr_policy_off",
       "nom": {
-        "fr": "Désactiver GameDVR (machine)",
-        "en": "Disable GameDVR (machine)"
+        "fr": "Couper l’enregistrement de jeu (GameDVR)",
+        "en": "Disable game recording (GameDVR)"
       },
       "court": {
-        "fr": "Coupe GameDVR et son processus de fond.",
-        "en": "Turns off GameDVR and its background process."
+        "fr": "Coupe l’enregistrement de jeu de la Game Bar pour tout le PC.",
+        "en": "Turns off Game Bar game recording for the whole PC."
       },
       "famille": "Gaming",
       "sousGroupe": {
@@ -1831,8 +1831,8 @@
         "en": "Hide “Recommended” (Start menu)"
       },
       "court": {
-        "fr": "Retire « Recommandé » du menu Démarrer (éditions Pro).",
-        "en": "Removes Recommended from Start (Pro editions)."
+        "fr": "Retire « Recommandé » du menu Démarrer, sauf édition Famille.",
+        "en": "Removes “Recommended” from Start, except on Home edition."
       },
       "famille": "Ads",
       "sousGroupe": {
@@ -1853,8 +1853,8 @@
         "en": "Disable search suggestions"
       },
       "court": {
-        "fr": "Plus de suggestions web dans la recherche Windows.",
-        "en": "No web suggestions in Windows search."
+        "fr": "Plus de résultats web dans la recherche Windows.",
+        "en": "No web results in Windows search."
       },
       "famille": "Ads",
       "sousGroupe": {
@@ -2114,7 +2114,7 @@
       "id": "gpu_nv_max_perf",
       "nom": {
         "fr": "NVIDIA — préférer la performance max",
-        "en": "NVIDIA — PowerMizer at maximum level"
+        "en": "NVIDIA — prefer maximum performance"
       },
       "court": {
         "fr": "Carte NVIDIA à pleine fréquence, plus chaude au repos.",
@@ -2205,8 +2205,8 @@
         "en": "AMD Anti-Lag (driver)"
       },
       "court": {
-        "fr": "Active Anti-Lag dans la clé du pilote AMD.",
-        "en": "Turns on Anti-Lag in the AMD driver key."
+        "fr": "Tente d’activer Anti-Lag d’AMD pour tous les jeux, via le pilote.",
+        "en": "Tries to turn on AMD Anti-Lag for all games, through the driver."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2531,12 +2531,12 @@
     {
       "id": "gpu_nv_perf_src_max",
       "nom": {
-        "fr": "NVIDIA — forcer la source de perf max",
-        "en": "NVIDIA — force max perf source"
+        "fr": "NVIDIA — empêcher la baisse de P-State",
+        "en": "NVIDIA — prevent P-State drops"
       },
       "court": {
-        "fr": "Override de P-state NVIDIA, plus de chaleur au repos.",
-        "en": "NVIDIA P-state override, more heat when idle."
+        "fr": "La carte NVIDIA ne baisse plus de régime : plus chaude au repos.",
+        "en": "The NVIDIA card no longer steps down: warmer when idle."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2685,12 +2685,12 @@
     {
       "id": "fps_gpu_pref_high",
       "nom": {
-        "fr": "VRR + optimisations jeux fenêtrés",
-        "en": "VRR + windowed-game optimizations"
+        "fr": "Jeux fenêtrés, VRR et GPU performant",
+        "en": "Windowed games, VRR and high-perf GPU"
       },
       "court": {
-        "fr": "Optimisations des jeux fenêtrés et VRR activés.",
-        "en": "Windowed game optimizations and VRR turned on."
+        "fr": "Jeux fenêtrés optimisés, VRR et carte graphique la plus puissante.",
+        "en": "Windowed-game optimizations, VRR and the strongest graphics card."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -3305,8 +3305,8 @@
         "en": "Disable balloon notifications"
       },
       "court": {
-        "fr": "Plus de bulles de notification qui volent le focus.",
-        "en": "No notification balloons stealing focus."
+        "fr": "Plus de bulles de notification des icônes près de l’horloge.",
+        "en": "No notification balloons from icons near the clock."
       },
       "famille": "System",
       "sousGroupe": {
@@ -3521,8 +3521,8 @@
     {
       "id": "ui_dragfullwindows_off",
       "nom": {
-        "fr": "Déplacement de fenêtre allégé",
-        "en": "Lightweight window drag"
+        "fr": "Déplacer une fenêtre par son contour",
+        "en": "Drag windows as an outline"
       },
       "court": {
         "fr": "Seul le contour s’affiche en déplaçant une fenêtre.",
@@ -3675,12 +3675,12 @@
     {
       "id": "win_start_suggestions_off",
       "nom": {
-        "fr": "Désactiver les suggestions du menu Démarrer",
+        "fr": "Pas de suggestions dans le menu Démarrer",
         "en": "Disable Start menu suggestions"
       },
       "court": {
-        "fr": "Plus d’apps suggérées dans le menu Démarrer.",
-        "en": "No suggested apps in the Start menu."
+        "fr": "Plus d’apps suggérées dans le menu Démarrer (Windows 10).",
+        "en": "No suggested apps in the Start menu (Windows 10)."
       },
       "famille": "Ads",
       "sousGroupe": {
@@ -5285,8 +5285,8 @@
         "en": "Disable Game Bar tips"
       },
       "court": {
-        "fr": "Plus de conseils Game Bar en pleine partie.",
-        "en": "No Game Bar tips mid-game."
+        "fr": "Masque les conseils de la Game Bar, effet non garanti.",
+        "en": "Hides Game Bar tips, effect not guaranteed."
       },
       "famille": "Devices",
       "sousGroupe": {
@@ -5461,8 +5461,8 @@
         "en": "Remove translucent selection"
       },
       "court": {
-        "fr": "Sélection opaque dans l’Explorateur, plus légère.",
-        "en": "Solid selection box in Explorer, lighter to draw."
+        "fr": "Cadre de sélection opaque dans l’Explorateur.",
+        "en": "Solid selection box in File Explorer."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -5527,8 +5527,8 @@
         "en": "Enlarge the icon cache"
       },
       "court": {
-        "fr": "Cache d’icônes agrandi : Explorateur plus fluide.",
-        "en": "Bigger icon cache for a smoother Explorer."
+        "fr": "Cache d’icônes agrandi, effet non démontré sur Windows récent.",
+        "en": "Bigger icon cache, effect unproven on recent Windows."
       },
       "famille": "Interface",
       "sousGroupe": {
