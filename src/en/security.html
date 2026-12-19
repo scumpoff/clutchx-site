@@ -13,7 +13,7 @@ js: motion
   <div class="sx-w sx-h-g">
     <div>
       <span class="sx-k" data-apparition>Security and method</span>
-      <h1 id="t-secu" data-titre>Everything undoes. <em>Really.</em></h1>
+      <h1 id="t-secu" data-titre>Every setting can be undone. <em>Really.</em></h1>
       <p class="sx-lead" data-apparition data-delai="300">ClutchX touches deep Windows settings. Here is what it does before it changes anything, how to go back, and what it will never do.</p>
       <ul class="sx-pts" data-cascade="90" data-delai="400">
         <li>A backup before every change</li>
@@ -93,7 +93,7 @@ js: motion
       <span class="sx-k"><b>03</b>Drivers and BIOS</span>
       <h2 id="t-bios" data-titre>Try it <em>without writing anything.</em></h2>
       <p data-apparition>To measure driver latency and graphics card temperature, ClutchX reads Windows counters, without installing a kernel driver.</p>
-      <p data-apparition data-delai="100">The BIOS module is the exception. To read and write settings on an AMI motherboard, it uses SCEWIN, AMI’s tool, which loads its own driver (<code>amifldrv64.sys</code>). If you are not sure, leave it aside: the rest of the app works without it.</p>
+      <p data-apparition data-delai="100">The BIOS module is the exception. To read and write settings on an AMI motherboard, it uses SCEWIN, AMI’s tool, which loads its own driver (<code>amifldrv64.sys</code>). If you are not sure, leave it aside: the rest of the app works without it. To write to the BIOS from Windows, Secure Boot must be turned off: ClutchX does not turn it off itself. Valorant, League of Legends, Warzone and some Fortnite tournaments can require it: if you play them, use the BIOS page read-only and make your changes by hand in the BIOS.</p>
       <ol class="sx-pas" data-cascade="140">
         <li><span>1</span><div><b>Trial mode at start</b>You see every change before it is written.</div></li>
         <li><span>2</span><div><b>A backup before every write</b>The previous state is kept.</div></li>
@@ -194,10 +194,10 @@ js: motion
   <div class="sx-w">
     <div class="sx-tete"><span class="sx-k"><b>06</b>The rest</span><h2 id="t-pratique" data-titre>Installing, paying, <em>your data.</em></h2></div>
     <div class="sx-quatre sx-pratique" data-cascade="90">
-      <div class="mx-carte sx-c" id="installer"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Signed installer</h3><p>Served by this site and signed with ClutchX’s certificate, which is not yet issued by an authority Windows recognises: SmartScreen therefore shows “Unknown publisher”. The app checks the fingerprint and signature of every update. Only download it from the <a href="download.html">Download</a> page.</p></div>
+      <div class="mx-carte sx-c" id="installer"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Official installer</h3><p>Served by this site and signed with ClutchX’s certificate, which is not yet issued by an authority Windows recognizes: SmartScreen therefore shows “Unknown publisher”. The app checks the fingerprint and signature of every update. Only download it from the <a href="download.html">Download</a> page.</p></div>
       <div class="mx-carte sx-c" id="antivirus"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Antivirus</h3><p>A detection is a common false positive. The <a href="antivirus.html">antivirus guide</a> explains how to allow only the ClutchX folder, without turning off your protection.</p></div>
       <div class="mx-carte sx-c" id="data"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h3>No cookies, no trackers</h3><p>On this site. What the app sends, and why, is in the <a href="privacy.html">privacy policy</a>.</p></div>
-      <div class="mx-carte sx-c" id="refund"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Purchase and refunds</h3><p>Payment collected by Polar, merchant of record. Immediate access, so no withdrawal; an accidental double purchase is refunded. Everything is on <a href="refund.html">Refunds and withdrawal</a>.</p></div>
+      <div class="mx-carte sx-c" id="refund"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Purchase and refunds</h3><p>Payment collected by Polar, merchant of record. Immediate access, so no withdrawal; an accidental double purchase (license never activated) is refunded. Everything is on <a href="refund.html">Refunds and withdrawal</a>.</p></div>
     </div>
   </div>
 </section>
@@ -211,7 +211,7 @@ js: motion
 <!--si vente_ouverte-->
       <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a>
 <!--sinon-->
-      <a class="mx-btn mx-pri mx-gd" href="pricing.html#waitlist">Notify me at release</a>
+      <a class="mx-btn mx-pri mx-gd" href="pricing.html#waitlist">Notify me at launch</a>
 <!--fin-->
       <a class="mx-btn mx-sec mx-gd" href="try.html">Try the demo</a>
     </div>

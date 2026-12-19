@@ -13,7 +13,7 @@ js: motion
   <div class="sx-w sx-h-g">
     <div>
       <span class="sx-k" data-apparition>Sécurité et méthode</span>
-      <h1 id="t-secu" data-titre>Tout s’annule. <em>Vraiment.</em></h1>
+      <h1 id="t-secu" data-titre>Chaque réglage s’annule. <em>Vraiment.</em></h1>
       <p class="sx-lead" data-apparition data-delai="300">ClutchX touche à des réglages profonds de Windows. Voici ce qu’il fait avant de changer quoi que ce soit, comment revenir en arrière, et ce qu’il ne fera jamais.</p>
       <ul class="sx-pts" data-cascade="90" data-delai="400">
         <li>Sauvegarde avant chaque changement</li>
@@ -93,7 +93,7 @@ js: motion
       <span class="sx-k"><b>03</b>Pilotes et BIOS</span>
       <h2 id="t-bios" data-titre>Essaie <em>sans rien écrire.</em></h2>
       <p data-apparition>Pour mesurer la latence des pilotes et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
-      <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire et écrire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si tu n’es pas sûr de toi, laisse-le de côté : tout le reste de l’app fonctionne sans lui.</p>
+      <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire et écrire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si tu n’es pas sûr de toi, laisse-le de côté : tout le reste de l’app fonctionne sans lui. Pour écrire dans le BIOS depuis Windows, le démarrage sécurisé (Secure Boot) doit être désactivé : ClutchX ne le coupe pas lui-même. Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent l’exiger : si tu y joues, garde la page BIOS en lecture et fais tes réglages à la main dans le BIOS.</p>
       <ol class="sx-pas" data-cascade="140">
         <li><span>1</span><div><b>Mode essai au démarrage</b>Tu vois chaque changement avant qu’il soit écrit.</div></li>
         <li><span>2</span><div><b>Sauvegarde avant chaque écriture</b>L’état d’avant est gardé.</div></li>
@@ -194,10 +194,10 @@ js: motion
   <div class="sx-w">
     <div class="sx-tete"><span class="sx-k"><b>06</b>Le reste</span><h2 id="t-pratique" data-titre>Installer, payer, <em>tes données.</em></h2></div>
     <div class="sx-quatre sx-pratique" data-cascade="90">
-      <div class="mx-carte sx-c" id="installeur"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Installeur signé</h3><p>Servi par ce site et signé avec le certificat de ClutchX, qui n’est pas encore délivré par une autorité reconnue par Windows : SmartScreen affiche donc « Éditeur inconnu ». L’app vérifie l’empreinte et la signature de chaque mise à jour. Ne le télécharge que sur la page <a href="telecharger.html">Télécharger</a>.</p></div>
+      <div class="mx-carte sx-c" id="installeur"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Installeur officiel</h3><p>Servi par ce site et signé avec le certificat de ClutchX, qui n’est pas encore délivré par une autorité reconnue par Windows : SmartScreen affiche donc « Éditeur inconnu ». L’app vérifie l’empreinte et la signature de chaque mise à jour. Ne le télécharge que sur la page <a href="telecharger.html">Télécharger</a>.</p></div>
       <div class="mx-carte sx-c" id="antivirus"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Antivirus</h3><p>Un signalement est un faux positif fréquent. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX, sans couper ta protection.</p></div>
       <div class="mx-carte sx-c" id="donnees"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h3>Aucun cookie, aucun traceur</h3><p>Sur ce site. Ce que l’app envoie, et pourquoi, est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></div>
-      <div class="mx-carte sx-c" id="remboursement"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Achat et remboursement</h3><p>Paiement encaissé par Polar, marchand de référence. Accès immédiat, donc pas de rétractation ; un achat en double est remboursé. Tout est sur <a href="remboursement.html">Remboursement et rétractation</a>.</p></div>
+      <div class="mx-carte sx-c" id="remboursement"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Achat et remboursement</h3><p>Paiement encaissé par Polar, marchand de référence. Accès immédiat, donc pas de rétractation ; un achat en double (licence jamais activée) est remboursé. Tout est sur <a href="remboursement.html">Remboursement et rétractation</a>.</p></div>
     </div>
   </div>
 </section>
@@ -211,7 +211,7 @@ js: motion
 <!--si vente_ouverte-->
       <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
 <!--sinon-->
-      <a class="mx-btn mx-pri mx-gd" href="prix.html#attente">Préviens-moi de la sortie</a>
+      <a class="mx-btn mx-pri mx-gd" href="prix.html#attente">Préviens-moi à la sortie</a>
 <!--fin-->
       <a class="mx-btn mx-sec mx-gd" href="essayer.html">Essayer la démo</a>
     </div>

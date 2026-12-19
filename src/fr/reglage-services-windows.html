@@ -1,6 +1,6 @@
 <!--
 title: Désactiver des services Windows pour jouer : lesquels ?
-description: Désactiver des services Windows pour jouer : lesquels sont sans risque, lesquels ne pas toucher, Manuel ou Désactivé, et pourquoi le gain est minime.
+description: Désactiver des services Windows pour jouer : lesquels sont à faible risque, lesquels ne pas toucher, Manuel ou Désactivé, et pourquoi le gain est minime.
 nav: guides
 noalt: 1
 schema: article
@@ -16,7 +16,7 @@ js: motion
   <div class="gd-w gd-h-g">
     <div>
       <span class="gd-k" data-apparition>Réglage Windows</span>
-      <h1 id="t-guide" data-titre="nu" class="gd-long">Désactiver des services Windows pour jouer : <em>lesquels sans risque, lesquels jamais</em></h1>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Désactiver des services Windows pour jouer : <em>lesquels à faible risque, lesquels jamais</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">Désactiver des services Windows pour jouer fait partie des conseils les plus répandus, et des plus surestimés. Un service arrêté libère surtout un peu de mémoire et d’activité en arrière-plan, rarement des FPS. Certains services peuvent être coupés sans souci si tu n’utilises pas la fonction ; d’autres cassent Windows Update, le son, le réseau ou la sécurité.</p>
       <p class="gd-meta" data-apparition data-delai="250"><span>9 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
@@ -65,10 +65,10 @@ js: motion
     </ul>
     <p>Pour le reste, les listes « 50 services à désactiver » relèvent surtout du placebo, avec un vrai risque de casser quelque chose des semaines plus tard, quand plus personne ne se souvient du réglage. Si tu cherches la cause de <a href="fps-qui-chutent.html">FPS qui chutent</a> ou de <a href="saccades-windows-11.html">saccades</a>, les services sont rarement en cause.</p>
 
-    <h2 id="liste">Lesquels sont sans risque, lesquels ne pas toucher</h2>
+    <h2 id="liste">Lesquels sont à faible risque, lesquels ne pas toucher</h2>
     <p>Microsoft publie, pour Windows Server avec l’expérience bureau, une liste de services classés « peut être désactivé » ou « ne pas désactiver » (<a href="https://learn.microsoft.com/en-us/windows-server/security/windows-services/security-guidelines-for-disabling-system-services-in-windows-server" rel="noopener">recommandations de Microsoft sur les services système</a>). Elle vise les serveurs, pas les PC de jeu, mais elle donne une idée de la prudence nécessaire. Notre classement pour un PC de jeu à la maison :</p>
     <div class="tbl"><table><thead><tr><th>Catégorie</th><th>Exemples</th><th>Condition</th></tr></thead><tbody>
-      <tr><td>Sans risque</td><td>Télémétrie (DiagTrack), Fax, Gestionnaire de cartes téléchargées, Mode démonstration magasin, Registre à distance, Service Windows Insider, Rapports d’erreurs Windows</td><td>Tu n’utilises pas la fonction</td></tr>
+      <tr><td>Faible risque</td><td>Télémétrie (DiagTrack), Fax, Gestionnaire de cartes téléchargées, Mode démonstration magasin, Registre à distance, Service Windows Insider, Rapports d’erreurs Windows</td><td>Tu n’utilises pas la fonction</td></tr>
       <tr><td>Selon ton usage</td><td>Recherche Windows (indexation), SysMain, Géolocalisation, Téléphonie, Partage de connexion</td><td>Tu sais ce que tu perds (recherche plus lente, appli Cartes sans position…)</td></tr>
       <tr><td>Avec prudence</td><td>Spouleur d’impression, Clavier tactile, Biométrie (Windows Hello), services Xbox, Bluetooth</td><td>Seulement si tu n’as ni imprimante, ni écran tactile, ni Windows Hello, ni manette Xbox, ni Game Pass, ni appareil Bluetooth</td></tr>
       <tr><td>Ne pas toucher</td><td>Windows Update, Optimisation de la distribution, pare-feu, antivirus Microsoft Defender, Centre de sécurité, audio Windows, client DHCP et DNS, Plug and Play, Wi-Fi si tu es en Wi-Fi</td><td>Ils font fonctionner Windows, le réseau ou la sécurité</td></tr>

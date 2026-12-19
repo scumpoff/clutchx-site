@@ -4647,8 +4647,8 @@
         "en": "Disable hypervisor (VBS)"
       },
       "court": {
-        "fr": "Coupe l’hyperviseur : plus de WSL 2 ni d’Hyper-V.",
-        "en": "Turns off the hypervisor: no more WSL 2 or Hyper-V."
+        "fr": "Coupe l’hyperviseur : moins de sécurité, plus de WSL 2 ni d’Hyper-V.",
+        "en": "Turns off the hypervisor: less security, no WSL 2 or Hyper-V."
       },
       "famille": "Perf",
       "sousGroupe": {
@@ -6624,8 +6624,8 @@
       "en": "Restore point…"
     },
     "RHome_ScoreLabel": {
-      "fr": "Score de performance",
-      "en": "Performance score"
+      "fr": "Score de réglages",
+      "en": "Settings score"
     },
     "RHome_SecNone": {
       "fr": "Aucun tweak à risque élevé.",

@@ -1,6 +1,6 @@
 <!--
 title: Get ClutchX: €50, once
-description: ClutchX costs €50 as a one-time purchase: 258 settings, 3 packs, before-and-after measurements, everything undoable. One license for your PC, lifetime updates. Windows 10 and 11.
+description: ClutchX costs €50 as a one-time purchase: 258 settings, 3 packs, before-and-after measurements, every setting undoable. One license for your PC, lifetime updates. Windows 10 and 11.
 nav: pricing
 alt: prix.html
 schema: app
@@ -18,6 +18,7 @@ js: ui-v2
     <div class="act" id="waitlist">
 <!--si vente_ouverte-->
       <div class="btns action-btns"><a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a><a class="btn sec lg" href="try.html">Try the demo</a></div>
+      <p class="note">Before buying, read the <a href="terms.html">Terms of Use</a> and the <a href="refund.html">refund policy</a>.</p>
 <!--sinon-->
       {{inc:attente}}
 <!--fin-->
@@ -26,7 +27,7 @@ js: ui-v2
   <div class="scene3">
     <img class="app" data-fx="redresse" src="{{r}}assets/img/app-accueil.jpg" alt="ClutchX home screen: PC status, measurements and packs" width="1440" height="900">
     <div class="ticket" aria-hidden="true"><b>{{price_en}}</b><small>VAT included · one time</small></div>
-    <div class="flot" aria-hidden="true"><i>✓</i><span><b>Restore point created</b><small>Before every change</small></span></div>
+    <div class="flot" aria-hidden="true"><i>✓</i><span><b>Restore point created</b><small>Before every pack</small></span></div>
   </div>
 </section>
 
@@ -60,9 +61,9 @@ js: ui-v2
     <h2 class="t2" id="t-steps">Three steps, then you play.</h2>
     <div class="rail" data-fx="rail">
       <span class="fil" aria-hidden="true"></span>
-      <div class="et"><span class="n">1</span><h3>You pay on Polar</h3><p>Your key is waiting in your Polar customer portal. Right after payment, Polar sends you a confirmation e-mail with the link.</p>
+      <div class="et"><span class="n">1</span><h3>You pay on Polar</h3><p>Your key shows on Polar’s confirmation page right after payment, and stays in your Polar customer portal. Polar’s e-mail does not contain the key, only the link to that portal.</p>
         <div class="mini" aria-hidden="true"><b>Payment confirmed</b><p>ClutchX · license · {{price_en}}</p><span class="bt g">Open the customer portal</span></div></div>
-      <div class="et"><span class="n">2</span><h3>You install</h3><p>The installer downloads from this site. It is signed with ClutchX’s own certificate, not yet recognised by Windows: SmartScreen shows up, click “More info”, then “Run anyway”.</p>
+      <div class="et"><span class="n">2</span><h3>You install</h3><p>The official installer downloads from this site. It is signed with ClutchX’s own certificate, not yet recognised by Windows: Windows shows “Unknown publisher”, click “More info”, then “Run anyway”.</p>
         <div class="mini" aria-hidden="true"><b>Windows protected your PC</b><p>ClutchX-Setup.msi</p><span class="bt g">Run anyway</span></div></div>
       <div class="et"><span class="n">3</span><h3>You activate</h3><p>Paste your key once, in the app. The scan of your PC starts.</p>
         <div class="mini" aria-hidden="true"><b>My license</b><div class="cle">••••-••••-••••-••••</div><span class="bt">Activate</span></div></div>
@@ -95,7 +96,7 @@ js: ui-v2
     <div class="g">
       <span class="k">Official source</span>
       <h3 id="t-ver">One place to download.</h3>
-      <p>The installer is signed with ClutchX’s own certificate, and the app checks the signature of every update. You can also compare the file’s fingerprint with the one shown on the Download page.</p>
+      <p>The installer is signed with ClutchX’s own certificate, and the app checks the signature of every update. Download it only here and compare its SHA-256 fingerprint with the one shown on the Download page.</p>
       <a class="btn sec" href="download.html">Download page</a>
     </div>
     <div class="term">
@@ -113,7 +114,7 @@ js: ui-v2
   <div class="in qr">
     <div><span class="k">Before buying</span><h2 class="t2" id="t-qs">The real questions.</h2><p class="note">Everything else is in <a href="faq.html">help</a>.</p></div>
     <div>
-      <details open><summary><span class="ico">{{icon:key}}</span>Where is my key?</summary><p class="rep">Your key is waiting in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. Right after payment, Polar sends you a confirmation e-mail with the link. Check your spam folder too.</p></details>
+      <details open><summary><span class="ico">{{icon:key}}</span>Where is my key?</summary><p class="rep">Your key shows on Polar’s confirmation page right after payment, and stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. Polar’s e-mail does not contain the key, only the link to that portal. Check your spam folder too.</p></details>
       <details><summary><span class="ico">{{icon:card}}</span>Who takes the payment?</summary><p class="rep">Polar, our official reseller: payment, VAT and invoice. We never see your bank details.</p></details>
       <details><summary><span class="ico">{{icon:shield}}</span>My antivirus blocks the install</summary><p class="rep">A common false positive for tools that touch system settings. The <a href="antivirus.html">antivirus guide</a> shows how to allow only the ClutchX folder, without turning your protection off.</p></details>
       <details><summary><span class="ico">{{icon:windows}}</span>Windows 10 or 11?</summary><p class="rep">Both, 64-bit (x64), with an administrator account. No macOS, Linux, Windows 7 or 8, and no Windows on ARM.</p></details>
