@@ -325,7 +325,7 @@
 
     const services = ["licence", "site", "achat", "release"].map((id) => {
       const s = (d.services || []).find((x) => x.check_id === id);
-      return `<div class="ligne"><div class="col"><b>${esc(SERVICES[id])}</b><span class="mut3">${esc(s?.detail ?? "Le premier contrôle passe à h+07.")}</span></div>${chipEtat(s?.state)}</div>`;
+      return `<div class="ligne"><div class="col"><b>${esc(SERVICES[id])}</b><span class="mut3">${esc(s?.detail ?? "Pas encore contrôlé : la surveillance démarre quand les tâches planifiées sont activées.")}</span></div>${chipEtat(s?.state)}</div>`;
     }).join("");
 
     ct.innerHTML = `
@@ -408,7 +408,7 @@
       if (!r.resultats.length) { zone.innerHTML = `<p class="vide">Aucun résultat.</p>`; return; }
       zone.innerHTML = `<div class="liste">${r.resultats.map((x, i) => `
         <div class="ligne clic" data-i="${i}" tabindex="0" role="button">
-          <div class="col"><b>${esc(x.email ?? "E-mail inconnu")}</b>
+          <div class="col"><b>${esc(x.email ?? (x.essai ? "Clé d'essai du staff" : "E-mail inconnu"))}</b>
             <span class="mut3">${x.order_id ? `Commande ${esc(court(x.order_id, 8))} · ` : ""}${x.key_hash ? `Clé ${esc(court(x.key_hash, 12))}` : "Sans clé"} · ${esc(fmtJour(x.date))}</span></div>
           ${chipStatut(x.statut)}
         </div>`).join("")}</div>`;
@@ -439,7 +439,8 @@
     }
     const cmd = d.commandes?.[0];
     const lic = d.licence;
-    const email = cmd?.customer_email ?? lic?.customer_email ?? "E-mail inconnu";
+    const essai = d.cle_essai;
+    const email = cmd?.customer_email ?? lic?.customer_email ?? (essai ? "Clé d'essai du staff" : "E-mail inconnu");
     const statut = d.blocage ? "révoquée" : cmd?.status === "refunded" ? "remboursée" : lic ? (lic.status === "granted" ? "active" : "refusée par Polar") : cmd && !d.key_hash ? "sans clé" : "non activée";
     const admin = moi.role === "admin";
 
@@ -450,14 +451,26 @@
       <div class="kv"><span>Statut Polar</span><b>${esc({ paid: "Payée", refunded: "Remboursée", partially_refunded: "Remboursée en partie" }[c.status] ?? c.status)}</b></div>
       <div class="kv"><span>Clé chez Polar</span><b>${esc(c.display_key ?? "—")} · ${esc({ granted: "accordée", revoked: "révoquée", disabled: "désactivée" }[c.key_status] ?? "inconnue")}</b></div>
       ${c.country ? `<div class="kv"><span>Pays</span><b>${esc(c.country)}</b></div>` : ""}`).join("")
-      : `<p class="vide">Aucune commande Polar connue pour cette clé${d.key_hash ? " (Polar pas encore relié, ou clé du bac à sable)" : ""}.</p>`;
+      : essai ? `<p class="vide">Clé d'essai du staff : pas de commande Polar.</p>`
+      : `<p class="vide">Aucune commande Polar connue pour cette clé${d.key_hash ? " (Polar pas encore relié, ou commande pas encore copiée)" : ""}.</p>`;
+
+    const dep = lic?.deplacement;
+    const texteDeplacement = !dep ? "—" : dep.disponible
+      ? `disponible${dep.dernier ? ` (dernier le ${fmtJour(dep.dernier)})` : ""}`
+      : `utilisé le ${fmtJour(dep.dernier)}, prochain possible le ${fmtJour(dep.prochain)}`;
+    const blocEssai = essai ? `
+      <div class="kv"><span>Clé d'essai</span><b>${esc(essai.note || "sans note")}</b></div>
+      <div class="kv"><span>Échéance de l'essai</span><b>${essai.revoked ? "révoquée dans test_keys" : esc(fmtDate(essai.expires_at))}</b></div>` : "";
 
     const blocLicence = lic ? `
       <div class="kv"><span>PC lié (empreinte de la carte mère)</span><b class="mono">${esc(lic.board_court)}…</b></div>
       <div class="kv"><span>Première activation</span><b>${esc(fmtDate(lic.created_at))}</b></div>
       <div class="kv"><span>Dernière vérification</span><b>${esc(fmtDate(lic.last_seen_at))}</b></div>
       <div class="kv"><span>Statut Polar vu par le serveur</span><b>${esc(lic.status === "granted" ? "accordée" : "refusée")}</b></div>
-      <div class="kv"><span>Exception de changement de carte</span><b>${lic.rebind_allowed ? "autorisée, en attente" : lic.rebinds >= 1 ? `utilisée (${esc(lic.rebinds)})` : "disponible"}</b></div>`
+      <div class="kv"><span>Compte client</span><b>${lic.compte_lie ? `lié${lic.lie_le ? ` le ${esc(fmtDate(lic.lie_le))}` : ""}` : "pas lié (ancienne activation sans compte)"}</b></div>
+      <div class="kv"><span>Déplacement depuis le compte (${esc(dep?.max ?? 1)} par an)</span><b>${esc(texteDeplacement)}</b></div>
+      <div class="kv"><span>Exception de changement de carte</span><b>${lic.rebind_allowed ? "autorisée, en attente" : lic.rebinds >= 1 ? `utilisée (${esc(lic.rebinds)})` : "disponible"}</b></div>
+      ${blocEssai}`
       : `<p class="vide">Jamais activée : aucun PC lié.</p>`;
 
     const blocage = d.blocage ? `<p class="msg">Révoquée le ${esc(fmtDate(d.blocage.blocked_at))} par ${esc(d.blocage.staff_email ?? "?")} : ${esc(d.blocage.reason)}</p>` : "";
@@ -512,13 +525,19 @@
     const kh = d.key_hash;
     const rouvrir = () => ouvrirDossier(ct, { key_hash: kh });
     const defs = {
-      revoquer: { titre: "Révoquer la clé", texte: "Le serveur de licences refusera cette clé, même si Polar l'accorde encore. L'app revient à l'écran d'activation à sa prochaine vérification (au plus 6 h si elle est en ligne). Réversible.", motif: true, libelle: "Révoquer" },
-      reactiver: { titre: "Réactiver la clé", texte: "Retire la révocation faite depuis la console. Si la clé est remboursée ou révoquée chez Polar, le serveur continuera de la refuser.", motif: true, libelle: "Réactiver" },
+      revoquer: {
+        titre: "Révoquer la clé",
+        texte: "Le serveur de licences refusera cette clé, même si Polar l'accorde encore. Sous 20 minutes si ClutchX est ouvert, sinon à son prochain lancement, l'app du client crée un point de restauration, annule tous les réglages encore appliqués et revient à l'écran d'activation. Tu peux réactiver la clé ensuite, mais pas rendre ces réglages : le client devra les réappliquer. À réserver au remboursement oublié, à la fraude ou au partage établi.",
+        motif: true, libelle: "Révoquer", danger: true,
+      },
+      reactiver: { titre: "Réactiver la clé", texte: "Retire la révocation faite depuis l'admin. Le client réactive ClutchX avec sa clé ou son compte, puis réapplique ses réglages. Si la clé est remboursée ou révoquée chez Polar, le serveur continuera de la refuser.", motif: true, libelle: "Réactiver" },
       autoriser_changement: {
         titre: "Changement de carte mère",
         texte: d.licence?.rebinds >= 1
           ? "L'exception unique a déjà servi. Seul un administrateur peut en accorder une seconde, sur preuve."
-          : "Exception unique, sur preuve (panne, réparation). La prochaine activation, sur la nouvelle carte mère, sera acceptée une fois puis la clé y sera liée.",
+          : d.licence?.compte_lie && d.licence?.deplacement?.disponible
+            ? "Le client peut encore déplacer sa licence lui-même depuis clutchx.fr/compte : propose-le d'abord (CGU, article 15). Exception unique, sur justificatif de panne : la prochaine activation, sur la nouvelle carte mère, sera acceptée une fois puis la clé y sera liée."
+            : "Exception unique, sur justificatif (panne, réparation). La prochaine activation, sur la nouvelle carte mère, sera acceptée une fois puis la clé y sera liée.",
         motif: true, forcer: admin && d.licence?.rebinds >= 1, libelle: "Autoriser",
       },
       annuler_changement: { titre: "Retirer le changement autorisé", texte: "La clé restera liée à la carte mère actuelle.", motif: true, libelle: "Retirer" },
@@ -1111,7 +1130,7 @@
     const d = await api("services");
     const check = (id) => d.checks.find((x) => x.check_id === id);
     const ligne = (nom, etat, detail) => `<div class="ligne"><div class="col"><b>${esc(nom)}</b><span class="mut3">${esc(detail)}</span></div>${chipEtat(etat)}</div>`;
-    const ligneCheck = (id, nom) => { const s = check(id); return ligne(nom, s?.state, s ? `${s.detail ?? ""} · contrôlé le ${fmtDate(s.last_run)}` : "Pas encore contrôlé (surveillance toutes les heures)."); };
+    const ligneCheck = (id, nom) => { const s = check(id); return ligne(nom, s?.state, s ? `${s.detail ?? ""} · contrôlé le ${fmtDate(s.last_run)}` : "Pas encore contrôlé : la surveillance horaire démarre quand les tâches planifiées sont activées (contrôle à la main : écran Tâches planifiées)."); };
     const site = d.mise_en_ligne_site;
     const chipCron = (s) => !s ? `<span class="chip nu">Jamais</span>` : s === "succeeded" ? `<span class="chip ok">Réussie</span>`
       : s === "failed" ? `<span class="chip al">Échec</span>` : `<span class="chip am">${esc(s === "running" ? "En cours" : s)}</span>`;

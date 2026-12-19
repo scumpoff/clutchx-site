@@ -6504,8 +6504,8 @@
       "en": "No active pack · pick one to gain responsiveness."
     },
     "RHome_HeroPending": {
-      "fr": "{0} optimisations recommandées pour gagner encore en latence et en stabilité.",
-      "en": "{0} optimizations recommended to gain even more latency and stability."
+      "fr": "{0} optimisations recommandées pour réduire encore la latence et gagner en stabilité.",
+      "en": "{0} optimizations recommended to cut latency further and gain stability."
     },
     "RHome_HeroPendingOne": {
       "fr": "1 optimisation recommandée pour gagner encore en latence et en stabilité.",

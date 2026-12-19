@@ -1,0 +1,8 @@
+/* Chargée seulement quand JavaScript est coupé (<noscript> dans <head>, build.py) :
+   sur téléphone et tablette, le menu s'affiche déplié sous le logo, sans bouton « Menu ». */
+@media (max-width:960px){
+  .top.hd{position:relative}
+  .hd .burger{display:none}
+  .hd-in{flex-wrap:wrap;height:auto;padding-top:14px}
+  .hd-nav{display:flex;position:static;height:auto;padding:0 0 18px;border:0;background:none}
+}

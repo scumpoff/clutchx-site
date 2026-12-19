@@ -42,10 +42,10 @@
 @media (max-width:960px){
   .hd-in{height:58px;padding:0 20px;gap:16px}
   .hd .burger{display:inline-flex}
-  .js .hd-nav{display:none}
+  .hd-nav{display:none}
   .hd-nav{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 59px);height:calc(100dvh - 59px);overflow:auto;
     flex-direction:column;align-items:stretch;gap:24px;padding:18px 20px 28px;background:#050505;border-top:1px solid var(--ln)}
-  .js .hd-nav.open{display:flex}
+  .hd-nav.open{display:flex}
   .hd-liens{flex-direction:column;gap:0;margin:0}
   .hd-liens a{height:auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:20px;font-weight:600;color:var(--ink)}
   .hd-liens a[aria-current]::after{left:auto;right:0;top:50%;bottom:auto;width:8px;height:8px;transform:translateY(-50%)}
@@ -55,10 +55,9 @@
   .hd-act .lang{order:3;align-self:center;margin-top:6px}
   .hd .hd-court{display:none}
   .hd .hd-long{display:inline}
-  .no-js .top.hd{position:relative}
-  .no-js .hd .burger{display:none}
-  .no-js .hd-in{flex-wrap:wrap;height:auto;padding-top:14px}
-  .no-js .hd-nav{position:static;height:auto;padding:0 0 18px;border:0;background:none}
+  /* Sans JavaScript, le menu s'affiche déplié : assets/css/sans-js.css, chargée dans <noscript>.
+     (Avant, des règles .no-js le dépliaient aussi pendant le chargement du script différé :
+     le contenu sautait de ~430 px à l'ouverture de chaque page.) */
 }
 
 /* ── Pied de page en colonnes par thème (dessin d'origine : .v2 .pied, .v2 .cols, .v2 .mentions) ── */
@@ -141,6 +140,12 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .btn.sec,.cm .btn.dark,.cm .band .btn.sec,.cm .band .btn.dark{background:var(--s3);color:var(--ink)}
 .cm .btn.sec:hover,.cm .btn.dark:hover,.cm .band .btn.sec:hover,.cm .band .btn.dark:hover{background:var(--s4)}
 .cm .btn.pri::after{content:none;display:none}
+/* Boutons inactifs (fichier pas encore en ligne, vente fermée) : gris, sans survol ni clic.
+   .cm .btn met filter:none : l'ancien gris de site.css (filtre) ne s'appliquait plus. */
+.cm :is(.btn,.mx-btn)[aria-disabled=true],.cm .btn.off{cursor:not-allowed;pointer-events:none}
+.cm .btn[aria-disabled=true],.cm .btn.off{background:#1E1E1E;color:var(--ink3)}
+.cm .mx-btn[aria-disabled=true]{--t:var(--ink3);color:var(--ink3)}
+.cm .mx-btn[aria-disabled=true]::before{background:#1E1E1E}
 .cm .mx-btn{min-height:0;padding:12px 18px;gap:8px;font:600 14px/1 var(--mx-f);letter-spacing:0}
 .cm .mx-btn.mx-gd{min-height:0;padding:16px 24px;font-size:15px}
 .cm .mx-btn::after{content:none}

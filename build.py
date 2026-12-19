@@ -658,6 +658,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 {feuilles_page(meta, r)}<link rel="stylesheet" href="{r}assets/css/commun.css">
+<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
 <script src="{r}assets/js/site.js" defer></script>
 {script_page(meta, r)}{ldjson}
 </head>

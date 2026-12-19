@@ -435,6 +435,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 @keyframes mx-bat{from{opacity:.55}}
 /* A11 · carte Pack de l'accueil : un seul pack actif */
 .mx-packs h3{font-size:17px;font-weight:600}
+.mx-packs .mx-packs-t{display:block;font:600 17px/1.12 var(--f);letter-spacing:-.035em;word-spacing:0}
 .mx-pk{display:flex;align-items:center;gap:14px;height:56px;margin:0 -12px;padding:0 12px;box-shadow:inset 0 1px 0 var(--mx-ln);position:relative;overflow:hidden}
 .mx-packs .mx-pk:first-of-type{margin-top:8px}
 .mx-pk>div{flex:1;min-width:0}
