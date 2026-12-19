@@ -261,6 +261,21 @@ def fermer_achats(page_html: str, cfg: dict, lang: str) -> str:
     return motif.sub(rep, page_html)
 
 
+def attente_si_ferme(page_html: str, cfg: dict, lang: str) -> str:
+    """Bouton d'achat marqué data-ferme="attente" (le héros de l'accueil) : tant que la vente est fermée,
+    il mène à la liste d'attente (« Préviens-moi à la sortie ») au lieu de devenir un libellé inerte.
+    Appelée avant reecrire_liens, qui transforme prix.html#attente en adresse propre."""
+    motif = re.compile(r'<a (?P<attrs>[^>]*?)data-ferme="attente"(?P<suite>[^>]*)>.*?</a>', re.S)
+
+    def rep(m: re.Match) -> str:
+        if vente_ouverte():
+            return m.group(0).replace(' data-ferme="attente"', "")
+        classe = re.search(r'class="([^"]*)"', m.group("attrs") + m.group("suite"))
+        return f'<a class="{classe.group(1) if classe else "btn pri lg"}" href="{ACTION[lang][0]}">{ACTION[lang][1]}</a>'
+
+    return motif.sub(rep, page_html)
+
+
 def verifier_production(cfg: dict) -> None:
     """Signale un site indexé dont le paiement ou le portail pointe encore vers le bac à sable Polar."""
     bac = [k for k in ("purchase_url", "portal_url") if "sandbox" in str(cfg.get(k, ""))]
@@ -713,7 +728,7 @@ def fond_appel(corps: str, r: str) -> str:
 
 
 def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
-    texte = _page(lang, chemin, meta, corps, cfg)
+    texte = attente_si_ferme(_page(lang, chemin, meta, corps, cfg), cfg, lang)
     texte = reecrire_liens(texte, RACINE if lang == "fr" else RACINE + "en/", cfg["base_url"])
     return texte if vente_ouverte() else fermer_achats(texte, cfg, lang)
 
