@@ -21,8 +21,8 @@
 .v2 .links a.on{color:var(--ink)}
 .v2 .right{margin-left:auto;display:flex;gap:10px;align-items:center}
 .v2 .btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--f);padding:12px 18px;clip-path:var(--btn);cursor:pointer;border:0;white-space:nowrap}
-.v2 .btn.pri{background:var(--red);color:#fff}
-.v2 .btn.pri:hover{background:var(--red2)}
+.v2 .btn.pri{background:var(--red-fond,#E8143A);color:#fff}
+.v2 .btn.pri:hover{background:var(--red-fond2,#C20D2A)}
 .v2 .btn.sec{background:var(--s3);color:var(--ink)}
 .v2 .btn.sec:hover{background:var(--s4)}
 .v2 .btn.ghost{background:transparent;color:var(--ink2);padding:12px 10px}
@@ -745,7 +745,7 @@
 .v2 .pc .zst li::before{display:none!important}
 .v2 .pc .zst li{display:flex;gap:18px;align-items:flex-start}
 .v2 .pc .zst .zn{width:34px;height:34px;flex:none;display:grid;place-items:center;background:#1d1d1d;color:var(--ink);font-weight:700;font-size:14px;clip-path:var(--cut5)}
-.v2 .pc .zst li:first-child .zn{background:var(--red);color:#fff}
+.v2 .pc .zst li:first-child .zn{background:var(--red-fond,#E8143A);color:#fff}
 .v2 .pc .zst .zb{display:block;font-size:16px}
 .v2 .pc .zst p{color:var(--ink2);font-size:14px;line-height:1.55;margin-top:5px}
 .v2 .pc .zfi{margin-top:auto;display:flex;align-items:center;gap:14px;padding:16px;background:#171717;clip-path:var(--cut10)}

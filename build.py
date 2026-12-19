@@ -987,10 +987,11 @@ def publies(lang: str, avec_brouillons: bool = False) -> list:
 
 
 def pied_avec_blog(lang: str) -> list:
-    """Le Blog, qui n'est plus au menu, reste relié par la colonne Aide du pied de page (comme
-    l'ancien menu, même sans article publié : la page est alors en noindex ; pas de blog anglais)."""
+    """Le Blog, qui n'est plus au menu, est relié par la colonne Aide du pied de page dès qu'un article
+    est publié (ou avec --brouillons, pour l'aperçu). Sans article, le lien est retiré : la page /blog/
+    reste en ligne, en noindex, mais aucune page n'envoie plus vers une liste vide."""
     colonnes = [list(c) for c in PIED[lang]]
-    if lang == "fr" or publies(lang, avec_brouillons=True):
+    if publies(lang, avec_brouillons=AVEC_BROUILLONS):
         colonnes[3][1] = list(colonnes[3][1]) + [("blog/", "Blog")]
     return colonnes
 

@@ -3,6 +3,10 @@
    accueil-v2.css n'est pas touchée : l'accueil garde ses propres règles (.v2 …) et reste identique au pixel.
    Ici : les variables de l'accueil, le menu court (.hd) et le pied de page en colonnes (.pd). */
 
+/* Fond des boutons et pastilles à texte blanc : #E8143A donne 4,57:1 (AA) ; #FF1438 ne donnait que 3,88:1.
+   Le rouge vif reste pour les textes, puces et traits. Survol : #C20D2A. */
+:root{--red-fond:#E8143A;--red-fond2:#C20D2A}
+
 /* ── Variables de l'accueil (.v2), posées sur le menu et le pied ── */
 .hd,.pd{--bg:#050505;--s1:#111111;--s2:#151515;--s3:#1E1E1E;--s4:#272727;
   --ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);
@@ -30,8 +34,8 @@
 .hd .hd-long{display:none}
 /* Boutons de la barre : .v2 .btn (14 px, coupe 9 px, rouge plat) */
 .hd .btn{min-height:0;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 var(--f);padding:12px 18px;clip-path:var(--btn);border:0;white-space:nowrap;text-decoration:none;filter:none}
-.hd .btn.pri{background:var(--red);color:#fff}
-.hd .btn.pri:hover{background:var(--red2);color:#fff}
+.hd .btn.pri{background:var(--red-fond);color:#fff}
+.hd .btn.pri:hover{background:var(--red-fond2);color:#fff}
 .hd .btn.sec{background:var(--s3);color:var(--ink)}
 .hd .btn.sec:hover{background:var(--s4);color:var(--ink)}
 .hd .burger{display:none;margin-left:auto;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--s3);color:var(--ink);border:0;font:600 14px var(--f);cursor:pointer;clip-path:var(--cut5)}
@@ -135,8 +139,8 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .btn{min-height:0;padding:12px 18px;gap:8px;font:600 14px/1 var(--f);clip-path:var(--btn);filter:none}
 .cm .btn.lg{min-height:0;padding:16px 24px;font-size:15px}
 .cm .btn.sm{min-height:0;padding:12px 18px;font-size:14px}
-.cm .btn.pri{background:var(--red);color:#fff;filter:none}
-.cm .btn.pri:hover{background:var(--red2);filter:none}
+.cm .btn.pri{background:var(--red-fond);color:#fff;filter:none}
+.cm .btn.pri:hover{background:var(--red-fond2);filter:none}
 .cm .btn.sec,.cm .btn.dark,.cm .band .btn.sec,.cm .band .btn.dark{background:var(--s3);color:var(--ink)}
 .cm .btn.sec:hover,.cm .btn.dark:hover,.cm .band .btn.sec:hover,.cm .band .btn.dark:hover{background:var(--s4)}
 .cm .btn.pri::after{content:none;display:none}
@@ -150,7 +154,8 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .mx-btn.mx-gd{min-height:0;padding:16px 24px;font-size:15px}
 .cm .mx-btn::after{content:none}
 .cm .mx-btn:hover,.cm .mx-btn.mx-pri:hover,.cm .mx-btn.mx-sec:hover{filter:none;transform:none}
-.cm .mx-btn.mx-pri:hover::before{background:var(--red2)}
+.cm .mx-btn.mx-pri{--b:var(--red-fond)}
+.cm .mx-btn.mx-pri:hover::before{background:var(--red-fond2)}
 .cm .mx-btn.mx-fant{--t:var(--mx-ink)}
 .cm .mx-btn.mx-fant::before{background:var(--s3);clip-path:var(--btn)}
 .cm .mx-btn.mx-fant:hover::before{background:var(--s4)}

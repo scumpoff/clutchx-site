@@ -106,7 +106,7 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
 
 /* encadrés */
 .gd-call{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:16px 18px;margin:26px 0;background:linear-gradient(90deg,rgba(255,20,56,.12),#101010 60%);clip-path:var(--cut10);color:var(--ink2)}
-.gd-call>i{width:36px;height:36px;display:grid;place-items:center;background:var(--red);color:#fff;font-style:normal;font-weight:800;clip-path:var(--cut5)}
+.gd-call>i{width:36px;height:36px;display:grid;place-items:center;background:var(--red-fond,#E8143A);color:#fff;font-style:normal;font-weight:800;clip-path:var(--cut5)}
 .gd-call.a{background:linear-gradient(90deg,rgba(242,179,61,.12),#101010 60%)}
 .gd-call.a>i{background:var(--warn);color:#1D1D1D}
 .gd-call b{display:block;color:var(--ink)}

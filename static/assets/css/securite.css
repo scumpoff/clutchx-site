@@ -63,7 +63,7 @@
 .sx-haut{align-items:start;margin-bottom:80px}
 .sx-pas{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
 .sx-pas li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;font-size:14.5px;color:var(--mx-ink2)}
-.sx-pas li>span{display:grid;place-items:center;width:34px;height:34px;background:var(--mx-red);color:#fff;font-weight:800;clip-path:var(--mx-cut-s)}
+.sx-pas li>span{display:grid;place-items:center;width:34px;height:34px;background:var(--red-fond,#E8143A);color:#fff;font-weight:800;clip-path:var(--mx-cut-s)}
 .sx-pas b{display:block;color:var(--mx-ink);font-size:15px;margin-bottom:2px}
 
 /* BIOS : mode essai */

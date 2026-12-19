@@ -28,6 +28,7 @@
     staff_ajoute: "Compte staff ajouté", publier: "Publication lancée", approuver: "Publication approuvée",
     abandonner: "Publication abandonnée", retirer: "Retrait de version", fusionner: "Demande fusionnée",
     annonce: "Annonce", contenu_ecrire: "Contenu du site modifié", liste_attente_export: "Liste d'attente exportée",
+    cle_essai_creer: "Clé d'essai créée", cle_essai_prolonger: "Clé d'essai prolongée", cle_essai_revoquer: "Clé d'essai révoquée",
   };
   const SERVICES = { licence: "Serveur de licences", site: "Site ClutchX", achat: "Lien d'achat Polar", release: "Dernière version publiée", bot: "Bot Discord" };
   const TACHES = { surveillance: "Surveillance du service", sync: "Synchronisation Polar", controle: "Contrôle des ventes", relances: "Relances par e-mail", rapport: "Rapport hebdomadaire" };
@@ -274,7 +275,7 @@
 
   // ── Navigation ────────────────────────────────────────────────────────────
   const VUES = {
-    tableau: vueTableau, licences: vueLicences, anomalies: vueAnomalies, attente: vueAttente, taches: vueTaches, journal: vueJournal,
+    tableau: vueTableau, licences: vueLicences, essais: vueClesEssai, anomalies: vueAnomalies, attente: vueAttente, taches: vueTaches, journal: vueJournal,
     publier: vuePublier, annonces: vueAnnonces, contenu: vueContenu, depot: vueDepot, services: vueServices,
   };
   let minuteurVue = null; // suivi en direct : arrêté à chaque changement d'écran
@@ -705,6 +706,123 @@
       }
     });
   }
+
+  // ── Clés d'essai du staff ─────────────────────────────────────────────────
+  // Table test_keys, lue et modifiée par la fonction « console » (clé service) : jamais par l'API publique.
+  // La clé entière n'est montrée qu'une fois, juste après sa création ; la liste n'en garde que la fin.
+  const ETATS_ESSAI = { active: "ok", "expirée": "am", "révoquée": "al" };
+  let cleRevelee = null; // { id, cle, expire_le } : affichée tant qu'on ne l'a pas masquée ou quitté l'écran
+
+  async function vueClesEssai(ct) {
+    if (!estAdmin()) { cleRevelee = null; ct.innerHTML = `${entete("Clés d'essai", "")}${reserveAdmin}`; return; }
+    const gen = generation;
+    const d = await api("cles_essai");
+    if (!toujours(gen)) return;
+    const plein = d.actives >= d.max;
+    const durees = (d.durees || [7, 30, 90]).map((j) => `<option value="${esc(j)}"${j === d.duree_defaut ? " selected" : ""}>${esc(j)} jours</option>`).join("");
+    const licence = (l) => !l ? `<span class="mut3">Pas encore activée</span>`
+      : `<span>Activée le ${esc(fmtJour(l.activee_le))}${l.vue_le ? ` · vue le ${esc(fmtDate(l.vue_le))}` : ""}</span>
+         <span class="mut3">${l.pc_lie ? "PC lié" : "PC libéré"}${l.compte_lie ? " · compte client lié" : ""}${l.bloquee ? " · révoquée dans le dossier" : ""}</span>
+         <a class="mut3" href="#licences/${esc(l.key_hash)}">Ouvrir le dossier</a>`;
+    const lignesCles = d.cles.map((k) => `
+      <tr><td><span class="mono" style="white-space:nowrap">…${esc(k.fin)}</span></td>
+        <td>${esc(k.note)}<br><span class="mut3">créée le ${esc(fmtJour(k.creee_le))}</span></td>
+        <td><span class="chip ${ETATS_ESSAI[k.etat] ?? "nu"}">${esc(k.etat)}</span></td>
+        <td>${esc(fmtJour(k.expire_le))}</td>
+        <td><div class="col">${licence(k.licence)}</div></td>
+        <td>${k.etat === "révoquée" ? "" : `<div class="actions"><button class="btn sec pt" type="button" data-prolonger="${esc(k.id)}" data-fin="${esc(k.fin)}">Prolonger</button><button class="btn sec pt" type="button" data-revoquer="${esc(k.id)}" data-fin="${esc(k.fin)}" data-activee="${k.licence ? "1" : ""}">Révoquer</button></div>`}</td></tr>`).join("");
+    const revelee = cleRevelee ? `
+      <section class="c col gap" id="essai-revelee">
+        <h2 class="h2">Nouvelle clé, à copier maintenant</h2>
+        <div class="row wrap"><span class="mono" id="essai-cle" style="font-size:15px">${esc(cleRevelee.cle)}</span><span class="sp"></span>
+          <button class="btn pri pt" type="button" id="essai-copier">Copier</button></div>
+        <p class="msg info">Elle ne sera plus affichée : seule sa fin reste visible dans la liste. Valable jusqu'au ${esc(fmtJour(cleRevelee.expire_le))}. Transmets-la par un canal privé, jamais dans un salon public.</p>
+        <div class="row fin"><button class="btn sec pt" type="button" id="essai-masquer">C'est noté, masquer</button></div>
+      </section>` : "";
+
+    ct.innerHTML = `
+      ${entete("Clés d'essai", "Pour essayer ClutchX sur un vrai PC sans passer par Polar. Une clé d'essai se comporte comme une clé vendue : liée à la carte mère, révocable, écrite au journal.")}
+      ${revelee}
+      <div class="g2e">
+        <section class="c col gap"><h2 class="h2">Créer une clé</h2>
+          <form id="f-essai" class="col gap" novalidate>
+            <label class="champ"><span>Note (pour qui, pour quel PC)</span><input id="essai-note" maxlength="120" autocomplete="off" placeholder="PC de jeu du propriétaire"></label>
+            <label class="champ"><span>Durée</span><select id="essai-duree">${durees}</select></label>
+            <p id="essai-msg" class="msg" role="alert" hidden></p>
+            <div class="row fin"><button class="btn pri" type="submit" id="essai-creer"${plein ? " disabled" : ""}>Créer la clé</button></div>
+          </form></section>
+        <section class="c col gap"><h2 class="h2">Règles</h2><div>
+          <div class="kv"><span>Clés actives</span><b>${esc(d.actives)} sur ${esc(d.max)}</b></div>
+          <div class="kv"><span>Durées possibles</span><b>${esc((d.durees || []).join(", "))} jours</b></div>
+          <div class="kv"><span>Échéance la plus lointaine</span><b>${esc(d.horizon_jours)} jours</b></div>
+          <p class="mut3">${plein ? "Plafond atteint : révoque une clé qui ne sert plus avant d'en créer une." : "Révoquer est définitif : la clé reste dans la liste, refusée par le serveur."}</p>
+        </div></section>
+      </div>
+      <section class="c col gap"><h2 class="h2">Toutes les clés</h2>${d.cles.length
+        ? `<table><thead><tr><th>Clé</th><th>Note</th><th>État</th><th>Échéance</th><th>Licence</th><th></th></tr></thead><tbody>${lignesCles}</tbody></table>`
+        : `<p class="vide">Aucune clé d'essai pour l'instant.</p>`}</section>`;
+
+    $("#essai-copier", ct)?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cleRevelee.cle);
+        toast("Clé copiée.");
+      } catch {
+        const plage = document.createRange();
+        plage.selectNodeContents($("#essai-cle", ct));
+        const sel = getSelection();
+        sel.empty();
+        sel.addRange(plage);
+        toast("Copie automatique impossible : la clé est sélectionnée, copie-la au clavier.", true);
+      }
+    });
+    $("#essai-masquer", ct)?.addEventListener("click", () => { cleRevelee = null; route(); });
+
+    $("#f-essai", ct).addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const msg = $("#essai-msg", ct);
+      const note = $("#essai-note", ct).value.trim();
+      if (note.length < 3) { msg.textContent = "Indique une note (3 caractères au moins) : pour qui, pour quel PC."; msg.hidden = false; return; }
+      const b = $("#essai-creer", ct);
+      b.disabled = true;
+      try {
+        const r = await api("cle_essai_creer", { note, duree: Number($("#essai-duree", ct).value) });
+        cleRevelee = { id: r.id, cle: r.cle, expire_le: r.expire_le };
+        toast(r.message || "Clé créée.");
+        route();
+      } catch (e) {
+        if (e.code !== "session") { msg.textContent = e.message; msg.hidden = false; }
+        b.disabled = false;
+      }
+    });
+
+    for (const b of $$("[data-prolonger]", ct)) {
+      b.addEventListener("click", () => ouvrirModale({
+        titre: `Prolonger la clé …${b.dataset.fin}`,
+        texte: "La durée s'ajoute à l'échéance actuelle, ou à aujourd'hui si la clé a expiré.",
+        extra: `<label class="champ"><span>Durée ajoutée</span><select id="mod-duree">${durees}</select></label>`,
+        motif: false, libelle: "Prolonger",
+      }, async () => {
+        const r = await api("cle_essai_prolonger", { id: b.dataset.prolonger, duree: Number($("#mod-duree").value) });
+        toast(r.message || "Clé prolongée.");
+        route();
+      }));
+    }
+    for (const b of $$("[data-revoquer]", ct)) {
+      b.addEventListener("click", () => ouvrirModale({
+        titre: `Révoquer la clé …${b.dataset.fin}`,
+        texte: (b.dataset.activee
+          ? "Le serveur refusera cette clé dès maintenant. Sous 20 minutes si ClutchX est ouvert, sinon à son prochain lancement, l'app du PC d'essai annule tous les réglages encore appliqués et revient à l'écran d'activation. "
+          : "Le serveur refusera cette clé dès maintenant ; elle n'a encore été activée sur aucun PC. ")
+          + "C'est définitif : pour reprendre l'essai, crée une nouvelle clé.",
+        motif: true, libelle: "Révoquer", danger: true,
+      }, async (motif) => {
+        const r = await api("cle_essai_revoquer", { id: b.dataset.revoquer, motif });
+        toast(r.message || "Clé révoquée.");
+        route();
+      }));
+    }
+  }
+
 
   // ── Journal du staff ──────────────────────────────────────────────────────
   async function vueJournal(ct) {
