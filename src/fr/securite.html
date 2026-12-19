@@ -1,6 +1,6 @@
 <!--
 title: Sécurité et méthode : ce que ClutchX fait de ton PC
-description: Sauvegarde avant chaque changement, retour arrière depuis l’Historique, protections de Windows jamais coupées par un pack, BIOS en mode essai, étiquettes d’impact et de risque, aucun gain de FPS promis : notre méthode.
+description: Sauvegarde avant chaque changement, retour arrière depuis l’Historique, protections de Windows jamais coupées par un pack, BIOS en mode simulation, étiquettes d’impact et de risque, aucun gain de FPS promis : notre méthode.
 nav: trust
 alt: security.html
 css: motion, securite
@@ -93,17 +93,17 @@ js: motion
       <span class="sx-k"><b>03</b>Pilotes et BIOS</span>
       <h2 id="t-bios" data-titre>Essaie <em>sans rien écrire.</em></h2>
       <p data-apparition>Pour mesurer la latence des pilotes et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
-      <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire et écrire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si tu n’es pas sûr de toi, laisse-le de côté : tout le reste de l’app fonctionne sans lui. Pour écrire dans le BIOS depuis Windows, le démarrage sécurisé (Secure Boot) doit être désactivé : ClutchX ne le coupe pas lui-même. Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent l’exiger : si tu y joues, garde la page BIOS en lecture et fais tes réglages à la main dans le BIOS.</p>
+      <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire et écrire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si tu n’es pas sûr de toi, laisse-le de côté : tout le reste de l’app fonctionne sans lui. Pour écrire dans le BIOS depuis Windows, le démarrage sécurisé (Secure Boot) doit être désactivé : ClutchX ne le coupe pas lui-même. Couper Secure Boot peut déclencher BitLocker : garde ta clé de récupération sous la main. Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent l’exiger : si tu y joues, garde la page BIOS en lecture et fais tes réglages à la main dans le BIOS.</p>
       <ol class="sx-pas" data-cascade="140">
-        <li><span>1</span><div><b>Mode essai au démarrage</b>Tu vois chaque changement avant qu’il soit écrit.</div></li>
+        <li><span>1</span><div><b>Mode simulation au démarrage</b>Tu vois chaque changement avant qu’il soit écrit.</div></li>
         <li><span>2</span><div><b>Sauvegarde avant chaque écriture</b>L’état d’avant est gardé.</div></li>
         <li><span>3</span><div><b>Facultatif</b>Rien ne t’oblige à l’ouvrir.</div></li>
       </ol>
     </div>
     <div data-apparition="coupe"><div class="mx-carte sx-essai">
-      <div class="sx-essai-l"><div><b>Mode essai</b><small>Activé : rien n’est écrit dans le BIOS</small></div><i class="mx-sw mx-on" aria-hidden="true"></i></div>
+      <div class="sx-essai-l"><div><b>Mode simulation</b><small>Activé : rien n’est écrit dans le BIOS</small></div><i class="mx-sw mx-on" aria-hidden="true"></i></div>
       <div class="sx-essai-v"><small>Changement demandé</small><b>Global C-State Control → Disabled</b><span>Aperçu seulement : rien n’est écrit.</span></div>
-      <div class="sx-essai-v"><small>Hors mode essai, avant d’écrire</small><b>Sauvegarde du BIOS</b><span>Faite à chaque écriture.</span></div>
+      <div class="sx-essai-v"><small>Hors mode simulation, avant d’écrire</small><b>Sauvegarde du BIOS</b><span>Faite à chaque écriture.</span></div>
       <span class="mx-ex">exemple</span>
     </div></div>
   </div>
@@ -162,7 +162,7 @@ js: motion
         <div class="mx-carte"><span class="mx-imp mx-fort">Impact fort</span><p>Un effet qui peut se mesurer en jeu : latence d’entrée, régularité du frametime, processeur ou carte graphique qui ne redescendent plus en fréquence au mauvais moment.</p></div>
         <div class="mx-carte"><span class="mx-imp">Impact moyen</span><p>Un effet situationnel : il dépend de ta mémoire, de ton disque, de ton réseau ou de ta version de Windows.</p></div>
         <div class="mx-carte"><span class="mx-imp">Impact léger</span><p>Réactivité ressentie, nettoyage ou confidentialité. Pas de gain de FPS à attendre.</p></div>
-        <div class="mx-carte"><span class="mx-chip mx-amb">Risque faible, moyen, élevé</span><p>Calculé selon le besoin d’un redémarrage et le caractère expert du réglage. Ceux qui coupent une protection de Windows ou font chauffer davantage sont forcés en risque élevé.</p></div>
+        <div class="mx-carte"><span class="mx-chip mx-amb">Risque faible, moyen, élevé</span><p>Écrit réglage par réglage. Élevé : coupe une protection de Windows, fait nettement chauffer le matériel ou casse une fonction courante (mises à jour, saisie, Xbox, veille). Moyen : effet de bord visible, valeur non documentée ou configuration de démarrage. Le redémarrage est indiqué à part : ce n’est pas un risque.</p></div>
         <div class="mx-carte"><span class="mx-chip">Recommandé</span><p>Les réglages que l’app propose pour ta machine. Tu restes libre de n’en activer aucun.</p></div>
         <div class="mx-carte"><span class="mx-chip mx-gris">Mode expert</span><p>Les réglages à risque sont à part. Chacun affiche un avertissement et demande une confirmation.</p></div>
       </div>

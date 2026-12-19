@@ -177,12 +177,12 @@
     {
       "id": "tcp_ack_freq",
       "nom": {
-        "fr": "ACK TCP immédiat",
+        "fr": "Accusé de réception TCP immédiat",
         "en": "Immediate TCP ACK"
       },
       "court": {
-        "fr": "Paquets TCP reçus confirmés sans délai.",
-        "en": "Received TCP packets are acknowledged with no delay."
+        "fr": "Les paquets TCP reçus sont confirmés un par un.",
+        "en": "Received TCP packets are acknowledged one by one."
       },
       "famille": "Network",
       "sousGroupe": {
@@ -243,12 +243,12 @@
     {
       "id": "cpu_platform_tick",
       "nom": {
-        "fr": "Tick plateforme forcé (timer stable)",
-        "en": "Forced platform tick (stable timer)"
+        "fr": "Tick d’horloge matériel forcé",
+        "en": "Forced hardware clock tick"
       },
       "court": {
-        "fr": "Option de débogage Microsoft, effet non démontré en jeu.",
-        "en": "Microsoft debugging option, no proven effect in games."
+        "fr": "Tick d’horloge forcé : option de débogage, effet non démontré.",
+        "en": "Forced clock tick: debugging option, no proven effect."
       },
       "famille": "Cpu",
       "sousGroupe": {
@@ -265,7 +265,7 @@
     {
       "id": "cpu_mmcss_latency_sensitive",
       "nom": {
-        "fr": "Jeux déclarés « sensibles à la latence » (MMCSS)",
+        "fr": "Jeux « sensibles à la latence » (MMCSS)",
         "en": "Games flagged “Latency Sensitive” (MMCSS)"
       },
       "court": {
@@ -331,12 +331,12 @@
     {
       "id": "stor_nvme_d3_off",
       "nom": {
-        "fr": "SSD NVMe sans veille D3 en veille moderne",
-        "en": "No NVMe D3 in Modern Standby"
+        "fr": "SSD sans état D3 en veille moderne",
+        "en": "No SSD D3 state in Modern Standby"
       },
       "court": {
-        "fr": "SSD NVMe sans état D3 pendant la veille moderne.",
-        "en": "No NVMe D3 state during Modern Standby."
+        "fr": "Le SSD ne s’endort plus à fond pendant la veille moderne.",
+        "en": "The SSD no longer deep-sleeps during Modern Standby."
       },
       "famille": "Storage",
       "sousGroupe": {
@@ -375,12 +375,12 @@
     {
       "id": "priv_net_autologgers_off",
       "nom": {
-        "fr": "Couper les traces réseau permanentes (ETW)",
-        "en": "Disable permanent network traces (ETW)"
+        "fr": "Couper les journaux réseau permanents",
+        "en": "Disable always-on network logs"
       },
       "court": {
-        "fr": "Coupe trois traces réseau qui tournent en continu.",
-        "en": "Stops three always-on network traces."
+        "fr": "Coupe trois journaux réseau écrits en continu.",
+        "en": "Stops three always-on network logs."
       },
       "famille": "Privacy",
       "sousGroupe": {
@@ -419,8 +419,8 @@
     {
       "id": "adv_nic_interrupt_moderation_off",
       "nom": {
-        "fr": "Désactiver la modération d’interruptions NIC",
-        "en": "Disable NIC interrupt moderation"
+        "fr": "Désactiver la modération d’interruptions",
+        "en": "Disable interrupt moderation"
       },
       "court": {
         "fr": "Une interruption par paquet, plus de charge processeur.",
@@ -441,8 +441,8 @@
     {
       "id": "adv_nic_flow_control_off",
       "nom": {
-        "fr": "Désactiver le contrôle de flux NIC",
-        "en": "Disable NIC flow control"
+        "fr": "Désactiver le contrôle de flux réseau",
+        "en": "Disable network flow control"
       },
       "court": {
         "fr": "Le lien réseau ne se met plus en pause sous charge.",
@@ -507,8 +507,8 @@
     {
       "id": "adv_nic_selective_suspend_off",
       "nom": {
-        "fr": "Désactiver la suspension sélective NIC",
-        "en": "Disable NIC selective suspend"
+        "fr": "Couper la suspension de la carte réseau",
+        "en": "Disable network card selective suspend"
       },
       "court": {
         "fr": "La carte réseau ne se suspend plus au repos.",
@@ -555,8 +555,8 @@
         "en": "Disable Receive Segment Coalescing"
       },
       "court": {
-        "fr": "Les paquets reçus sont livrés sans être regroupés.",
-        "en": "Received packets are delivered without merging."
+        "fr": "Paquets TCP reçus livrés un par un, sans regroupement.",
+        "en": "Received TCP packets delivered one by one, unmerged."
       },
       "famille": "Network",
       "sousGroupe": {
@@ -599,8 +599,8 @@
         "en": "Disable mouse acceleration"
       },
       "court": {
-        "fr": "Plus d’accélération : la souris suit ta main 1:1.",
-        "en": "No acceleration: the mouse follows your hand 1:1."
+        "fr": "Plus d’accélération : même geste, même distance de curseur.",
+        "en": "No acceleration: same hand motion, same cursor distance."
       },
       "famille": "Devices",
       "sousGroupe": {
@@ -683,8 +683,8 @@
     {
       "id": "usb_device_suspend",
       "nom": {
-        "fr": "Désactiver la suspension sélective des périphériques USB",
-        "en": "Disable USB device selective suspend"
+        "fr": "Ancienne clé de suspension USB",
+        "en": "Legacy USB suspend key"
       },
       "court": {
         "fr": "Valeur USB héritée, prise en compte non documentée.",
@@ -731,8 +731,8 @@
         "en": "Disable CPU throttling"
       },
       "court": {
-        "fr": "Processeur à 100 % sur secteur, sans montée en fréquence.",
-        "en": "CPU at 100% on AC power, no ramp-up delay."
+        "fr": "Processeur tenu à 100 % sur secteur : plus chaud, plus gourmand.",
+        "en": "CPU held at 100% on AC power: warmer, more power-hungry."
       },
       "famille": "Cpu",
       "sousGroupe": {
@@ -749,12 +749,12 @@
     {
       "id": "cpu_boost",
       "nom": {
-        "fr": "Turbo Boost agressif",
-        "en": "Aggressive Turbo Boost"
+        "fr": "Turbo du processeur agressif",
+        "en": "Aggressive CPU turbo"
       },
       "court": {
-        "fr": "Turbo du processeur en mode « Agressif ».",
-        "en": "CPU turbo set to “Aggressive”."
+        "fr": "Turbo du processeur en mode « Agressif », sur secteur.",
+        "en": "CPU turbo set to “Aggressive” on AC power."
       },
       "famille": "Cpu",
       "sousGroupe": {
@@ -841,8 +841,8 @@
         "en": "Global timer resolution requests"
       },
       "court": {
-        "fr": "Le timer fin s’applique à tout le système.",
-        "en": "The fine timer applies to the whole system."
+        "fr": "Le timer fin s’applique à tout le système (Windows 11).",
+        "en": "The fine timer applies to the whole system (Windows 11)."
       },
       "famille": "Cpu",
       "sousGroupe": {
@@ -859,7 +859,7 @@
     {
       "id": "spectre_off",
       "nom": {
-        "fr": "Désactiver les mitigations Spectre/Meltdown",
+        "fr": "Désactiver la protection Spectre/Meltdown",
         "en": "Disable Spectre/Meltdown mitigations"
       },
       "court": {
@@ -881,12 +881,12 @@
     {
       "id": "cpu_vbs_off",
       "nom": {
-        "fr": "Désactiver l’isolation du noyau (VBS)",
-        "en": "Disable Core Isolation (VBS)"
+        "fr": "Désactiver l’intégrité de la mémoire",
+        "en": "Disable Memory Integrity"
       },
       "court": {
-        "fr": "Coupe l’isolation du noyau : gain variable, moins de sécurité.",
-        "en": "Turns off core isolation: variable gain, less security."
+        "fr": "Coupe l’intégrité de la mémoire : gain variable, moins de sécurité.",
+        "en": "Turns off Memory Integrity: variable gain, less security."
       },
       "famille": "Perf",
       "sousGroupe": {
@@ -903,7 +903,7 @@
     {
       "id": "cpu_modern_standby_off",
       "nom": {
-        "fr": "Désactiver le Modern Standby",
+        "fr": "Désactiver la veille moderne",
         "en": "Disable Modern Standby"
       },
       "court": {
@@ -991,12 +991,12 @@
     {
       "id": "adv_power_throttling_off",
       "nom": {
-        "fr": "Désactiver le Power Throttling",
+        "fr": "Désactiver le bridage d’arrière-plan",
         "en": "Disable Power Throttling"
       },
       "court": {
-        "fr": "Windows ne bride plus les threads d’arrière-plan.",
-        "en": "Windows no longer throttles background threads."
+        "fr": "Windows ne bride plus les programmes en arrière-plan.",
+        "en": "Windows no longer throttles background programs."
       },
       "famille": "Cpu",
       "sousGroupe": {
@@ -1039,7 +1039,7 @@
         "en": "Disable CPU idle states"
       },
       "court": {
-        "fr": "Cœurs jamais au repos : plus de chaleur et de conso.",
+        "fr": "Cœurs jamais au repos : plus de chaleur et de consommation.",
         "en": "Cores never idle: more heat and power draw."
       },
       "famille": "Cpu",
@@ -1079,11 +1079,11 @@
     {
       "id": "adv_tsc_enhanced",
       "nom": {
-        "fr": "Politique de synchro TSC améliorée",
+        "fr": "Synchronisation TSC améliorée",
         "en": "Enhanced TSC sync policy"
       },
       "court": {
-        "fr": "Synchro TSC forcée : option de débogage, effet non démontré.",
+        "fr": "Synchronisation TSC forcée : option de débogage, effet non démontré.",
         "en": "Forced TSC sync: debugging option, no proven effect."
       },
       "famille": "Cpu",
@@ -1189,7 +1189,7 @@
     {
       "id": "adv_ntfs_lastaccess_off",
       "nom": {
-        "fr": "Désactiver l’horodatage du dernier accès NTFS",
+        "fr": "Couper la date de dernier accès NTFS",
         "en": "Disable NTFS last-access timestamp"
       },
       "court": {
@@ -1211,8 +1211,8 @@
     {
       "id": "adv_gpu_tdr_delay",
       "nom": {
-        "fr": "Allonger le délai de récupération TDR du GPU",
-        "en": "Extend GPU TDR recovery delay"
+        "fr": "Délai de réinitialisation du GPU allongé",
+        "en": "Longer GPU reset delay (TDR)"
       },
       "court": {
         "fr": "Le pilote graphique a 10 s avant d’être réinitialisé.",
@@ -1431,8 +1431,8 @@
     {
       "id": "net_default_ttl",
       "nom": {
-        "fr": "TTL par défaut propre (64)",
-        "en": "Default TTL at 64"
+        "fr": "TTL des paquets à 64",
+        "en": "Packet TTL at 64"
       },
       "court": {
         "fr": "Durée de vie des paquets à 64, comme Linux.",
@@ -1457,8 +1457,8 @@
         "en": "Classic context menu (Windows 10)"
       },
       "court": {
-        "fr": "Retour du menu clic droit complet de Windows 10.",
-        "en": "Brings back the full Windows 10 right-click menu."
+        "fr": "Clic droit complet comme sur Windows 10 (Windows 11).",
+        "en": "Full right-click menu like Windows 10 (Windows 11)."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -1585,12 +1585,12 @@
     {
       "id": "boot_menu_legacy",
       "nom": {
-        "fr": "Menu de démarrage legacy (plus rapide)",
-        "en": "Legacy boot menu (faster)"
+        "fr": "Menu de démarrage classique (texte)",
+        "en": "Classic text boot menu"
       },
       "court": {
-        "fr": "Menu de démarrage texte, plus rapide à afficher.",
-        "en": "Text boot menu that shows up faster."
+        "fr": "Menu de démarrage texte, F8 redonne le mode sans échec.",
+        "en": "Text boot menu, F8 brings back safe mode options."
       },
       "famille": "System",
       "sousGroupe": {
@@ -1673,8 +1673,8 @@
     {
       "id": "dwm_timer_res",
       "nom": {
-        "fr": "DWM : résolution de timer fine",
-        "en": "DWM: fine timer resolution"
+        "fr": "Compositeur : minuterie plus fine",
+        "en": "Compositor: finer timer"
       },
       "court": {
         "fr": "Valeur non documentée, effet non démontré.",
@@ -1871,7 +1871,7 @@
     {
       "id": "ui_people_band_off",
       "nom": {
-        "fr": "Masquer le bouton People",
+        "fr": "Masquer le bouton Contacts",
         "en": "Hide the People button"
       },
       "court": {
@@ -1915,8 +1915,8 @@
     {
       "id": "win_scoobe_off",
       "nom": {
-        "fr": "Pas d’écran « Tirez le meilleur de Windows »",
-        "en": "No “Get even more out of Windows” screen"
+        "fr": "Pas d’écran d’accueil après mise à jour",
+        "en": "No welcome screen after updates"
       },
       "court": {
         "fr": "Plus d’écran de configuration après les mises à jour.",
@@ -2029,8 +2029,8 @@
         "en": "Disable the Fault Tolerant Heap"
       },
       "court": {
-        "fr": "Windows n’applique plus le tas tolérant aux pannes.",
-        "en": "Windows stops applying the Fault Tolerant Heap."
+        "fr": "Coupe la protection mémoire des apps qui plantent souvent.",
+        "en": "Turns off the memory safeguard for apps that crash often."
       },
       "famille": "System",
       "sousGroupe": {
@@ -2047,12 +2047,12 @@
     {
       "id": "adv_bg_apps_off",
       "nom": {
-        "fr": "Désactiver les apps UWP en arrière-plan",
-        "en": "Disable background UWP apps"
+        "fr": "Bloquer les apps du Store en arrière-plan",
+        "en": "Block Store apps in the background"
       },
       "court": {
-        "fr": "Apps du Store bloquées en fond (sans effet sur Windows 11).",
-        "en": "Blocks Store apps in the background (no effect on Windows 11)."
+        "fr": "Apps du Store bloquées en fond (souvent sans effet sur Windows 11).",
+        "en": "Blocks Store apps in the background (often no effect on Windows 11)."
       },
       "famille": "System",
       "sousGroupe": {
@@ -2073,8 +2073,8 @@
         "en": "Disable search indexing"
       },
       "court": {
-        "fr": "Coupe l’indexation : la recherche de fichiers ralentit.",
-        "en": "Turns off indexing: file search gets slower."
+        "fr": "Coupe le service d’indexation : recherche de fichiers lente.",
+        "en": "Turns off the indexing service: file search gets slow."
       },
       "famille": "Services",
       "sousGroupe": {
@@ -2091,7 +2091,7 @@
     {
       "id": "gpu_hags",
       "nom": {
-        "fr": "Planification GPU accélérée par le matériel",
+        "fr": "Planification GPU par le matériel",
         "en": "Hardware-accelerated GPU scheduling"
       },
       "court": {
@@ -2135,8 +2135,8 @@
     {
       "id": "gpu_amd_ulps_off",
       "nom": {
-        "fr": "AMD — désactiver ULPS",
-        "en": "AMD — disable ULPS"
+        "fr": "AMD — désactiver la veille ULPS",
+        "en": "AMD — disable ULPS sleep"
       },
       "court": {
         "fr": "Pas de veille profonde AMD, utile surtout à deux cartes.",
@@ -2157,12 +2157,12 @@
     {
       "id": "gpu_amd_no_preempt",
       "nom": {
-        "fr": "AMD — désactiver la préemption compute",
+        "fr": "AMD — désactiver la préemption des calculs",
         "en": "AMD — disable compute preemption"
       },
       "court": {
-        "fr": "Moins d’interruptions des calculs sur la carte AMD.",
-        "en": "Fewer compute interruptions on the AMD card."
+        "fr": "La carte AMD ne coupe plus ses calculs : bureau parfois figé.",
+        "en": "The AMD card no longer interrupts compute: desktop may freeze."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2267,8 +2267,8 @@
     {
       "id": "gpu_amd_frt_off",
       "nom": {
-        "fr": "AMD — désactiver le gouverneur Frame-Rate Target",
-        "en": "AMD — disable Frame-Rate Target governor"
+        "fr": "AMD — désactiver le limiteur d’images FRTC",
+        "en": "AMD — disable the FRTC frame limiter"
       },
       "court": {
         "fr": "Coupe le limiteur de cadence AMD, souvent déjà éteint.",
@@ -2355,8 +2355,8 @@
     {
       "id": "gpu_amd_sclk_deepsleep_off",
       "nom": {
-        "fr": "AMD — désactiver le Deep Sleep SCLK",
-        "en": "AMD — disable SCLK Deep Sleep"
+        "fr": "AMD — désactiver le sommeil profond SCLK",
+        "en": "AMD — disable SCLK deep sleep"
       },
       "court": {
         "fr": "L’horloge de la carte AMD ne s’endort plus.",
@@ -2377,12 +2377,12 @@
     {
       "id": "gpu_amd_clock_gating_off",
       "nom": {
-        "fr": "AMD — désactiver le clock-gating GFX",
-        "en": "AMD — disable GFX clock-gating"
+        "fr": "AMD — garder les blocs de calcul cadencés",
+        "en": "AMD — keep shader blocks clocked"
       },
       "court": {
-        "fr": "Blocs de calcul AMD toujours alimentés, plus de chaleur.",
-        "en": "AMD shader blocks always powered, more heat."
+        "fr": "Blocs de calcul AMD toujours cadencés, plus de chaleur.",
+        "en": "AMD shader blocks always clocked, more heat."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2421,12 +2421,12 @@
     {
       "id": "gpu_amd_dma_powergating_off",
       "nom": {
-        "fr": "AMD — désactiver le power-gating du moteur DMA",
-        "en": "AMD — disable DMA engine power-gating"
+        "fr": "AMD — garder le moteur DMA alimenté",
+        "en": "AMD — keep the DMA engine powered"
       },
       "court": {
-        "fr": "Copies mémoire plus stables sur la carte AMD.",
-        "en": "Steadier memory copies on the AMD card."
+        "fr": "Moteur de copie AMD toujours alimenté, effet non démontré.",
+        "en": "AMD copy engine always powered, effect unproven."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2447,8 +2447,8 @@
         "en": "Disable GPU preemption"
       },
       "court": {
-        "fr": "Réglage de débogage : préemption GPU coupée.",
-        "en": "Debugging setting: GPU preemption off."
+        "fr": "Réglage de débogage : la carte graphique n’est plus interrompue.",
+        "en": "Debugging setting: the graphics card is no longer interrupted."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2469,8 +2469,8 @@
         "en": "Contiguous GPU memory mapping"
       },
       "court": {
-        "fr": "Mémoire graphique en bloc par l’IOMMU, gain non mesuré.",
-        "en": "Contiguous graphics memory via the IOMMU, gain unmeasured."
+        "fr": "Mémoire graphique mappée d’un seul bloc, gain non mesuré.",
+        "en": "Graphics memory mapped in a single block, gain unmeasured."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2491,8 +2491,8 @@
         "en": "NVIDIA — contiguous system memory"
       },
       "court": {
-        "fr": "Le pilote NVIDIA utilise une mémoire moins fragmentée.",
-        "en": "The NVIDIA driver uses less fragmented memory."
+        "fr": "Le pilote NVIDIA réserve sa mémoire en blocs continus.",
+        "en": "The NVIDIA driver reserves its memory in contiguous blocks."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2575,12 +2575,12 @@
     {
       "id": "gpu_amd_thermal_throttle_off",
       "nom": {
-        "fr": "AMD — désactiver le bridage thermique du pilote",
-        "en": "AMD — disable driver thermal throttle"
+        "fr": "AMD — couper le bridage thermique logiciel",
+        "en": "AMD — disable software thermal throttle"
       },
       "court": {
-        "fr": "Le pilote AMD ne bride plus selon sa chaleur.",
-        "en": "The AMD driver no longer throttles on its own heat."
+        "fr": "La carte AMD tient ses fréquences mais chauffe plus.",
+        "en": "The AMD card holds its clocks but runs hotter."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2597,12 +2597,12 @@
     {
       "id": "gpu_amd_mclk_switch_off",
       "nom": {
-        "fr": "AMD — désactiver le switch MCLK (Vsync)",
-        "en": "AMD — disable MCLK switch (Vsync)"
+        "fr": "AMD — fréquence mémoire fixe (Vsync)",
+        "en": "AMD — fixed memory clock (Vsync)"
       },
       "court": {
-        "fr": "Mémoire AMD à fréquence fixe : moins de scintillement.",
-        "en": "Fixed AMD memory clock for less flicker."
+        "fr": "Mémoire AMD à fréquence fixe : peut réduire le scintillement.",
+        "en": "Fixed AMD memory clock: may reduce flicker."
       },
       "famille": "Gpu",
       "sousGroupe": {
@@ -2619,8 +2619,8 @@
     {
       "id": "gpu_amd_powergating_off",
       "nom": {
-        "fr": "AMD — désactiver le power-gating (tout)",
-        "en": "AMD — disable power-gating (all)"
+        "fr": "AMD — garder tous les blocs alimentés",
+        "en": "AMD — keep all blocks powered"
       },
       "court": {
         "fr": "Carte AMD toujours alimentée : chaleur au repos.",
@@ -2755,8 +2755,8 @@
         "en": "Disable transparency effects"
       },
       "court": {
-        "fr": "Plus de transparence : moins de travail graphique.",
-        "en": "No transparency for less graphics work."
+        "fr": "Plus de transparence ni de flou dans Windows.",
+        "en": "No more transparency or blur in Windows."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -2773,12 +2773,12 @@
     {
       "id": "ui_menu_delay",
       "nom": {
-        "fr": "Délai d’ouverture des menus nul",
-        "en": "Zero menu-open delay"
+        "fr": "Sous-menus sans délai",
+        "en": "No submenu delay"
       },
       "court": {
-        "fr": "Les menus s’ouvrent instantanément.",
-        "en": "Menus open instantly."
+        "fr": "Les sous-menus s’ouvrent dès le survol.",
+        "en": "Submenus open as soon as you hover."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -2799,8 +2799,8 @@
         "en": "Disable Widgets & News"
       },
       "court": {
-        "fr": "Coupe les Widgets et Actualités en arrière-plan.",
-        "en": "Turns off Widgets and News in the background."
+        "fr": "Désactive les Widgets : le bouton de la barre disparaît.",
+        "en": "Turns off Widgets: the taskbar button goes away."
       },
       "famille": "Privacy",
       "sousGroupe": {
@@ -2817,8 +2817,8 @@
     {
       "id": "ui_startup_delay_off",
       "nom": {
-        "fr": "Délai des apps de démarrage nul",
-        "en": "Zero startup-app delay"
+        "fr": "Apps de démarrage sans attente",
+        "en": "Startup apps without waiting"
       },
       "court": {
         "fr": "Tes apps de démarrage se lancent sans attendre.",
@@ -2839,12 +2839,12 @@
     {
       "id": "ui_foreground_lock_off",
       "nom": {
-        "fr": "Bascule instantanée au premier plan",
-        "en": "Instant foreground switch"
+        "fr": "Lever le verrou du premier plan",
+        "en": "Remove the foreground lock"
       },
       "court": {
-        "fr": "Toute application prend le focus sans délai.",
-        "en": "Any app takes focus without delay."
+        "fr": "Le jeu passe devant au lancement, les autres apps aussi.",
+        "en": "Your game comes to the front on launch, so can other apps."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -3103,7 +3103,7 @@
     {
       "id": "pwr_pcie_aspm_off",
       "nom": {
-        "fr": "Désactiver l’économie d’énergie PCIe (ASPM)",
+        "fr": "Couper l’économie d’énergie PCIe (ASPM)",
         "en": "Disable PCIe power saving (ASPM)"
       },
       "court": {
@@ -3125,8 +3125,8 @@
     {
       "id": "svc_mapsbroker_off",
       "nom": {
-        "fr": "Désactiver le gestionnaire de cartes téléchargées",
-        "en": "Disable Downloaded Maps Manager"
+        "fr": "Désactiver les cartes hors ligne",
+        "en": "Disable the offline maps service"
       },
       "court": {
         "fr": "Coupe le service des cartes hors ligne.",
@@ -3151,8 +3151,8 @@
         "en": "Disable WAP Push (telemetry)"
       },
       "court": {
-        "fr": "Coupe un service de routage lié à la télémétrie.",
-        "en": "Turns off a telemetry-related routing service."
+        "fr": "Coupe un service de gestion à distance lié à la télémétrie.",
+        "en": "Turns off a remote-management service tied to telemetry."
       },
       "famille": "Services",
       "sousGroupe": {
@@ -3217,8 +3217,8 @@
         "en": "Disable Diagnostics Hub"
       },
       "court": {
-        "fr": "Coupe le collecteur de diagnostics en arrière-plan.",
-        "en": "Turns off the background diagnostics collector."
+        "fr": "Coupe le collecteur de diagnostics de Windows.",
+        "en": "Turns off the Windows diagnostics collector."
       },
       "famille": "Services",
       "sousGroupe": {
@@ -3235,8 +3235,8 @@
     {
       "id": "sys_telemetry_off",
       "nom": {
-        "fr": "Désactiver la télémétrie (stratégie)",
-        "en": "Disable telemetry (policy)"
+        "fr": "Réduire la télémétrie au minimum",
+        "en": "Reduce telemetry to the minimum"
       },
       "court": {
         "fr": "Collecte de données au minimum permis par ton édition.",
@@ -3283,8 +3283,8 @@
         "en": "Disable full-disk alerts"
       },
       "court": {
-        "fr": "Plus d’alertes de disque plein en arrière-plan.",
-        "en": "No more low disk space alerts."
+        "fr": "Plus d’alerte de disque plein : surveille l’espace toi-même.",
+        "en": "No full-disk alert: keep an eye on free space yourself."
       },
       "famille": "System",
       "sousGroupe": {
@@ -3455,8 +3455,8 @@
     {
       "id": "ui_taskbar_search_off",
       "nom": {
-        "fr": "Masquer la zone de recherche de la barre des tâches",
-        "en": "Hide the taskbar search box"
+        "fr": "Masquer la zone de recherche",
+        "en": "Hide taskbar search"
       },
       "court": {
         "fr": "Retire la recherche de la barre des tâches.",
@@ -3653,8 +3653,8 @@
     {
       "id": "win_lockscreen_ads_off",
       "nom": {
-        "fr": "Désactiver les pubs de l’écran de verrouillage",
-        "en": "Disable lock-screen ads"
+        "fr": "Pas de pubs sur l’écran de verrouillage",
+        "en": "No lock-screen ads"
       },
       "court": {
         "fr": "Plus de pubs sur l’écran de verrouillage.",
@@ -3719,7 +3719,7 @@
     {
       "id": "win_chat_taskbar_off",
       "nom": {
-        "fr": "Masquer l’icône Chat de la barre des tâches",
+        "fr": "Masquer l’icône Chat (barre des tâches)",
         "en": "Hide the taskbar Chat icon"
       },
       "court": {
@@ -3807,7 +3807,7 @@
     {
       "id": "svc_pcasvc_off",
       "nom": {
-        "fr": "Désactiver l’Assistant de compatibilité des programmes",
+        "fr": "Désactiver l’assistant de compatibilité",
         "en": "Disable Program Compatibility Assistant"
       },
       "court": {
@@ -3855,8 +3855,8 @@
         "en": "Disable biometric service"
       },
       "court": {
-        "fr": "Coupe la biométrie si tu n’utilises pas Windows Hello.",
-        "en": "Turns off biometrics if you don’t use Windows Hello."
+        "fr": "Coupe la connexion par empreinte ou visage (Windows Hello).",
+        "en": "Turns off fingerprint and face sign-in (Windows Hello)."
       },
       "famille": "Services",
       "sousGroupe": {
@@ -3961,8 +3961,8 @@
     {
       "id": "adv_priv_diagtrack_autologger_off",
       "nom": {
-        "fr": "Couper l’autologger de télémétrie",
-        "en": "Stop the telemetry autologger"
+        "fr": "Couper le journal de télémétrie",
+        "en": "Stop the telemetry log"
       },
       "court": {
         "fr": "Coupe le journal de télémétrie lancé au démarrage.",
@@ -3983,12 +3983,12 @@
     {
       "id": "adv_win_notifications_off",
       "nom": {
-        "fr": "Désactiver les notifications toast",
-        "en": "Disable toast notifications"
+        "fr": "Désactiver les notifications",
+        "en": "Disable notifications"
       },
       "court": {
-        "fr": "Plus de notifications qui surgissent en jeu.",
-        "en": "No notifications popping up while gaming."
+        "fr": "Plus aucune notification, en jeu comme hors jeu.",
+        "en": "No notifications at all, in or out of games."
       },
       "famille": "System",
       "sousGroupe": {
@@ -4009,8 +4009,8 @@
         "en": "Disable search highlights"
       },
       "court": {
-        "fr": "Retire le contenu dynamique de la recherche.",
-        "en": "Removes dynamic content from search."
+        "fr": "Plus d’images ni d’actualités dans la recherche.",
+        "en": "No pictures or news in search."
       },
       "famille": "Ads",
       "sousGroupe": {
@@ -4093,12 +4093,12 @@
     {
       "id": "adv_nic_arp_ns_offload_off",
       "nom": {
-        "fr": "Désactiver les offloads ARP / NS d’énergie",
-        "en": "Disable power ARP/NS offloads"
+        "fr": "Désactiver les réponses réseau en veille",
+        "en": "Disable network replies during sleep"
       },
       "court": {
-        "fr": "La carte ne répond plus seule au réseau en veille.",
-        "en": "The card no longer answers the network alone in sleep."
+        "fr": "La carte ne répond plus au réseau pendant la veille.",
+        "en": "The card no longer answers the network during sleep."
       },
       "famille": "Network",
       "sousGroupe": {
@@ -4137,8 +4137,8 @@
     {
       "id": "adv_priv_feedback_off",
       "nom": {
-        "fr": "Couper les sondages de feedback",
-        "en": "Stop feedback prompts"
+        "fr": "Couper les demandes d’avis (ton compte)",
+        "en": "Stop feedback prompts (your account)"
       },
       "court": {
         "fr": "Plus d’invites « Donnez votre avis » de Windows.",
@@ -4159,8 +4159,8 @@
     {
       "id": "adv_priv_inking_off",
       "nom": {
-        "fr": "Couper la collecte écriture/frappe",
-        "en": "Stop ink/typing collection"
+        "fr": "Couper la collecte d’écriture et de frappe",
+        "en": "Stop ink and typing collection"
       },
       "court": {
         "fr": "Windows ne collecte plus ce que tu écris ou tapes.",
@@ -4181,8 +4181,8 @@
     {
       "id": "adv_win_recent_docs_off",
       "nom": {
-        "fr": "Ne plus historiser les documents récents",
-        "en": "Stop logging recent documents"
+        "fr": "Ne plus garder les fichiers récents",
+        "en": "Stop keeping recent files"
       },
       "court": {
         "fr": "Windows ne garde plus la liste des fichiers récents.",
@@ -4247,12 +4247,12 @@
     {
       "id": "stab_svc_trk_off",
       "nom": {
-        "fr": "Désactiver le suivi des liens distribués (TrkWks)",
-        "en": "Disable Distributed Link Tracking (TrkWks)"
+        "fr": "Désactiver le suivi des liens (TrkWks)",
+        "en": "Disable Link Tracking (TrkWks)"
       },
       "court": {
-        "fr": "Coupe le suivi des fichiers déplacés sur le réseau.",
-        "en": "Turns off tracking of files moved on the network."
+        "fr": "Coupe le suivi des fichiers déplacés.",
+        "en": "Turns off tracking of moved files."
       },
       "famille": "Services",
       "sousGroupe": {
@@ -4273,8 +4273,8 @@
         "en": "Disable TCP heuristics"
       },
       "court": {
-        "fr": "Windows ne bride plus seul la fenêtre TCP.",
-        "en": "Windows no longer restricts the TCP window by itself."
+        "fr": "Heuristiques TCP coupées, souvent déjà le défaut.",
+        "en": "TCP heuristics off, often already the default."
       },
       "famille": "Network",
       "sousGroupe": {
@@ -4335,11 +4335,11 @@
     {
       "id": "net_pacing_off",
       "nom": {
-        "fr": "Désactiver le pacing TCP",
+        "fr": "Désactiver le lissage d’envoi TCP",
         "en": "Disable TCP pacing"
       },
       "court": {
-        "fr": "Pacing TCP coupé, souvent déjà le défaut.",
+        "fr": "Lissage d’envoi TCP coupé, souvent déjà le défaut.",
         "en": "TCP pacing off, often already the default."
       },
       "famille": "Network",
@@ -4357,8 +4357,8 @@
     {
       "id": "net_qos_reserve_off",
       "nom": {
-        "fr": "Réservation QoS du planificateur à 0",
-        "en": "QoS scheduler reservation to 0"
+        "fr": "Réserve QoS de Windows à zéro",
+        "en": "Windows QoS reserve to zero"
       },
       "court": {
         "fr": "Réservation QoS à zéro, effet quasi nul.",
@@ -4383,8 +4383,8 @@
         "en": "Disable wake timers"
       },
       "court": {
-        "fr": "Les tâches programmées ne réveillent plus le PC.",
-        "en": "Scheduled tasks no longer wake the PC."
+        "fr": "Les tâches programmées ne réveillent plus le PC sur secteur.",
+        "en": "Scheduled tasks no longer wake the PC on AC power."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -4445,7 +4445,7 @@
     {
       "id": "tcp_autotuning",
       "nom": {
-        "fr": "Désactiver l’auto-tuning TCP",
+        "fr": "Désactiver l’auto-réglage TCP",
         "en": "Disable TCP auto-tuning"
       },
       "court": {
@@ -4467,12 +4467,12 @@
     {
       "id": "adv_nic_buffers",
       "nom": {
-        "fr": "Augmenter les buffers de la carte réseau",
-        "en": "Increase NIC buffers"
+        "fr": "Augmenter les tampons de la carte réseau",
+        "en": "Increase network card buffers"
       },
       "court": {
-        "fr": "Tampons réseau à 2048 : moins de paquets perdus.",
-        "en": "Network buffers at 2048: fewer dropped packets."
+        "fr": "Tampons réseau à 2048 : peut limiter les paquets perdus.",
+        "en": "Network buffers at 2048: can reduce dropped packets."
       },
       "famille": "Network",
       "sousGroupe": {
@@ -4537,8 +4537,8 @@
         "en": "Active cooling (anti-throttle)"
       },
       "court": {
-        "fr": "Le ventilateur accélère avant de brider le processeur.",
-        "en": "Fans speed up before the CPU throttles."
+        "fr": "Les ventilateurs accélèrent avant de brider, sur secteur.",
+        "en": "Fans speed up before throttling, on AC power."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -4555,12 +4555,12 @@
     {
       "id": "pwr_perf_autonomous_off",
       "nom": {
-        "fr": "Contrôle manuel des fréquences (HWP désactivé)",
-        "en": "Manual clock control (HWP off)"
+        "fr": "Désactiver le mode autonome du processeur",
+        "en": "Disable CPU autonomous mode"
       },
       "court": {
-        "fr": "Windows choisit les fréquences, souvent moins réactif.",
-        "en": "Windows picks the clocks, often less responsive."
+        "fr": "Windows choisit les fréquences sur secteur, souvent moins réactif.",
+        "en": "Windows picks the clocks on AC power, often less responsive."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -4599,12 +4599,12 @@
     {
       "id": "pwr_perf_inc_policy_rocket",
       "nom": {
-        "fr": "Politique de boost « Rocket »",
-        "en": "“Rocket” boost policy"
+        "fr": "Montée en fréquence « Rocket »",
+        "en": "“Rocket” clock ramp-up"
       },
       "court": {
-        "fr": "Montée en fréquence la plus rapide possible.",
-        "en": "The fastest possible clock ramp-up."
+        "fr": "Montée en fréquence la plus rapide possible, sur secteur.",
+        "en": "The fastest possible clock ramp-up, on AC power."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -4709,8 +4709,8 @@
     {
       "id": "adv_thread_dpc_off",
       "nom": {
-        "fr": "Exécuter les DPC au niveau DISPATCH",
-        "en": "Run DPCs at DISPATCH level"
+        "fr": "Désactiver les DPC en threads",
+        "en": "Disable threaded DPCs"
       },
       "court": {
         "fr": "DPC hors des threads, effet non démontré.",
@@ -4757,8 +4757,8 @@
         "en": "Disable location tracking"
       },
       "court": {
-        "fr": "Plus aucune app ne peut suivre ta position.",
-        "en": "No app can track your location anymore."
+        "fr": "Bloque la localisation pour tout le PC.",
+        "en": "Blocks location for the whole PC."
       },
       "famille": "Privacy",
       "sousGroupe": {
@@ -4797,8 +4797,8 @@
     {
       "id": "priv_appcompat_telemetry_off",
       "nom": {
-        "fr": "Désactiver la télémétrie de compatibilité (AppCompat)",
-        "en": "Disable compatibility telemetry (AppCompat)"
+        "fr": "Couper la télémétrie de compatibilité",
+        "en": "Disable compatibility telemetry"
       },
       "court": {
         "fr": "Windows n’inventorie plus tes programmes en fond.",
@@ -4819,8 +4819,8 @@
     {
       "id": "priv_feedback_policy_off",
       "nom": {
-        "fr": "Bloquer les demandes de feedback Windows",
-        "en": "Block Windows feedback prompts"
+        "fr": "Bloquer les demandes d’avis (tout le PC)",
+        "en": "Block feedback prompts (whole PC)"
       },
       "court": {
         "fr": "Windows ne te demande plus ton avis.",
@@ -4841,12 +4841,12 @@
     {
       "id": "priv_thirdparty_suggestions_off",
       "nom": {
-        "fr": "Couper les suggestions/pubs tierces",
-        "en": "Disable third-party suggestions/ads"
+        "fr": "Couper les suggestions d’apps tierces",
+        "en": "Disable third-party app suggestions"
       },
       "court": {
-        "fr": "Plus de contenu sponsorisé ni d’apps suggérées.",
-        "en": "No sponsored content or suggested apps."
+        "fr": "Plus d’apps tierces suggérées par Windows à la une.",
+        "en": "No third-party apps suggested by Windows Spotlight."
       },
       "famille": "Ads",
       "sousGroupe": {
@@ -4885,8 +4885,8 @@
     {
       "id": "priv_delivery_opt_off",
       "nom": {
-        "fr": "Couper le partage P2P des mises à jour (Delivery Optimization)",
-        "en": "Disable P2P update sharing (Delivery Optimization)"
+        "fr": "Couper le partage P2P des mises à jour",
+        "en": "Disable P2P update sharing"
       },
       "court": {
         "fr": "Ton PC ne relaie plus les mises à jour des autres.",
@@ -4907,7 +4907,7 @@
     {
       "id": "stab_services_pipe_timeout",
       "nom": {
-        "fr": "Allonger le délai de démarrage des services",
+        "fr": "Plus de temps au démarrage des services",
         "en": "Extend service startup timeout"
       },
       "court": {
@@ -4951,7 +4951,7 @@
     {
       "id": "fs_ntfs_mft_zone",
       "nom": {
-        "fr": "Réserver de l’espace pour la table NTFS (MFT)",
+        "fr": "Zone réservée à la table NTFS (MFT)",
         "en": "Reserve space for the NTFS table (MFT)"
       },
       "court": {
@@ -4999,8 +4999,8 @@
         "en": "Reduce mouse hover delay"
       },
       "court": {
-        "fr": "Infobulles quasi instantanées, aucun effet en jeu.",
-        "en": "Near-instant tooltips, no effect in games."
+        "fr": "Infobulles affichées au moindre survol, aucun effet en jeu.",
+        "en": "Tooltips show at the slightest hover, no effect in games."
       },
       "famille": "Devices",
       "sousGroupe": {
@@ -5039,8 +5039,8 @@
     {
       "id": "input_sticky_keys_off",
       "nom": {
-        "fr": "Désactiver les touches rémanentes/filtres/bascule",
-        "en": "Disable Sticky/Filter/Toggle Keys"
+        "fr": "Désactiver les raccourcis d’accessibilité",
+        "en": "Disable accessibility shortcuts"
       },
       "court": {
         "fr": "Plus de fenêtre surprise en pleine partie.",
@@ -5084,7 +5084,7 @@
       "id": "edge_background_off",
       "nom": {
         "fr": "Couper les processus de fond d’Edge",
-        "en": "Kill Edge background processes"
+        "en": "Stop Edge background processes"
       },
       "court": {
         "fr": "Edge ne tourne plus en arrière-plan.",
@@ -5193,7 +5193,7 @@
     {
       "id": "audio_ducking_off",
       "nom": {
-        "fr": "Couper la baisse de volume pendant les appels",
+        "fr": "Pas de baisse du volume pendant les appels",
         "en": "Stop volume ducking during calls"
       },
       "court": {
@@ -5259,8 +5259,8 @@
     {
       "id": "ctrl_gamebar_panel_off",
       "nom": {
-        "fr": "Pas de panneau Game Bar au démarrage",
-        "en": "No Game Bar panel at startup"
+        "fr": "Pas de panneau Game Bar au lancement",
+        "en": "No Game Bar panel at game launch"
       },
       "court": {
         "fr": "Plus de panneau Game Bar au lancement d’un jeu.",
@@ -5303,12 +5303,12 @@
     {
       "id": "pwr_perf_dec_time",
       "nom": {
-        "fr": "Garder les fréquences hautes plus longtemps",
+        "fr": "Fréquences hautes gardées plus longtemps",
         "en": "Hold clocks longer"
       },
       "court": {
-        "fr": "Le processeur garde ses fréquences hautes plus longtemps.",
-        "en": "The CPU keeps high clocks longer."
+        "fr": "Fréquences hautes gardées plus longtemps, sur secteur.",
+        "en": "High clocks held longer, on AC power."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -5325,12 +5325,12 @@
     {
       "id": "pwr_perf_inc_time",
       "nom": {
-        "fr": "Montée en fréquence sans délai",
-        "en": "No-delay clock ramp"
+        "fr": "Délai de montée en fréquence à zéro",
+        "en": "Zero clock ramp-up delay"
       },
       "court": {
-        "fr": "Délai de montée en fréquence à 0, valeur peut-être refusée.",
-        "en": "Ramp-up delay at 0, value may be refused."
+        "fr": "Délai de montée à 0 sur secteur, valeur peut-être refusée.",
+        "en": "Ramp-up delay at 0 on AC power, value may be refused."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -5347,12 +5347,12 @@
     {
       "id": "pwr_latency_hint_perf",
       "nom": {
-        "fr": "Pleine perf pour les apps sensibles à la latence",
+        "fr": "Pleine puissance pour les apps sensibles",
         "en": "Full perf for latency-sensitive apps"
       },
       "court": {
-        "fr": "Pleine puissance pour les apps sensibles, effet minime.",
-        "en": "Full power for latency-sensitive apps, minor effect."
+        "fr": "Pleine puissance sur secteur pour les apps sensibles, effet minime.",
+        "en": "Full power on AC for latency-sensitive apps, minor effect."
       },
       "famille": "Power",
       "sousGroupe": {
@@ -5501,12 +5501,12 @@
     {
       "id": "adv_ui_taskbar_thumb_delay0",
       "nom": {
-        "fr": "Aperçus de la barre des tâches instantanés",
-        "en": "Instant taskbar previews"
+        "fr": "Aperçus de fenêtres sans attente",
+        "en": "Taskbar previews without waiting"
       },
       "court": {
-        "fr": "Les miniatures de la barre des tâches sont instantanées.",
-        "en": "Taskbar thumbnails appear instantly."
+        "fr": "Les miniatures s’affichent dès le survol d’une icône.",
+        "en": "Thumbnails show as soon as you hover an icon."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -5549,8 +5549,8 @@
         "en": "Explorer in separate processes"
       },
       "court": {
-        "fr": "Chaque dossier s’ouvre dans son propre processus.",
-        "en": "Each folder window runs in its own process."
+        "fr": "Les fenêtres de dossiers tournent à part de la barre des tâches.",
+        "en": "Folder windows run apart from the taskbar."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -5699,7 +5699,7 @@
     {
       "id": "adv_stab_storahci_lpm_off",
       "nom": {
-        "fr": "Désactiver l’éco-énergie du stockage (AHCI)",
+        "fr": "Couper l’éco-énergie du stockage (AHCI)",
         "en": "Disable storage power saving (AHCI)"
       },
       "court": {
@@ -5765,12 +5765,12 @@
     {
       "id": "ui_taskbar_end_task",
       "nom": {
-        "fr": "« Terminer la tâche » dans la barre des tâches",
-        "en": "“End task” on the taskbar"
+        "fr": "Terminer la tâche au clic droit",
+        "en": "End task on right-click"
       },
       "court": {
-        "fr": "Ferme un jeu figé depuis la barre des tâches.",
-        "en": "Close a frozen game from the taskbar."
+        "fr": "Ferme de force un jeu figé depuis la barre des tâches.",
+        "en": "Force-close a frozen game from the taskbar."
       },
       "famille": "Interface",
       "sousGroupe": {
@@ -5787,8 +5787,8 @@
     {
       "id": "sys_long_paths_on",
       "nom": {
-        "fr": "Activer les chemins longs (> 260 caractères)",
-        "en": "Enable long paths (> 260 chars)"
+        "fr": "Activer les chemins longs",
+        "en": "Enable long paths"
       },
       "court": {
         "fr": "Autorise les chemins de plus de 260 caractères.",
@@ -5859,8 +5859,8 @@
         "en": "Latency"
       },
       "desc": {
-        "fr": "Pour les PC déjà performants : réglages reconnus pour réduire la latence du système. Redémarrage requis. Réversible.",
-        "en": "For already-fast PCs: settings known to reduce system latency. Restart required. Reversible."
+        "fr": "Pour les PC déjà performants : réglages qui visent la latence du système (processeur, carte graphique, souris, réseau). Le PC consomme et chauffe un peu plus. Redémarrage requis. Réversible.",
+        "en": "For already-fast PCs: settings aimed at system latency (processor, graphics card, mouse, network). The PC draws a bit more power and runs a bit warmer. Restart required. Reversible."
       },
       "tweaks": [
         "ultimate_perf",
@@ -5907,8 +5907,8 @@
         "en": "Stability"
       },
       "desc": {
-        "fr": "Pour les PC qui saccadent : réglages contre les à-coups et les décrochages. Redémarrage requis. Réversible.",
-        "en": "For PCs that stutter: settings against hitches and drops. Restart required. Reversible."
+        "fr": "Pour les PC qui saccadent : coupe des tâches de fond (indexation, télémétrie, rapports d’erreurs) et garde le processeur et la carte graphique à fréquence stable. Recherche Windows plus lente, démarrage rapide coupé, PC un peu plus gourmand. Redémarrage requis. Réversible.",
+        "en": "For PCs that stutter: turns off background work (indexing, telemetry, error reports) and keeps the processor and graphics card at a steady clock. Slower Windows search, fast startup off, slightly higher power draw. Restart required. Reversible."
       },
       "tweaks": [
         "ultimate_perf",
@@ -6632,7 +6632,7 @@
       "en": "No high-risk tweak."
     },
     "RHome_SecYes": {
-      "fr": "Tweak à risque élevé, décoché d’office : {0}.",
+      "fr": "Réglage à risque élevé, décoché d’office : {0}.",
       "en": "High-risk tweak, unchecked by default: {0}."
     },
     "RHome_SeeDetail": {
@@ -6700,12 +6700,12 @@
       "en": "Cancel"
     },
     "ROpt_CascadeSubMany": {
-      "fr": "{0} tweaks recommandés, fiables et réversibles.",
-      "en": "{0} recommended tweaks, reliable and reversible."
+      "fr": "{0} réglages recommandés pour ton PC, tous réversibles.",
+      "en": "{0} settings recommended for your PC, all reversible."
     },
     "ROpt_CascadeSubOne": {
-      "fr": "{0} tweak recommandé, fiable et réversible.",
-      "en": "{0} recommended tweak, reliable and reversible."
+      "fr": "{0} réglage recommandé pour ton PC, réversible.",
+      "en": "{0} setting recommended for your PC, reversible."
     },
     "ROpt_CascadeTitle": {
       "fr": "Optimiser · {0}",

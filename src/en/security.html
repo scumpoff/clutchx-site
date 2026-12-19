@@ -1,6 +1,6 @@
 <!--
 title: Security and method: what ClutchX does to your PC
-description: A backup before every change, undo from the History, Windows protections never turned off by a pack, BIOS in trial mode, impact and risk labels, no FPS gain promised: our method.
+description: A backup before every change, undo from the History, Windows protections never turned off by a pack, BIOS in simulation mode, impact and risk labels, no FPS gain promised: our method.
 nav: trust
 alt: securite.html
 css: motion, securite
@@ -93,17 +93,17 @@ js: motion
       <span class="sx-k"><b>03</b>Drivers and BIOS</span>
       <h2 id="t-bios" data-titre>Try it <em>without writing anything.</em></h2>
       <p data-apparition>To measure driver latency and graphics card temperature, ClutchX reads Windows counters, without installing a kernel driver.</p>
-      <p data-apparition data-delai="100">The BIOS module is the exception. To read and write settings on an AMI motherboard, it uses SCEWIN, AMI’s tool, which loads its own driver (<code>amifldrv64.sys</code>). If you are not sure, leave it aside: the rest of the app works without it. To write to the BIOS from Windows, Secure Boot must be turned off: ClutchX does not turn it off itself. Valorant, League of Legends, Warzone and some Fortnite tournaments can require it: if you play them, use the BIOS page read-only and make your changes by hand in the BIOS.</p>
+      <p data-apparition data-delai="100">The BIOS module is the exception. To read and write settings on an AMI motherboard, it uses SCEWIN, AMI’s tool, which loads its own driver (<code>amifldrv64.sys</code>). If you are not sure, leave it aside: the rest of the app works without it. To write to the BIOS from Windows, Secure Boot must be turned off: ClutchX does not turn it off itself. Turning off Secure Boot can trigger BitLocker: keep your recovery key at hand. Valorant, League of Legends, Warzone and some Fortnite tournaments can require it: if you play them, use the BIOS page read-only and make your changes by hand in the BIOS.</p>
       <ol class="sx-pas" data-cascade="140">
-        <li><span>1</span><div><b>Trial mode at start</b>You see every change before it is written.</div></li>
+        <li><span>1</span><div><b>Simulation mode at start</b>You see every change before it is written.</div></li>
         <li><span>2</span><div><b>A backup before every write</b>The previous state is kept.</div></li>
         <li><span>3</span><div><b>Optional</b>Nothing forces you to open it.</div></li>
       </ol>
     </div>
     <div data-apparition="coupe"><div class="mx-carte sx-essai">
-      <div class="sx-essai-l"><div><b>Trial mode</b><small>On: nothing is written to the BIOS</small></div><i class="mx-sw mx-on" aria-hidden="true"></i></div>
+      <div class="sx-essai-l"><div><b>Simulation mode</b><small>On: nothing is written to the BIOS</small></div><i class="mx-sw mx-on" aria-hidden="true"></i></div>
       <div class="sx-essai-v"><small>Requested change</small><b>Global C-State Control → Disabled</b><span>Preview only: nothing is written.</span></div>
-      <div class="sx-essai-v"><small>Outside trial mode, before writing</small><b>BIOS backup</b><span>Made at every write.</span></div>
+      <div class="sx-essai-v"><small>Outside simulation mode, before writing</small><b>BIOS backup</b><span>Made at every write.</span></div>
       <span class="mx-ex">example</span>
     </div></div>
   </div>
@@ -162,7 +162,7 @@ js: motion
         <div class="mx-carte"><span class="mx-imp mx-fort">High impact</span><p>An effect that can be measured in game: input latency, frametime consistency, a processor or graphics card that no longer drops its clock at the wrong moment.</p></div>
         <div class="mx-carte"><span class="mx-imp">Medium impact</span><p>A situational effect: it depends on your memory, disk, network or Windows version.</p></div>
         <div class="mx-carte"><span class="mx-imp">Light impact</span><p>Felt responsiveness, cleanup or privacy. No FPS gain to expect.</p></div>
-        <div class="mx-carte"><span class="mx-chip mx-amb">Low, medium, high risk</span><p>Based on whether a restart is needed and how expert the setting is. Settings that turn off a Windows protection or add heat are forced to high risk.</p></div>
+        <div class="mx-carte"><span class="mx-chip mx-amb">Low, medium, high risk</span><p>Written setting by setting. High: turns off a Windows protection, makes the hardware run clearly hotter or breaks a common feature (updates, typing, Xbox, sleep). Medium: a visible side effect, an undocumented value or a boot configuration change. Restarts are shown separately: they are not a risk.</p></div>
         <div class="mx-carte"><span class="mx-chip">Recommended</span><p>The settings the app suggests for your machine. You are free to turn none of them on.</p></div>
         <div class="mx-carte"><span class="mx-chip mx-gris">Expert mode</span><p>Risky settings sit apart. Each shows a warning and asks for confirmation.</p></div>
       </div>

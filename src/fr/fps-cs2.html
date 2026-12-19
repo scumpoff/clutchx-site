@@ -1,6 +1,6 @@
 <!--
 title: Optimisation FPS sur CS2 : réglages, latence et réseau
-description: Optimisation FPS sur Counter-Strike 2 : limite d’IPS, NVIDIA Reflex, télémétrie, mise en mémoire tampon et options de lancement à éviter. Ce qui marche vraiment.
+description: Optimisation FPS sur Counter-Strike 2 : limite de FPS, NVIDIA Reflex, télémétrie, mise en mémoire tampon et options de lancement à éviter. Ce qui marche vraiment.
 nav: games
 alt: fps-cs2.html
 schema: article
@@ -24,7 +24,7 @@ js: motion, pages-jeux
     <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
       <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-cs2" src="{{r}}media/jeux/logos/cs2.svg" alt="Counter-Strike 2" width="556" height="114" decoding="async"></span><!--fin-->
       <h2 id="t-ess">L’essentiel</h2>
-      <ul><li>Limite d’IPS<b>Maximum FPS In Game</b></li><li>Reflex<b>Enabled</b></li><li>Compteurs<b>Game › Telemetry</b></li><li>Perte de paquets<b>Buffering si besoin</b></li><li>Mode de confiance<b>Laisser actif</b></li></ul>
+      <ul><li>Limite de FPS<b>Maximum FPS In Game</b></li><li>Reflex<b>Enabled</b></li><li>Compteurs<b>Game › Telemetry</b></li><li>Perte de paquets<b>Buffering si besoin</b></li><li>Mode de confiance<b>Laisser actif</b></li></ul>
       <small>D’après l’aide Steam de Valve et NVIDIA.</small>
     </aside>
   </div>
@@ -69,7 +69,7 @@ js: motion, pages-jeux
     <span class="v3-k">Mesurer</span>
     <h2 id="t-mesurer" data-titre>Mesurer avant <em>de changer.</em></h2>
     <ol class="j3-pas" data-cascade="110">
-      <li><b>Ouvre la télémétrie</b>Game › Telemetry : temps d’image, IPS, ping, réseau.</li>
+      <li><b>Ouvre la télémétrie</b>Game › Telemetry : temps d’image, FPS, ping, réseau.</li>
       <li><b>Lis bien les pertes</b>La perte affichée = ticks manqués (depuis novembre 2024).</li>
       <li><b>Rejoue la même démo</b>Plusieurs passes, une modification à la fois. La méthode : <a href="frametime-1-low.html">frametime et 1 % low</a>.</li>
     </ol>
@@ -131,7 +131,7 @@ js: motion, pages-jeux
     </div>
     <figure class="j3-ov">
       <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cs2-960.jpg" srcset="{{r}}media/jeux/fonds/cs2-960.jpg 960w, {{r}}media/jeux/fonds/cs2.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
-      <figcaption data-apparition><b>Pendant la partie</b>Le mode jeu de ClutchX affiche ping, charge et températures au-dessus du jeu. Ctrl + Maj + F pour le masquer. Aucun compteur d’IPS : l’app n’en mesure pas.<br><span class="v3-ex">valeurs d’exemple</span></figcaption>
+      <figcaption data-apparition><b>Pendant la partie</b>Le mode jeu de ClutchX affiche ping, charge et températures au-dessus du jeu. Ctrl + Maj + F pour le masquer. Aucun compteur de FPS : l’app n’en mesure pas.<br><span class="v3-ex">valeurs d’exemple</span></figcaption>
       <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Fenêtre du mode jeu (exemple)">
         <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Mode jeu</b><span class="mx-ov-live">En direct</span><span class="mx-ov-ag">Agrandir</span></div>
         <div class="mx-ov-ping"><strong data-direct-v="22" data-ecart="3" data-periode="2">22</strong><span>ms · ping</span></div>

@@ -25,8 +25,8 @@ js: motion
         <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Timers &amp; horloges</p></div>
         <div class="mx-tws">
           <div class="mx-tw"><div><b>Désactiver le tick dynamique</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
-          <div class="mx-tw"><div><b>Tick plateforme forcé</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
-          <div class="mx-tw"><div><b>Politique de synchro TSC améliorée</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Tick d’horloge matériel forcé</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Synchronisation TSC améliorée</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
         </div>
         <span class="mx-ex">exemple</span>
       </div>
@@ -108,7 +108,7 @@ js: motion
     <p>ClutchX regroupe ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
     <ul>
       <li><strong>Pas de réglage « Désactiver le HPET »</strong> : il ne changeait rien sur un PC qui ne forçait pas déjà le HPET, c’est-à-dire presque tous. ClutchX l’a retiré. S’il avait été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
-      <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick plateforme forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Politique de synchro TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) restent disponibles à la main. Leur description dit qu’il s’agit d’options que Microsoft réserve au débogage, sans effet démontré en jeu. Elles sont classées impact léger, Expert, redémarrage requis, et ne font partie d’<strong>aucun pack</strong>.</li>
+      <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick d’horloge matériel forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Synchronisation TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) restent disponibles à la main. Leur description dit qu’il s’agit d’options que Microsoft réserve au débogage, sans effet démontré en jeu. Elles sont classées impact léger, Expert, redémarrage requis, et ne font partie d’<strong>aucun pack</strong>.</li>
     </ul>
     <p>Avant de les appliquer, ClutchX demande une confirmation, crée un point de restauration et enregistre la valeur d’origine lue ; si cette valeur ne peut pas être lue, le réglage est refusé. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la configuration de démarrage d’avant. ClutchX ne désactive pas le HPET dans le BIOS ni dans le Gestionnaire de périphériques.</p>
 
