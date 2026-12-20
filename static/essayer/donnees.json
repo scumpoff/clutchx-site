@@ -3038,15 +3038,15 @@
         {
           "cle": "DpcLatency",
           "nom": {
-            "fr": "Latence DPC",
-            "en": "DPC latency"
+            "fr": "Charge DPC",
+            "en": "DPC load"
           }
         },
         {
           "cle": "StressTest",
           "nom": {
-            "fr": "Stress test",
-            "en": "Stress test"
+            "fr": "Test de chauffe",
+            "en": "Heat test"
           }
         },
         {
@@ -3132,33 +3132,41 @@
       "fr": "Charge en direct",
       "en": "Live load"
     },
+    "RDiag_MarginComfort": {
+      "fr": "Confortable",
+      "en": "Comfortable"
+    },
+    "RDiag_MarginLow": {
+      "fr": "Faible",
+      "en": "Low"
+    },
+    "RDiag_MarginOk": {
+      "fr": "Correcte",
+      "en": "Fair"
+    },
     "RDiag_Memory": {
       "fr": "Mémoire",
       "en": "Memory"
     },
     "RDiag_MonSub": {
-      "fr": "Charge et températures, actualisées chaque seconde.",
-      "en": "Load and temperatures, refreshed every second."
+      "fr": "Charge, fréquence du processeur et température de la carte graphique, actualisées chaque seconde.",
+      "en": "Load, processor clock speed and graphics card temperature, refreshed every second."
     },
     "RDiag_MonTitle": {
       "fr": "Surveillance",
       "en": "Monitoring"
     },
     "RDiag_RunStress": {
-      "fr": "Lancer un stress test",
-      "en": "Run a stress test"
+      "fr": "Lancer un test de chauffe",
+      "en": "Run a heat test"
     },
     "RDiag_TempMax": {
-      "fr": "Température max",
-      "en": "Max temperature"
+      "fr": "Température",
+      "en": "Temperature"
     },
     "RDiag_ThermalMargin": {
       "fr": "Marge thermique",
       "en": "Thermal headroom"
-    },
-    "RDiag_Throttle": {
-      "fr": "Bridage",
-      "en": "Throttling"
     },
     "RHome_ActiveNow": {
       "fr": "Actif actuellement",
@@ -3329,8 +3337,8 @@
       "en": "Tweaks"
     },
     "RHome_LatencyTitle": {
-      "fr": "Latence système",
-      "en": "System latency"
+      "fr": "Charge DPC",
+      "en": "DPC load"
     },
     "RHome_No": {
       "fr": "Non",
@@ -3437,8 +3445,8 @@
       "en": "Average {0} °C · peak {1} °C"
     },
     "RHome_TempTitle": {
-      "fr": "Température du processeur",
-      "en": "Processor temperature"
+      "fr": "Température de la carte graphique",
+      "en": "Graphics card temperature"
     },
     "RHome_Yes": {
       "fr": "Oui",

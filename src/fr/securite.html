@@ -92,7 +92,7 @@ js: motion
     <div>
       <span class="sx-k"><b>03</b>Pilotes et BIOS</span>
       <h2 id="t-bios" data-titre>Le BIOS, <em>en lecture seule.</em></h2>
-      <p data-apparition>Pour mesurer la latence des pilotes et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
+      <p data-apparition>Pour mesurer la charge des pilotes (DPC) et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
       <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si Windows bloque ce pilote (intégrité de la mémoire, Smart App Control), ClutchX te le dit et ne te demande pas de couper ces protections. ClutchX ne modifie pas ton BIOS : il lit tes réglages, explique chacun et te guide pour le changer toi-même dans l’UEFI. Tu n’as pas besoin de couper le démarrage sécurisé (Secure Boot), que Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent exiger.</p>
       <ol class="sx-pas" data-cascade="140">
         <li><span>1</span><div><b>Lecture seule</b>Rien n’est écrit dans ton BIOS depuis l’app.</div></li>
@@ -119,7 +119,7 @@ js: motion
       </div>
       <div class="sx-quatre" id="sx-p-oui" role="tabpanel" aria-labelledby="sx-t-oui">
         <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 8-8M4 4v5h5"/></svg></span><b>Sauvegarder avant de changer</b><p>L’état exact, avant chaque écriture.</p></div>
-        <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><b>Mesurer avant et après</b><p>La page Latence DPC compare les deux.</p></div>
+        <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><b>Mesurer avant et après</b><p>La page Charge DPC compare les deux.</p></div>
         <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><b>Vérifier chaque mise à jour</b><p>Sa signature, avant de l’installer.</p></div>
         <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b>Expliquer chaque réglage</b><p>Ce qu’il écrit, son impact, son risque.</p></div>
       </div>
@@ -176,7 +176,7 @@ js: motion
       </div>
       <div data-apparition data-delai="120">
         <p>Le gain d’un réglage dépend de ton processeur, de ta carte graphique, de tes pilotes, de ton jeu, de ce qui tourne en fond et de l’état de départ de ton Windows. Un chiffre sur une boîte serait au mieux une moyenne qui ne te concerne pas, au pire une invention.</p>
-        <p>À la place, on t’explique chaque réglage et on te donne de quoi vérifier : la page <span class="sx-ui">Latence DPC</span> de l’app mesure avant et après, et le guide <a href="frametime-1-low.html">FPS 1 % low et frametime</a> explique comment comparer avec des outils gratuits.</p>
+        <p>À la place, on t’explique chaque réglage et on te donne de quoi vérifier : la page <span class="sx-ui">Charge DPC</span> de l’app mesure avant et après, et le guide <a href="frametime-1-low.html">FPS 1 % low et frametime</a> explique comment comparer avec des outils gratuits.</p>
       </div>
     </div>
 

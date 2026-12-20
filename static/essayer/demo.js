@@ -25,7 +25,6 @@
       toastTitre: 'Simulation',
       toastTexte: 'Dans l’app, ce réglage est sauvegardé avant d’être changé et s’annule en un clic. Ici, rien n’est modifié.',
       fin: 'Rien n’a été mesuré ni modifié sur ton PC : c’est une démo.',
-      aucun: 'Aucun',
       erreur: 'La démo n’a pas pu se charger. Recharge la page.',
       min1: '1 min', min5: '5 min', min15: '15 min',
       sur: 'sur'
@@ -42,7 +41,6 @@
       toastTitre: 'Simulation',
       toastTexte: 'In the app, this setting is backed up before it changes and can be undone in one click. Here, nothing is changed.',
       fin: 'Nothing was measured or changed on your PC: this is a demo.',
-      aucun: 'None',
       erreur: 'The demo could not load. Reload the page.',
       min1: '1 min', min5: '5 min', min15: '15 min',
       sur: 'of'
@@ -459,7 +457,6 @@
           '<div class="h2" style="font-size:20px;margin:8px 0">' + esc(t('Mon2_HeadWatching')) + '</div><p class="mut" style="margin-bottom:14px">' + esc(t('Mon2_SubWatching')) + '</p>' +
           '<div class="kv"><span>' + esc(t('RDiag_CpuMargin')) + '</span><b id="mMarge"></b></div>' +
           '<div class="kv"><span>' + esc(t('RDiag_ThermalMargin')) + '</span><b id="mTh"></b></div>' +
-          '<div class="kv"><span>' + esc(t('RDiag_Throttle')) + '</span><b>' + d('aucun') + '</b></div>' +
           '<button class="btn sec" style="margin-top:auto;justify-content:center" id="stress">' + esc(t('RDiag_RunStress')) + '</button></section></div>';
     ct.querySelectorAll('.seg button').forEach(function (b) { b.addEventListener('click', function () { ct.querySelectorAll('.seg button').forEach(function (o) { o.classList.toggle('on', o === b); }); majSurveillance(); }); });
     document.getElementById('stress').addEventListener('click', function () { aller('StressTest'); });
@@ -473,7 +470,7 @@
     set('mGpu', gpu + '<small>%</small>'); set('mGpuS', esc(d('gpuSous')) + ' · max ' + picG + ' %');
     set('mRam', nb(sim.ram, 1) + '<small>' + d('Go') + '</small>');
     set('mTmp', tmp + '<small>°C</small>');
-    set('mMarge', (100 - cpu) + ' %'); set('mTh', (95 - tmp) + ' °C');
+    set('mMarge', (100 - cpu) + ' %'); var th = 90 - tmp; set('mTh', esc(th >= 20 ? t('RDiag_MarginComfort') : th >= 8 ? t('RDiag_MarginOk') : t('RDiag_MarginLow')));
     var seg = document.querySelector('.g-mb .seg .on'), n = seg ? [30, 60, 90][[].indexOf.call(seg.parentNode.children, seg)] : 60;
     set('mC', svgCourbes([{ v: sim.cpu.slice(-n), c: '#8A8A84' }, { v: sim.gpu.slice(-n), c: '#F6F6F1', aire: true }], 760, 420, 0, 100));
   }

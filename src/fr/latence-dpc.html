@@ -21,14 +21,14 @@ js: motion
       <p class="gd-meta" data-apparition data-delai="250"><span>10 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte mx-app" data-app="courbe" role="group" aria-label="Carte Latence système de l’app (exemple)">
-        <div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span><b>Latence système</b><span class="mx-chip">Excellente</span></div>
+      <div class="mx-carte mx-app" data-app="courbe" role="group" aria-label="Carte Charge DPC de l’app (exemple)">
+        <div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span><b>Charge DPC</b><span class="mx-chip">Excellente</span></div>
         <p class="mx-big"><span data-compteur="0,25" data-de="1,8">0,25</span><small>%</small></p>
         <p class="mx-mut3">Temps processeur pris par les pilotes (DPC)</p>
         <svg class="mx-courbe" data-points="62 60 61 55 52 50 49 47 45 46 44 41 40 39 38 37 36 36 35" data-direct></svg>
         <span class="mx-ex">exemple</span>
       </div>
-      <p class="gd-vis-note">La carte Latence système de l’Accueil : le temps processeur pris par les pilotes.</p>
+      <p class="gd-vis-note">La carte Charge DPC de l’Accueil : le temps processeur pris par les pilotes.</p>
     </div>
   </div>
 </section>
@@ -136,9 +136,9 @@ js: motion
     <p>Avant toute modification d’un pilote, crée un point de restauration (menu Démarrer › <span class="ui">Créer un point de restauration</span>). Dans le Gestionnaire de périphériques, l’onglet <span class="ui">Pilote</span> d’un périphérique propose <span class="ui">Restaurer le pilote</span> pour revenir à la version précédente. Note sur papier chaque option avancée que tu changes, avec sa valeur d’origine. Si quelque chose ne va plus, le <a href="reparation.html">guide de réparation</a> détaille toutes les façons de revenir en arrière.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>La page <span class="ui">Latence DPC</span> de la section Diagnostic mesure en direct, chaque seconde, la part du temps processeur passée en DPC et en interruptions, ainsi que le nombre de DPC mis en file. Elle s’appuie sur les compteurs de performance de Windows, sans installer de pilote. Le verdict (excellent, bon, élevé, critique) est calculé sur une fenêtre d’une vingtaine de secondes : un seul pic ne fait pas basculer la note. Le bloc <span class="ui">Avant / après</span> enregistre une mesure avec <span class="ui">Mesurer avant</span>, puis une seconde avec <span class="ui">Mesurer après</span> une fois le changement fait, pour voir l’écart sur ta machine.</p>
-    <p>La carte <span class="ui">Latence système</span> de l’Accueil affiche ce même indicateur : le temps processeur pris par les pilotes.</p>
-    <p>Ce que la page ne fait pas : elle ne mesure pas, comme LatencyMon, la durée de chaque routine en microsecondes, et elle n’attribue pas un pic à un pilote avec certitude. Elle liste les pilotes <strong>présents et actifs sur ton PC</strong> qui sont connus pour causer souvent des pics (réseau, Wi-Fi, audio, carte graphique, stockage, USB, logiciels RGB, gestion d’énergie du processeur), avec la correction à essayer pour chacun. Pour désigner le coupable exact, LatencyMon ou Windows Performance Analyzer restent les bons outils.</p>
+    <p>La page <span class="ui">Charge DPC</span> de la section Diagnostic mesure en direct, chaque seconde, la part du temps processeur passée en DPC et en interruptions, ainsi que le nombre de DPC mis en file. Elle s’appuie sur les compteurs de performance de Windows, sans installer de pilote. Le verdict (excellent, bon, élevé, critique) est calculé sur une fenêtre d’une vingtaine de secondes : un seul pic ne fait pas basculer la note. Le bloc <span class="ui">Avant / après</span> enregistre une mesure avec <span class="ui">Mesurer avant</span>, puis une seconde avec <span class="ui">Mesurer après</span> une fois le changement fait, pour voir l’écart sur ta machine.</p>
+    <p>La carte <span class="ui">Charge DPC</span> de l’Accueil affiche ce même indicateur : le temps processeur pris par les pilotes.</p>
+    <p>Ce que la page ne fait pas : elle ne mesure pas, comme LatencyMon, la durée de chaque routine en microsecondes, et elle n’attribue pas un pic à un pilote avec certitude. Pour désigner le coupable exact, LatencyMon ou Windows Performance Analyzer restent les bons outils.</p>
     <p>Les réglages liés (économies d’énergie de la carte réseau, suspension sélective USB) sont dans ClutchX. Chacun est sauvegardé avant d’être changé et s’annule depuis l’Historique, et un point de restauration est créé avant les changements importants.</p>
 
     <div class="gd-dans">
@@ -149,8 +149,8 @@ js: motion
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
-        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Latence DPC de ClutchX : verdict en direct, mesure avant et après, pilotes à surveiller" width="720" height="450" loading="lazy">
-        <figcaption>L’écran Latence DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Charge DPC de ClutchX : verdict en direct, mesure avant et après" width="720" height="450" loading="lazy">
+        <figcaption>L’écran Charge DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
       </figure>
     </div>
 

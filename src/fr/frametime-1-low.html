@@ -110,18 +110,18 @@ js: motion
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <p>ClutchX ne mesure pas les FPS ni les frametimes de tes jeux : pour ça, les outils ci-dessus sont les bons, et ils sont gratuits. La page <span class="ui">Surveillance</span> suit chaque seconde la charge et les températures du processeur, de la carte graphique et de la mémoire, signale un bridage possible ou détecté, et exporte les mesures en CSV. Utile pour repérer une surchauffe pendant une passe, mais ce n’est pas une mesure image par image.</p>
-    <p>La page <span class="ui">Latence DPC</span> mesure le temps processeur pris par les pilotes, une cause fréquente de pics de frametime, avec une mesure avant et après. Tous les réglages de ClutchX sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
+    <p>La page <span class="ui">Charge DPC</span> mesure la part du temps processeur prise par les pilotes, avec une mesure avant et après. Les pics de quelques millisecondes lui échappent : LatencyMon les voit. Tous les réglages de ClutchX sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
 
     <div class="gd-dans">
       <div>
         <span class="gd-k">Dans ClutchX</span>
         <h3>Une cause fréquente des pics.</h3>
-        <p>La page Latence DPC mesure le temps processeur pris par les pilotes, avec une mesure avant et une mesure après.</p>
+        <p>La page Charge DPC mesure le temps processeur pris par les pilotes, avec une mesure avant et une mesure après.</p>
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
-        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Latence DPC de ClutchX : verdict en direct, mesure avant et après, pilotes à surveiller" width="720" height="450" loading="lazy">
-        <figcaption>L’écran Latence DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Charge DPC de ClutchX : verdict en direct, mesure avant et après" width="720" height="450" loading="lazy">
+        <figcaption>L’écran Charge DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
       </figure>
     </div>
 

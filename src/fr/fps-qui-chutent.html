@@ -22,7 +22,7 @@ js: motion
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200">
       <div class="mx-carte mx-app" data-app="temperature" role="group" aria-label="Carte température de l’app (exemple)">
-        <div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg></span><b>Température du processeur</b><span class="mx-seg"><span>1 h</span><span class="mx-on">10 min</span><span>Direct</span></span></div>
+        <div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg></span><b>Température de la carte graphique</b><span class="mx-seg"><span>1 h</span><span class="mx-on">10 min</span><span>Direct</span></span></div>
         <div class="mx-temp-l"><p class="mx-big"><span data-compteur="57" data-de="34" data-duree="2200">57</span><small>°C</small></p><p class="mx-mut3">Moyenne 56 °C · pic 63 °C</p></div>
         <svg class="mx-courbe" data-points="49 51 53 52 50 52 55 58 61 63 62 59 57 56 55 56 57"></svg>
         <div class="mx-thermo" data-thermo="57" data-de="34" data-max="100"><i></i></div>
@@ -160,9 +160,9 @@ js: motion
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <ul>
-      <li>La page <strong>Surveillance</strong> du Diagnostic affiche la charge du processeur, de la carte graphique et de la RAM ainsi que les températures, actualisées chaque seconde. Elle indique la marge thermique, signale un bridage possible ou détecté, et repère quand le processeur est le facteur limitant.</li>
-      <li>Le <strong>stress test</strong> pousse le processeur à 100 % pour vérifier les températures et la stabilité de ton refroidissement.</li>
-      <li>La mesure de <strong>latence DPC</strong> montre le temps processeur pris par les pilotes, avec une comparaison avant et après.</li>
+      <li>La page <strong>Surveillance</strong> du Diagnostic affiche la charge du processeur, de la carte graphique et de la RAM, la fréquence du processeur et la température de la carte graphique, actualisées chaque seconde. La température du processeur n’y figure pas : Windows ne la donne pas sans pilote.</li>
+      <li>Le <strong>test de chauffe</strong> charge le processeur plusieurs minutes et regarde si sa fréquence baisse : c’est le signe d’un bridage, par la chaleur ou par une limite de puissance.</li>
+      <li>La <strong>charge DPC</strong> montre la part du temps processeur prise par les pilotes, avec une comparaison avant et après. Les pics très courts lui échappent : LatencyMon les voit.</li>
       <li>Le <strong>Nettoyage</strong> permet de trier les applications au démarrage et de vider certains caches, dont celui des shaders, en choisissant toi-même ce qui part.</li>
       <li>La page <strong>Optimisations</strong> regroupe des réglages comme la coupure de l’enregistrement en arrière-plan ou le mode d’alimentation, chacun sauvegardé avant d’être changé et annulable depuis l’<strong>Historique</strong>.</li>
     </ul>
@@ -172,7 +172,7 @@ js: motion
       <div>
         <span class="gd-k">Dans ClutchX</span>
         <h3>Vois ce qui se passe au moment du drop.</h3>
-        <p>La Surveillance affiche la charge et les températures chaque seconde, indique la marge thermique et signale un bridage possible ou détecté.</p>
+        <p>La Surveillance affiche la charge, la fréquence du processeur et la température de la carte graphique chaque seconde.</p>
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
@@ -205,7 +205,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Trouve la cause de tes drops de FPS avec ClutchX</h2>
-      <p>La Surveillance te dit si tu es limité par le processeur ou la carte graphique, la page Latence DPC repère le pilote qui bloque, et chaque réglage s’annule en un clic. Aucun gain de FPS promis : tu vérifies sur ton PC.</p>
+      <p>La Surveillance te dit si tu es limité par le processeur ou la carte graphique, la page Charge DPC montre le temps pris par les pilotes, et chaque réglage s’annule en un clic. Aucun gain de FPS promis : tu vérifies sur ton PC.</p>
     </div>
     {{inc:action-boutons}}
   </div>
