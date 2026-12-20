@@ -233,28 +233,6 @@
       "pageTweaks": true
     },
     {
-      "id": "priv_net_autologgers_off",
-      "nom": {
-        "fr": "Couper les journaux réseau permanents",
-        "en": "Disable always-on network logs"
-      },
-      "court": {
-        "fr": "Coupe trois journaux réseau écrits en continu.",
-        "en": "Stops three always-on network logs."
-      },
-      "famille": "Privacy",
-      "sousGroupe": {
-        "fr": "Données & suivi",
-        "en": "Data & tracking"
-      },
-      "impact": "leger",
-      "risque": "faible",
-      "redemarrage": true,
-      "expert": false,
-      "fiable": true,
-      "pageTweaks": true
-    },
-    {
       "id": "adv_nic_interrupt_moderation_off",
       "nom": {
         "fr": "Désactiver la modération d’interruptions",
