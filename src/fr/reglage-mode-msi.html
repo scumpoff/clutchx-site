@@ -24,7 +24,7 @@ js: motion
       <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
         <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Carte graphique</p></div>
         <div class="mx-tws">
-          <div class="mx-tw"><div><b>Mode MSI pour le GPU (interruptions)</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Packs Latence, Performance · confirmation et point de restauration</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Mode MSI pour le GPU (interruptions)</b><span class="mx-imps"><span class="mx-imp">Retiré du catalogue</span></span><p>Ne s’applique plus · reste annulable s’il est encore actif</p></div><i class="mx-sw" data-pas="1" aria-hidden="true"></i></div>
         </div>
         <span class="mx-ex">exemple</span>
       </div>
@@ -109,8 +109,8 @@ js: motion
     <p>Le <a href="reparation.html">guide de réparation</a> détaille ces étapes.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX propose <strong>« Mode MSI pour le GPU (interruptions) »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>. Il écrit <code>MSISupported</code> à 1 pour chaque appareil de la classe « carte graphique » trouvé sur le bus PCI, après avoir enregistré la valeur d’origine de chacun. Le réglage n’est annoncé comme réussi que si au moins une carte a bien reçu la valeur. Il est classé <strong>Impact moyen</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</p>
-    <p>Pour être clair : « Impact moyen » est le classement interne de l’app. Si ton pilote active déjà MSI, ce réglage ne change rien. Comme tout réglage expert, il demande une confirmation et crée un point de restauration. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet les valeurs d’origine ; en cas d’écran noir, la méthode du mode sans échec ci-dessus permet ensuite d’annuler depuis ClutchX. ClutchX ne règle pas le nombre de messages ni la priorité d’interruption.</p>
+    <p>ClutchX ne propose plus <strong>« Mode MSI pour le GPU (interruptions) »</strong> depuis le 20 décembre 2026. Le pilote active déjà MSI sur la plupart des cartes récentes, et aucune mesure sérieuse ne montre de gain quand on le force : le réglage a été retiré du catalogue avec les autres valeurs de pilote non documentées de la carte graphique.</p>
+    <p>Si tu l’avais appliqué avec une version précédente, il reste annulable : l’accueil le signale, et <span class="ui">Historique</span> › <span class="ui">Annuler</span> ou « Tout retirer » remettent la valeur <code>MSISupported</code> d’origine de chaque carte. En cas d’écran noir, la méthode du mode sans échec ci-dessus permet ensuite d’annuler depuis ClutchX. ClutchX ne règle pas le nombre de messages ni la priorité d’interruption.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">

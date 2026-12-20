@@ -539,7 +539,7 @@ if(nav){const pill=document.createElement('span'); pill.className='fxpill'; nav.
 const tiles=$$('.pan.nav .it .tl'), tl=i=>tiles[i]?tiles[i].outerHTML:'';
 const ITEMS=[["Tweaks", "Désactiver la limitation CPU", "Processeur · impact fort", "Tweak", 1], ["Tweaks", "Accusé de réception TCP immédiat", "Réseau · impact moyen", "Tweak", 2], ["Tweaks", "Désactiver la suspension sélective USB", "Souris & clavier · impact moyen", "Tweak", 1], ["Pages", "Latence DPC", "Diagnostic", "Page", 7], ["Pages", "Ping & DNS", "Réseau", "Page", 2], ["Actions", "Appliquer le pack Latence", "Tweaks adaptés à ce PC · redémarrage", "Action", 0], ["Actions", "Créer un point de restauration", "Réparation", "Action", 6]];
 const pal=document.createElement('div'); pal.className='fxk';
-pal.innerHTML=`<div class="fxkp"><div class="fxki"><svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Rechercher un tweak, une page, une action…"><kbd>Échap</kbd></div><div class="fxkl"></div><div class="fxkf"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span style="margin-left:auto">128 tweaks · 26 pages</span></div></div>`;
+pal.innerHTML=`<div class="fxkp"><div class="fxki"><svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Rechercher un tweak, une page, une action…"><kbd>Échap</kbd></div><div class="fxkl"></div><div class="fxkf"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span style="margin-left:auto">111 tweaks · 26 pages</span></div></div>`;
 win.appendChild(pal); const inp=$('input',pal), list=$('.fxkl',pal); let sel=0;
 const hl=(t,q)=>{if(!q) return t; const i=t.toLowerCase().indexOf(q.toLowerCase()); return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length);};
 const render=()=>{const q=inp.value.trim(); const r=ITEMS.filter(x=>!q||(x[1]+' '+x[2]).toLowerCase().includes(q.toLowerCase())); let g='',h='';
@@ -601,7 +601,7 @@ $$('.btn').forEach(b=>{const t=b.textContent.trim();
   else if(t==='Activer') b.addEventListener('click',()=>{const n=b.closest('.row')||b.parentElement; const name=(n.querySelector('b')||{}).textContent||'Tweak'; b.textContent='Actif'; b.classList.add('fxgo'); FX2.toast(name+' activé','Appliqué seul, ton pack ne change pas. Réversible à tout moment.');});
   else if(t==='Basculer') b.addEventListener('click',()=>{const n=b.closest('.row'); const name=(n&&n.querySelector('b')||{}).textContent||''; FX2.toast('Pack '+name+' activé','L’ancien pack a été restauré avant. Point de restauration créé.');});
   else if(/Changer de pack/.test(t)) b.addEventListener('click',()=>go('Optimiser mon PC'));
-  else if(/Voir les 128/.test(t)) b.addEventListener('click',()=>go('Tweaks'));
+  else if(/Voir les 111/.test(t)) b.addEventListener('click',()=>go('Tweaks'));
   else if(/Analyser à nouveau/.test(t)) b.addEventListener('click',()=>FX2.skel(1500));});
 /* 8. squelettes */
 FX2.skel=ms=>{const l=$('.ct2 .lst'); if(!l) return; l.classList.add('fxsk'); if(ms) setTimeout(()=>l.classList.remove('fxsk'),ms);};

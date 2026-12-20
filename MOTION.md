@@ -37,7 +37,7 @@ Réglages globaux, sur `<html>` :
 - **Souris seulement** (`hover: hover` et `pointer: fine`) : inclinaison 3D, aimant, curseur, réaction des fonds à la souris.
 - **Appareils légers** (largeur < 768 px, 4 cœurs ou moins, ou économie de données) : pas de canvas (les braises deviennent des lueurs).
 - Tout ce qui tourne en continu (fonds, courbe en direct) **s’arrête hors écran et quand l’onglet est caché**. Une seule boucle `requestAnimationFrame` sert tout ce qui suit le défilement.
-- **Valeurs d’interface** : seuls les vrais chiffres sont affichés tels quels (128 réglages, 10 sections, 3 packs, 50 €). Toute valeur de démonstration (températures, pourcentages, latence…) porte la marque `<span class="mx-ex">exemple</span>`.
+- **Valeurs d’interface** : seuls les vrais chiffres sont affichés tels quels (111 réglages, 10 sections, 3 packs, 50 €). Toute valeur de démonstration (températures, pourcentages, latence…) porte la marque `<span class="mx-ex">exemple</span>`.
 
 ---
 
@@ -251,7 +251,7 @@ Contraintes : `[data-fond]` reçoit `position:relative; overflow:hidden; isolati
   <div class="mx-scene-textes">
     <div class="mx-scene-num" data-scene-num aria-hidden="true"></div>
     <article data-etape><h3>Tu vois l’état de ton PC.</h3><p>…</p></article>
-    <article data-etape><h3>128 réglages, rangés en 10 sections.</h3><p>…</p></article>
+    <article data-etape><h3>111 réglages, rangés en 10 sections.</h3><p>…</p></article>
     <article data-etape><h3>3 packs, un point de restauration avant.</h3><p>…</p></article>
   </div>
 </div>
@@ -337,7 +337,7 @@ Inclinaison 3D qui suit la souris, bord taillé éclairé en rouge à l’endroi
 ### I4 · Compteurs
 
 ```html
-<span data-compteur="128">128</span>
+<span data-compteur="111">111</span>
 <span data-compteur="0,25" data-de="1,8" data-duree="2000">0,25</span>
 ```
 
@@ -401,7 +401,7 @@ Le fil se remplit avec la lecture (`--mx-v`), l’étape *i* s’allume (`.mx-vu
 ```html
 <div data-onglets="survol">
   <div role="tablist" aria-label="Ce qui est inclus">
-    <button class="mx-choix" role="tab" id="t1" aria-controls="v1" aria-selected="true">128 réglages<span class="mx-fl" aria-hidden="true">→</span></button>
+    <button class="mx-choix" role="tab" id="t1" aria-controls="v1" aria-selected="true">111 réglages<span class="mx-fl" aria-hidden="true">→</span></button>
     <button class="mx-choix" role="tab" id="t2" aria-controls="v2" aria-selected="false">3 packs<span class="mx-fl" aria-hidden="true">→</span></button>
   </div>
   <div class="mx-vues">
