@@ -3054,6 +3054,127 @@
       ]
     }
   ],
+  "score": {
+    "seuil": 70,
+    "criteres": [
+      {
+        "cle": "power",
+        "nom": {
+          "fr": "Plan d’alimentation",
+          "en": "Power plan"
+        },
+        "max": 25,
+        "defaut": 8,
+        "ids": [
+          "ultimate_perf"
+        ]
+      },
+      {
+        "cle": "cpu_state",
+        "nom": {
+          "fr": "Processeur à pleine puissance sur secteur",
+          "en": "Processor at full power on AC"
+        },
+        "max": 20,
+        "defaut": 0,
+        "ids": [
+          "cpu_throttle"
+        ]
+      },
+      {
+        "cle": "parking",
+        "nom": {
+          "fr": "Parking des cœurs coupé",
+          "en": "Core parking off"
+        },
+        "max": 15,
+        "defaut": 0,
+        "ids": [
+          "cpu_parking"
+        ]
+      },
+      {
+        "cle": "mouse",
+        "nom": {
+          "fr": "Accélération de la souris coupée",
+          "en": "Mouse acceleration off"
+        },
+        "max": 5,
+        "defaut": 0,
+        "ids": [
+          "mouse_accel"
+        ]
+      },
+      {
+        "cle": "hags",
+        "nom": {
+          "fr": "Planification GPU matérielle",
+          "en": "Hardware GPU scheduling"
+        },
+        "max": 5,
+        "defaut": 0,
+        "ids": [
+          "gpu_hags"
+        ]
+      },
+      {
+        "cle": "gamemode",
+        "nom": {
+          "fr": "Mode Jeu",
+          "en": "Game Mode"
+        },
+        "max": 5,
+        "defaut": 5,
+        "ids": [
+          "gpu_game_mode"
+        ]
+      },
+      {
+        "cle": "edge",
+        "nom": {
+          "fr": "Processus de fond d’Edge coupés",
+          "en": "Edge background processes off"
+        },
+        "max": 5,
+        "defaut": 0,
+        "ids": [
+          "edge_background_off"
+        ]
+      },
+      {
+        "cle": "telemetry",
+        "nom": {
+          "fr": "Service de télémétrie coupé",
+          "en": "Telemetry service off"
+        },
+        "max": 5,
+        "defaut": 0,
+        "ids": [
+          "adv_diagtrack_off"
+        ]
+      },
+      {
+        "cle": "startup",
+        "nom": {
+          "fr": "Applications au démarrage",
+          "en": "Startup apps"
+        },
+        "max": 10,
+        "defaut": 3,
+        "ids": []
+      },
+      {
+        "cle": "ram",
+        "nom": {
+          "fr": "Mémoire disponible",
+          "en": "Available memory"
+        },
+        "max": 5,
+        "defaut": 3,
+        "ids": []
+      }
+    ]
+  },
   "menu": [
     {
       "cle": "home",

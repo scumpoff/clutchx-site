@@ -94,7 +94,6 @@
   var parId = {};
   var PAGES_JOUABLES = { Dashboard: 1, Tweaks: 1, Monitoring: 1 };
 
-  function poids(tw) { return tw.impact === 'fort' ? 3 : tw.impact === 'moyen' ? 2 : 1; }
   function tweaksPage() { return data.tweaks.filter(function (tw) { return tw.pageTweaks; }); }
   function deFamille(cle) { return tweaksPage().filter(function (tw) { return tw.famille === cle; }); }
   function actif(id) { return !!etat.actifs[id]; }
@@ -105,15 +104,15 @@
     return liste.filter(function (tw) { return !actif(tw.id) && tw.fiable; })
       .sort(function (a, b) { return (ORDRE_IMPACT[a.impact] - ORDRE_IMPACT[b.impact]) || ((a.redemarrage ? 1 : 0) - (b.redemarrage ? 1 : 0)); });
   }
-  var BASE_SCORE = null;
-  // Score simulé : part des tweaks fiables d'impact fort ou moyen qui sont actifs, pondérée par l'impact.
+  // Score : même barème que l'app (PcScoreService, exporté dans donnees.json), sur un PC de bureau réglé
+  // par défaut. Un critère vaut son maximum dès qu'un de ses réglages est actif, sinon sa valeur par défaut.
   function score() {
-    var tot = 0, act = 0;
-    data.tweaks.forEach(function (tw) {
-      if (!tw.fiable || tw.impact === 'leger') return;
-      tot += poids(tw); if (actif(tw.id)) act += poids(tw);
+    var tot = 0, pts = 0;
+    data.score.criteres.forEach(function (c) {
+      tot += c.max;
+      pts += c.ids.some(actif) ? c.max : c.defaut;
     });
-    return Math.min(97, Math.round(BASE_SCORE + (97 - BASE_SCORE) * Math.pow(act / tot, 0.7)));
+    return tot ? Math.round(pts * 100 / tot) : 0;
   }
   function pack(cle) { return data.packs.filter(function (p) { return p.cle === cle; })[0]; }
 
@@ -129,7 +128,6 @@
   fetch('donnees.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
     data = j; textes = j.textes;
     j.tweaks.forEach(function (tw) { parId[tw.id] = tw; });
-    BASE_SCORE = 40;
     document.title = d('titre') + ' ' + j.version;
     monter();
   }).catch(function () { win.innerHTML = '<p class="charge">' + d('erreur') + '</p>'; });
@@ -287,7 +285,7 @@
   function heroHtml() {
     var sc = score();
     var reco = recommandes(tweaksPage()).filter(function (tw) { return tw.impact === 'fort'; }).length;
-    var titre = sc >= 80 ? t('RHome_HeroGood') : t('RHome_HeroCanGain');
+    var titre = sc >= data.score.seuil ? t('RHome_HeroGood') : t('RHome_HeroCanGain');
     var sous = !etat.pack ? t('RHome_HeroNoPack') : reco === 0 ? f(t('RHome_AllSetSub'), t('RHome_AgoNow')) : reco === 1 ? t('RHome_HeroPendingOne') : f(t('RHome_HeroPending'), reco);
     return '<div class="ring">' + anneau(sc, 140, 12, '#2A2A2A', '#F6F6F1') + '<b>' + sc + '</b></div>' +
       '<div><span class="chip">' + esc(t('RHome_ScoreLabel')) + '</span><h2>' + esc(titre) + '</h2><p>' + esc(sous) + '</p>' +
