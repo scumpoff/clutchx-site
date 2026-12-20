@@ -470,8 +470,8 @@
       "impact": "moyen",
       "risque": "faible",
       "redemarrage": true,
-      "expert": false,
-      "fiable": true,
+      "expert": true,
+      "fiable": false,
       "pageTweaks": true
     },
     {
@@ -536,8 +536,8 @@
       "impact": "leger",
       "risque": "moyen",
       "redemarrage": true,
-      "expert": false,
-      "fiable": true,
+      "expert": true,
+      "fiable": false,
       "pageTweaks": true
     },
     {
@@ -624,8 +624,8 @@
       "impact": "leger",
       "risque": "moyen",
       "redemarrage": true,
-      "expert": false,
-      "fiable": true,
+      "expert": true,
+      "fiable": false,
       "pageTweaks": true
     },
     {
@@ -783,6 +783,28 @@
       "pageTweaks": true
     },
     {
+      "id": "gamedvr_background_off",
+      "nom": {
+        "fr": "Couper l’enregistrement en arrière-plan",
+        "en": "Turn off background recording"
+      },
+      "court": {
+        "fr": "Coupe l’enregistrement continu de la Game Bar, souvent déjà coupé.",
+        "en": "Stops Game Bar background recording, often already off."
+      },
+      "famille": "Gaming",
+      "sousGroupe": {
+        "fr": "Jeu & capture",
+        "en": "Gaming & capture"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
       "id": "svc_dusm_off",
       "nom": {
         "fr": "Désactiver le service Data Usage (DusmSvc)",
@@ -843,7 +865,7 @@
       },
       "impact": "leger",
       "risque": "faible",
-      "redemarrage": false,
+      "redemarrage": true,
       "expert": false,
       "fiable": true,
       "pageTweaks": true
@@ -1284,8 +1306,8 @@
       "impact": "moyen",
       "risque": "moyen",
       "redemarrage": true,
-      "expert": false,
-      "fiable": true,
+      "expert": true,
+      "fiable": false,
       "pageTweaks": true
     },
     {
@@ -1525,7 +1547,7 @@
       },
       "impact": "leger",
       "risque": "faible",
-      "redemarrage": false,
+      "redemarrage": true,
       "expert": false,
       "fiable": true,
       "pageTweaks": true
@@ -1921,7 +1943,7 @@
       },
       "impact": "leger",
       "risque": "faible",
-      "redemarrage": false,
+      "redemarrage": true,
       "expert": false,
       "fiable": true,
       "pageTweaks": true
@@ -2263,8 +2285,8 @@
         "en": "Increase network card buffers"
       },
       "court": {
-        "fr": "Tampons réseau à 2048 : peut limiter les paquets perdus.",
-        "en": "Network buffers at 2048: can reduce dropped packets."
+        "fr": "Tampons réseau au maximum du pilote, 2048 au plus.",
+        "en": "Network buffers at the driver maximum, 2048 at most."
       },
       "famille": "Network",
       "sousGroupe": {
@@ -2361,7 +2383,7 @@
       },
       "impact": "moyen",
       "risque": "moyen",
-      "redemarrage": false,
+      "redemarrage": true,
       "expert": true,
       "fiable": false,
       "pageTweaks": true
@@ -2757,7 +2779,7 @@
       },
       "impact": "leger",
       "risque": "faible",
-      "redemarrage": false,
+      "redemarrage": true,
       "expert": false,
       "fiable": true,
       "pageTweaks": true
@@ -2779,7 +2801,7 @@
       },
       "impact": "leger",
       "risque": "faible",
-      "redemarrage": false,
+      "redemarrage": true,
       "expert": false,
       "fiable": true,
       "pageTweaks": true
