@@ -21,16 +21,7 @@ js: motion
       <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte mx-app mx-ecran gd-tweaks" role="group" aria-label="Le réglage dans l’app (exemple)">
-        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Timers &amp; horloges</p></div>
-        <div class="mx-tws">
-          <div class="mx-tw"><div><b>Désactiver le tick dynamique</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
-          <div class="mx-tw"><div><b>Tick d’horloge matériel forcé</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
-          <div class="mx-tw"><div><b>Synchronisation TSC améliorée</b><span class="mx-imps"><span class="mx-imp">Impact léger</span><span class="mx-imp">Expert</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · option de débogage selon Microsoft</p></div><i class="mx-sw" aria-hidden="true"></i></div>
-        </div>
-        <span class="mx-ex">exemple</span>
-      </div>
-      <p class="gd-vis-note">Pas de réglage « Désactiver le HPET » : ClutchX l’a retiré, il ne changeait rien sur presque tous les PC.</p>
+      <p class="gd-vis-note">Pas de réglage « Désactiver le HPET » ni d’option de démarrage de débogage : ClutchX les a retirés, ils ne changeaient rien sur presque tous les PC.</p>
     </div>
   </div>
 </section>
@@ -105,12 +96,12 @@ js: motion
     <p>Redémarre ensuite. Un message d’erreur sur une valeur absente veut simplement dire qu’elle n’était pas définie. Si le PC ne démarre plus, suis le <a href="reparation.html">guide de réparation</a> (point de restauration ou environnement de récupération).</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX regroupe ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
+    <p>ClutchX ne propose plus aucun de ces réglages :</p>
     <ul>
       <li><strong>Pas de réglage « Désactiver le HPET »</strong> : il ne changeait rien sur un PC qui ne forçait pas déjà le HPET, c’est-à-dire presque tous. ClutchX l’a retiré. S’il avait été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
-      <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick d’horloge matériel forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Synchronisation TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) restent disponibles à la main. Leur description dit qu’il s’agit d’options que Microsoft réserve au débogage, sans effet démontré en jeu. Elles sont classées impact léger, Expert, redémarrage requis, et ne font partie d’<strong>aucun pack</strong>.</li>
+      <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick d’horloge matériel forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Synchronisation TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) ont aussi été retirés : ce sont des options que Microsoft réserve au débogage, sans effet démontré en jeu. Même chose : appliqués avec une ancienne version, <span class="ui">Historique</span> sait toujours les annuler.</li>
     </ul>
-    <p>Avant de les appliquer, ClutchX demande une confirmation, crée un point de restauration et enregistre la valeur d’origine lue ; si cette valeur ne peut pas être lue, le réglage est refusé. <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la configuration de démarrage d’avant. ClutchX ne désactive pas le HPET dans le BIOS ni dans le Gestionnaire de périphériques.</p>
+    <p>Pour un réglage appliqué avec une ancienne version, <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la configuration de démarrage d’avant, à partir de la valeur d’origine enregistrée à l’époque. ClutchX ne désactive pas le HPET dans le BIOS ni dans le Gestionnaire de périphériques.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">

@@ -22,11 +22,10 @@ js: motion
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200">
       <div class="mx-carte mx-app mx-ecran gd-tweaks" role="group" aria-label="Le réglage dans l’app (exemple)">
-        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Sécurité &amp; virtualisation (FPS)</p></div>
+        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Sécurité &amp; virtualisation</p></div>
         <div class="mx-tws">
           <div class="mx-tw"><div><b>Désactiver l’intégrité de la mémoire (HVCI)</b><span class="mx-imps"><span class="mx-imp mx-fort">Impact fort</span><span class="mx-imp">Expert</span><span class="mx-imp">Risque élevé</span></span><p>Dans aucun pack · redémarrage requis</p></div><i class="mx-sw" aria-hidden="true"></i></div>
           <div class="mx-tw"><div><b>Désactiver l’hyperviseur (VBS)</b><span class="mx-imps"><span class="mx-imp mx-fort">Impact fort</span><span class="mx-imp">Expert</span><span class="mx-imp">Risque élevé</span></span><p>Dans aucun pack · redémarrage requis</p></div><i class="mx-sw" aria-hidden="true"></i></div>
-          <div class="mx-tw"><div><b>Désactiver le mode sécurisé virtuel (VSM)</b><span class="mx-imps"><span class="mx-imp mx-fort">Impact fort</span><span class="mx-imp">Expert</span><span class="mx-imp">Risque élevé</span></span><p>Dans aucun pack · redémarrage requis</p></div><i class="mx-sw" aria-hidden="true"></i></div>
         </div>
         <span class="mx-ex">exemple</span>
       </div>
@@ -98,13 +97,12 @@ js: motion
     <p>Si Windows ne démarre plus correctement après avoir <em>activé</em> l’intégrité de la mémoire (cas rare, dû à un pilote incompatible), Microsoft décrit la récupération depuis l’environnement de récupération Windows : passer la valeur <code>Enabled</code> de la clé <code>HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity</code> à <code>0</code>, puis redémarrer. Le <a href="reparation.html">guide de réparation</a> explique comment atteindre cet environnement.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX propose ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Sécurité &amp; virtualisation (FPS)</span> :</p>
+    <p>ClutchX propose ces réglages dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Sécurité &amp; virtualisation</span> :</p>
     <ul>
       <li><strong>« Désactiver l’intégrité de la mémoire (HVCI) »</strong> : passe la valeur <code>Enabled</code> de l’intégrité de la mémoire à 0.</li>
-      <li><strong>« Désactiver l’hyperviseur (VBS) »</strong> : <code>bcdedit /set hypervisorlaunchtype off</code>.</li>
-      <li><strong>« Désactiver le mode sécurisé virtuel (VSM) »</strong> : <code>bcdedit /set vsmlaunchtype off</code>.</li>
+      <li><strong>« Désactiver l’hyperviseur (VBS) »</strong> : <code>bcdedit /set hypervisorlaunchtype off</code>. Sans hyperviseur, le mode sécurisé virtuel (VSM) ne démarre pas non plus : l’ancien réglage « Désactiver le mode sécurisé virtuel (VSM) » faisait doublon et a été retiré. S’il a été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
     </ul>
-    <p>Les trois sont classés <strong>Impact fort</strong>, <strong>Expert</strong>, avec <strong>risque élevé</strong> et <strong>redémarrage requis</strong>. Avant de les appliquer, ClutchX demande de cocher une case « j’ai compris » et crée un point de restauration. Ils ne font partie d’<strong>aucun pack</strong> : ni Latence, ni Stabilité, ni Performance. Pour les appliquer, il faut aller les chercher un par un dans <span class="ui">Optimisations</span>, et leur description rappelle que Vanguard et FACEIT peuvent exiger l’intégrité de la mémoire.</p>
+    <p>Les deux sont classés <strong>Impact fort</strong>, <strong>Expert</strong>, avec <strong>risque élevé</strong> et <strong>redémarrage requis</strong>. Avant de les appliquer, ClutchX demande de cocher une case « j’ai compris » et crée un point de restauration. Ils ne font partie d’<strong>aucun pack</strong> : ni Latence, ni Stabilité, ni Performance. Pour les appliquer, il faut aller les chercher un par un dans <span class="ui">Optimisations</span>, et leur description rappelle que Vanguard et FACEIT peuvent exiger l’intégrité de la mémoire.</p>
     <p>Chaque réglage garde l’état d’origine : un clic dans <span class="ui">Historique</span> le remet comme avant. En revanche, ClutchX <strong>ne détecte pas</strong> si tu joues à un jeu protégé par Vanguard ou FACEIT : c’est pour cela que ces réglages restent hors des packs, et c’est à toi de ne pas les activer dans ce cas. ClutchX ne modifie pas non plus le démarrage sécurisé ni le TPM. Attention toutefois : pour écrire dans le BIOS, sa page BIOS demande de couper le démarrage sécurisé, alors que Vanguard peut exiger qu’il reste actif.</p>
 
     <h2 id="faq">Questions fréquentes</h2>

@@ -24,8 +24,7 @@ js: motion
       <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
         <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Timers &amp; horloges</p></div>
         <div class="mx-tws">
-          <div class="mx-tw"><div><b>Résolution du timer à 0,5 ms</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Expert</span></span><p>Packs Latence, Stabilité, Performance · tant que ClutchX est ouvert</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
-          <div class="mx-tw"><div><b>Requêtes globales de résolution du timer</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Redémarrage</span></span><p>Packs Latence, Performance · GlobalTimerResolutionRequests à 1</p></div><i class="mx-sw mx-on" data-pas="2" aria-hidden="true"></i></div>
+          <div class="mx-tw"><div><b>Requêtes globales de résolution du timer</b><span class="mx-imps"><span class="mx-imp">Impact moyen</span><span class="mx-imp">Redémarrage</span></span><p>Dans aucun pack · GlobalTimerResolutionRequests à 1</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
         </div>
         <span class="mx-ex">exemple</span>
       </div>
@@ -110,13 +109,12 @@ js: motion
     <p>Si la valeur n’existait pas avant, supprime-la : <code>reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" /v GlobalTimerResolutionRequests /f</code>, puis redémarre. Pour un utilitaire de timer, il suffit de le fermer : la demande disparaît avec lui.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX propose deux réglages liés dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
+    <p>ClutchX propose un réglage dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Timers &amp; horloges</span> :</p>
     <ul>
-      <li><strong>« Résolution du timer à 0,5 ms »</strong> : ClutchX demande un timer à 0,5 ms tant qu’il est ouvert, et la redemande à chaque lancement. Classé Impact moyen, Expert, sans redémarrage. Il fait partie des packs <strong>Latence</strong>, <strong>Stabilité</strong> et <strong>Performance</strong>.</li>
-      <li><strong>« Requêtes globales de résolution du timer »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé Impact moyen, non expert, redémarrage requis. Il fait partie des packs <strong>Latence</strong> et <strong>Performance</strong>.</li>
+      <li><strong>« Requêtes globales de résolution du timer »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé non expert, redémarrage requis, dans aucun pack : la clé n’est pas documentée par Microsoft, son effet reste à mesurer sous Windows 11. Elle ne fait rien seule : il faut qu’un programme demande un timer plus fin.</li>
+      <li>L’ancien réglage <strong>« Résolution du timer à 0,5 ms »</strong>, qui faisait cette demande tant que ClutchX était ouvert, a été retiré : sous Windows 10 récent il ne profitait pas aux autres programmes, et son coût en énergie n’était pas justifié. S’il était actif, <span class="ui">Historique</span> sait toujours l’annuler.</li>
     </ul>
-    <p>La description dans l’app le dit elle-même : depuis Windows 10 2004, la demande à 0,5 ms ne profite aux jeux que si les requêtes globales sont aussi activées, et seulement sous Windows 11. Sous Windows 10 récent, le premier réglage seul a donc peu d’effet sur un autre programme. Et comme pour la clé elle-même, l’étiquette « Impact moyen » est le classement interne de l’app, pas un gain garanti ; rappelons aussi que la clé n’est pas documentée par Microsoft.</p>
-    <p>Les deux réglages sont réversibles : fermer ClutchX ou annuler le réglage arrête la demande de timer, et <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur de registre d’origine.</p>
+    <p>Le réglage est réversible : <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur de registre d’origine.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">
