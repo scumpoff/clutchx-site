@@ -210,7 +210,7 @@ Pièces : `.mx-ecran` (fond de page de l’app), `.mx-pt` (titre de page + trait
 </div>
 ```
 
-**A10 · mode jeu** (`data-app="overlay"`) : `.mx-ov` (340 px, coin taillé de 12 px, ombre), en-tête `.mx-ov-h` (logo, « Mode jeu », `.mx-ov-live` « En direct », `.mx-ov-ag` « Agrandir »), ping `.mx-ov-ping`, grille `.mx-ov-g` (Processeur, Carte graphique, Temp. processeur, Temp. carte graphique), rappel `.mx-ov-k`. Chaque valeur `data-direct-v="34" data-ecart="7" data-suffixe=" %"` bouge chaque seconde autour de sa base (`data-periode="2"` pour le ping, comme l’app), seulement à l’écran et onglet visible ; fixe en mode calme. **Jamais d’images par seconde** : l’app n’en mesure pas. À poser par-dessus une image de jeu (positionnement laissé à la page).
+**A10 · overlay de mesures** (`data-app="overlay"`, ancien « mode jeu ») : `.mx-ov` (360 px, coin taillé de 12 px, ombre), en-tête `.mx-ov-h` (logo, « Overlay de mesures », `.mx-ov-live` « En direct », `.mx-ov-ag` « Agrandir »), ping Internet `.mx-ov-ping` (« ms · ping Internet (1.1.1.1) »), grille `.mx-ov-g` (Processeur, Carte graphique, Fréq. processeur, Temp. carte graphique), rappel `.mx-ov-k`. Chaque valeur `data-direct-v="34" data-ecart="7" data-suffixe=" %"` bouge chaque seconde autour de sa base (`data-periode="2"` pour le ping, comme l’app), seulement à l’écran et onglet visible ; fixe en mode calme. **Jamais d’images par seconde** : l’app n’en mesure pas. À poser par-dessus une image de jeu (positionnement laissé à la page).
 
 ---
 

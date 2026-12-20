@@ -364,7 +364,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-hl.mx-annule .mx-chip{background:#222;color:var(--mx-ink3)}
 @media (max-width:560px){.mx-hl time{display:none}.mx-hl .mx-chip{display:none}}
 
-/* ───────────── A8 à A11 · écrans de l'app reconstitués (Manette, Souris & clavier, mode jeu, carte Pack) ─────────────
+/* ───────────── A8 à A11 · écrans de l'app reconstitués (Manette, Souris & clavier, overlay de mesures, carte Pack) ─────────────
    Pièces communes : en-tête de page, interrupteur taillé, puces d'impact, carte de réglage compacte, onde d'activation.
    Les éléments [data-pas="n"] passent de leur état « avant » (texte data-avant, classe mx-on inversée) à l'état écrit
    dans le HTML, étape par étape, quand le bloc data-app se joue. */
@@ -414,8 +414,8 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-vit>span.mx-on small{color:#111}
 .mx-big-d{margin-left:auto;font-size:30px;font-weight:750;letter-spacing:-.02em}
 @media (max-width:760px){.mx-stats{grid-template-columns:1fr}.mx-stats>div+div{box-shadow:inset 0 1px 0 var(--mx-ln)}.mx-acts,.mx-tws{grid-template-columns:1fr}.mx-vit{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* A10 · mode jeu (Ctrl + Maj + F) : petite fenêtre au-dessus du jeu, mesures en direct, sans compteur d'images */
-.mx-ov{width:340px;max-width:100%;padding:16px 18px;background:rgba(22,22,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));filter:drop-shadow(0 24px 40px rgba(0,0,0,.6));font:400 13px/1.35 var(--mx-f);color:var(--mx-ink)}
+/* A10 · overlay de mesures (Ctrl + Maj + F, ancien « mode jeu ») : petite fenêtre au-dessus du jeu, mesures en direct, sans compteur d'images */
+.mx-ov{width:360px;max-width:100%;padding:16px 18px;background:rgba(22,22,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));filter:drop-shadow(0 24px 40px rgba(0,0,0,.6));font:400 13px/1.35 var(--mx-f);color:var(--mx-ink)}
 .mx-ov-h{display:flex;align-items:center;gap:10px}
 .mx-ov-h img,.mx-ov-h svg{width:22px;height:22px}
 .mx-ov-h b{font-size:13px;font-weight:600}

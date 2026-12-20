@@ -419,7 +419,7 @@ body.fxkeys .fxkhint{opacity:1;transform:translateX(-50%)}.fxkhint b{color:var(-
 .win2>.topb,.win2>.body{transform-origin:92% 4%}
 .win2.fxmini>.topb,.win2.fxmini>.body{transform:scale(.22);opacity:0;filter:blur(6px);transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .45s,filter .45s;pointer-events:none}
 .win2.fxmini{background:radial-gradient(900px 600px at 30% 60%,#141414,#060606)!important}
-.fxw{position:absolute;top:22px;right:22px;z-index:65;width:340px;white-space:nowrap;background:rgba(22,22,22,.92);backdrop-filter:blur(20px) saturate(0);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6);padding:16px 18px;
+.fxw{position:absolute;top:22px;right:22px;z-index:65;width:360px;white-space:nowrap;background:rgba(22,22,22,.92);backdrop-filter:blur(20px) saturate(0);border-radius:22px;box-shadow:0 30px 70px rgba(0,0,0,.6);padding:16px 18px;
   opacity:0;transform:scale(.7);transform-origin:top right;transition:opacity .3s .25s,transform .45s cubic-bezier(.3,1.3,.5,1) .2s;pointer-events:none}
 .win2.fxmini .fxw{opacity:1;transform:none;pointer-events:auto}.fxw .lg{width:22px;height:22px;border-radius:7px}
 .fxw .g4{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}.fxw .g4 span{font-size:11.5px;color:#8A8A84;display:block}.fxw .g4 b{font:700 17px var(--f)}
@@ -780,13 +780,13 @@ addEventListener('keydown',e=>{if(e.key==='Control'||e.key==='Meta'){clearTimeou
 addEventListener('keyup',e=>{if(e.key==='Control'||e.key==='Meta'){clearTimeout(kt); FX4.keys(false);}}); addEventListener('blur',()=>FX4.keys(false));
 /* 5. mode jeu compact */
 const tr=$('.topb .tr');
-if(tr&&bell){const gb=document.createElement('span'); gb.className='rb fxgamebtn'; gb.title='Mode jeu'; gb.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#B5B5AE" stroke-width="1.8" stroke-linecap="round"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1 5A3 3 0 0 0 4.7 17c.9 0 1.7-.5 2.2-1.2L8 14h8l1.1 1.8c.5.7 1.3 1.2 2.2 1.2a3 3 0 0 0 2.9-3.8l-1-5A4 4 0 0 0 17.3 5z"/></svg>';
+if(tr&&bell){const gb=document.createElement('span'); gb.className='rb fxgamebtn'; gb.title='Overlay de mesures'; gb.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#B5B5AE" stroke-width="1.8" stroke-linecap="round"><path d="M6 9h4M8 7v4M15 10h.01M18 8h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2l-1 5A3 3 0 0 0 4.7 17c.9 0 1.7-.5 2.2-1.2L8 14h8l1.1 1.8c.5.7 1.3 1.2 2.2 1.2a3 3 0 0 0 2.9-3.8l-1-5A4 4 0 0 0 17.3 5z"/></svg>';
   gb.style.cssText='display:flex;align-items:center;justify-content:center'; tr.insertBefore(gb,bell);
   const logo=getComputedStyle($('.topb .br span')).backgroundImage;
   const w=document.createElement('div'); w.className='fxw';
-  w.innerHTML=`<div class="row" style="gap:10px"><span class="lg"></span><b style="font:600 13px var(--f)">Mode jeu</b><span class="chip" style="height:22px"><span class="dot"></span>En direct</span><span class="btn gh fxbig" style="margin-left:auto;height:28px">Agrandir</span></div>
-   <div class="row" style="align-items:baseline;gap:8px;margin-top:14px"><b class="fps" style="font:700 44px/1 var(--f);letter-spacing:-.03em">12</b><span class="mut3" style="font-size:13px">ms de ping</span></div>
-   <div class="g4"><div><span>Latence système</span><b class="w1">0,11 %</b></div><div><span>Charge processeur</span><b class="w2">38 %</b></div><div><span>Processeur</span><b class="w3">61 °C</b></div><div><span>Carte graphique</span><b class="w4">68 °C</b></div></div>
+  w.innerHTML=`<div class="row" style="gap:10px"><span class="lg"></span><b style="font:600 13px var(--f)">Overlay de mesures</b><span class="chip" style="height:22px"><span class="dot"></span>En direct</span><span class="btn gh fxbig" style="margin-left:auto;height:28px">Agrandir</span></div>
+   <div class="row" style="align-items:baseline;gap:8px;margin-top:14px"><b class="fps" style="font:700 44px/1 var(--f);letter-spacing:-.03em">12</b><span class="mut3" style="font-size:13px">ms · ping Internet (1.1.1.1)</span></div>
+   <div class="g4"><div><span>Processeur</span><b class="w2">38 %</b></div><div><span>Carte graphique</span><b class="w1">88 %</b></div><div><span>Fréq. processeur</span><b class="w3">4,6 GHz</b></div><div><span>Temp. carte graphique</span><b class="w4">68 °C</b></div></div>
    <div class="mut3" style="font-size:11.5px;margin-top:14px">Ctrl + Maj + F pour masquer · reste au-dessus du jeu</div>`;
   const lgE=$('.lg',w); lgE.style.backgroundImage=logo; lgE.style.backgroundSize='cover'; lgE.style.flex='none'; win.appendChild(w); const bg=document.createElement('div'); bg.className='fxgame-bg'; bg.textContent='Ton jeu reste au premier plan. ClutchX veille dans le coin.'; win.appendChild(bg);
   let iv; FX4.mini=on=>{win.classList.toggle('fxmini',on); clearInterval(iv); if(on&&!ST) iv=setInterval(()=>{const f=$('.fps',w); f.textContent=Math.round(11+Math.random()*3); f.classList.remove('fxtick'); void f.offsetWidth; f.classList.add('fxtick'); $('.w2',w).textContent=Math.round(34+Math.random()*8)+' %';},1000);};

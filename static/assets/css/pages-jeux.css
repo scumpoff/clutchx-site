@@ -106,7 +106,7 @@ html.mx-calme .j3-cartes .mx-pack .mx-toast{display:none}
 .j3-non li{position:relative;padding-left:20px;font-size:14.5px;color:var(--ink2)}
 .j3-non li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--ink3)}
 .j3-non .btns{margin-top:16px}
-/* mode jeu posé sur le visuel du jeu */
+/* overlay de mesures posé sur le visuel du jeu */
 .j3-ov{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(40px,6vw,64px);min-height:420px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:24px;padding:28px;clip-path:var(--cut16);box-shadow:inset 0 0 0 1px var(--ln2);background:#000}
 .j3-ov>.j3-fond{position:absolute;inset:0;z-index:-1}
 .j3-ov>.j3-fond img{width:100%;height:100%;object-fit:cover;filter:brightness(.42)}

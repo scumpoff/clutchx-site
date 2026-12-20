@@ -601,7 +601,7 @@
       if (prep) return;
       pas.forEach(function (x) { plus_tard(el, function () { fin(x); }, 500 + (nb(x.getAttribute('data-pas')) - 1) * cad); });
     },
-    // A10 · mode jeu : les mesures bougent chaque seconde (le ping toutes les 2 s), seulement à l'écran et onglet visible
+    // A10 · overlay de mesures : les mesures bougent chaque seconde (le ping toutes les 2 s), seulement à l'écran et onglet visible
     overlay: function (el, prep) {
       $$('[data-direct-v]', el).forEach(function (v) {
         if (!v.hasAttribute('data-init')) v.setAttribute('data-init', v.textContent);
