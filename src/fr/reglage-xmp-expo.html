@@ -96,19 +96,19 @@ js: motion
     <p>ClutchX aide de deux façons, sans rien changer à ton insu :</p>
     <ul>
       <li><strong>Détection</strong> : la page <span class="ui">Diagnostic</span> › <span class="ui">Ma configuration</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart atteint 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
-      <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX peut écrire ce réglage lui-même, après une sauvegarde du BIOS, uniquement avec les droits administrateur et si le démarrage sécurisé (Secure Boot) est désactivé (le couper peut déclencher BitLocker : garde ta clé de récupération sous la main) ; un <span class="ui">mode simulation</span> montre ce qui serait changé sans rien écrire. Sur les autres cartes, la page affiche les étapes à suivre à la main.</li>
+      <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX lit la valeur actuelle (« Profile1 » vaut « Profile 1 ») ; il n’écrit rien dans le BIOS : tu actives le profil toi-même dans l’UEFI, puis tu testes la stabilité, car c’est un overclocking mémoire. Sur les autres cartes, la page affiche le même guide.</li>
     </ul>
-    <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage ; la page BIOS permet de restaurer une sauvegarde si besoin.</p>
+    <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage. Si le PC ne démarre plus, remets le profil sur <span class="ui">Auto</span> ou fais un reset CMOS.</p>
 
     <div class="gd-dans">
       <div>
         <span class="gd-k">Dans ClutchX</span>
         <h3>Le profil, au bon endroit.</h3>
-        <p>La page BIOS liste « Memory Profile (XMP / DOCP / EXPO) » avec la valeur recommandée et l’emplacement habituel. Un mode simulation montre ce qui serait changé sans rien écrire.</p>
+        <p>La page BIOS liste « Memory Profile (XMP / DOCP / EXPO) » avec la valeur lue, la valeur recommandée et l’emplacement habituel. Elle n’écrit rien : tu changes le réglage toi-même dans l’UEFI.</p>
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
-        <img src="{{r}}assets/img/app-bios-720.jpg" srcset="{{r}}assets/img/app-bios-720.jpg 720w, {{r}}assets/img/app-bios.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran BIOS de ClutchX : mode simulation activé, plateforme détectée, sauvegardes BIOS et réglages par catégorie" width="720" height="450" loading="lazy">
+        <img src="{{r}}assets/img/app-bios-720.jpg" srcset="{{r}}assets/img/app-bios-720.jpg 720w, {{r}}assets/img/app-bios.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran BIOS de ClutchX : plateforme détectée et réglages par catégorie" width="720" height="450" loading="lazy">
         <figcaption>L’écran BIOS, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
       </figure>
     </div>

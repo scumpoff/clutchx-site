@@ -48,7 +48,7 @@ L’Historique de ClutchX : chaque changement est daté et annulable. Capture d�
 
 Aucun pack ne coupe les protections de Windows : isolation du noyau, protections contre Spectre, hyperviseur. Ces réglages ne s’appliquent qu’à la main, un par un, avec un avertissement. Certains jeux, avec leur anti-triche, peuvent même exiger ces protections : la page [Isolation du noyau](/guides/reglages/isolation-noyau/) explique le compromis.
 
-Le module BIOS fonctionne à part : il démarre en mode simulation, te montre chaque changement avant de l’écrire et fait une sauvegarde avant chaque écriture.
+Le module BIOS fonctionne à part : il est en lecture seule. Il lit tes réglages, explique chacun et te dit où le changer toi-même dans l’UEFI, sans rien écrire dans ton BIOS.
 
 ## Et si l’app ne s’ouvre plus ?
 

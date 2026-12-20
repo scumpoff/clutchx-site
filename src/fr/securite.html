@@ -1,6 +1,6 @@
 <!--
 title: Sécurité et méthode : ce que ClutchX fait de ton PC
-description: Sauvegarde avant chaque changement, retour arrière depuis l’Historique, protections de Windows jamais coupées par un pack, BIOS en mode simulation, étiquettes d’impact et de risque, aucun gain de FPS promis : notre méthode.
+description: Sauvegarde avant chaque changement, retour arrière depuis l’Historique, protections de Windows jamais coupées par un pack, BIOS en lecture seule, étiquettes d’impact et de risque, aucun gain de FPS promis : notre méthode.
 nav: trust
 alt: security.html
 css: motion, securite
@@ -91,19 +91,19 @@ js: motion
   <div class="sx-w sx-deux">
     <div>
       <span class="sx-k"><b>03</b>Pilotes et BIOS</span>
-      <h2 id="t-bios" data-titre>Essaie <em>sans rien écrire.</em></h2>
+      <h2 id="t-bios" data-titre>Le BIOS, <em>en lecture seule.</em></h2>
       <p data-apparition>Pour mesurer la latence des pilotes et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
-      <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire et écrire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si tu n’es pas sûr de toi, laisse-le de côté : tout le reste de l’app fonctionne sans lui. Pour écrire dans le BIOS depuis Windows, le démarrage sécurisé (Secure Boot) doit être désactivé : ClutchX ne le coupe pas lui-même. Couper Secure Boot peut déclencher BitLocker : garde ta clé de récupération sous la main. Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent l’exiger : si tu y joues, garde la page BIOS en lecture et fais tes réglages à la main dans le BIOS.</p>
+      <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si Windows bloque ce pilote (intégrité de la mémoire, Smart App Control), ClutchX te le dit et ne te demande pas de couper ces protections. ClutchX ne modifie pas ton BIOS : il lit tes réglages, explique chacun et te guide pour le changer toi-même dans l’UEFI. Tu n’as pas besoin de couper le démarrage sécurisé (Secure Boot), que Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent exiger.</p>
       <ol class="sx-pas" data-cascade="140">
-        <li><span>1</span><div><b>Mode simulation au démarrage</b>Tu vois chaque changement avant qu’il soit écrit.</div></li>
-        <li><span>2</span><div><b>Sauvegarde avant chaque écriture</b>L’état d’avant est gardé.</div></li>
+        <li><span>1</span><div><b>Lecture seule</b>Rien n’est écrit dans ton BIOS depuis l’app.</div></li>
+        <li><span>2</span><div><b>Guide pas à pas</b>Menu, nom de l’option et valeur conseillée, pour chaque réglage.</div></li>
         <li><span>3</span><div><b>Facultatif</b>Rien ne t’oblige à l’ouvrir.</div></li>
       </ol>
     </div>
     <div data-apparition="coupe"><div class="mx-carte sx-essai">
-      <div class="sx-essai-l"><div><b>Mode simulation</b><small>Activé : rien n’est écrit dans le BIOS</small></div><i class="mx-sw mx-on" aria-hidden="true"></i></div>
-      <div class="sx-essai-v"><small>Changement demandé</small><b>Global C-State Control → Disabled</b><span>Aperçu seulement : rien n’est écrit.</span></div>
-      <div class="sx-essai-v"><small>Hors mode simulation, avant d’écrire</small><b>Sauvegarde du BIOS</b><span>Faite à chaque écriture.</span></div>
+      <div class="sx-essai-l"><div><b>Lecture seule</b><small>ClutchX n’écrit rien dans ton BIOS</small></div></div>
+      <div class="sx-essai-v"><small>Valeur lue</small><b>Fast Boot : Disabled</b><span>Conseillé : Enabled.</span></div>
+      <div class="sx-essai-v"><small>Où le changer</small><b>UEFI : Boot ▸ Fast Boot</b><span>Tu le changes toi-même, puis tu enregistres.</span></div>
       <span class="mx-ex">exemple</span>
     </div></div>
   </div>
