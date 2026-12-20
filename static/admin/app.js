@@ -201,7 +201,7 @@
       for (const f of totp) await auth(`factors/${f.id}`, { methode: "DELETE", jeton }).catch(() => {});
       const e = await auth("factors", { jeton, corps: { factor_type: "totp", friendly_name: `Console ClutchX ${new Date().toISOString().slice(0, 16)}`, issuer: "ClutchX" } });
       facteurEnCours = e.id;
-      $("#i-qr").src = e.totp.qr_code;
+      $("#i-qr").src = imageQr(e.totp.qr_code);
       $("#i-secret").textContent = e.totp.secret;
       formulaire("#f-inscription-mfa");
       $("#i-code").value = "";
@@ -209,6 +209,19 @@
     } catch (e) {
       messageConnexion(e.message);
     }
+  }
+
+  // Supabase renvoie « data:image/svg+xml;utf-8,<svg…> » sans encodage : le « # » des couleurs
+  // coupe l'adresse et l'image ne s'affiche pas. On ré-encode le SVG proprement.
+  function imageQr(q) {
+    if (!q) return "";
+    let svg = q;
+    if (q.startsWith("data:")) {
+      svg = q.slice(q.indexOf(",") + 1);
+      if (!svg.trimStart().startsWith("<")) { try { svg = decodeURIComponent(svg); } catch { return q; } }
+    }
+    if (!svg.trimStart().startsWith("<")) return q;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
 
   async function validerCode(code) {
