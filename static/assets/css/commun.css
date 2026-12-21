@@ -229,10 +229,8 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .mx-scene-visuel::after,.cm .ex-cadre::after,.cm .ux .vitrine .vue::before{background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
 .cm .ux .geant::after{content:none}
 
-/* Fiche « BIOS en lecture seule » (_partiels/<langue>/bios-lecture.html) : remplace la capture de l'ancienne
-   page BIOS, qui montrait l'écriture. À retirer quand une capture de la page actuelle sera prise. */
+/* Fiche « BIOS en lecture seule » (_partiels/fr/bios-lecture.html) : exemple du profil mémoire, page XMP / EXPO. */
 .bios-lu{width:100%;aspect-ratio:16/10;background:#101010;clip-path:var(--cut16);outline:1px solid rgba(255,255,255,.1);outline-offset:-1px;color:#f4f4f4;container-type:inline-size}
-.mx-scene-visuel .bios-lu{height:100%;aspect-ratio:auto}
 .vue>div{position:absolute;inset:0}
 .bios-lu>div{height:100%;box-sizing:border-box;padding:4.5cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw;position:relative}
 .cm .bios-lu p{margin:0;max-width:none;font-size:clamp(12px,2.7cqw,20px);font-weight:600;color:#f4f4f4;line-height:1.3}
