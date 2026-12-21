@@ -492,30 +492,6 @@
 
   // composants : chacun sait se remettre à zéro et se jouer
 
-  // A11 · data-actif="latence|stabilite|performance" sur la carte Pack : choisit le pack actif à l'arrivée
-  // (lignes repérées par data-pack) ; data-depart choisit celui qui était actif avant la bascule
-  function packsCfg(el) {
-    var actif = el.getAttribute('data-actif'); if (!actif) return;
-    var rows = $$('[data-pack]', el), depart = el.getAttribute('data-depart'), cle = actif + '>' + depart;
-    if (el._pkCfg === cle || !rows.length) return;
-    el._pkCfg = cle;
-    if (!depart || depart === actif) {
-      depart = '';
-      rows.some(function (r) { var k = r.getAttribute('data-pack'); if (k !== actif) { depart = k; return true; } });
-    }
-    rows.forEach(function (r) {
-      var k = r.getAttribute('data-pack'), sub = r.querySelector('small'), bas = r.querySelector('.mx-pk-bas'), on = k === actif, avant = k === depart;
-      [r, sub, bas].forEach(function (x) { if (x) { x.removeAttribute('data-pas'); x.removeAttribute('data-avant'); x.removeAttribute('data-appui'); x.classList.remove('mx-appuie', 'mx-onde'); x._mxFin = null; } });
-      r.classList.toggle('mx-on', on);
-      if (sub) sub.textContent = on ? 'actif · redémarrage' : 'redémarrage';
-      if (on || avant) {
-        r.setAttribute('data-pas', '2');
-        if (sub) { sub.setAttribute('data-pas', '2'); sub.setAttribute('data-avant', on ? 'redémarrage' : 'actif · redémarrage'); }
-      }
-      if (on && bas) { bas.setAttribute('data-pas', '1'); bas.setAttribute('data-appui', ''); }
-    });
-  }
-
   var overlays = [];
   var obsOv = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target._vis = e.isIntersecting; lanceOv(e.target); });
@@ -621,7 +597,6 @@
     stop(el);
     [el].concat($$('*', el)).forEach(function (x) { if (minuteurs.has(x)) stop(x); });
     var type = el.getAttribute('data-app');
-    if (type === 'packs') packsCfg(el);
     if (/^(manette|souris|packs)$/.test(type)) type = 'sequence';
     if (composants[type]) composants[type](el, prep);
     // primitives contenues : anneaux, compteurs, courbes, thermomètres (temporisés en cascade)

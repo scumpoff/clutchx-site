@@ -21,15 +21,16 @@ js: motion
       <p class="gd-meta" data-apparition data-delai="250"><span>14 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte mx-app mx-packs" data-app="packs" data-actif="stabilite" data-depart="latence" data-cadence="900" role="group" aria-label="Carte Pack de l’app (exemple)">
+      <div class="mx-carte mx-app mx-packs" data-app="packs" data-cadence="900" role="group" aria-label="Carte Pack de l’app (exemple)">
         <b class="mx-packs-t">Pack</b>
-        <div class="mx-pk" data-pack="latence"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><b>Latence</b><small>redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
-        <div class="mx-pk mx-on" data-pack="stabilite"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Stabilité</b><small>actif · redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
-        <div class="mx-pk" data-pack="performance"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 6.3L21 12l-6.4 2.7L12 21l-2.6-6.3L3 12l6.4-2.7z"/></svg></span><div><b>Performance</b><small>redémarrage</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas">Basculer</span></div>
-        <p>Un seul pack actif · point de restauration avant chaque pack.</p>
+        <div class="mx-pk mx-on" data-pas="2"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg></span><div><b>Jeu</b><small data-pas="2" data-avant="17 tweaks">actif</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas" data-pas="1" data-appui>Appliquer</span></div>
+        <div class="mx-pk"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><b>Réseau et latence</b><small>4 tweaks · redémarrage</small></div><span class="mx-ck"></span></div>
+        <div class="mx-pk"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><b>Tâches de fond</b><small>8 tweaks</small></div><span class="mx-ck mx-on"></span></div>
+        <div class="mx-pk"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18"/></svg></span><div><b>Jeux fenêtrés</b><small>2 tweaks</small></div><span class="mx-ck mx-on"></span></div>
+        <p>Un point de restauration avant chaque changement.</p>
         <span class="mx-ex">exemple</span>
       </div>
-      <p class="gd-vis-note">Les packs Latence et Stabilité regroupent une partie des réglages liés à la régularité.</p>
+      <p class="gd-vis-note">Le pack Jeu regroupe une partie des réglages liés à la régularité.</p>
     </div>
   </div>
 </section>
@@ -156,7 +157,7 @@ js: motion
     <ul>
       <li>L’<strong>Accueil</strong> affiche en permanence la charge DPC : le temps processeur pris par les pilotes. La page <strong>Charge DPC</strong> du Diagnostic la mesure en détail (temps DPC, temps d’interruptions), donne un verdict et compare avant et après un changement.</li>
       <li>La <strong>Surveillance</strong> montre la charge, la RAM et les températures en direct, et signale un bridage thermique.</li>
-      <li>La page <strong>Optimisations</strong> propose des réglages liés à la régularité, comme la planification GPU ou le Multi-Plane Overlay, chacun avec son niveau de risque et une explication. Les packs <strong>Latence</strong> et <strong>Stabilité</strong> de l’Accueil en regroupent une partie.</li>
+      <li>La page <strong>Optimisations</strong> propose des réglages liés à la régularité, comme la planification GPU ou le Multi-Plane Overlay, chacun avec son niveau de risque et une explication. Le <strong>pack Jeu</strong> de l’Accueil en regroupe une partie ; la planification GPU est dans son option « Réseau et latence », décochée d’office.</li>
       <li>Le <strong>Nettoyage</strong> permet de vider le cache de shaders si tu en as besoin, et de trier les applications au démarrage.</li>
       <li>Chaque réglage est sauvegardé avant d’être changé et annulable depuis l’<strong>Historique</strong> ; un point de restauration est créé avant les changements importants.</li>
     </ul>

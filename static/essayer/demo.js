@@ -76,19 +76,21 @@
     back: '<path d="M15 6l-6 6 6 6"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     temp: '<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
     gauge: '<circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M10 2h4"/>'
   };
   function ic(nom, taille) { return '<svg class="i" viewBox="0 0 24 24"' + (taille ? ' style="width:' + taille + 'px;height:' + taille + 'px"' : '') + '>' + IC[nom] + '</svg>'; }
   function icPath(d0) { return '<svg class="i" viewBox="0 0 24 24"><path d="' + esc(d0) + '"/></svg>'; }
   var IC_FAMILLE = { Cpu: 'chip', Perf: 'bolt', Memory: 'ram', Storage: 'disk', Power: 'plug', Interface: 'layers', Privacy: 'eye', Ads: 'eye', System: 'win', Gaming: 'pad' };
-  var IC_PACK = { Latency: 'bolt', Stability: 'shield', Performance: 'spark' };
+  var IC_OPTION = { network: 'globe', background: 'layers', windowed: 'win' };
   // Logotype « Clutch » + X rouge (design/logo-clutchx), seul usage décoratif du rouge.
   var LOGO = '<svg viewBox="180 18.48 44.64 34.72" aria-hidden="true"><path d="M180 18.48h14.88l7.5 8.6H187.5zM187.5 44.49h14.88l-7.5 8.71H180zM209.76 18.48h14.88l-14.88 17.42 14.88 17.3h-14.88l-14.88-17.3z"/></svg>';
   // Filigrane : le X seul, blanc, très discret.
   var X_FILIGRANE = '<path fill="#fff" d="M0 0h135l68 78H68zM68 236h135l-68 79H0zM270 0h135L270 158l135 157H270L135 158z"/>';
 
   // ── État de la simulation ──
-  var etat = { actifs: {}, pack: null, page: 'Dashboard', famille: null, plage: 1, toastVu: false };
+  // options : cases enregistrées avec le pack actif ; choix : cases changées et pas encore appliquées (null : aucune).
+  var etat = { actifs: {}, pack: null, options: null, choix: null, page: 'Dashboard', famille: null, plage: 1, toastVu: false };
   var parId = {};
   var PAGES_JOUABLES = { Dashboard: 1, Tweaks: 1, Monitoring: 1 };
 
@@ -112,7 +114,26 @@
     });
     return tot ? Math.round(pts * 100 / tot) : 0;
   }
-  function pack(cle) { return data.packs.filter(function (p) { return p.cle === cle; })[0]; }
+  // Le pack « Jeu » : un socle toujours compris et trois options à cocher (mêmes règles que DashboardPage).
+  function jeu() { return data.packs[0]; }
+  function optionsGardees() {
+    if (etat.pack) return etat.options;
+    var c = {}; jeu().options.forEach(function (o) { c[o.cle] = o.cochee; }); return c;
+  }
+  function choixActuel() { return etat.choix || optionsGardees(); }
+  function copie(c) { var r = {}; Object.keys(c).forEach(function (k) { r[k] = c[k]; }); return r; }
+  function memeChoix(a, b) { return jeu().options.every(function (o) { return !!a[o.cle] === !!b[o.cle]; }); }
+  function idsPack(choix) {
+    return jeu().options.reduce(function (l, o) { return choix[o.cle] ? l.concat(o.tweaks) : l; }, jeu().socle.slice());
+  }
+  // Réglages rendus parce que leur option vient d'être décochée.
+  function retires(choix) {
+    if (!etat.pack) return [];
+    var garde = idsPack(choix);
+    return idsPack(etat.options).filter(function (id) { return garde.indexOf(id) < 0 && actif(id); });
+  }
+  function redemarre(id) { return !!(parId[id] && parId[id].redemarrage); }
+  function attendRedemarrage(ids) { return ids.some(function (id) { return !actif(id) && redemarre(id); }); }
 
   // ── Construction de la fenêtre ──
   var win = document.getElementById('win');
@@ -267,8 +288,8 @@
           '<div class="seg" role="group">' + [t('RHome_Range1h'), t('RHome_Range10m'), t('RHome_RangeLive')].map(function (lib, i) { return '<button data-pl="' + i + '"' + (i === etat.plage ? ' class="on"' : '') + '>' + esc(lib) + '</button>'; }).join('') + '</div></div>' +
           '<div class="row" style="margin-top:8px;align-items:baseline;gap:18px"><div class="big" id="tmpV"></div><span class="mut" id="tmpS"></span></div>' +
           '<div class="chart" style="top:150px" id="tmpC"></div></section>' +
-        '<section class="c packs"><div class="h2" style="margin-bottom:12px">' + esc(t('RHome_PackTitle')) + '</div><div id="pks"></div>' +
-          '<p class="mut3" style="font-size:12.5px;margin-top:12px">' + esc(t('RHome_PackFoot')) + '</p></section>' +
+        '<section class="c packs"><div class="h2" style="margin-bottom:8px">' + esc(t('RHome_PackTitle')) + '</div><div id="pks"></div>' +
+          '<p class="mut3" style="font-size:12.5px;margin-top:8px">' + esc(t('RHome_PackFoot')) + '</p></section>' +
       '</div>';
     ct.querySelectorAll('[data-pl]').forEach(function (b) {
       b.addEventListener('click', function () { etat.plage = +b.getAttribute('data-pl'); ct.querySelectorAll('[data-pl]').forEach(function (o) { o.classList.toggle('on', o === b); }); majAccueil(); });
@@ -314,19 +335,36 @@
   }
   function set(id, h) { var e = document.getElementById(id); if (e) e.innerHTML = h; }
 
-  function infoPack(p) {
-    var reboot = p.tweaks.some(function (id) { return parId[id] && parId[id].redemarrage; });
-    return f(t('RHome_PackTweaks'), p.tweaks.length) + (etat.pack === p.cle ? ' · ' + t('RHome_PackActiveLower') : reboot ? ' · ' + t('RHome_PackReboot') : '');
+  function infoOption(o) {
+    return f(t('RHome_PackTweaks'), o.tweaks.length) + (attendRedemarrage(o.tweaks) ? ' · ' + t('RHome_PackReboot') : '');
   }
   function packsAccueil() {
-    var h = '';
-    data.packs.forEach(function (p) {
-      h += '<div class="pk"><span class="tl">' + ic(IC_PACK[p.cle] || 'bolt', 16) + '</span><div><b>' + esc(x(p.nom)) + '</b><em>' + esc(infoPack(p)) + '</em></div><span class="sp"></span>' +
-        (etat.pack === p.cle ? '<span class="chip r">' + esc(t('RHome_ChipActive')) + '</span>' : '<button class="btn sec" data-pk="' + p.cle + '">' + esc(t('RHome_Switch')) + '</button>') + '</div>';
+    var p = jeu(), choix = choixActuel(), ids = idsPack(choix), change = !!etat.pack && !!etat.choix;
+    var reboot = etat.pack && !change ? ids.some(redemarre) : attendRedemarrage(ids) || retires(choix).some(redemarre);
+    var sous = [];
+    if (etat.pack) sous.push(t('RHome_PackActiveLower'));
+    if (reboot) sous.push(t('RHome_PackReboot'));
+    if (!sous.length) sous.push(f(t('RHome_PackTweaks'), ids.length));
+    var h = '<div class="pk" title="' + esc(x(p.desc)) + '"><span class="tl">' + ic('pad', 16) + '</span><div><b>' + esc(x(p.nom)) + '</b><em>' + esc(sous.join(' · ')) + '</em></div><span class="sp"></span>' +
+      (etat.pack && !change ? '<span class="chip r">' + esc(t('RHome_ChipActive')) + '</span>'
+        : '<button class="btn sec" data-pk>' + esc(change ? t('RHome_PackUpdate') : t('RHome_Switch')) + '</button>') + '</div>';
+    p.options.forEach(function (o) {
+      h += '<button class="pk op" role="checkbox" aria-checked="' + !!choix[o.cle] + '" data-op="' + o.cle + '" title="' + esc(x(o.desc)) + '"><span class="tl">' + ic(IC_OPTION[o.cle] || 'layers', 16) + '</span>' +
+        '<span><b>' + esc(x(o.nom)) + '</b><em>' + esc(infoOption(o)) + '</em></span><span class="sp"></span><i class="cs"></i></button>';
     });
     var el = document.getElementById('pks');
     el.innerHTML = h;
-    el.querySelectorAll('[data-pk]').forEach(function (b) { b.addEventListener('click', function () { flux(3, b.getAttribute('data-pk')); }); });
+    var b = el.querySelector('[data-pk]');
+    if (b) b.addEventListener('click', function () { flux(3); });
+    el.querySelectorAll('[data-op]').forEach(function (o) {
+      o.addEventListener('click', function () {
+        var c = copie(choixActuel()), k = o.getAttribute('data-op');
+        c[k] = !c[k];
+        etat.choix = memeChoix(c, optionsGardees()) ? null : c;
+        packsAccueil();
+        document.querySelector('#pks [data-op="' + k + '"]').focus();
+      });
+    });
   }
 
   // ── Tweaks ──
@@ -404,11 +442,10 @@
   function colonne() {
     var pa = document.getElementById('pa'), rec = document.getElementById('rec');
     if (!pa) return;
-    var p = etat.pack && pack(etat.pack);
-    if (p) {
-      var nr = p.tweaks.filter(function (id) { return parId[id] && parId[id].redemarrage; }).length;
+    if (etat.pack) {
+      var p = jeu(), ids = idsPack(etat.options), nr = ids.filter(redemarre).length;
       pa.innerHTML = '<span class="chip" style="align-self:flex-start">' + esc(t('ROpt_PackActive')) + '</span><h3>' + esc(x(p.nom)) + '</h3>' +
-        '<p>' + esc(f(t('ROpt_PackCount'), p.tweaks.length)) + ' · ' + esc(nr === 0 ? t('ROpt_PackNoReboot') : f(nr === 1 ? t('ROpt_PackRebootOne') : t('ROpt_PackRebootMany'), nr)) + '</p>' +
+        '<p>' + esc(f(t('ROpt_PackCount'), ids.length)) + ' · ' + esc(nr === 0 ? t('ROpt_PackNoReboot') : f(nr === 1 ? t('ROpt_PackRebootOne') : t('ROpt_PackRebootMany'), nr)) + '</p>' +
         '<button class="btn pri" id="chp">' + ic('layers', 15) + esc(t('ROpt_ChangePack')) + '</button>';
     } else {
       pa.innerHTML = '<span class="chip" style="align-self:flex-start">' + esc(t('ROpt_PackActive')) + '</span><h3>' + esc(t('ROpt_PackNone')) + '</h3>' +
@@ -500,7 +537,7 @@
   }
 
   // ── Application simulée (point de restauration, puis tweak par tweak) ──
-  function appliquer(ids, titre, fini) {
+  function appliquer(ids, titre, fini, nRetires) {
     var dlg = ouvrir('<h2>' + esc(titre) + '</h2><div class="an"><span id="apl">' + esc(t('RHome_RestorePointRunning')) + '</span><div class="bar"><i id="apb" style="width:0"></i></div></div>', false);
     var i = 0, n = ids.length, pas = REDUIT ? 0 : Math.max(25, Math.min(70, 1600 / Math.max(1, n)));
     setTimeout(function suivant() {
@@ -512,7 +549,7 @@
         setTimeout(suivant, pas);
       } else {
         fermer(dlg);
-        toast(f(n === 1 ? t('ROpt_AppliedOne') : t('ROpt_AppliedMany'), n), d('fin'));
+        toast(nRetires ? f(t('RHome_PackDoneToast'), titre, n, nRetires) : f(n === 1 ? t('ROpt_AppliedOne') : t('ROpt_AppliedMany'), n), d('fin'));
         if (fini) fini();
         rafraichir();
       }
@@ -531,9 +568,9 @@
     dlg.querySelector('#go').addEventListener('click', function () { fermer(dlg); appliquer(ids, f(t('ROpt_CascadeTitle'), portee)); });
   }
 
-  // ── « Optimiser mon PC » : analyse, choix du pack, vérification, comme dans l'app ──
-  function flux(etape, cle) {
-    var choix = cle || null;
+  // ── « Optimiser mon PC » : analyse, choix des options, vérification, comme dans l'app ──
+  function flux(etape) {
+    var choix = copie(choixActuel());
     var coches = {};
     var dlg = ouvrir('', true);
     function etapes(n) {
@@ -549,72 +586,71 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { var b = document.getElementById('anb'); if (b) b.style.width = '100%'; }); });
       setTimeout(function () { if (dlg.isConnected) e2(); }, REDUIT ? 300 : 1500);
     }
+    function kv(cle, val) { return '<div class="kv"><span>' + esc(cle) + '</span><b>' + esc(val) + '</b></div>'; }
     function e2() {
-      var actuel = etat.pack ? t('RHome_FlowActivePrefix') + x(pack(etat.pack).nom) + t('RHome_FlowActiveSuffix') : t('RHome_FlowNoActive');
-      var h = tete(2) + '<div><div class="h2">' + esc(t('RHome_FlowChooseTitle')) + '</div><p class="mut" style="margin-top:4px">' + esc(t('RHome_FlowChooseSub')) + '</p></div><div class="pks">';
-      data.packs.forEach(function (p) {
-        var reboot = p.tweaks.some(function (id) { return parId[id] && parId[id].redemarrage; });
-        var risque = p.tweaks.filter(function (id) { return parId[id] && parId[id].risque === 'eleve'; }).map(function (id) { return x(parId[id].nom); });
-        var ideal = p.cle === 'Latency' ? t('RHome_Ideal_Latency') : p.cle === 'Stability' ? t('RHome_Ideal_Stability') : t('RHome_Ideal_Performance');
-        h += '<button class="pkc' + (choix === p.cle ? ' sel' : '') + '" data-pk="' + p.cle + '" aria-pressed="' + (choix === p.cle) + '">' +
-          (etat.pack === p.cle ? '<span class="chip r" style="position:absolute;right:16px;top:16px">' + esc(t('RHome_ActiveNow')) + '</span>' : '') +
-          '<span class="tl" style="width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#2A2A2A">' + ic(IC_PACK[p.cle] || 'bolt', 16) + '</span>' +
-          '<h3>' + esc(x(p.nom)) + '</h3><p>' + esc(t('RHome_IdealFor')) + ' : ' + esc(ideal) + '</p><p>' + esc(x(p.desc)) + '</p>' +
-          '<div class="kv"><span>' + esc(t('RHome_KvTweaks')) + '</span><b>' + p.tweaks.length + '</b></div>' +
-          '<div class="kv"><span>' + esc(t('RHome_KvReboot')) + '</span><b>' + esc(reboot ? t('RHome_Yes') : t('RHome_No')) + '</b></div>' +
-          '<div class="kv"><span>' + esc(t('RHome_KvSecurity')) + '</span><b>' + esc(risque.length ? t('Risk_High') : t('RHome_None')) + '</b></div></button>';
+      var p = jeu(), ids = idsPack(choix);
+      var reboot = attendRedemarrage(ids) || retires(choix).some(redemarre);
+      var risque = ids.filter(function (id) { return parId[id] && parId[id].risque === 'eleve'; });
+      var actuel = etat.pack ? t('RHome_FlowActivePrefix') + x(p.nom) + t('RHome_FlowActiveSuffix') : t('RHome_FlowNoActive');
+      var h = tete(2) + '<div><div class="h2">' + esc(t('RHome_FlowChooseTitle')) + '</div><p class="mut" style="margin-top:4px">' + esc(t('RHome_FlowOptionsSub')) + '</p></div><div class="duo">' +
+        '<div class="pkc">' + (etat.pack ? '<span class="chip r" style="position:absolute;right:16px;top:16px">' + esc(t('RHome_ActiveNow')) + '</span>' : '') +
+          '<span class="tl">' + ic('pad', 16) + '</span><h3>' + esc(x(p.nom)) + '</h3><p>' + esc(x(p.desc)) + '</p>' +
+          kv(t('RHome_KvTweaks'), ids.length) + kv(t('RHome_KvReboot'), reboot ? t('RHome_Yes') : t('RHome_No')) +
+          kv(t('RHome_KvSecurity'), risque.length ? t('Risk_High') : t('RHome_None')) + '</div><div class="ops">';
+      p.options.forEach(function (o) {
+        h += '<button class="opc" role="checkbox" aria-checked="' + !!choix[o.cle] + '" data-op="' + o.cle + '"><span class="tl">' + ic(IC_OPTION[o.cle] || 'layers', 16) + '</span>' +
+          '<span><b>' + esc(x(o.nom)) + '</b><span>' + esc(x(o.desc)) + '</span><em>' + esc(infoOption(o)) + '</em></span><i class="cs"></i></button>';
       });
-      h += '</div><div class="pied"><span class="note">' + esc(actuel) + '</span><span class="sp"></span><button class="btn sec" data-x>' + esc(t('ROpt_Cancel')) + '</button><button class="btn pri" id="cont"' + (choix ? '' : ' disabled') + '>' + esc(t('RHome_Continue')) + '</button></div>';
+      h += '</div></div><div class="pied"><span class="note">' + esc(actuel) + '</span><span class="sp"></span><button class="btn sec" data-x>' + esc(t('ROpt_Cancel')) + '</button><button class="btn pri" id="cont">' + esc(t('RHome_Continue')) + '</button></div>';
       dlg.innerHTML = h;
-      dlg.querySelectorAll('[data-pk]').forEach(function (b) {
-        b.addEventListener('click', function () { choix = b.getAttribute('data-pk'); e2(); });
+      dlg.querySelectorAll('[data-op]').forEach(function (b) {
+        b.addEventListener('click', function () { var k = b.getAttribute('data-op'); choix[k] = !choix[k]; e2(); dlg.querySelector('[data-op="' + k + '"]').focus(); });
       });
       dlg.querySelector('#cont').addEventListener('click', e3);
       liaisons();
     }
+    // L'aperçu ne liste que ce qui reste à appliquer, comme dans l'app.
     function e3() {
-      var p = pack(choix);
       coches = {};
-      p.tweaks.forEach(function (id) { if (parId[id]) coches[id] = parId[id].risque !== 'eleve'; });
+      idsPack(choix).forEach(function (id) { if (parId[id] && !actif(id)) coches[id] = parId[id].risque !== 'eleve'; });
       rendre3();
     }
     function rendre3() {
-      var p = pack(choix);
-      var risque = p.tweaks.filter(function (id) { return parId[id] && parId[id].risque === 'eleve'; }).map(function (id) { return x(parId[id].nom); });
-      var ancien = etat.pack && etat.pack !== choix ? pack(etat.pack).tweaks.filter(function (id) { return p.tweaks.indexOf(id) < 0 && actif(id); }) : [];
+      var p = jeu(), liste = Object.keys(coches), ancien = retires(choix);
+      var risque = liste.filter(function (id) { return parId[id].risque === 'eleve'; }).map(function (id) { return x(parId[id].nom); });
+      var noms = p.options.filter(function (o) { return choix[o.cle]; }).map(function (o) { return x(o.nom); });
       var groupes = {}, ordre = [];
-      p.tweaks.forEach(function (id) {
-        var tw = parId[id]; if (!tw) return;
+      liste.forEach(function (id) {
+        var tw = parId[id];
         var fa = data.familles.filter(function (q) { return q.cle === tw.famille; })[0];
         var k = fa ? x(fa.nom) : (tw.sousGroupe ? x(tw.sousGroupe) : tw.famille);
         if (!groupes[k]) { groupes[k] = []; ordre.push(k); }
         groupes[k].push(tw);
       });
-      var n = Object.keys(coches).filter(function (id) { return coches[id]; }).length, m = Object.keys(coches).length;
+      var n = liste.filter(function (id) { return coches[id]; }).length, m = liste.length;
       var h = tete(3) + '<div class="row"><span class="mut">' + esc(t('RHome_FlowVerifyLabel')) + '</span><b style="font-size:15px">' + esc(x(p.nom)) + '</b><span class="sp"></span>' +
         '<span class="note">' + esc(t('RHome_KvRestorePoint')) + ' : ' + esc(t('RHome_KvRestorePointVal')) + '</span></div>' +
-        '<p class="note">' + esc(risque.length ? f(t('RHome_SecYes'), risque.join(', ')) : t('RHome_SecNone')) +
-        (ancien.length ? ' · ' + esc(f(t('RHome_KvToRevert'), x(pack(etat.pack).nom))) + ' : ' + ancien.length : '') + '</p><div class="chk">';
+        '<p class="note">' + esc(t('RHome_KvOptions')) + ' : ' + esc(noms.length ? noms.join(', ') : t('RHome_None')) + ' · ' + esc(risque.length ? f(t('RHome_SecYes'), risque.join(', ')) : t('RHome_SecNone')) +
+        (ancien.length ? ' · ' + esc(t('RHome_KvToRevert')) + ' : ' + ancien.length : '') + '</p>' +
+        (m || ancien.length ? '' : '<p class="mut">' + esc(f(t('Dash_AlreadyAppliedBody'), x(p.nom))) + '</p>') + '<div class="chk">';
       ordre.forEach(function (k) {
         var g = groupes[k], c = g.filter(function (tw) { return coches[tw.id]; }).length;
         h += '<div class="grp"><h4>' + esc(k) + '<span>' + c + '/' + g.length + '</span></h4>' + g.map(function (tw) {
-          return '<button class="ck" role="checkbox" aria-checked="' + !!coches[tw.id] + '" data-ck="' + tw.id + '"><i></i>' + esc(x(tw.nom)) +
+          return '<button class="ck" role="checkbox" aria-checked="' + !!coches[tw.id] + '" data-ck="' + tw.id + '"><i class="cs"></i>' + esc(x(tw.nom)) +
             (tw.risque === 'eleve' ? '<span class="chip a">' + esc(t('Risk_High')) + '</span>' : tw.redemarrage ? '<span class="chip">' + esc(t('ROpt_Reboot')) + '</span>' : '') + '</button>';
         }).join('') + '</div>';
       });
-      h += '</div><div class="pied"><span><b>' + n + '</b> ' + esc(f(t('RHome_PstSelectedOf'), m).trim()) + '</span><span class="sp"></span><button class="btn sec" data-x>' + esc(t('ROpt_Cancel')) + '</button>' +
-        '<button class="btn pri" id="apply"' + (n ? '' : ' disabled') + '>' + ic('check', 15) + esc(n === 1 ? t('RHome_PstApplyOne') : f(t('RHome_PstApplyN'), n)) + '</button></div>';
+      h += '</div><div class="pied">' + (m ? '<span><b>' + n + '</b> ' + esc(f(t('RHome_PstSelectedOf'), m).trim()) + '</span>' : '') + '<span class="sp"></span><button class="btn sec" data-x>' + esc(t('ROpt_Cancel')) + '</button>' +
+        '<button class="btn pri" id="apply"' + (n || ancien.length ? '' : ' disabled') + '>' + ic('check', 15) + esc(ancien.length || !n ? t('RHome_PackUpdate') : n === 1 ? t('RHome_PstApplyOne') : f(t('RHome_PstApplyN'), n)) + '</button></div>';
       dlg.innerHTML = h;
-      var ch = dlg.querySelector('.chk'), haut = ch.scrollTop;
       dlg.querySelectorAll('[data-ck]').forEach(function (b) {
-        b.addEventListener('click', function () { var id = b.getAttribute('data-ck'); coches[id] = !coches[id]; var s = dlg.querySelector('.chk').scrollTop; rendre3(); dlg.querySelector('.chk').scrollTop = s; });
+        b.addEventListener('click', function () { var id = b.getAttribute('data-ck'); coches[id] = !coches[id]; var s = dlg.querySelector('.chk').scrollTop; rendre3(); dlg.querySelector('.chk').scrollTop = s; dlg.querySelector('[data-ck="' + id + '"]').focus(); });
       });
-      ch.scrollTop = haut;
       dlg.querySelector('#apply').addEventListener('click', function () {
-        var ids = Object.keys(coches).filter(function (id) { return coches[id]; });
+        var ids = liste.filter(function (id) { return coches[id]; });
         ancien.forEach(function (id) { delete etat.actifs[id]; });
         fermer(dlg);
-        appliquer(ids, x(p.nom), function () { etat.pack = choix; });
+        appliquer(ids, x(p.nom), function () { etat.pack = p.cle; etat.options = copie(choix); etat.choix = null; }, ancien.length);
       });
       liaisons();
     }

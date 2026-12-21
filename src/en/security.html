@@ -30,7 +30,7 @@ js: motion
       <div class="mx-carte mx-app" data-app="historique" id="h-secu">
         <div class="sx-histo-tete"><b>History</b><span><span data-histo-total>4</span> actions · try Undo</span></div>
         <div class="mx-histo">
-          <div class="mx-hl"><div class="mx-r"><time>22:41</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span class="mx-t"><b>Latency pack applied</b><span data-alt="Every setting back to its saved value">Restore point created first</span></span><span class="mx-chip" data-alt="Undone">Pack</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Redo">Undo</span></button></div></div>
+          <div class="mx-hl"><div class="mx-r"><time>22:41</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span class="mx-t"><b>Gaming pack applied</b><span data-alt="Every setting back to its saved value">Restore point created first</span></span><span class="mx-chip" data-alt="Undone">Pack</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Redo">Undo</span></button></div></div>
           <div class="mx-hl"><div class="mx-r"><time>11:42</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Hardware-accelerated GPU scheduling</b><span data-alt="Back to the saved value">Graphics card · Off → On</span></span><span class="mx-chip" data-alt="Undone">On</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Redo">Undo</span></button></div></div>
           <div class="mx-hl"><div class="mx-r"><time>10:12</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="mx-t"><b>Steam at startup</b><span data-alt="Back to the saved value">Startup · On → Off</span></span><span class="mx-chip" data-alt="Undone">Off</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Redo">Undo</span></button></div></div>
           <div class="mx-hl"><div class="mx-r"><time>10:05</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16h.01"/></svg></span><span class="mx-t"><b>Never turn off the disk</b><span>Access denied by Windows · nothing changed</span></span><span class="mx-chip mx-bad">Failed</span><span></span></div></div>
@@ -58,7 +58,7 @@ js: motion
       <div class="mx-scene-visuel">
         <figure><img src="{{r}}assets/img/app-tweaks.jpg" alt="ClutchX Optimizations page: every setting shows its impact and risk" width="1440" height="900" loading="lazy">
           <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Original state saved</b><small>GPU scheduling · example</small></div><i class="mx-toast-temps"></i></div></figure>
-        <figure><img src="{{r}}assets/img/app-presets.jpg" alt="ClutchX Presets page: the three packs" width="1440" height="900" loading="lazy">
+        <figure><img src="{{r}}assets/img/app-presets.jpg" alt="ClutchX Presets page: export your settings or import a preset" width="1440" height="900" loading="lazy">
           <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Pack applied</b><small>Restore point created · example</small></div><i class="mx-toast-temps"></i></div></figure>
         <figure><img src="{{r}}assets/img/app-historique.jpg" alt="ClutchX History: every dated change with an Undo button" width="1440" height="900" loading="lazy">
           <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Everything removed</b><small>Every setting back to its saved value · example</small></div><i class="mx-toast-temps"></i></div></figure>
@@ -166,7 +166,7 @@ js: motion
         <div class="mx-carte"><span class="mx-chip">Recommended</span><p>The settings the app suggests for your machine. You are free to turn none of them on.</p></div>
         <div class="mx-carte"><span class="mx-chip mx-gris">Expert mode</span><p>Risky settings sit apart. Each shows a warning and asks for confirmation.</p></div>
       </div>
-      <p class="sx-note">Packs (Latency, Stability, Performance) apply a selection of settings at once. Only one is active at a time, and the full list shows before applying: untick what you don’t want.</p>
+      <p class="sx-note">The Gaming pack applies a selection of settings at once: a base, plus the options you tick. The full list shows before applying: untick what you don’t want.</p>
     </div>
 
     <div class="sx-promesse" id="promise">

@@ -552,7 +552,7 @@ if(nav){const pill=document.createElement('span'); pill.className='fxpill'; nav.
   $$('.subs a',nav).forEach(el=>el.addEventListener('click',()=>{$$('.subs a.on',nav).forEach(x=>x.classList.remove('on')); el.classList.add('on'); go(el.textContent);}));}
 /* 2. palette */
 const tiles=$$('.pan.nav .it .tl'), tl=i=>tiles[i]?tiles[i].outerHTML:'';
-const ITEMS=[["Tweaks", "Désactiver la limitation CPU", "Processeur · impact fort", "Tweak", 1], ["Tweaks", "Accusé de réception TCP immédiat", "Réseau · impact moyen", "Tweak", 2], ["Tweaks", "Désactiver la suspension sélective USB", "Souris & clavier · impact moyen", "Tweak", 1], ["Pages", "Latence DPC", "Diagnostic", "Page", 7], ["Pages", "Ping & DNS", "Réseau", "Page", 2], ["Actions", "Appliquer le pack Latence", "Tweaks adaptés à ce PC · redémarrage", "Action", 0], ["Actions", "Créer un point de restauration", "Réparation", "Action", 6]];
+const ITEMS=[["Tweaks", "Désactiver la limitation CPU", "Processeur · impact fort", "Tweak", 1], ["Tweaks", "Accusé de réception TCP immédiat", "Réseau · impact moyen", "Tweak", 2], ["Tweaks", "Désactiver la suspension sélective USB", "Souris & clavier · impact moyen", "Tweak", 1], ["Pages", "Latence DPC", "Diagnostic", "Page", 7], ["Pages", "Ping & DNS", "Réseau", "Page", 2], ["Actions", "Appliquer le pack Jeu", "17 tweaks · sans redémarrage", "Action", 0], ["Actions", "Créer un point de restauration", "Réparation", "Action", 6]];
 const pal=document.createElement('div'); pal.className='fxk';
 pal.innerHTML=`<div class="fxkp"><div class="fxki"><svg class="i" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="Rechercher un tweak, une page, une action…"><kbd>Échap</kbd></div><div class="fxkl"></div><div class="fxkf"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span style="margin-left:auto">111 tweaks · 26 pages</span></div></div>`;
 win.appendChild(pal); const inp=$('input',pal), list=$('.fxkl',pal); let sel=0;
@@ -596,7 +596,7 @@ if(cont) cont.addEventListener('click',()=>{const s=$('.pk.sel'); if(s) FX2.toas
 const ringNum=$('.ct2 .ring b span'), cleanBtn=$$('.btn.pri').find(b=>/Nettoyer/.test(b.textContent));
 const size=row=>{const t=($('b[style*="width:70px"]',row)||{}).textContent||'0'; const v=parseFloat(t.replace(',','.')); return /Mo/.test(t)?v/1024:v;};
 const fr=v=>v.toFixed(1).replace('.',',');
-FX2.recount=(anim=true)=>{if(!ringNum) return; const rows=$$('.lst .row').filter(r=>$('.ck',r)); let tot=0,n=0; rows.forEach(r=>{if($('.ck',r).classList.contains('on')){tot+=size(r); n++;}});
+FX2.recount=(anim=true)=>{if(!ringNum||!cleanBtn) return; const rows=$$('.lst .row').filter(r=>$('.ck',r)); let tot=0,n=0; rows.forEach(r=>{if($('.ck',r).classList.contains('on')){tot+=size(r); n++;}});
   const from=parseFloat(ringNum.textContent.replace(',','.'))||0, t0=performance.now();
   const f=now=>{const k=anim?Math.min(1,(now-t0)/500):1, e=1-Math.pow(1-k,3); ringNum.textContent=fr(from+(tot-from)*e); if(k<1) requestAnimationFrame(f);}; requestAnimationFrame(f);
   const c=$('.ct2 .ring svg circle:last-child'); if(c){const C=c.getAttribute('stroke-dasharray').split(' ')[1]; c.style.transition='stroke-dasharray .6s cubic-bezier(.3,.6,.2,1)'; c.style.strokeDasharray=(C*Math.min(1,tot/7.3))+' '+C;}
@@ -615,7 +615,7 @@ $$('.btn').forEach(b=>{const t=b.textContent.trim();
   else if(/Relancer le test/.test(t)) b.addEventListener('click',()=>FX2.load(b,'Test en cours…','Terminé',()=>FX2.toast('Test terminé','941 Mb/s en téléchargement · ping 12 ms.',false)));
   else if(t==='Activer') b.addEventListener('click',()=>{const n=b.closest('.row')||b.parentElement; const name=(n.querySelector('b')||{}).textContent||'Tweak'; b.textContent='Actif'; b.classList.add('fxgo'); FX2.toast(name+' activé','Appliqué seul, ton pack ne change pas. Réversible à tout moment.');});
   else if(t==='Basculer') b.addEventListener('click',()=>{const n=b.closest('.row'); const name=(n&&n.querySelector('b')||{}).textContent||''; FX2.toast('Pack '+name+' activé','L’ancien pack a été restauré avant. Point de restauration créé.');});
-  else if(/Changer de pack/.test(t)) b.addEventListener('click',()=>go('Optimiser mon PC'));
+  else if(/Modifier le pack/.test(t)) b.addEventListener('click',()=>go('Optimiser mon PC'));
   else if(/Voir les 111/.test(t)) b.addEventListener('click',()=>go('Tweaks'));
   else if(/Analyser à nouveau/.test(t)) b.addEventListener('click',()=>FX2.skel(1500));});
 /* 8. squelettes */
@@ -636,10 +636,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){closers.forEach(f=>f()); clo
 const br=$('.topb .br'); 
 /* 1. application d'un pack */
 const m=document.createElement('div'); m.className='fxm'; win.appendChild(m);
-const PACKS={"Latence": {"n": 11, "r": 3, "s": [["Point de restauration créé", 1], ["Processeur", 3], ["Carte graphique", 1], ["Réseau", 2], ["Windows", 5]]}, "Stabilité": {"n": 12, "r": 0, "s": [["Point de restauration créé", 1], ["Processeur", 3], ["Windows", 9]]}, "Performance": {"n": 7, "r": 1, "s": [["Point de restauration créé", 1], ["Processeur", 3], ["Carte graphique", 2], ["Windows", 2]]}}; let STEPS=PACKS['Latence'].s;
+const PACKS={"Jeu": {"n": 17, "r": 0, "s": [["Point de restauration créé", 1], ["Alimentation", 4], ["Processeur", 2], ["Souris et USB", 3], ["Carte graphique", 1], ["Windows", 7]]}}; let STEPS=PACKS['Jeu'].s;
 FX3.applyAt=(name,k,sub)=>{ // k = étape en cours (0..5), sub = avancement dans l'étape (0..1)
   if(k>=STEPS.length){m.innerHTML=`<div class="fxfin"><span class="ring" style="width:132px;height:132px;position:relative;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 132 132" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="66" cy="66" r="58" fill="none" stroke="#262626" stroke-width="10"/><circle class="fc" cx="66" cy="66" r="58" fill="none" stroke="#FF1438" stroke-width="10" stroke-linecap="round" stroke-dasharray="${364.4*.72} 364.4" style="transition:stroke-dasharray 1.2s cubic-bezier(.3,.6,.2,1)"/></svg><b class="fn" style="font:700 44px/1 var(--f);letter-spacing:-.03em">72</b></span>
-    <span class="chip ok" style="margin-top:18px">+14 points</span><h3 style="margin-top:12px">C’est appliqué.</h3><div class="sub">Pack ${name} actif · ${(PACKS[name]||PACKS['Latence']).n} tweaks · ${(PACKS[name]||PACKS['Latence']).r} avec redémarrage. Redémarre le PC pour finir.</div>
+    <span class="chip ok" style="margin-top:18px">+14 points</span><h3 style="margin-top:12px">C’est appliqué.</h3><div class="sub">Pack ${name} actif · ${(PACKS[name]||PACKS['Jeu']).n} tweaks · aucun redémarrage nécessaire.</div>
     <div class="row" style="gap:10px;margin-top:22px"><span class="btn sec">Voir le détail</span><span class="btn pri fxclose">Fermer</span></div></div>`;
     const fc=$('.fc',m), fn=$('.fn',m), t0=performance.now()+150; requestAnimationFrame(()=>requestAnimationFrame(()=>fc.style.strokeDasharray=(364.4*.86)+' 364.4'));
     const f=now=>{const q=Math.min(1,Math.max(0,(now-t0)/1200)), e=1-Math.pow(1-q,3); fn.textContent=Math.round(72+14*e); if(q<1) requestAnimationFrame(f);}; ST?(fn.textContent='86',fc.style.strokeDasharray=(364.4*.86)+' 364.4'):requestAnimationFrame(f);
@@ -649,10 +649,10 @@ FX3.applyAt=(name,k,sub)=>{ // k = étape en cours (0..5), sub = avancement dans
    <div class="fxbar"><i style="width:${doneN/tot*100}%"></i></div><div>`+STEPS.map((s,i)=>{const st=i<k?'done':i===k?'act':'';
    const ic=i<k?CHECK('#1D1D1D'):i===k?'<span class="fxspin"></span>':'<i></i>'; const n=s[1]>1?(i<k?s[1]+' réglages':i===k?Math.floor(s[1]*sub)+' / '+s[1]:s[1]+' réglages'):'';
    return `<div class="fxst ${st}"><span class="ic">${ic}</span>${s[0]}<span class="n">${n}</span></div>`;}).join('')+`</div>`;};
-FX3.apply=name=>{STEPS=(PACKS[name]||PACKS['Latence']).s; m.classList.add('on'); back(true); closers.push(FX3.closeApply); let k=0,s=0; FX3.applyAt(name,0,0);
+FX3.apply=name=>{STEPS=(PACKS[name]||PACKS['Jeu']).s; m.classList.add('on'); back(true); closers.push(FX3.closeApply); let k=0,s=0; FX3.applyAt(name,0,0);
   const it=setInterval(()=>{s+=.34; if(s>=1){s=0;k++;} FX3.applyAt(name,k,s); if(k>=STEPS.length) clearInterval(it);},260);};
 FX3.closeApply=()=>{m.classList.remove('on'); back(false);};
-$$('.btn').forEach(b=>{const t=b.textContent.trim(); if(/Optimiser maintenant/.test(t)) over(b,()=>FX3.apply('Latence'));
+$$('.btn').forEach(b=>{const t=b.textContent.trim(); if(/Optimiser maintenant/.test(t)) over(b,()=>FX3.apply('Jeu'));
   if(t==='Basculer') over(b,()=>{const r=b.closest('.row'); FX3.apply((r&&r.querySelector('b')||{}).textContent||'');});});
 /* 2. maintenir pour confirmer (Optimiser mon PC) */
 const cont=$$('.btn.cta').find(b=>b.textContent.includes('Continuer'));
@@ -741,7 +741,7 @@ const ov=$('.fxov'); const back=on=>{win.classList.toggle('fxback',on); ov&&ov.c
 /* 1. avant / après (Accueil, « Voir le détail ») */
 const dr=document.createElement('div'); dr.className='fxd'; win.appendChild(dr);
 const curve=(n,base,amp,seed)=>{const P=[]; for(let i=0;i<n;i++){const v=base+Math.sin(i*.9+seed)*amp*.5+Math.sin(i*2.3+seed*2)*amp*.35+Math.sin(i*5.1)*amp*.15; P.push([i*(1000/(n-1)),v]);} return smooth(P);};
-FX4.openCmp=(x=.5)=>{dr.innerHTML=`<div class="hdr">${tl(0)}<div class="col"><b style="font:700 20px var(--f);letter-spacing:-.01em">Ce que ClutchX a changé</b><span class="mut3" style="font-size:12.5px">Depuis le 2 déc. · pack Latence · 11 tweaks</span></div><span class="x">✕</span></div>
+FX4.openCmp=(x=.5)=>{dr.innerHTML=`<div class="hdr">${tl(0)}<div class="col"><b style="font:700 20px var(--f);letter-spacing:-.01em">Ce que ClutchX a changé</b><span class="mut3" style="font-size:12.5px">Depuis le 2 déc. · pack Jeu · 17 tweaks</span></div><span class="x">✕</span></div>
   <div class="fxcmp" style="--x:${x*100}%"><svg class="l1" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="${curve(30,70,70,1)}" fill="none" stroke="#6E6E68" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
   <svg class="l2" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="${curve(30,140,26,1)}" fill="none" stroke="#FF1438" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>
   <span class="tg" style="left:12px">Avant · 0,18 %</span><span class="tg" style="right:12px">Après · 0,11 %</span><span class="hd2"></span><span class="kn">‹ ›</span></div>
@@ -763,7 +763,7 @@ const place=(el,anchor)=>{const wr=win.getBoundingClientRect(), ar=anchor.getBou
 let unread=3; const bd=document.createElement('span'); bd.className='fxbd'; bd.textContent=unread; if(bell){bell.appendChild(bd); if(!ST){bd.style.animationDelay='1.6s';}}
 FX4.bell=()=>{closePop(); pop=document.createElement('div'); pop.className='fxpop';
   pop.innerHTML=`<div class="ph"><b>Notifications</b><span class="btn gh fxread" style="margin-left:auto;height:28px">Tout marquer comme lu</span></div>`+
-  [[7,'Processeur chaud','Processeur chaud (86 °C). Le pack Stabilité limite la chauffe.','2 min',1],[7,'Mémoire élevée','Mémoire élevée (88 %). Pense à fermer les apps en arrière-plan avant de jouer.','1 h',1],[7,'Carte graphique chaude','Carte graphique chaude (86 °C). Surveille la ventilation pendant les longues sessions.','hier',1],[0,'Pack Latence appliqué','11 tweaks · point de restauration créé.','2 déc.',0]]
+  [[7,'Processeur chaud','Processeur chaud (86 °C). Vérifie la ventilation avant une longue session.','2 min',1],[7,'Mémoire élevée','Mémoire élevée (88 %). Pense à fermer les apps en arrière-plan avant de jouer.','1 h',1],[7,'Carte graphique chaude','Carte graphique chaude (86 °C). Surveille la ventilation pendant les longues sessions.','hier',1],[0,'Pack Jeu appliqué','17 tweaks · point de restauration créé.','2 déc.',0]]
   .map(n=>`<div class="ni">${tl(n[0])}<div class="col"><b>${n[1]}</b><small>${n[2]}</small></div><em>${n[3]}</em>${n[4]?'<span class="u"></span>':''}</div>`).join('');
   win.appendChild(pop); place(pop,bell); $('.fxread',pop).addEventListener('click',e=>{e.stopPropagation(); pop.classList.add('read'); bd.classList.add('gone');});};
 FX4.profile=()=>{closePop(); pop=document.createElement('div'); pop.className='fxpop'; pop.style.width='300px';

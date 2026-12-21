@@ -2589,14 +2589,14 @@
   ],
   "packs": [
     {
-      "cle": "Latency",
+      "cle": "Game",
       "nom": {
-        "fr": "Latence",
-        "en": "Latency"
+        "fr": "Jeu",
+        "en": "Gaming"
       },
       "desc": {
-        "fr": "Pour réduire le délai entre ton geste et l’écran : souris 1:1, ports USB et lien PCIe jamais en veille, carte réseau sans économie d’énergie, processeur à pleine fréquence sur secteur. Le PC consomme et chauffe un peu plus. Redémarrage requis. Réversible.",
-        "en": "To cut the delay between your input and the screen: 1:1 mouse, USB ports and PCIe link never asleep, network card without power saving, processor at full clock on AC power. The PC draws a bit more power and runs a bit warmer. Restart required. Reversible."
+        "fr": "Souris 1:1, ports USB jamais en veille, touches rémanentes coupées et son du jeu maintenu pendant un appel. Selon ton PC, le plan d’alimentation et le processeur restent aussi à pleine vitesse sur secteur : il consomme et chauffe alors un peu plus. Réversible.",
+        "en": "1:1 mouse, USB ports never asleep, sticky keys off and game sound kept up during a call. Depending on your PC, the power plan and processor also stay at full speed on AC power: it then draws a bit more power and runs a bit warmer. Reversible."
       },
       "tweaks": [
         "ultimate_perf",
@@ -2605,56 +2605,84 @@
         "mouse_accel",
         "usb_suspend",
         "input_sticky_keys_off",
-        "pwr_pcie_aspm_off",
-        "adv_nic_eee_off",
-        "adv_nic_interrupt_moderation_off",
-        "gpu_hags",
-        "audio_ducking_off"
-      ]
-    },
-    {
-      "cle": "Stability",
-      "nom": {
-        "fr": "Stabilité",
-        "en": "Stability"
-      },
-      "desc": {
-        "fr": "Pour les PC qui saccadent : coupe la télémétrie et ce qui tourne en fond (Edge, réveils programmés), garde le disque et le processeur actifs sur secteur et remet le Mode Jeu. Démarrage rapide coupé : l’allumage prend un peu plus de temps. Redémarrage requis. Réversible.",
-        "en": "For PCs that stutter: turns off telemetry and background work (Edge, scheduled wake-ups), keeps the disk and processor awake on AC power and turns Game Mode back on. Fast startup off: booting takes a little longer. Restart required. Reversible."
-      },
-      "tweaks": [
-        "ultimate_perf",
-        "cpu_throttle",
-        "cpu_parking",
+        "audio_ducking_off",
         "pwr_disk_idle_off",
         "pwr_wake_timers_off",
         "pwr_fastboot_off",
-        "gpu_game_mode",
         "edge_background_off",
         "adv_ui_explorer_separate_process",
         "adv_diagtrack_off",
         "sys_telemetry_off",
-        "adv_stab_compat_telemetry_off"
-      ]
-    },
-    {
-      "cle": "Performance",
-      "nom": {
-        "fr": "Performance",
-        "en": "Performance"
-      },
-      "desc": {
-        "fr": "Carte graphique et processeur à pleine puissance : planification GPU matérielle, carte « hautes performances » pour les jeux, Mode Jeu, processeur à pleine fréquence sur secteur. Le PC consomme et chauffe davantage. Redémarrage requis. Réversible.",
-        "en": "Graphics card and processor at full power: hardware GPU scheduling, “high performance” graphics card for games, Game Mode, processor at full clock on AC power. The PC draws more power and runs warmer. Restart required. Reversible."
-      },
-      "tweaks": [
+        "adv_stab_compat_telemetry_off",
+        "fps_gpu_pref_high",
+        "gpu_game_mode"
+      ],
+      "socle": [
         "ultimate_perf",
         "cpu_throttle",
         "cpu_parking",
-        "gpu_hags",
-        "fps_gpu_pref_high",
-        "gpu_game_mode",
-        "edge_background_off"
+        "mouse_accel",
+        "usb_suspend",
+        "input_sticky_keys_off",
+        "audio_ducking_off"
+      ],
+      "options": [
+        {
+          "cle": "network",
+          "nom": {
+            "fr": "Réseau et latence",
+            "en": "Network and latency"
+          },
+          "desc": {
+            "fr": "Carte réseau et lien PCIe sans économie d’énergie, planification GPU matérielle. Contient deux réglages experts, dont l’effet dépend de ton matériel. Redémarrage requis.",
+            "en": "Network card and PCIe link without power saving, hardware GPU scheduling. Contains two expert tweaks whose effect depends on your hardware. Restart required."
+          },
+          "cochee": false,
+          "tweaks": [
+            "adv_nic_eee_off",
+            "adv_nic_interrupt_moderation_off",
+            "pwr_pcie_aspm_off",
+            "gpu_hags"
+          ]
+        },
+        {
+          "cle": "background",
+          "nom": {
+            "fr": "Tâches de fond",
+            "en": "Background tasks"
+          },
+          "desc": {
+            "fr": "Coupe la télémétrie, Edge en arrière-plan et les réveils programmés, garde le disque actif. Démarrage rapide coupé : l’allumage prend un peu plus de temps.",
+            "en": "Turns off telemetry, Edge in the background and scheduled wake-ups, keeps the disk awake. Fast startup off: booting takes a little longer."
+          },
+          "cochee": true,
+          "tweaks": [
+            "pwr_disk_idle_off",
+            "pwr_wake_timers_off",
+            "pwr_fastboot_off",
+            "edge_background_off",
+            "adv_ui_explorer_separate_process",
+            "adv_diagtrack_off",
+            "sys_telemetry_off",
+            "adv_stab_compat_telemetry_off"
+          ]
+        },
+        {
+          "cle": "windowed",
+          "nom": {
+            "fr": "Jeux fenêtrés",
+            "en": "Windowed games"
+          },
+          "desc": {
+            "fr": "Active le Mode Jeu et, sur un PC fixe, les optimisations de Windows pour les jeux fenêtrés et le taux de rafraîchissement variable.",
+            "en": "Turns on Game Mode and, on a desktop PC, the Windows optimizations for windowed games and variable refresh rate."
+          },
+          "cochee": true,
+          "tweaks": [
+            "fps_gpu_pref_high",
+            "gpu_game_mode"
+          ]
+        }
       ]
     }
   ],
@@ -3074,6 +3102,10 @@
     }
   ],
   "textes": {
+    "Dash_AlreadyAppliedBody": {
+      "fr": "Tous les tweaks de « {0} » sont déjà actifs.",
+      "en": "All tweaks in “{0}” are already active."
+    },
     "Hist_JrSearch": {
       "fr": "Rechercher un tweak, une page…",
       "en": "Search a tweak, a page…"
@@ -3195,40 +3227,40 @@
       "en": "Active pack: "
     },
     "RHome_FlowActiveSuffix": {
-      "fr": " · en changer restaure d’abord ses réglages non communs.",
-      "en": " · switching first restores its non-shared settings."
+      "fr": " · décocher une option restaure ses réglages.",
+      "en": " · unticking an option restores its settings."
     },
     "RHome_FlowAnalysing": {
       "fr": "Analyse de ton PC…",
       "en": "Scanning your PC…"
     },
-    "RHome_FlowChooseSub": {
-      "fr": "Les trois mêmes packs que sur l’Accueil. Aucun n’est présélectionné : chacun a ses compromis.",
-      "en": "The same three packs as on Home. None is preselected: each has its trade-offs."
-    },
     "RHome_FlowChooseTitle": {
-      "fr": "Quel pack veux-tu utiliser ?",
-      "en": "Which pack do you want to use?"
+      "fr": "Compose ton pack",
+      "en": "Build your pack"
     },
     "RHome_FlowNoActive": {
       "fr": "Aucun pack actif pour l’instant.",
       "en": "No active pack yet."
+    },
+    "RHome_FlowOptionsSub": {
+      "fr": "Le socle est toujours compris. Coche les options que tu veux : tu pourras les changer plus tard.",
+      "en": "The base is always included. Tick the options you want: you can change them later."
     },
     "RHome_FlowStep1": {
       "fr": "Analyse du PC",
       "en": "PC scan"
     },
     "RHome_FlowStep2": {
-      "fr": "Choisir un pack",
-      "en": "Pick a pack"
+      "fr": "Composer le pack",
+      "en": "Build the pack"
     },
     "RHome_FlowStep3": {
       "fr": "Vérifier et appliquer",
       "en": "Review and apply"
     },
     "RHome_FlowSub": {
-      "fr": "Un seul pack peut être actif à la fois. Tout est réversible.",
-      "en": "Only one pack can be active at a time. Everything is reversible."
+      "fr": "Un seul pack pour tous tes jeux. Tout est réversible.",
+      "en": "One pack for all your games. Everything is reversible."
     },
     "RHome_FlowTitle": {
       "fr": "Optimiser mon PC",
@@ -3263,8 +3295,8 @@
       "en": "Your PC is well tuned."
     },
     "RHome_HeroNoPack": {
-      "fr": "Aucun pack actif · choisis-en un pour gagner en réactivité.",
-      "en": "No active pack · pick one to gain responsiveness."
+      "fr": "Aucun pack actif · applique le pack Jeu pour commencer.",
+      "en": "No active pack · apply the Gaming pack to get started."
     },
     "RHome_HeroPending": {
       "fr": "{0} optimisations recommandées pour réduire encore la latence et gagner en stabilité.",
@@ -3274,21 +3306,9 @@
       "fr": "1 optimisation recommandée pour gagner encore en latence et en stabilité.",
       "en": "1 optimization recommended to gain even more latency and stability."
     },
-    "RHome_IdealFor": {
-      "fr": "Idéal pour",
-      "en": "Ideal for"
-    },
-    "RHome_Ideal_Latency": {
-      "fr": "jeux compétitifs en ligne",
-      "en": "competitive online games"
-    },
-    "RHome_Ideal_Performance": {
-      "fr": "jeux solo exigeants",
-      "en": "demanding solo games"
-    },
-    "RHome_Ideal_Stability": {
-      "fr": "longues sessions sans saccade",
-      "en": "long stutter-free sessions"
+    "RHome_KvOptions": {
+      "fr": "Options",
+      "en": "Options"
     },
     "RHome_KvReboot": {
       "fr": "Redémarrage",
@@ -3307,8 +3327,8 @@
       "en": "Trade-off"
     },
     "RHome_KvToRevert": {
-      "fr": "Tweaks du pack {0} à restaurer",
-      "en": "{0} pack tweaks to restore"
+      "fr": "Tweaks des options retirées à restaurer",
+      "en": "Tweaks to restore from removed options"
     },
     "RHome_KvTweaks": {
       "fr": "Tweaks",
@@ -3334,9 +3354,13 @@
       "fr": "actif",
       "en": "active"
     },
+    "RHome_PackDoneToast": {
+      "fr": "Pack {0} à jour : {1} appliqué(s), {2} retiré(s).",
+      "en": "{0} pack up to date: {1} applied, {2} removed."
+    },
     "RHome_PackFoot": {
-      "fr": "Un seul pack actif · point de restauration avant chaque changement.",
-      "en": "One active pack · restore point before every change."
+      "fr": "Point de restauration avant chaque changement.",
+      "en": "Restore point before every change."
     },
     "RHome_PackReboot": {
       "fr": "redémarrage",
@@ -3349,6 +3373,10 @@
     "RHome_PackTweaks": {
       "fr": "{0} tweaks",
       "en": "{0} tweaks"
+    },
+    "RHome_PackUpdate": {
+      "fr": "Mettre à jour",
+      "en": "Update"
     },
     "RHome_PstApplyN": {
       "fr": "Appliquer {0} tweaks",
@@ -3415,8 +3443,8 @@
       "en": "In progress"
     },
     "RHome_Switch": {
-      "fr": "Basculer",
-      "en": "Switch"
+      "fr": "Appliquer",
+      "en": "Apply"
     },
     "RHome_TempStats": {
       "fr": "Moyenne {0} °C · pic {1} °C",
@@ -3475,12 +3503,12 @@
       "en": "Optimize · {0}"
     },
     "ROpt_ChangePack": {
-      "fr": "Changer de pack",
-      "en": "Change pack"
+      "fr": "Modifier le pack",
+      "en": "Edit the pack"
     },
     "ROpt_ChoosePack": {
-      "fr": "Choisir un pack",
-      "en": "Choose a pack"
+      "fr": "Composer le pack",
+      "en": "Build the pack"
     },
     "ROpt_DrSub": {
       "fr": "{0} actifs sur {1} · {2}",
@@ -3503,8 +3531,8 @@
       "en": "Medium impact"
     },
     "ROpt_NoPackSub": {
-      "fr": "Un pack applique d’un coup les tweaks adaptés à ton usage. Choisis-le depuis l’Accueil.",
-      "en": "A pack applies the tweaks that fit your use in one go. Pick one from Home."
+      "fr": "Le pack Jeu applique d’un coup les tweaks utiles à tes parties. Choisis ses options depuis l’Accueil.",
+      "en": "The Gaming pack applies the tweaks that help your games in one go. Pick its options from Home."
     },
     "ROpt_NothingLeft": {
       "fr": "Tous les tweaks recommandés sont déjà actifs.",
