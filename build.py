@@ -562,7 +562,11 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     # « pages » de commun.css (règles limitées à main.cm) et un visuel gris sous leur appel final.
     accueil = chemin in ("", "en/")
     if not accueil and cfg.get("visuels_officiels"):
-        corps = fond_appel(corps, r)
+        corps = fond_appel(corps, r, chemin)
+    if not accueil:
+        corps = phrase_humaine(lang, chemin, corps)
+    # habillage v2 (gris, grain, X, bloc d'appel rouge) : toutes les pages sauf l'accueil, qui ne change pas
+    feuille_v2 = "" if accueil else f'<link rel="stylesheet" href="{r}assets/css/pages-v2.css">\n'
     fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
     if fil:
         items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])
@@ -683,7 +687,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 {feuilles_page(meta, r)}<link rel="stylesheet" href="{r}assets/css/commun.css">
-<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
+{feuille_v2}<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
 <script src="{r}assets/js/site.js" defer></script>
 {script_page(meta, r)}{ldjson}
 </head>
@@ -728,13 +732,83 @@ def csp(cfg: dict) -> str:
 APPELS = ("fx-fin", "sx-fin", "cx-fin", "ex-fin", "gd-act", "b3-act", "band")
 
 
-def fond_appel(corps: str, r: str) -> str:
-    """Glisse le visuel gris de l'appel final (celui de l'accueil, cs2) en tête de chaque section d'appel.
-    Les fiches jeu (v3-act) ont déjà le visuel de leur jeu."""
-    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/cs2-960.jpg" alt="" '
+# Visuels de l'appel final (habillage v2 du 21/12/2026) : un jeu différent selon la page, pour que le bloc
+# rouge ne soit jamais le même. Fichiers déjà listés dans media/jeux/MARQUES.md, affichés seulement assombris.
+FONDS_APPEL = ("cs2-960.jpg", "apex-2-960.jpg", "lol-960.jpg", "cod-mw3-960.jpg", "valorant-action-960.jpg",
+               "cod-warzone-960.jpg")
+
+
+def fond_appel(corps: str, r: str, chemin: str = "") -> str:
+    """Glisse le visuel de l'appel final en tête de chaque section d'appel : un jeu choisi d'après l'adresse
+    de la page (toujours le même pour une page donnée). Les fiches jeu (v3-act) ont déjà le visuel de leur jeu."""
+    choix = FONDS_APPEL[sum(chemin.encode("utf-8")) % len(FONDS_APPEL)]
+    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/{choix}" alt="" '
             'loading="lazy" decoding="async"></div>')
     motif = r'(<(?:section|div) class="(?:' + "|".join(APPELS) + r')(?: [^"]*)?"[^>]*>)'
     return re.sub(motif, lambda m: m.group(1) + fond, corps)
+
+
+# Phrase humaine sous le titre des pages (habillage v2 du 21/12/2026, comme sous les titres de l'app) :
+# une phrase courte qui parle au joueur, sans chiffre ni promesse. Adresse exacte d'abord, puis le début d'adresse.
+HUMAIN = {
+    "fr": {
+        "logiciel/": "Tout ce que ClutchX fait sur ton PC, montré sans détour.",
+        "logiciel/fonctionnalites/": "Rien n’est caché : chaque réglage a son bouton Annuler.",
+        "logiciel/securite/": "Ton PC reste le tien. On te montre tout avant d’y toucher.",
+        "logiciel/comparatif/": "Tu peux tout faire à la main. Voilà ce que ça change de laisser faire ClutchX.",
+        "logiciel/nouveautes/": "Ce qui a bougé dans l’app, version après version.",
+        "essayer/": "Clique partout : rien ne touche à ton PC.",
+        "jeux/": "Ton jeu est là ? On a lu ses réglages de près.",
+        "jeux/*": "Avant ta prochaine partie, on passe tes réglages en revue.",
+        "guides/": "Comprendre ton PC, sans jargon et sans promesse en l’air.",
+        "guides/reglages/": "Chaque réglage Windows, expliqué comme à un pote.",
+        "guides/reglages/*": "Ce réglage en clair : ce qu’il fait, et quand le laisser tranquille.",
+        "guides/*": "Lis à ton rythme : le pourquoi d’abord, le comment ensuite.",
+        "obtenir/": "Un seul paiement, pas d’abonnement. L’app est à toi.",
+        "obtenir/telecharger/": "Installe, lance, et laisse ClutchX regarder ton PC.",
+        "aide/kit-reparation/": "Pas de panique : on remet tout comme avant, ensemble.",
+        "aide/reparation/": "Pas de panique : on remet tout comme avant, ensemble.",
+        "aide/antivirus/": "Ton antivirus fait son travail. On t’aide à lui dire que ClutchX est sûr.",
+        "aide/glossaire/": "Les mots du jeu PC, sans prise de tête.",
+        "compte/": "Ta licence et ton PC, au même endroit.",
+        "blog/": "Des lectures courtes pour mieux connaître ton PC.",
+        "404.html": "Cette page a pris un mauvais virage. On te ramène ?",
+    },
+    "en": {
+        "en/software/": "Everything ClutchX does on your PC, shown plainly.",
+        "en/software/features/": "Nothing hidden: every setting has its Undo button.",
+        "en/software/security/": "Your PC stays yours. We show you everything before touching it.",
+        "en/software/comparison/": "You can do it all by hand. Here is what changes when ClutchX does it.",
+        "en/software/changelog/": "What moved in the app, version after version.",
+        "en/try/": "Click anywhere: nothing touches your PC.",
+        "en/games/": "Is your game here? We read its settings closely.",
+        "en/games/*": "Before your next match, let’s go over your settings.",
+        "en/guides/": "Understand your PC, without jargon or empty promises.",
+        "en/guides/*": "Read at your pace: the why first, the how next.",
+        "en/get/": "One payment, no subscription. The app is yours.",
+        "en/get/download/": "Install, launch, and let ClutchX look at your PC.",
+        "en/help/repair-kit/": "Don’t panic: we put everything back together.",
+        "en/help/repair/": "Don’t panic: we put everything back together.",
+        "en/help/antivirus/": "Your antivirus is doing its job. We help you tell it ClutchX is safe.",
+        "en/account/": "Your license and your PC, in one place.",
+        "en/blog/": "Short reads to get to know your PC better.",
+        "en/404.html": "This page took a wrong turn. Shall we take you back?",
+    },
+}
+
+
+def phrase_humaine(lang: str, chemin: str, corps: str) -> str:
+    """Glisse la phrase humaine de la page juste sous son premier titre H1 (rien sur les pages légales)."""
+    table = HUMAIN.get(lang, {})
+    phrase = table.get(chemin)
+    if phrase is None:
+        for cle in sorted((c for c in table if c.endswith("*")), key=len, reverse=True):
+            if chemin.startswith(cle[:-1]) and chemin != cle[:-1]:
+                phrase = table[cle]
+                break
+    if not phrase or "</h1>" not in corps:
+        return corps
+    return corps.replace("</h1>", f'</h1>\n<p class="v2-hum">{html.escape(phrase, quote=False)}</p>', 1)
 
 
 def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
