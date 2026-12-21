@@ -34,7 +34,7 @@
 .fx-s{padding:110px 0}
 .fx-tete{max-width:760px;margin-bottom:30px}
 
-.fx-scene{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr)}
+@media (min-width:821px){.fx-scene{grid-template-columns:minmax(0,4.4fr) minmax(0,7.6fr)}}
 .fx-scene .mx-scene-visuel img{clip-path:var(--mx-cut);outline:1px solid var(--mx-ln);outline-offset:-1px}
 .fx-etape{scroll-margin-top:90px}
 .fx-etape h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:12px}

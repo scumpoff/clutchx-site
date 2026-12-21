@@ -276,6 +276,16 @@ def attente_si_ferme(page_html: str, cfg: dict, lang: str) -> str:
     return motif.sub(rep, page_html)
 
 
+def passer_par_obtenir(page_html: str, cfg: dict, lang: str, chemin: str) -> str:
+    """Vente ouverte : hors de la page Obtenir, les boutons d'achat y mènent au lieu d'ouvrir Polar. C'est là que
+    sont rappelés les conditions, le remboursement et les 14 jours, juste sous le bouton de paiement."""
+    obtenir = ACTION[lang][0].split("#")[0]
+    if not vente_ouverte() or chemin == ("obtenir/" if lang == "fr" else "en/get/"):
+        return page_html
+    url = re.escape(html.escape(cfg["purchase_url"], quote=True))
+    return re.sub(r'href="' + url + r'"(?: rel="noopener")?', lambda m: f'href="{obtenir}"', page_html)
+
+
 def verifier_production(cfg: dict) -> None:
     """Signale un site indexé dont le paiement ou le portail pointe encore vers le bac à sable Polar."""
     bac = [k for k in ("purchase_url", "portal_url") if "sandbox" in str(cfg.get(k, ""))]
@@ -729,6 +739,7 @@ def fond_appel(corps: str, r: str) -> str:
 
 def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     texte = attente_si_ferme(_page(lang, chemin, meta, corps, cfg), cfg, lang)
+    texte = passer_par_obtenir(texte, cfg, lang, chemin)
     texte = reecrire_liens(texte, RACINE if lang == "fr" else RACINE + "en/", cfg["base_url"])
     return texte if vente_ouverte() else fermer_achats(texte, cfg, lang)
 
@@ -1181,7 +1192,9 @@ def construire() -> None:
     (DIST / ".nojekyll").write_text("")
     if (ICI / "media").is_dir():   # vidéos du showroom (produites à part), logos et visuels de jeux (media/jeux)
         # Sans « visuels_officiels », les logos et visuels de jeux ne partent pas en ligne.
-        exclus = ["*.md"] + ([] if cfg.get("visuels_officiels") else ["jeux"])
+        # Les vidéos du showroom montrent l'app d'avant le pack Jeu (21/12/2026) : gardées dans le dépôt, plus mises
+        # en ligne. Retirer « showroom-* » d'ici quand les nouvelles seront déposées dans media/.
+        exclus = ["*.md", "showroom-*"] + ([] if cfg.get("visuels_officiels") else ["jeux"])
         shutil.copytree(ICI / "media", DIST / "media", dirs_exist_ok=True, ignore=shutil.ignore_patterns(*exclus))
 
     # 1. Places de toutes les pages (les liens d'une page peuvent viser n'importe quelle autre)

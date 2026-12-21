@@ -22,6 +22,7 @@
       Go: 'Go', To: '1 To',
       capture: 'Capture réelle de l’app',
       captureSous: 'cette page n’est pas jouable dans la démo',
+      captureAbsente: 'Cette page a changé dans l’app. Nouvelle capture à venir.',
       toastTitre: 'Simulation',
       toastTexte: 'Dans l’app, ce réglage est sauvegardé avant d’être changé et s’annule en un clic. Ici, rien n’est modifié.',
       fin: 'Rien n’a été mesuré ni modifié sur ton PC : c’est une démo.',
@@ -38,6 +39,7 @@
       Go: 'GB', To: '1 TB',
       capture: 'Real screenshot of the app',
       captureSous: 'this page is not playable in the demo (French interface)',
+      captureAbsente: 'This page has changed in the app. New screenshot coming.',
       toastTitre: 'Simulation',
       toastTexte: 'In the app, this setting is backed up before it changes and can be undone in one click. Here, nothing is changed.',
       fin: 'Nothing was measured or changed on your PC: this is a demo.',
@@ -219,6 +221,10 @@
       c.setAttribute('aria-label', d('capture') + ' : ' + (p ? x(p.nom) : page));
       c.innerHTML = '<div class="cap-note">' + ic('eye', 15) + '<span><b>' + d('capture') + '</b> · ' + d('captureSous') + '</span></div>';
       win.insertBefore(c, document.getElementById('toasts'));
+      // Capture absente (page refaite depuis) : on le dit au lieu de montrer un fond vide.
+      var essai = new Image();
+      essai.onerror = function () { c.className = 'cap cap-vide'; c.setAttribute('aria-label', d('captureAbsente')); c.innerHTML = '<p>' + d('captureAbsente') + '</p>'; };
+      essai.src = 'captures/' + encodeURIComponent(page) + '.jpg';
     }
   }
 
