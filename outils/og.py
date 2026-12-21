@@ -13,8 +13,8 @@ BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
 TEXTES = {
-    "fr": ("Ton PC,", "sans le lag.", "Tout reste réversible.", "111 tweaks expliqués · 50 € une seule fois"),
-    "en": ("Your PC,", "minus the lag.", "Everything stays reversible.", "111 explained tweaks · €50, one time"),
+    "fr": ("Ton PC,", "sans le lag.", "Tout reste réversible.", "110 tweaks expliqués · 50 € une seule fois"),
+    "en": ("Your PC,", "minus the lag.", "Everything stays reversible.", "110 explained tweaks · €50, one time"),
 }
 
 
