@@ -5,7 +5,7 @@
   "visuels_officiels": true,
   "contact_email": "support@clutchx.fr",
   "purchase_url": "https://buy.polar.sh/polar_cl_0f7gpuThAKJ8w54FVXa2guDXo3GeNeAY3Y3UR1XXrvt",
-  "portal_url": "https://polar.sh/unlag/portal",
+  "portal_url": "https://polar.sh/clutchx/portal",
   "discord_url": "https://discord.gg/knnXjyn68N",
   "stockage_versions": "scumpoff/clutchx-dist",
   "desinscription_api": "https://lcsncjfykuiqwtybnubz.supabase.co/functions/v1/desinscription",
