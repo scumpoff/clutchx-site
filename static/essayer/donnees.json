@@ -3407,6 +3407,13 @@
           }
         },
         {
+          "cle": "Bilan",
+          "nom": {
+            "fr": "Bilan des parties",
+            "en": "Session reports"
+          }
+        },
+        {
           "cle": "Overlay",
           "nom": {
             "fr": "Affichage en jeu",
@@ -3466,19 +3473,44 @@
       ]
     },
     {
+      "cle": "jeux",
+      "nom": {
+        "fr": "Mes jeux",
+        "en": "My games"
+      },
+      "icone": "M6 6H18L23 16.500L19.500 20L15 15.500H9L4.500 20L1 16.500ZM7 8.500V10H5.500V12H7V13.500H9V12H10.500V10H9V8.500ZM14.500 9.800V12.300H17.500V9.800Z",
+      "separateur": true,
+      "pages": [
+        {
+          "cle": "Jeux",
+          "nom": {
+            "fr": "Mes jeux",
+            "en": "My games"
+          }
+        }
+      ]
+    },
+    {
       "cle": "periph",
       "nom": {
         "fr": "Périphériques",
         "en": "Devices"
       },
       "icone": "M9.500 1.500H11V9H5V6ZM13 1.500H14.500L19 6V9H13ZM5 11H19V18L14.500 22.500H9.500L5 18Z",
-      "separateur": true,
+      "separateur": false,
       "pages": [
         {
           "cle": "Devices",
           "nom": {
-            "fr": "Souris et clavier",
-            "en": "Mouse and keyboard"
+            "fr": "Souris",
+            "en": "Mouse"
+          }
+        },
+        {
+          "cle": "Keyboard",
+          "nom": {
+            "fr": "Clavier",
+            "en": "Keyboard"
           }
         },
         {

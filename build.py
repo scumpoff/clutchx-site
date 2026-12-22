@@ -566,7 +566,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
         corps = phrase_humaine(lang, chemin, corps)
     # habillage v2 (gris, grain, X, bloc d'appel rouge) : toutes les pages sauf l'accueil, qui ne change pas
     script_annexes = "" if accueil else f'<script src="{r}assets/js/annexes.js" defer></script>\n'
-    feuille_v2 = "" if accueil else f'<link rel="stylesheet" href="{r}assets/css/pages-v2.css">\n<link rel="stylesheet" href="{r}assets/css/annexes.css">\n'
+    feuille_v2 = "" if accueil else f'<link rel="stylesheet" href="{r}assets/css/pages-v2.css">\n<link rel="stylesheet" href="{r}assets/css/annexes.css">\n<link rel="stylesheet" href="{r}assets/css/affiche.css">\n'
     fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
     if fil:
         items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])

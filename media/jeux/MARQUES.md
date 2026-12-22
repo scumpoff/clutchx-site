@@ -46,6 +46,7 @@ Logos téléchargés le 16/12/2026 ; dates des visuels sous leur tableau.
 | cs2.jpg | Counter-Strike 2 | Valve | Par jeu (FPS), accueil (bloc Réseau, seulement assombri) | https://cdn.cloudflare.steamstatic.com/steam/apps/730/library_hero_2x.jpg |
 | apex-2.jpg | Apex Legends | Electronic Arts | Par jeu (battle royale) | https://drop-assets.ea.com/images/2YcU8XoDXd5Ir7WpX5P2yR/b78b8cfafabfd58d631c009ac0a41379/apex-legends-generic-keyart-16x9.jpg |
 | lol.jpg | League of Legends | Riot Games | Par jeu (MOBA) | https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/0eb5bc3bbb7794eceea3a5e7948906e1cbcd027f-5120x1810.png (converti en JPEG) |
+| bf6.jpg, bf6-760.jpg | Battlefield 6 | Electronic Arts | accueil, prix et page introuvable (haut de page), couleurs d’origine | visuel d’actualité officiel publié par l’éditeur sur Steam (`clan.akamai.steamstatic.com`), recadré à gauche, sans le texte d’origine, grain lissé |
 | cod-mw3.jpg | Call of Duty: Modern Warfare III | Activision | accueil (haut de page, bloc Latence), seulement assombri | https://cdn.cloudflare.steamstatic.com/steam/apps/2519060/library_hero.jpg (téléchargé le 17/12/2026) |
 | cod-warzone.jpg | Call of Duty: Warzone | Activision | accueil (fond de « Essaie-la »), seulement assombri | https://cdn.cloudflare.steamstatic.com/steam/apps/1962663/library_hero.jpg (téléchargé le 17/12/2026) |
 

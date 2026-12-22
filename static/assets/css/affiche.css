@@ -1,0 +1,39 @@
+/* ClutchX · les pages dans le style de l'accueil « L'affiche » (choisi le 22/12/2026). Chargée après annexes.css, jamais sur l'accueil.
+   Fond presque noir quadrillé, lueur rouge derrière l'app, titre blanc puis gris, cartes gris foncé à filet fin.
+   Le rouge plein ne sert plus qu'à un bloc aux coins coupés par page, jamais au haut de page. */
+:root{--an-b:#0e0e10;--an-n:#0a0a0b;--an-g:#17171a;--an-g1:#1f1f23;--an-g2:#26262b;--an-rf:#e0133a;--an-r:#e8143a}
+.an{background:#0e0e10}.an-w{width:min(1240px,100% - 48px)}
+.an h1 em,.an h2 em,.an-lp h1 em{font-style:normal;color:#8d8d92!important}
+.an h1{font-weight:760;letter-spacing:-.045em}.an h2{font-weight:730}
+/* Hauts de page */
+.an>.an-s:first-child:not(.an-px){background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 50% 0/64px 64px,radial-gradient(46% 78% at 80% 52%,#b30c27,#560613 48%,transparent 78%),#0e0e10;border-bottom:1px solid #ffffff12}
+.an>.an-hc:first-child:not(.an-px){background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 50% 0/64px 64px,radial-gradient(52% 56% at 50% 74%,#b30c27,#560613 48%,transparent 78%),#0e0e10}
+.an>.an-dm:first-child{background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 50% 0/64px 64px,radial-gradient(56% 50% at 50% 52%,#b30c27,#560613 48%,transparent 78%),#0e0e10}
+.an>.an-s:first-child .an-x{display:none}
+.an>.an-s:first-child :is(p,small){color:#d2d2d5;font-weight:430}
+.an>.an-s:first-child .an-bt.w{background:#e8143a;color:#fff}.an>.an-s:first-child .an-bt.k{background:#2a2a2e;color:#fff}
+.an>.an-s:first-child .an-bu .a{background:#232327}.an>.an-s:first-child .an-bu .b{background:#e8143a}.an>.an-s:first-child .an-bu :is(.a,.b,.a *,.b *){color:#fff}
+.an-f{border-radius:12px;box-shadow:0 0 0 1px #ffffff24,0 0 0 7px #ffffff08,0 50px 110px #000c}
+.an-wg>div{clip-path:none!important;border-radius:10px;box-shadow:0 0 0 1px #ffffff22;background:#1b1b1f}.an-wg.ro>div{background:#e8143a;box-shadow:none}
+/* Le bloc rouge : posé dans la page, coins coupés */
+.an>.an-r:not(:first-child):not(.an-fin){background:var(--an-b);padding:90px 0}.an>.an-r:not(:first-child):not(.an-fin)>.an-x{display:none}
+.an>.an-r:not(:first-child):not(.an-fin)>.an-w{padding:60px 64px;background:#e0133a url(../img/x-ombre.svg) calc(100% + 130px) 50%/480px no-repeat;clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,34px 100%,0 calc(100% - 34px))}
+.an>.an-r.mini:not(:first-child)>.an-w{padding-block:48px}
+.an-fin{background:radial-gradient(60% 70% at 50% 68%,#b30c27,#560613 48%,transparent 78%),#0e0e10!important}.an-fin p{color:#d2d2d5!important;font-weight:430!important}.an-fin .an-bt.w{background:#2a2a2e;color:#fff}.an-fin .an-bt.k{background:#e8143a}
+:is(.an-g,.an-b) .an-bt.w{background:#e8143a;color:#fff}
+/* Cartes */
+.an-ben>div,.an-tr>div,.an-cm>div,.an-gu a:not(.rg),.an-lg a{border-radius:12px;box-shadow:inset 0 0 0 1px #ffffff14;clip-path:none}.an-ben .ro,.an-tr .ro,.an-gu .gr{box-shadow:none}
+.an-ben .cl,.an-tr .cl{background:var(--an-g1)}.an-cm{gap:16px}.an-cm>div:nth-child(2){background:var(--an-g1)}
+.an-ben img{border-radius:8px 8px 0 0}
+/* Prix et page introuvable : l'affiche */
+.an-px>.an-r{background:#0e0e10 url(../../media/jeux/fonds/bf6.jpg) 60% 14%/cover}.an-px>.an-r::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0e10f2,#0e0e1099 55%,#0e0e1033),linear-gradient(transparent 60%,#0e0e10)}.an-px>.an-r .an-x{display:none}.an-px h1 em{color:#fff!important}
+.an-404{display:none}.an>.an-s:first-child:has(.an-404){background:linear-gradient(90deg,#0e0e10 30%,#0e0e1000 64%),linear-gradient(transparent 55%,#0e0e10),#0e0e10 url(../../media/jeux/fonds/bf6.jpg) 100% 14%/66% auto no-repeat}
+/* Pages longues */
+.an-lp>.crumbs{background:#0e0e10;box-shadow:0 0 0 100vmax #0e0e10}.an-lp>.crumbs :is(a,li){color:#b9b9bd!important}
+.an-lp :is(.gd-h,.j3-h,.a3-h,.page-hero,.o-h){background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 50% 0/64px 64px,radial-gradient(44% 80% at 84% 48%,#b30c27,#560613 48%,transparent 78%),#0e0e10!important;border-bottom:1px solid #ffffff12}
+.an-lp :is(.gd-h,.j3-h,.a3-h,.page-hero,.o-h)::before{display:none}.an-lp :is(.gd-h,.j3-h,.a3-h,.page-hero,.o-h) :is(p,li){color:#d2d2d5;font-weight:430}
+.an-lp :is(.gd-h,.j3-h,.page-hero) .btn.pri{background:#e8143a;color:#fff}.an-lp :is(.gd-h,.j3-h,.page-hero) .btn.sec{background:#2a2a2e}
+.an-lp :is(.gd-k,.v3-k,.lg3-k,.kicker)::before,.an-lp .v2-hum::before{background:#e8143a!important}
+@media (max-width:900px){.an-w{width:calc(100% - 36px)}.an>.an-r:not(:first-child):not(.an-fin){padding:56px 0}.an>.an-r:not(:first-child):not(.an-fin)>.an-w{padding:40px 26px;background-position:calc(100% + 200px) 50%}
+.an>.an-s:first-child:has(.an-404){background:linear-gradient(#0e0e1066,#0e0e10 88%),#0e0e10 url(../../media/jeux/fonds/bf6.jpg) 50% 0/cover}
+.an>.an-s:first-child:has(.an-404) .an-wg{display:none}}
