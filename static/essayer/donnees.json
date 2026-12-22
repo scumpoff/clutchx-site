@@ -1003,6 +1003,446 @@
       "pageTweaks": true
     },
     {
+      "id": "nv_low_latency",
+      "nom": {
+        "fr": "NVIDIA : une seule image en attente",
+        "en": "NVIDIA: one frame in queue"
+      },
+      "court": {
+        "fr": "Ton geste arrive plus tôt à l’écran.",
+        "en": "Your move reaches the screen sooner."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_fps_limit",
+      "nom": {
+        "fr": "NVIDIA : limite d’images sous l’écran",
+        "en": "NVIDIA: frame cap below the display"
+      },
+      "court": {
+        "fr": "Trois images sous la vitesse de ton écran.",
+        "en": "Three frames below your display speed."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_refresh_max",
+      "nom": {
+        "fr": "NVIDIA : taux de rafraîchissement le plus élevé",
+        "en": "NVIDIA: highest refresh rate"
+      },
+      "court": {
+        "fr": "Certains restent à 60 Hz.",
+        "en": "Some games stay at 60 Hz."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_vsync_off",
+      "nom": {
+        "fr": "NVIDIA : couper la synchronisation verticale",
+        "en": "NVIDIA: vertical sync off"
+      },
+      "court": {
+        "fr": "L’image peut se déchirer.",
+        "en": "The image may tear."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_power_max",
+      "nom": {
+        "fr": "NVIDIA : performances maximales",
+        "en": "NVIDIA: prefer maximum performance"
+      },
+      "court": {
+        "fr": "Ne ralentit plus entre deux scènes.",
+        "en": "No longer slows down between scenes."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_shader_cache",
+      "nom": {
+        "fr": "NVIDIA : cache d’ombrage sans limite",
+        "en": "NVIDIA: unlimited shader cache"
+      },
+      "court": {
+        "fr": "Moins d’à-coups en jeu.",
+        "en": "Fewer hitches in game."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_threaded",
+      "nom": {
+        "fr": "NVIDIA : optimisation threadée",
+        "en": "NVIDIA: threaded optimization"
+      },
+      "court": {
+        "fr": "Pour Minecraft et les jeux OpenGL.",
+        "en": "For Minecraft and OpenGL games."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_dlss_latest",
+      "nom": {
+        "fr": "NVIDIA : DLSS le plus récent",
+        "en": "NVIDIA: latest DLSS"
+      },
+      "court": {
+        "fr": "Plus propre si le jeu a DLSS.",
+        "en": "Cleaner if the game has DLSS."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_gsync_windowed",
+      "nom": {
+        "fr": "NVIDIA : G-SYNC en fenêtré",
+        "en": "NVIDIA: G-SYNC in windowed mode"
+      },
+      "court": {
+        "fr": "Aussi en mode sans bordure.",
+        "en": "In borderless mode too."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "nv_texture_perf",
+      "nom": {
+        "fr": "NVIDIA : textures en hautes performances",
+        "en": "NVIDIA: high performance textures"
+      },
+      "court": {
+        "fr": "Un peu moins fines.",
+        "en": "Slightly less fine."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_antilag",
+      "nom": {
+        "fr": "AMD : Radeon Anti-Lag",
+        "en": "AMD: Radeon Anti-Lag"
+      },
+      "court": {
+        "fr": "Ton geste arrive plus tôt à l’écran.",
+        "en": "Your move reaches the screen sooner."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_fps_limit",
+      "nom": {
+        "fr": "AMD : limite d’images sous l’écran",
+        "en": "AMD: frame cap below the display"
+      },
+      "court": {
+        "fr": "Trois images sous la vitesse de ton écran.",
+        "en": "Three frames below your display speed."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_enhanced_sync",
+      "nom": {
+        "fr": "AMD : Radeon Enhanced Sync",
+        "en": "AMD: Radeon Enhanced Sync"
+      },
+      "court": {
+        "fr": "Moins d’attente qu’avec la V-Sync.",
+        "en": "Less waiting than V-Sync."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_boost",
+      "nom": {
+        "fr": "AMD : Radeon Boost",
+        "en": "AMD: Radeon Boost"
+      },
+      "court": {
+        "fr": "Moins nette en mouvement.",
+        "en": "Less sharp in motion."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_afmf_off",
+      "nom": {
+        "fr": "AMD : couper Fluid Motion Frames",
+        "en": "AMD: Fluid Motion Frames off"
+      },
+      "court": {
+        "fr": "Elles retardent ton geste.",
+        "en": "They delay your move."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_sharpen",
+      "nom": {
+        "fr": "AMD : Radeon Image Sharpening",
+        "en": "AMD: Radeon Image Sharpening"
+      },
+      "court": {
+        "fr": "Les contours ressortent.",
+        "en": "Edges stand out."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "amd_rsr",
+      "nom": {
+        "fr": "AMD : Radeon Super Resolution",
+        "en": "AMD: Radeon Super Resolution"
+      },
+      "court": {
+        "fr": "Pour un jeu trop lourd sans FSR.",
+        "en": "For a heavy game without FSR."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "leger",
+      "risque": "moyen",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": true
+    },
+    {
+      "id": "screen_max_hz",
+      "nom": {
+        "fr": "Écran à sa fréquence maximale",
+        "en": "Display at its maximum refresh rate"
+      },
+      "court": {
+        "fr": "L’image change plus souvent.",
+        "en": "The image updates more often."
+      },
+      "famille": "Gpu",
+      "sousGroupe": {
+        "fr": "Carte graphique",
+        "en": "Graphics card"
+      },
+      "impact": "moyen",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "audio_effects_off",
+      "nom": {
+        "fr": "Couper les améliorations audio",
+        "en": "Turn off audio enhancements"
+      },
+      "court": {
+        "fr": "Le son arrive sans traitement en plus.",
+        "en": "Sound without extra processing."
+      },
+      "famille": "Audio",
+      "sousGroupe": {
+        "fr": "Audio",
+        "en": "Audio"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
+      "id": "mouse_speed_neutral",
+      "nom": {
+        "fr": "Vitesse du pointeur au cran du milieu",
+        "en": "Pointer speed at the middle notch"
+      },
+      "court": {
+        "fr": "Windows ne multiplie plus ton geste.",
+        "en": "Windows no longer multiplies your motion."
+      },
+      "famille": "Devices",
+      "sousGroupe": {
+        "fr": "Souris, clavier & manette",
+        "en": "Mouse, keyboard & controller"
+      },
+      "impact": "leger",
+      "risque": "faible",
+      "redemarrage": false,
+      "expert": false,
+      "fiable": true,
+      "pageTweaks": false
+    },
+    {
       "id": "gpu_hags",
       "nom": {
         "fr": "Planification GPU par le matériel",
@@ -2827,19 +3267,65 @@
       ]
     },
     {
+      "cle": "packs",
+      "nom": {
+        "fr": "Packs",
+        "en": "Packs"
+      },
+      "icone": "M14.500 1.500L4 14H10.500L8 22.500L20.500 9.500H13Z",
+      "separateur": true,
+      "pages": [
+        {
+          "cle": "Packs",
+          "nom": {
+            "fr": "Packs",
+            "en": "Packs"
+          }
+        }
+      ]
+    },
+    {
       "cle": "tweaks",
       "nom": {
         "fr": "Réglages",
         "en": "Tweaks"
       },
       "icone": "M1.500 4.500H12V2H16V4.500H22.500V7.500H16V10H12V7.500H1.500ZM1.500 16.500H6V14H10V16.500H22.500V19.500H10V22H6V19.500H1.500Z",
-      "separateur": true,
+      "separateur": false,
       "pages": [
         {
           "cle": "Tweaks",
           "nom": {
-            "fr": "Système et jeu",
-            "en": "System and game"
+            "fr": "Tweaks",
+            "en": "Tweaks"
+          }
+        },
+        {
+          "cle": "RegProc",
+          "nom": {
+            "fr": "Processeur et mémoire",
+            "en": "Processor and memory"
+          }
+        },
+        {
+          "cle": "RegGpu",
+          "nom": {
+            "fr": "Carte graphique",
+            "en": "Graphics card"
+          }
+        },
+        {
+          "cle": "RegJeux",
+          "nom": {
+            "fr": "Jeux et son",
+            "en": "Games and sound"
+          }
+        },
+        {
+          "cle": "RegSouris",
+          "nom": {
+            "fr": "Souris et clavier",
+            "en": "Mouse and keyboard"
           }
         },
         {
@@ -2847,6 +3333,27 @@
           "nom": {
             "fr": "Réseau",
             "en": "Network"
+          }
+        },
+        {
+          "cle": "RegFond",
+          "nom": {
+            "fr": "Windows en fond",
+            "en": "Windows in the background"
+          }
+        },
+        {
+          "cle": "RegBureau",
+          "nom": {
+            "fr": "Bureau Windows",
+            "en": "Windows desktop"
+          }
+        },
+        {
+          "cle": "RegPrive",
+          "nom": {
+            "fr": "Pubs et vie privée",
+            "en": "Ads and privacy"
           }
         }
       ]
@@ -3512,8 +4019,8 @@
       "en": "Applying… {0} / {1}"
     },
     "ROpt_ByCategory": {
-      "fr": "Par catégorie",
-      "en": "By category"
+      "fr": "Les autres familles",
+      "en": "Other families"
     },
     "ROpt_Cancel": {
       "fr": "Annuler",
@@ -3616,7 +4123,7 @@
       "en": "{0} active out of {1} · everything is reversible"
     },
     "ROpt_TweaksTitle": {
-      "fr": "Tweaks",
+      "fr": "Réglages",
       "en": "Tweaks"
     },
     "ROpt_WellTuned": {
