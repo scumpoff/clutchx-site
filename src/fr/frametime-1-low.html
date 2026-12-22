@@ -20,16 +20,7 @@ js: motion
       <p class="gd-lead" data-apparition data-delai="150">Les FPS 1 % low et le frametime disent ce que la moyenne de FPS cache : les images qui arrivent en retard, celles que tu ressens comme des saccades. Voici comment les mesurer avec des outils gratuits, lire un graphique et comparer deux réglages sans te raconter d’histoires.</p>
       <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte gd-ft" role="group" aria-label="Illustration : deux sessions de même moyenne">
-        <div class="mx-ch"><b>Même moyenne, deux ressentis</b><span class="mx-chip mx-gris">Illustration</span></div>
-        <p class="gd-ft-l"><i class="gd-ft-r"></i>Frametime irrégulier : des pics, donc des saccades</p>
-        <svg class="mx-courbe" data-points="30 31 29 30 78 30 31 29 30 31 64 30 29 31 30 29 86 30 31 30" data-gris="34 35 34 35 34 35 34 35 34 35 34 35 34 35 34 35 34 35 34 35" aria-hidden="true"></svg>
-        <p class="gd-ft-l"><i class="gd-ft-g"></i>Frametime régulier : même moyenne, sans pic</p>
-        <span class="mx-ex">exemple</span>
-      </div>
-      <p class="gd-vis-note">Illustration, pas un écran de ClutchX : l’app ne mesure ni les FPS ni les frametimes.</p>
-    </div>
+    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/surv-800.webp" srcset="{{r}}assets/img/v10/surv-800.webp 800w, {{r}}assets/img/v10/surv.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Surveillance en direct dans ClutchX"></div>
   </div>
 </section>
 
@@ -110,18 +101,18 @@ js: motion
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <p>ClutchX ne mesure pas les FPS ni les frametimes de tes jeux : pour ça, les outils ci-dessus sont les bons, et ils sont gratuits. La page <span class="ui">Surveillance</span> suit chaque seconde la charge et les températures du processeur, de la carte graphique et de la mémoire, signale un bridage possible ou détecté, et exporte les mesures en CSV. Utile pour repérer une surchauffe pendant une passe, mais ce n’est pas une mesure image par image.</p>
-    <p>La page <span class="ui">Charge DPC</span> mesure la part du temps processeur prise par les pilotes, avec une mesure avant et après. Les pics de quelques millisecondes lui échappent : LatencyMon les voit. Tous les réglages de ClutchX sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
+    <p>La page <span class="ui">Pilotes lents</span> mesure le temps processeur pris par les pilotes, à refaire après chaque changement. Les pics de quelques millisecondes lui échappent : LatencyMon les voit. Tous les réglages de ClutchX sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
 
     <div class="gd-dans">
       <div>
         <span class="gd-k">Dans ClutchX</span>
         <h3>Une cause fréquente des pics.</h3>
-        <p>La page Charge DPC mesure le temps processeur pris par les pilotes, avec une mesure avant et une mesure après.</p>
+        <p>La page Pilotes lents mesure le temps processeur pris par les pilotes. Une mesure avant, une mesure après.</p>
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
-        <img src="{{r}}assets/img/app-dpc-720.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Charge DPC de ClutchX : verdict en direct, mesure avant et après" width="720" height="450" loading="lazy">
-        <figcaption>L’écran Charge DPC, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+        <img src="{{r}}assets/img/v10/dpc-800.webp" srcset="{{r}}assets/img/v10/dpc-800.webp 800w, {{r}}assets/img/v10/dpc.webp 1600w" sizes="(max-width:900px) 92vw, 400px" alt="La page Pilotes lents de ClutchX" width="1600" height="1000" loading="lazy">
+        <figcaption>Aperçu de la version 1.0. Valeurs d’exemple, pas une promesse.</figcaption>
       </figure>
     </div>
 

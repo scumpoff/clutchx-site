@@ -20,23 +20,7 @@ js: motion
       <p class="gd-lead" data-apparition data-delai="150">Quel plan d’alimentation Windows choisir pour jouer ? Sur un PC fixe, le mode <span class="ui">Meilleures performances</span> de Windows 11 ou le plan <span class="ui">Performances élevées</span> suffisent. Le plan « Performances optimales » (Ultimate Performance) va plus loin pour un gain souvent faible en jeu. Sur portable, branche le chargeur avant tout : c’est lui qui change vraiment la donne.</p>
       <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte mx-app mx-ecran gd-tweaks" data-app="souris" data-cadence="900" role="group" aria-label="Le réglage dans l’app (exemple)">
-        <div class="mx-pt"><h3>Tweaks</h3><p>Optimisations › Tweaks · Plan &amp; veilles</p></div>
-        <div class="mx-tws">
-          <div class="mx-tw"><div><b>Plan d’alimentation Performances ultimes</b><span class="mx-imps"><span class="mx-imp mx-fort">Impact fort</span></span><p>Premier réglage du pack Jeu · sans redémarrage</p></div><i class="mx-sw mx-on" data-pas="1" aria-hidden="true"></i></div>
-        </div>
-        <span class="mx-ex">exemple</span>
-      </div>
-      <div class="mx-carte mx-app gd-histo" data-app="historique" role="group" aria-label="Historique de l’app (exemple)">
-        <div class="gd-histo-t"><b>Historique</b><span>essaie Annuler</span></div>
-        <div class="mx-histo">
-          <div class="mx-hl"><div class="mx-r"><time>21:04</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Plan Performances ultimes</b><span data-alt="Revenu à la valeur d’origine">Plan &amp; veilles · Équilibré → Performances ultimes</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
-        </div>
-        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
-        <span class="mx-ex">exemple</span>
-      </div>
-    </div>
+    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/proc-800.webp" srcset="{{r}}assets/img/v10/proc-800.webp 800w, {{r}}assets/img/v10/proc.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Réglages Processeur et mémoire dans ClutchX"></div>
   </div>
 </section>
 
@@ -98,7 +82,7 @@ js: motion
     <p>Repasse sur <span class="ui">Équilibré</span>, dans <code>powercfg.cpl</code> ou avec <code>powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e</code> (l’identifiant du plan Équilibré). Remets le mode d’alimentation sur <span class="ui">Équilibré</span> dans les Paramètres. Un plan dupliqué inutile peut être supprimé depuis <code>powercfg.cpl</code>, une fois que tu as activé un autre plan.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX propose <strong>« Plan d’alimentation Performances ultimes »</strong> dans <span class="ui">Optimisations</span> › <span class="ui">Tweaks</span>, groupe <span class="ui">Plan &amp; veilles</span>. Il ajoute le plan Performances optimales s’il manque et l’active, après avoir noté le plan qui était actif. Classé Impact fort, non expert, sans redémarrage. C’est le premier réglage du <strong>pack Jeu</strong>, parce que les réglages d’alimentation suivants s’appliquent à ce plan. Sur un portable et sur un Ryzen 9 X3D à deux puces, le pack le laisse de côté.</p>
+    <p>ClutchX propose <strong>« Plan d’alimentation Performances ultimes »</strong> dans <span class="ui">Réglages</span> › <span class="ui">Processeur et mémoire</span>. Il ajoute le plan Performances optimales s’il manque et l’active, après avoir noté le plan qui était actif. Classé Impact fort, non expert, sans redémarrage. C’est le premier réglage du <strong>pack Performance</strong>, parce que les réglages d’alimentation suivants s’appliquent à ce plan. Sur un portable et sur un Ryzen 9 X3D à deux puces, le pack le laisse de côté.</p>
     <p>Le pack ajoute d’autres réglages d’alimentation : « Désactiver la limitation CPU » (processeur à 100 % sur secteur uniquement, jamais appliqué sur un portable) et « Désactiver le parking des cœurs » (jamais appliqué sur un Ryzen 9 X3D à deux puces, où le parking dirige les jeux vers les bons cœurs). Sur un PC en veille moderne, où Windows ignore les plans d’alimentation, le pack saute aussi le plan Performances ultimes. L’ancien réglage « Désactiver les états de repos CPU » a été retiré : beaucoup de chaleur pour un gain incertain.</p>
     <p>ClutchX ne modifie pas le mode d’alimentation de Windows 11 dans les Paramètres, ni les logiciels des constructeurs. Pour revenir en arrière, <span class="ui">Historique</span> › <span class="ui">Annuler</span> réactive le plan d’origine mémorisé.</p>
 

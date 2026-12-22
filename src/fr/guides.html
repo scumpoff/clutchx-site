@@ -1,69 +1,12 @@
 <!--
 title: Guides PC gamer : FPS, latence, ping et réglages Windows
-description: Guides clairs et honnêtes pour optimiser ton PC gamer : FPS qui chutent, saccades, ping élevé, input lag, latence DPC, et ce que vaut chaque réglage Windows. Cherche ou filtre par problème et par réglage.
+description: Des guides clairs et honnêtes pour régler ton PC gamer : chutes de FPS, saccades, ping élevé, input lag, latence DPC, et ce que vaut vraiment chaque réglage Windows. Cherche, ou filtre par problème et par réglage.
 nav: guides
 alt: guides.html
-css: motion, pages-guides
-js: motion, pages-guides
+js: pages-guides
+annexe: 1
 -->
-<div class="gh">
-
-<section class="gh-h" aria-labelledby="t-guides">
-  <div class="gd-w">
-    <span class="gd-k" data-apparition>Guides</span>
-    <h1 id="t-guides" data-titre="nu">Ton problème.<br><em>Sa réponse.</em></h1>
-    <p class="gh-lead" data-apparition data-delai="150">Comprendre ce qui freine tes jeux avant de toucher à quoi que ce soit, puis savoir ce que vaut vraiment chaque réglage Windows. Sans promesse de FPS, avec à chaque fois la façon de revenir en arrière.</p>
-    <div class="gh-srch" role="search" data-apparition data-delai="250">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <label class="vh" for="gh-q">Chercher un guide</label>
-      <input id="gh-q" type="search" placeholder="FPS qui chutent, ping, saccades, HPET…" autocomplete="off" spellcheck="false">
-      <kbd aria-hidden="true">/</kbd>
-    </div>
-    <div class="gh-flt" data-apparition data-delai="320" role="group" aria-label="Filtrer les guides">
-      <button type="button" data-gh-f="tout" id="tous" data-ancre="tous" aria-pressed="true">Tout</button>
-      <button type="button" data-gh-f="pb" id="problemes" data-ancre="problemes" aria-pressed="false">Problèmes</button>
-      <button type="button" data-gh-f="rg" id="reglages" data-ancre="reglages" aria-pressed="false">Réglages</button>
-      <span class="gd-chip" id="gh-n" data-unite="guide" aria-live="polite">18 guides</span>
-    </div>
-  </div>
-</section>
-
-<section class="gd-w" aria-label="Tous les guides">
-  <div class="gh-g" data-cascade="60">
-    <a class="gh-big" href="fps-qui-chutent.html" data-gh-t="pb" data-k="fps chutent chute baisse drop performances freeze temperature goulot"><img src="{{r}}assets/img/app-surveillance-720.jpg" alt="" width="720" height="450"><span class="gd-chip r">Problème</span><b>FPS qui chutent</b><small>Trouver la cause d’un drop de FPS : température, goulot, tâches de fond, pilotes.</small></a>
-    <a class="gh-wide" href="optimiser-pc-gamer.html" data-gh-t="pb" data-k="optimiser pc gamer performances guide complet windows"><img src="{{r}}assets/img/app-accueil-720.jpg" alt="" width="720" height="450"><span class="gd-chip r">Le guide complet</span><b>Optimiser son PC gamer</b><small>Dans l’ordre : ce qui compte vraiment, ce qui ne sert à rien.</small></a>
-    <a href="saccades-windows-11.html" data-gh-t="pb" data-k="saccades stutter micro freeze accroche windows 11"><img src="{{r}}assets/img/app-gpu-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Jeu qui saccade</b><small>Saccades et micro-freezes sous Windows 11 : diagnostiquer avant de corriger.</small></a>
-    <a href="ping-eleve.html" data-gh-t="pb" data-k="ping eleve instable lag reseau wifi box serveur en ligne"><img src="{{r}}assets/img/app-dns-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Ping élevé ou instable</b><small>PC, Wi-Fi, box ou serveur : savoir d’où vient le lag en ligne.</small></a>
-    <a href="input-lag.html" data-gh-t="pb" data-k="input lag latence souris manette reflex anti-lag vsync delai reactivite"><img src="{{r}}assets/img/app-analyse-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Input lag</b><small>Souris, jeu, GPU, écran : où se perd la réactivité.</small></a>
-    <a href="latence-dpc.html" data-gh-t="pb" data-k="latence dpc latencymon pilote driver"><img src="{{r}}assets/img/app-dpc-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Latence DPC</b><small>La mesurer avec LatencyMon et repérer le pilote fautif.</small></a>
-    <a class="gh-wide" href="augmenter-fps.html" data-gh-t="pb" data-k="augmenter fps plus de fps booster performances"><img src="{{r}}assets/img/app-presets-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Augmenter ses FPS</b><small>Ce qui en donne vraiment, et pourquoi les « boosters » promettent trop.</small></a>
-    <a href="frametime-1-low.html" data-gh-t="pb" data-k="frametime 1% low fluidite mesure presentmon"><img src="{{r}}assets/img/app-surveillance-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip r">Problème</span><b>Frametime et 1 % low</b><small>Pourquoi la moyenne de FPS trompe, et comment mesurer honnêtement.</small></a>
-    <a href="reglage-hpet.html" data-gh-t="rg" data-k="hpet minuteur timer bcdedit"><img src="{{r}}assets/img/app-tweaks-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>HPET</b><small>Les mythes, les commandes et les risques.</small></a>
-    <a href="reglage-mode-msi.html" data-gh-t="rg" data-k="mode msi interruptions carte graphique"><img src="{{r}}assets/img/app-gpu-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Mode MSI</b><small>Les interruptions de la carte graphique, avec précaution.</small></a>
-    <a href="reglage-planification-gpu.html" data-gh-t="rg" data-k="planification gpu hags carte graphique"><img src="{{r}}assets/img/app-gpu-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Planification GPU (HAGS)</b><small>On ou off, et quand c’est obligatoire.</small></a>
-    <a href="reglage-xmp-expo.html" data-gh-t="rg" data-k="xmp expo ram memoire bios vitesse"><img src="{{r}}assets/img/app-surveillance-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>XMP et EXPO</b><small>Faire tourner ta RAM à sa vraie vitesse.</small></a>
-    <a class="gh-wide" href="reglage-services-windows.html" data-gh-t="rg" data-k="services windows desactiver couper"><img src="{{r}}assets/img/app-services-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Services Windows</b><small>Lesquels couper à faible risque, lesquels ne pas toucher.</small></a>
-    <a href="reglage-timer-resolution.html" data-gh-t="rg" data-k="timer resolution minuteur"><img src="{{r}}assets/img/app-analyse-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Timer resolution</b><small>Ce qui a changé avec Windows 10 et 11.</small></a>
-    <a href="reglage-mode-jeu.html" data-gh-t="rg" data-k="mode jeu game mode windows"><img src="{{r}}assets/img/app-presets-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Mode jeu de Windows</b><small>Activer ou pas, et ce qu’il fait réellement.</small></a>
-    <a href="reglage-game-bar.html" data-gh-t="rg" data-k="game bar game dvr enregistrement xbox"><img src="{{r}}assets/img/app-nettoyage-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Game Bar et Game DVR</b><small>L’enregistrement en arrière-plan, à garder ou à couper.</small></a>
-    <a href="reglage-plan-alimentation.html" data-gh-t="rg" data-k="plan alimentation performances elevees optimales portable energie"><img src="{{r}}assets/img/app-accueil-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Plan d’alimentation</b><small>Performances élevées, optimales : fixe ou portable.</small></a>
-    <a href="reglage-isolation-noyau.html" data-gh-t="rg" data-k="isolation noyau vbs integrite memoire securite hvci"><img src="{{r}}assets/img/app-tweaks-720.jpg" alt="" width="720" height="450" loading="lazy"><span class="gd-chip">Réglage</span><b>Isolation du noyau et VBS</b><small>Intégrité de la mémoire : le compromis sécurité et performance.</small></a>
-    <p class="gh-vide" id="gh-vide" hidden>Aucun guide pour ça pour l’instant. Pose la question sur le <a href="{{discord_url}}" rel="noopener">Discord</a>.</p>
-  </div>
-  <div class="gh-plus">
-    <a href="glossaire.html"><b>Glossaire du PC gamer</b><span>FPS, frametime, DPC, polling rate, bufferbloat… en une phrase chacun.</span></a>
-    <a href="methode.html"><b>Notre méthode</b><span>Comment on choisit les réglages, ce qu’on mesure, ce qu’on ne promet jamais.</span></a>
-  </div>
-</section>
-
-<section class="gd-act" data-fond="grain" aria-labelledby="t-action">
-  <div class="gd-w gd-act-g">
-    <div>
-      <h2 id="t-action">Les 110 réglages, expliqués dans l’app.</h2>
-      <p>Impact, risque et retour arrière pour chacun. Essaie la démo dans ton navigateur : rien n’est modifié sur ton PC.</p>
-    </div>
-    <div class="btns"><a class="btn pri lg" href="essayer.html">Essayer la démo</a></div>
-  </div>
-</section>
-
+<div class="an">
+<section class="an-s an-b" aria-labelledby="t-h"><div class="an-w"><h1 id="t-h">Qu’est-ce qui cloche ?</h1><div class="an-bar" role="search"><label class="q" for="gh-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="vh">Chercher un guide</span><input id="gh-q" type="search" placeholder="FPS qui chutent, ping, saccades, HPET…" autocomplete="off" spellcheck="false"></label><button type="button" data-gh-f="tout" id="tous" data-ancre="tous" aria-pressed="true">Tout</button><button type="button" data-gh-f="pb" id="problemes" data-ancre="problemes" aria-pressed="false">Problèmes</button><button type="button" data-gh-f="rg" id="reglages" data-ancre="reglages" aria-pressed="false">Réglages</button><span class="n" id="gh-n" data-unite="guide" aria-live="polite">18 guides</span></div><div class="an-gu"><a class="gr" href="fps-qui-chutent.html" data-gh-t="pb" data-k="fps chutent chute baisse drop performances freeze temperature goulot"><b>FPS qui chutent</b><small>Trouver la cause d’un drop de FPS : température, goulot, tâches de fond, pilotes.</small><img src="{{r}}assets/img/v10/z-surv.webp" width="1569" height="840" loading="lazy" decoding="sync" alt=""></a><a class="m no" href="ping-eleve.html" data-gh-t="pb" data-k="ping eleve instable lag reseau wifi box serveur en ligne"><b>Ping élevé ou instable</b><small>PC, Wi-Fi, box ou serveur : savoir d’où vient le lag en ligne.</small><img src="{{r}}assets/img/v10/z-lag.webp" width="1569" height="735" loading="lazy" decoding="sync" alt=""></a><a class="m" href="input-lag.html" data-gh-t="pb" data-k="input lag latence souris manette reflex anti-lag vsync delai reactivite"><b>Input lag</b><small>Souris, jeu, GPU, écran : où se perd la réactivité.</small><img src="{{r}}assets/img/v10/z-souris.webp" width="1569" height="495" loading="lazy" decoding="sync" alt=""></a><a href="optimiser-pc-gamer.html" data-gh-t="pb" data-k="optimiser pc gamer performances guide complet windows"><b>Optimiser son PC gamer</b><small>Dans l’ordre : ce qui compte vraiment, ce qui ne sert à rien.</small></a><a href="saccades-windows-11.html" data-gh-t="pb" data-k="saccades stutter micro freeze accroche windows 11"><b>Jeu qui saccade</b><small>Saccades et micro-freezes sous Windows 11 : diagnostiquer avant de corriger.</small></a><a href="latence-dpc.html" data-gh-t="pb" data-k="latence dpc latencymon pilote driver"><b>Latence DPC</b><small>La mesurer avec LatencyMon et repérer le pilote fautif.</small></a><a href="augmenter-fps.html" data-gh-t="pb" data-k="augmenter fps plus de fps booster performances"><b>Augmenter ses FPS</b><small>Ce qui en donne vraiment, et pourquoi les « boosters » promettent trop.</small></a><a href="frametime-1-low.html" data-gh-t="pb" data-k="frametime 1% low fluidite mesure presentmon"><b>Frametime et 1 % low</b><small>Pourquoi la moyenne de FPS trompe, et comment mesurer honnêtement.</small></a><a class="rg" href="reglage-hpet.html" data-gh-t="rg" data-k="hpet minuteur timer bcdedit"><b>HPET</b><small>Les mythes, les commandes et les risques.</small></a><a class="rg" href="reglage-mode-msi.html" data-gh-t="rg" data-k="mode msi interruptions carte graphique"><b>Mode MSI</b><small>Les interruptions de la carte graphique, avec précaution.</small></a><a class="rg" href="reglage-planification-gpu.html" data-gh-t="rg" data-k="planification gpu hags carte graphique"><b>Planification GPU (HAGS)</b><small>On ou off, et quand c’est obligatoire.</small></a><a class="rg" href="reglage-xmp-expo.html" data-gh-t="rg" data-k="xmp expo ram memoire bios vitesse"><b>XMP et EXPO</b><small>Faire tourner ta RAM à sa vraie vitesse.</small></a><a class="rg" href="reglage-services-windows.html" data-gh-t="rg" data-k="services windows desactiver couper"><b>Services Windows</b><small>Lesquels couper à faible risque, lesquels ne pas toucher.</small></a><a class="rg" href="reglage-timer-resolution.html" data-gh-t="rg" data-k="timer resolution minuteur"><b>Timer resolution</b><small>Ce qui a changé avec Windows 10 et 11.</small></a><a class="rg" href="reglage-mode-jeu.html" data-gh-t="rg" data-k="mode jeu game mode windows"><b>Mode jeu de Windows</b><small>Activer ou pas, et ce qu’il fait réellement.</small></a><a class="rg" href="reglage-game-bar.html" data-gh-t="rg" data-k="game bar game dvr enregistrement xbox"><b>Game Bar et Game DVR</b><small>L’enregistrement en arrière-plan, à garder ou à couper.</small></a><a class="rg" href="reglage-plan-alimentation.html" data-gh-t="rg" data-k="plan alimentation performances elevees optimales portable energie"><b>Plan d’alimentation</b><small>Performances élevées, optimales : fixe ou portable.</small></a><a class="rg" href="reglage-isolation-noyau.html" data-gh-t="rg" data-k="isolation noyau vbs integrite memoire securite hvci"><b>Isolation du noyau et VBS</b><small>Intégrité de la mémoire : le compromis sécurité et performance.</small></a><p class="vide" id="gh-vide" hidden>Aucun guide pour ça pour l’instant. Pose la question sur le <a href="{{discord_url}}" rel="noopener">Discord</a>.</p></div></div></section>
+<section class="an-s an-g mini"><div class="an-w an-2"><h2>Un mot t’échappe ?</h2><div><p>FPS, frametime, DPC, bufferbloat : le glossaire les explique en une phrase chacun.</p><div class="an-row haut"><a class="an-bt w" href="glossaire.html">Ouvrir le glossaire</a><a class="an-bt" href="securite.html#methode">Notre méthode</a></div></div></div></section>
 </div>

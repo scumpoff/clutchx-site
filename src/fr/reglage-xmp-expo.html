@@ -20,15 +20,7 @@ js: motion
       <p class="gd-lead" data-apparition data-delai="150">Activer XMP ou EXPO dans le BIOS est souvent le réglage le plus simple qui reste à faire sur un PC monté soi-même. Par défaut, la mémoire démarre à une vitesse standard prudente, pas à celle écrite sur la boîte. Le profil XMP (Intel) ou EXPO (AMD) applique la vitesse et les timings testés par le fabricant de la barrette.</p>
       <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte mx-app mx-ecran gd-xmp" role="group" aria-label="Piste de la fiche Ma configuration (exemple)">
-        <div class="mx-pt"><h3>Ma configuration</h3><p>Diagnostic › Ma configuration · mémoire</p></div>
-        <div class="mx-stats"><div><div><small>Vitesse configurée</small><strong>4800</strong><small>MT/s</small></div></div><div><div><small>Vitesse nominale</small><strong>6000</strong><small>MT/s</small></div></div></div>
-        <div class="mx-act"><div class="mx-ch"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="1"/><path d="M6 17v3M10 17v3M14 17v3M18 17v3M6 11h2M11 11h2M16 11h2"/></svg></span><b>Mémoire sous sa vitesse nominale</b><span class="mx-chip mx-amb">Piste</span></div><p>Active le profil XMP ou EXPO dans le BIOS.</p></div>
-        <span class="mx-ex">exemple</span>
-      </div>
-      <p class="gd-vis-note">La piste s’affiche quand l’écart atteint 200 MT/s.</p>
-    </div>
+    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/bios-800.webp" srcset="{{r}}assets/img/v10/bios-800.webp 800w, {{r}}assets/img/v10/bios.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Guide du BIOS dans ClutchX"></div>
   </div>
 </section>
 
@@ -95,8 +87,8 @@ js: motion
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <p>ClutchX aide de deux façons, sans rien changer à ton insu :</p>
     <ul>
-      <li><strong>Détection</strong> : la page <span class="ui">Diagnostic</span> › <span class="ui">Ma configuration</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart atteint 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
-      <li><strong>Page BIOS</strong> : le menu <span class="ui">BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX lit la valeur actuelle (« Profile1 » vaut « Profile 1 ») ; il n’écrit rien dans le BIOS : tu actives le profil toi-même dans l’UEFI, puis tu testes la stabilité, car c’est un overclocking mémoire. Sur les autres cartes, la page affiche le même guide.</li>
+      <li><strong>Détection</strong> : la page <span class="ui">Composants</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart atteint 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
+      <li><strong>Guide</strong> : la page <span class="ui">Overclock et BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX lit la valeur actuelle (« Profile1 » vaut « Profile 1 ») ; il n’écrit rien dans le BIOS : tu actives le profil toi-même dans l’UEFI, puis tu testes la stabilité, car c’est un overclocking mémoire. Sur les autres cartes, la page affiche le même guide.</li>
     </ul>
     <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage. Si le PC ne démarre plus, remets le profil sur <span class="ui">Auto</span> ou fais un reset CMOS.</p>
 
@@ -109,7 +101,7 @@ js: motion
       </div>
       <figure data-apparition="zoom">
         {{inc:bios-lecture}}
-        <figcaption>Ce que lit la page BIOS, avec des valeurs d’exemple.</figcaption>
+        <figcaption>Ce que lit la page Overclock et BIOS, avec des valeurs d’exemple.</figcaption>
       </figure>
     </div>
 
@@ -137,7 +129,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Repère une RAM sous sa vitesse avec ClutchX</h2>
-      <p>La fiche Ma configuration compare la vitesse de ta mémoire à sa vitesse nominale, et la page BIOS t’indique où trouver le profil. Aucun gain promis : tu mesures avant et après.</p>
+      <p>La page Composants compare la vitesse de ta mémoire à sa vitesse nominale, et la page Overclock et BIOS t’indique où trouver le profil. Aucun gain promis : tu mesures avant et après.</p>
     </div>
     {{inc:action-boutons}}
   </div>

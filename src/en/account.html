@@ -5,19 +5,10 @@ nav: account
 alt: compte.html
 css: pages-compte
 js: compte
+annexe: 1
 -->
-<div class="cp3">
-<section class="page-hero cp3-h">
-  <div class="wrap">
-    <p class="cp3-k">Account</p>
-    <h1 class="page-h">My account</h1>
-    <p class="lead">Sign in with the e-mail and password you created in ClutchX. You will find your key and your PC, and you can move your license to a new PC and change your password.</p>
-  </div>
-</section>
-
-<section class="sec tight cp3-s">
-  <div class="wrap cp3-g">
-  <div class="compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
+<div class="an">
+<section class="an-s an-r an-cp" aria-labelledby="t-h"><i class="an-x bas" aria-hidden="true"></i><div class="an-w"><div class="an-cpg"><div class="an-cpt"><h1 id="t-h">My account</h1><p class="an-l">Your key, your PC and your invoices.</p></div><div class="compte" data-compte data-api="{{supabase_url}}" data-key="{{supabase_publishable_key}}">
     <p class="muted compte-nojs">Turn on JavaScript to sign in to your account. Your invoices remain available in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>.</p>
     <p class="muted compte-indispo">The account area is temporarily unavailable. Try again later, or contact <a href="support.html">support</a>.</p>
 
@@ -29,7 +20,7 @@ js: compte
         <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required></label>
         <label class="champ"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
         <p class="compte-msg" data-msg role="alert" hidden></p>
-        <div class="btns"><button class="btn pri" type="submit">Sign in</button><button class="btn sec" type="button" data-aller="oubli">Forgot password</button></div>
+        <div class="btns"><button class="btn pri an-bt r" type="submit">Sign in</button><button class="btn sec an-bt g" type="button" data-aller="oubli">Forgot password</button></div>
       </form>
       <p class="small">No account yet? It is created in ClutchX on first launch: you choose your e-mail and password, then enter your key once.</p>
     </div>
@@ -40,7 +31,7 @@ js: compte
         <p class="muted">Enter your account e-mail. You will receive a 6-digit code and a link, sent by support@clutchx.fr.</p>
         <label class="champ"><span>E-mail</span><input name="email" type="email" autocomplete="username" inputmode="email" required></label>
         <p class="compte-msg" data-msg role="alert" hidden></p>
-        <div class="btns"><button class="btn pri" type="submit">Get a code</button><button class="btn sec" type="button" data-aller="connexion">Back</button></div>
+        <div class="btns"><button class="btn pri an-bt r" type="submit">Get a code</button><button class="btn sec an-bt g" type="button" data-aller="connexion">Back</button></div>
       </form>
     </div>
 
@@ -51,7 +42,7 @@ js: compte
         <label class="champ"><span>Code received by e-mail</span><input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
         <label class="champ"><span>New password</span><input name="password" type="password" autocomplete="new-password" required></label>
         <p class="small">At least 10 characters, with at least one letter and one digit.</p>
-        <div class="btns"><button class="btn pri" type="submit">Change password</button><button class="btn sec" type="button" data-aller="oubli">Send a new code</button></div>
+        <div class="btns"><button class="btn pri an-bt r" type="submit">Change password</button><button class="btn sec an-bt g" type="button" data-aller="oubli">Send a new code</button></div>
       </form>
     </div>
 
@@ -62,7 +53,7 @@ js: compte
         <label class="champ"><span>Confirm it</span><input name="confirm" type="password" autocomplete="new-password" required></label>
         <p class="small">At least 10 characters, with at least one letter and one digit.</p>
         <p class="compte-msg" data-msg role="alert" hidden></p>
-        <div class="btns"><button class="btn pri" type="submit">Save</button></div>
+        <div class="btns"><button class="btn pri an-bt r" type="submit">Save</button></div>
       </form>
     </div>
 
@@ -77,7 +68,7 @@ js: compte
       <div class="card compte-bloc">
         <h2 class="h3">Invoices and orders</h2>
         <p class="muted">Your orders and PDF invoices are in your Polar customer portal, our official reseller. You sign in there with your purchase e-mail and a code sent by e-mail.</p>
-        <div class="btns"><a class="btn sec" href="{{portal_url}}" rel="noopener">{{icon:card}} Open my invoices</a></div>
+        <div class="btns"><a class="btn sec an-bt g" href="{{portal_url}}" rel="noopener">{{icon:card}} Open my invoices</a></div>
       </div>
 
       <div class="card compte-bloc">
@@ -88,21 +79,21 @@ js: compte
           <label class="champ"><span>New password</span><input name="password" type="password" autocomplete="new-password" required></label>
           <p class="small">At least 10 characters, with at least one letter and one digit.</p>
           <p class="compte-msg" data-msg role="alert" hidden></p>
-          <div class="btns"><button class="btn pri" type="submit">Change password</button></div>
+          <div class="btns"><button class="btn pri an-bt r" type="submit">Change password</button></div>
         </form>
       </div>
 
       <div class="card compte-bloc cp3-danger">
         <h2 class="h3">Delete my account</h2>
         <p class="muted">Your account and its sign-in data are permanently erased. Your license stays valid on the PC where it is activated: to manage it again, create an account in ClutchX on that PC and it links to it. Your orders and invoices stay in your Polar customer portal.</p>
-        <div class="btns" data-supprimer-ouvrir><button class="btn sec" type="button">Delete my account</button></div>
+        <div class="btns" data-supprimer-ouvrir><button class="btn sec an-bt g" type="button">Delete my account</button></div>
         <form class="compte-form" data-form="supprimer" novalidate hidden>
           <input type="email" name="username" autocomplete="username" hidden>
           <p>This is permanent: the account cannot be recovered. Enter your password, then type <strong>DELETE</strong> to confirm.</p>
           <label class="champ"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
           <label class="champ"><span>Type DELETE</span><input name="confirmation" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
           <p class="compte-msg" data-msg role="alert" hidden></p>
-          <div class="btns"><button class="btn pri" type="submit">Delete permanently</button><button class="btn sec" type="button" data-supprimer-annuler>Cancel</button></div>
+          <div class="btns"><button class="btn pri an-bt r" type="submit">Delete permanently</button><button class="btn sec an-bt g" type="button" data-supprimer-annuler>Cancel</button></div>
         </form>
       </div>
     </div>
@@ -111,18 +102,6 @@ js: compte
       <h2 class="h3">Account deleted</h2>
       <p class="muted">Your account and its sign-in data are erased. Your license stays valid on your PC; to manage it again, create an account in ClutchX on that PC.</p>
     </div>
-  </div>
-  <aside class="prose cp3-faq">
-    <h2 class="rv">Frequently asked questions</h2>
-    <div class="faq">
-      <details><summary>I don’t have an account yet</summary><div class="ans"><p>It is created in ClutchX on first launch: your e-mail, a password, the confirmation code sent by e-mail, then your key, entered once. After that, your e-mail and password are enough, even after a reinstall. If your license was already activated before accounts existed, ClutchX offers to link it with the update, without losing anything.</p></div></details>
-      <details><summary>I forgot my password</summary><div class="ans"><p>Click “Forgot password” here or in the app. You will receive a 6-digit code and a link from support@clutchx.fr, valid for one hour. Check your spam folder too.</p></div></details>
-      <details><summary>I’m changing my PC or motherboard</summary><div class="ans"><p>Sign in here and choose “Move to a new PC”. The old PC goes back to non-activated mode at its next check, and ClutchX reverts its settings there. Then open ClutchX on the new PC and sign in: the license activates there. You can move your license once per 12-month period. Beyond that, contact <a href="support.html">support</a>.</p></div></details>
-      <details><summary>Where is my key?</summary><div class="ans"><p>In “My license”, masked: the “Show key” button reveals it in full. It also stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>, where it shows as soon as you pay; Polar’s e-mail contains the link to that portal. A key can only be linked to one account.</p></div></details>
-      <details><summary>My key leaked, what should I do?</summary><div class="ans"><p>Contact <a href="support.html">support</a> right away. A key already linked to your account cannot be linked to another one, and your license stays tied to your PC’s motherboard.</p></div></details>
-      <details><summary>How do I delete my account?</summary><div class="ans"><p>Sign in here, then choose “Delete my account” at the bottom of the page: you enter your password again and type DELETE. The account and its sign-in data are erased right away. Your license stays valid on your PC: you can link it to a new account from that PC. Your orders and invoices stay with Polar, our reseller. If you can no longer access the account, write to <a href="mailto:{{contact_email}}">{{contact_email}}</a> from the account address. Details in the <a href="privacy.html">privacy policy</a>.</p></div></details>
-    </div>
-  </aside>
-  </div>
-</section>
+  </div></div></div><div class="an-v plat"><img class="an-f" src="{{r}}assets/img/v10/jeux-800.webp" srcset="{{r}}assets/img/v10/jeux-800.webp 800w, {{r}}assets/img/v10/jeux.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt=""></div></section>
+<section class="an-s an-g" aria-labelledby="t-q"><div class="an-w"><h2 id="t-q">Common questions</h2><div class="an-de"><details><summary>I don’t have an account yet</summary><div class="t"><p>It is created in ClutchX on first launch: your e-mail, a password, the confirmation code sent by e-mail, then your key, entered once. After that, your e-mail and password are enough, even after a reinstall. If your license was already activated before accounts existed, ClutchX offers to link it with the update, without losing anything.</p></div></details><details><summary>I forgot my password</summary><div class="t"><p>Click “Forgot password” here or in the app. You will receive a 6-digit code and a link from support@clutchx.fr, valid for one hour. Check your spam folder too.</p></div></details><details><summary>I’m changing my PC or motherboard</summary><div class="t"><p>Sign in here and choose “Move to a new PC”. The old PC goes back to non-activated mode at its next check, and ClutchX reverts its settings there. Then open ClutchX on the new PC and sign in: the license activates there. You can move your license once per 12-month period. Beyond that, contact <a href="support.html">support</a>.</p></div></details><details><summary>Where is my key?</summary><div class="t"><p>In “My license”, masked: the “Show key” button reveals it in full. It also stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>, where it shows as soon as you pay; Polar’s e-mail contains the link to that portal. A key can only be linked to one account.</p></div></details><details><summary>My key leaked, what should I do?</summary><div class="t"><p>Contact <a href="support.html">support</a> right away. A key already linked to your account cannot be linked to another one, and your license stays tied to your PC’s motherboard.</p></div></details><details><summary>How do I delete my account?</summary><div class="t"><p>Sign in here, then choose “Delete my account” at the bottom of the page: you enter your password again and type DELETE. The account and its sign-in data are erased right away. Your license stays valid on your PC: you can link it to a new account from that PC. Your orders and invoices stay with Polar, our reseller. If you can no longer access the account, write to <a href="mailto:{{contact_email}}">{{contact_email}}</a> from the account address. Details in the <a href="privacy.html">privacy policy</a>.</p></div></details></div></div></section>
 </div>

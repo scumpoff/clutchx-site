@@ -20,18 +20,7 @@ js: motion
       <p class="gd-lead" data-apparition data-delai="150">Pour augmenter ses FPS sur PC, les leviers qui pèsent vraiment sont dans le jeu lui-même : les réglages graphiques, la résolution et la mise à l’échelle (DLSS, FSR, XeSS). Viennent ensuite le pilote, la RAM et l’alimentation. Les réglages de Windows jouent surtout sur la régularité et la réactivité, rarement sur le nombre moyen d’images.</p>
       <p class="gd-meta" data-apparition data-delai="250"><span>13 min de lecture</span><span>Mis à jour le 18 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="mx-carte mx-app mx-packs" data-app="packs" data-cadence="900" role="group" aria-label="Carte Pack de l’app (exemple)">
-        <b class="mx-packs-t">Pack</b>
-        <div class="mx-pk mx-on" data-pas="2"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg></span><div><b>Jeu</b><small data-pas="2" data-avant="17 tweaks">actif</small></div><span class="mx-pk-actif"><span class="mx-chip">Actif</span><span class="mx-pk-r" title="Restaurer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span></span><span class="mx-pk-bas" data-pas="1" data-appui>Appliquer</span></div>
-        <div class="mx-pk"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><b>Réseau et latence</b><small>4 tweaks · redémarrage</small></div><span class="mx-ck"></span></div>
-        <div class="mx-pk"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><b>Tâches de fond</b><small>8 tweaks</small></div><span class="mx-ck mx-on"></span></div>
-        <div class="mx-pk"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18"/></svg></span><div><b>Jeux fenêtrés</b><small>2 tweaks</small></div><span class="mx-ck mx-on"></span></div>
-        <p>Un point de restauration avant chaque changement.</p>
-        <span class="mx-ex">exemple</span>
-      </div>
-      <p class="gd-vis-note">Un socle et des options à cocher. Le pack Jeu vise surtout la régularité et la réactivité, et se retire comme il est venu.</p>
-    </div>
+    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/packs-800.webp" srcset="{{r}}assets/img/v10/packs-800.webp 800w, {{r}}assets/img/v10/packs.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Les trois packs dans ClutchX"></div>
   </div>
 </section>
 
@@ -154,10 +143,10 @@ js: motion
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <ul>
-      <li>Le <strong>pack Jeu</strong> de l’Accueil applique un socle (alimentation, processeur, souris, USB, son), puis les options que tu coches. Selon ton PC, il le tient à pleine vitesse sur secteur : il consomme et chauffe alors un peu plus. N’en attends pas un bond du nombre moyen d’images : il joue surtout sur la régularité et la réactivité. Seule l’option « Réseau et latence » demande un redémarrage, et tout se retire comme c’est venu. Il ne touche pas aux protections de Windows : l’isolation du noyau et les protections Spectre/Meltdown restent actives, et ne se coupent qu’à la main, réglage par réglage, avec un avertissement. Regarde quand même la liste de ses réglages avant de l’appliquer.</li>
-      <li>Le catalogue compte 110 réglages ; la page <strong>Optimisations</strong> affiche ceux qui s’appliquent à ton PC, dont des sections dédiées à la carte graphique et à l’écran. Chaque réglage est étiqueté selon son impact (fort, situationnel, léger) et son risque.</li>
-      <li>La page <strong>Système</strong> permet de couper des fonctionnalités optionnelles de Windows comme Hyper-V et la plateforme de machine virtuelle, avec un redémarrage à chaque changement.</li>
-      <li>La fiche <strong>Ma configuration</strong> repère le composant le plus faible de ton PC, signale une RAM qui tourne sous sa vitesse prévue faute de XMP/EXPO, et donne une estimation indicative de FPS, qui n’est pas une mesure.</li>
+      <li>Le <strong>pack Performance</strong> règle l’alimentation, le processeur, la carte graphique et la priorité donnée au jeu. Ton PC consomme et chauffe un peu plus. N’en attends pas un bond du nombre moyen d’images : il joue surtout sur la régularité. Le <strong>pack Latence</strong> vise le délai entre ton clic et l’écran. Les deux se retirent comme ils sont venus. Aucun pack ne touche aux protections de Windows : l’isolation du noyau et les protections Spectre/Meltdown restent actives, et ne se coupent qu’à la main, réglage par réglage, avec un avertissement. Regarde quand même la liste des réglages avant de poser un pack.</li>
+      <li>Le catalogue compte 110 réglages ; la page <strong>Réglages</strong> affiche ceux qui s’appliquent à ton PC, dont des sections dédiées à la carte graphique et à l’écran. Chaque réglage est étiqueté selon son impact (fort, situationnel, léger) et son risque.</li>
+      <li>La page <strong>Windows propre</strong> permet de couper des fonctionnalités optionnelles de Windows comme Hyper-V et la plateforme de machine virtuelle, avec un redémarrage à chaque changement.</li>
+      <li>La page <strong>Composants</strong> repère le composant le plus faible de ton PC, signale une RAM qui tourne sous sa vitesse prévue faute de XMP/EXPO, et donne une estimation indicative de FPS, qui n’est pas une mesure.</li>
       <li>La <strong>Surveillance</strong> indique en direct si tu es limité par la carte graphique ou par le processeur.</li>
     </ul>
     <p>ClutchX ne touche pas aux réglages graphiques de tes jeux, n’active pas le Resizable BAR à ta place (le guide BIOS t’indique où le trouver), n’écrit pas le profil XMP/EXPO dans le BIOS (il lit et te guide), et ne promet aucun gain chiffré : tu mesures avant et après. Tout est sauvegardé avant chaque changement et annulable depuis l’Historique. Voir <a href="fonctionnalites.html">les fonctionnalités</a> et <a href="prix.html">le prix</a>.</p>
@@ -170,8 +159,8 @@ js: motion
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
-        <img src="{{r}}assets/img/app-surveillance-720.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Surveillance de ClutchX : charge du processeur, de la carte graphique et de la mémoire, courbe en direct et analyse" width="720" height="450" loading="lazy">
-        <figcaption>L’écran Surveillance, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+        <img src="{{r}}assets/img/v10/surv-800.webp" srcset="{{r}}assets/img/v10/surv-800.webp 800w, {{r}}assets/img/v10/surv.webp 1600w" sizes="(max-width:900px) 92vw, 400px" alt="La page Surveillance de ClutchX" width="1600" height="1000" loading="lazy">
+        <figcaption>Aperçu de la version 1.0. Valeurs d’exemple, pas une promesse.</figcaption>
       </figure>
     </div>
 

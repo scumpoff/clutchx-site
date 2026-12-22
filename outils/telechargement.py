@@ -33,6 +33,8 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 MSI, MANIFESTE, INFOS = "ClutchX-Setup.msi", "clutchx-version.json", "infos.json"
+# Seul stockage admis : config.json ne peut pas faire servir l'installeur d'un autre dépôt.
+STOCKAGE = "scumpoff/clutchx-dist"
 KIT = "ClutchX-Reparation.exe"   # kit de réparation, facultatif (lien repair_url de config.json)
 # Adresses officielles du MSI acceptées par l'app (AppConfig.OfficialDownloadPrefixes).
 PREFIXES_OFFICIELS = (
@@ -92,6 +94,9 @@ def main() -> int:
     if not depot:
         print("::notice::config.json sans stockage_versions : site sans /telechargement/")
         return 0
+    if depot != STOCKAGE:
+        print(f"::error::stockage_versions inattendu : {depot!r} (seul {STOCKAGE} est admis)")
+        return 1
     if not os.environ.get("GH_TOKEN"):
         print("::warning::secret DIST_LECTURE absent : le site part sans installeur ni manifeste de mise à jour")
         return 0

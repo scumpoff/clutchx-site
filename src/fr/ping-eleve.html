@@ -20,23 +20,7 @@ js: motion
       <p class="gd-lead" data-apparition data-delai="150">Un ping élevé vient presque toujours de l’une de ces causes : le Wi-Fi, une connexion saturée par un autre usage (le « bufferbloat »), un serveur de jeu trop loin, ou un problème chez ton fournisseur d’accès. Ton processeur, ta carte graphique et ton DNS n’y sont pour rien. Voici comment trouver la cause et ce qui marche vraiment.</p>
       <p class="gd-meta" data-apparition data-delai="250"><span>14 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200">
-      <div class="gd-ovw">
-      <div class="mx-ov mx-app" data-app="overlay" role="group" aria-label="Overlay de mesures (exemple)">
-        <div class="mx-ov-h"><img src="{{r}}assets/img/logotype-x.svg" alt="" width="22" height="22"><b>Overlay de mesures</b><span class="mx-ov-live">En direct</span><span class="mx-ov-ag">Agrandir</span></div>
-        <div class="mx-ov-ping"><strong data-direct-v="18" data-ecart="3" data-periode="2">18</strong><span>ms · ping Internet (1.1.1.1)</span></div>
-        <div class="mx-ov-g">
-          <div><small>Processeur</small><strong data-direct-v="34" data-ecart="7" data-suffixe=" %">34 %</strong></div>
-          <div><small>Carte graphique</small><strong data-direct-v="96" data-ecart="3" data-suffixe=" %">96 %</strong></div>
-          <div><small>Fréq. processeur</small><strong>4,6 GHz</strong></div>
-          <div><small>Temp. carte graphique</small><strong data-direct-v="72" data-ecart="2" data-suffixe=" °C">72 °C</strong></div>
-        </div>
-        <p class="mx-ov-k">Ctrl + Maj + F pour masquer cette fenêtre</p>
-      </div>
-      <span class="mx-ex">exemple</span>
-      </div>
-      <p class="gd-vis-note">Le ping ne dépend pas de tes FPS : c’est l’aller-retour entre ton PC et le serveur du jeu.</p>
-    </div>
+    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/lag-800.webp" srcset="{{r}}assets/img/v10/lag-800.webp 800w, {{r}}assets/img/v10/lag.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Test « D’où vient le lag » dans ClutchX"></div>
   </div>
 </section>
 
@@ -149,22 +133,22 @@ js: motion
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <ul>
-      <li>Le <strong>speed test</strong> de la page Réseau mesure le débit, le ping au repos puis sous charge, la gigue et la perte de paquets, avec une note de la connexion pour le jeu en ligne. La hausse du ping sous charge est justement le signe du bufferbloat.</li>
-      <li>La page <strong>Ping &amp; DNS</strong> compare des DNS publics depuis chez toi et mesure ton ping vers des serveurs de jeu.</li>
-      <li>Les <strong>réglages de la carte réseau</strong> regroupent les économies d’énergie (Ethernet écoénergétique, Green Ethernet, suspension sélective) et d’autres options avancées, avec les <strong>tweaks réseau</strong> de Windows, dont TCP No-Delay. Chacun est sauvegardé avant d’être changé et annulable depuis l’Historique.</li>
+      <li>La page <strong>Test réseau</strong> mesure le débit, le ping au repos puis sous charge, la gigue et la perte de paquets, avec une note de la connexion pour le jeu en ligne. La hausse du ping sous charge est justement le signe du bufferbloat.</li>
+      <li>Ses onglets <strong>DNS</strong> et <strong>Serveurs de jeu</strong> comparent des DNS publics depuis chez toi et mesurent ton ping vers des serveurs de jeu.</li>
+      <li>Les <strong>réglages de la carte réseau</strong> regroupent les économies d’énergie (Ethernet écoénergétique, Green Ethernet, suspension sélective) et d’autres options avancées, avec les <strong>réglages réseau</strong> de Windows, dont TCP No-Delay. Chacun est sauvegardé avant d’être changé et annulable depuis l’Historique.</li>
     </ul>
-    <p>ClutchX ne peut rien contre la distance jusqu’au serveur, le trajet choisi par ton fournisseur ou un Wi-Fi instable. Il ne configure pas la QoS de ta box et ne fait pas office de VPN. Il ne promet aucune baisse de ping chiffrée : le speed test te permet de mesurer avant et après. Voir <a href="fonctionnalites.html">les fonctionnalités</a>.</p>
+    <p>ClutchX ne peut rien contre la distance jusqu’au serveur, le trajet choisi par ton fournisseur ou un Wi-Fi instable. Il ne configure pas la QoS de ta box et ne fait pas office de VPN. Il ne promet aucune baisse de ping chiffrée : le test réseau te permet de mesurer avant et après. Voir <a href="fonctionnalites.html">les fonctionnalités</a>.</p>
 
     <div class="gd-dans">
       <div>
         <span class="gd-k">Dans ClutchX</span>
         <h3>Les réglages réseau, un par un.</h3>
-        <p>Les économies d’énergie de la carte réseau et les tweaks réseau de Windows sont sauvegardés avant d’être changés et annulables depuis l’Historique.</p>
+        <p>Les économies d’énergie de la carte réseau et les réglages réseau de Windows sont sauvegardés avant d’être changés et annulables depuis l’Historique.</p>
         <a class="btn sec" href="essayer.html">Essayer la démo</a>
       </div>
       <figure data-apparition="zoom">
-        <img src="{{r}}assets/img/app-reseau-720.jpg" srcset="{{r}}assets/img/app-reseau-720.jpg 720w, {{r}}assets/img/app-reseau.jpg 1440w" sizes="(max-width:900px) 92vw, 400px" alt="Écran Tweaks réseau de ClutchX : réglages TCP et latence, chacun avec son impact et son redémarrage" width="720" height="450" loading="lazy">
-        <figcaption>L’écran Tweaks réseau, capture réelle de l’app. Valeurs de la machine de capture, pas une promesse.</figcaption>
+        <img src="{{r}}assets/img/v10/reseau2-800.webp" srcset="{{r}}assets/img/v10/reseau2-800.webp 800w, {{r}}assets/img/v10/reseau2.webp 1600w" sizes="(max-width:900px) 92vw, 400px" alt="Les réglages réseau de ClutchX" width="1600" height="1000" loading="lazy">
+        <figcaption>Aperçu de la version 1.0. Valeurs d’exemple, pas une promesse.</figcaption>
       </figure>
     </div>
 

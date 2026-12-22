@@ -2814,7 +2814,7 @@
         "fr": "Accueil",
         "en": "Home"
       },
-      "icone": "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+      "icone": "M2.500 11L12 2.500L21.500 11V21.500H14.500V14.500H9.500V21.500H5.500L2.500 18.500Z",
       "separateur": false,
       "pages": [
         {
@@ -2827,21 +2827,39 @@
       ]
     },
     {
-      "cle": "opt",
+      "cle": "tweaks",
       "nom": {
-        "fr": "Optimisations",
-        "en": "Optimizations"
+        "fr": "Réglages",
+        "en": "Tweaks"
       },
-      "icone": "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
-      "separateur": false,
+      "icone": "M1.500 4.500H12V2H16V4.500H22.500V7.500H16V10H12V7.500H1.500ZM1.500 16.500H6V14H10V16.500H22.500V19.500H10V22H6V19.500H1.500Z",
+      "separateur": true,
       "pages": [
         {
           "cle": "Tweaks",
           "nom": {
-            "fr": "Tweaks",
-            "en": "Tweaks"
+            "fr": "Système et jeu",
+            "en": "System and game"
           }
         },
+        {
+          "cle": "Network",
+          "nom": {
+            "fr": "Réseau",
+            "en": "Network"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "oc",
+      "nom": {
+        "fr": "Overclock et BIOS",
+        "en": "Overclock and BIOS"
+      },
+      "icone": "M7.500 1.500H16.500L22.500 7.500V16.500L16.500 22.500H7.500L1.500 16.500V7.500ZM10 5L13 10.500L15 9L14 5ZM19 10L13.500 13L15 15L19 14ZM14 19L11 13.500L9 15L10 19ZM5 14L10.500 11L9 9L5 10Z",
+      "separateur": false,
+      "pages": [
         {
           "cle": "GpuStudio",
           "nom": {
@@ -2850,108 +2868,12 @@
           }
         },
         {
-          "cle": "Devices",
+          "cle": "StressTest",
           "nom": {
-            "fr": "Souris & clavier",
-            "en": "Mouse & keyboard"
+            "fr": "Stabilité",
+            "en": "Stability"
           }
         },
-        {
-          "cle": "Controller",
-          "nom": {
-            "fr": "Manette",
-            "en": "Controller"
-          }
-        },
-        {
-          "cle": "Audio",
-          "nom": {
-            "fr": "Audio",
-            "en": "Audio"
-          }
-        },
-        {
-          "cle": "Screen",
-          "nom": {
-            "fr": "Écran",
-            "en": "Display"
-          }
-        }
-      ]
-    },
-    {
-      "cle": "net",
-      "nom": {
-        "fr": "Réseau",
-        "en": "Network"
-      },
-      "icone": "M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01",
-      "separateur": false,
-      "pages": [
-        {
-          "cle": "Network",
-          "nom": {
-            "fr": "Tweaks réseau",
-            "en": "Network tweaks"
-          }
-        },
-        {
-          "cle": "AdapterSettings",
-          "nom": {
-            "fr": "Carte réseau",
-            "en": "Network adapter"
-          }
-        },
-        {
-          "cle": "Dns",
-          "nom": {
-            "fr": "Ping & DNS",
-            "en": "Ping & DNS"
-          }
-        },
-        {
-          "cle": "NetLab",
-          "nom": {
-            "fr": "Speed test",
-            "en": "Speed test"
-          }
-        }
-      ]
-    },
-    {
-      "cle": "sys",
-      "nom": {
-        "fr": "Système",
-        "en": "System"
-      },
-      "icone": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1",
-      "separateur": false,
-      "pages": [
-        {
-          "cle": "WinServices",
-          "nom": {
-            "fr": "Services",
-            "en": "Services"
-          }
-        },
-        {
-          "cle": "WinFeatures",
-          "nom": {
-            "fr": "Fonctionnalités",
-            "en": "Features"
-          }
-        }
-      ]
-    },
-    {
-      "cle": "bios",
-      "nom": {
-        "fr": "BIOS",
-        "en": "BIOS"
-      },
-      "icone": "M6 6h12v12H6zM9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4",
-      "separateur": false,
-      "pages": [
         {
           "cle": "BiosGuide",
           "nom": {
@@ -2962,77 +2884,13 @@
       ]
     },
     {
-      "cle": "clean",
+      "cle": "surv",
       "nom": {
-        "fr": "Nettoyage",
-        "en": "Cleanup"
+        "fr": "Surveillance",
+        "en": "Monitoring"
       },
-      "icone": "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
-      "separateur": false,
-      "pages": [
-        {
-          "cle": "Cleanup",
-          "nom": {
-            "fr": "Fichiers inutiles",
-            "en": "Junk files"
-          }
-        },
-        {
-          "cle": "Startup",
-          "nom": {
-            "fr": "Démarrage",
-            "en": "Startup"
-          }
-        },
-        {
-          "cle": "Debloat",
-          "nom": {
-            "fr": "Apps Microsoft",
-            "en": "Microsoft apps"
-          }
-        },
-        {
-          "cle": "Uninstaller",
-          "nom": {
-            "fr": "Désinstalleur",
-            "en": "Uninstaller"
-          }
-        }
-      ]
-    },
-    {
-      "cle": "repair",
-      "nom": {
-        "fr": "Réparation",
-        "en": "Repair"
-      },
-      "icone": "M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
-      "separateur": false,
-      "pages": [
-        {
-          "cle": "Diagnostic",
-          "nom": {
-            "fr": "Réparations",
-            "en": "Repairs"
-          }
-        },
-        {
-          "cle": "Drivers",
-          "nom": {
-            "fr": "Périphériques",
-            "en": "Devices"
-          }
-        }
-      ]
-    },
-    {
-      "cle": "diag",
-      "nom": {
-        "fr": "Diagnostic",
-        "en": "Diagnostics"
-      },
-      "icone": "M3 12h4l3-8 4 16 3-8h4",
-      "separateur": false,
+      "icone": "M1.500 10.500H6L9 3H11.500L15 15.500L17 10.500H22.500V13.500H19L16 21H13.500L10 8.500L8 13.500H1.500Z",
+      "separateur": true,
       "pages": [
         {
           "cle": "Monitoring",
@@ -3040,21 +2898,50 @@
             "fr": "Surveillance",
             "en": "Monitoring"
           }
-        },
+        }
+      ]
+    },
+    {
+      "cle": "net",
+      "nom": {
+        "fr": "Test réseau",
+        "en": "Network test"
+      },
+      "icone": "M12 16.500L15.200 19.700L12 22.900L8.800 19.700ZM12 9.500L18.700 16.200L16.500 18.400L12 13.900L7.500 18.400L5.300 16.200ZM12 2.500L22.700 13.200L20.500 15.400L12 6.900L3.500 15.400L1.300 13.200Z",
+      "separateur": false,
+      "pages": [
         {
-          "cle": "DpcLatency",
+          "cle": "NetLab",
           "nom": {
-            "fr": "Charge DPC",
-            "en": "DPC load"
+            "fr": "D’où vient le lag",
+            "en": "Where the lag comes from"
           }
         },
         {
-          "cle": "StressTest",
+          "cle": "Dns",
           "nom": {
-            "fr": "Test de chauffe",
-            "en": "Heat test"
+            "fr": "DNS",
+            "en": "DNS"
           }
         },
+        {
+          "cle": "AdapterSettings",
+          "nom": {
+            "fr": "Carte réseau",
+            "en": "Network card"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "pc",
+      "nom": {
+        "fr": "Composants",
+        "en": "Components"
+      },
+      "icone": "M1.500 3H19.500L22.500 6V16.500H14V18.500H17.500V21.500H6.500V18.500H10V16.500H4.500L1.500 13.500ZM4.500 6V13.500H19.500V6Z",
+      "separateur": false,
+      "pages": [
         {
           "cle": "Config",
           "nom": {
@@ -3065,19 +2952,136 @@
       ]
     },
     {
-      "cle": "presets",
+      "cle": "periph",
       "nom": {
-        "fr": "Presets",
-        "en": "Presets"
+        "fr": "Périphériques",
+        "en": "Devices"
       },
-      "icone": "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5",
+      "icone": "M9.500 1.500H11V9H5V6ZM13 1.500H14.500L19 6V9H13ZM5 11H19V18L14.500 22.500H9.500L5 18Z",
       "separateur": true,
       "pages": [
         {
-          "cle": "Share",
+          "cle": "Devices",
           "nom": {
-            "fr": "Presets",
-            "en": "Presets"
+            "fr": "Souris et clavier",
+            "en": "Mouse and keyboard"
+          }
+        },
+        {
+          "cle": "Screen",
+          "nom": {
+            "fr": "Écrans",
+            "en": "Displays"
+          }
+        },
+        {
+          "cle": "Audio",
+          "nom": {
+            "fr": "Son",
+            "en": "Sound"
+          }
+        },
+        {
+          "cle": "Controller",
+          "nom": {
+            "fr": "Manette",
+            "en": "Controller"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "applis",
+      "nom": {
+        "fr": "Applis",
+        "en": "Apps"
+      },
+      "icone": "M2 4.500H20L22 6.500V19.500H2ZM4.500 9.500V17H19.500V9.500Z",
+      "separateur": true,
+      "pages": [
+        {
+          "cle": "Startup",
+          "nom": {
+            "fr": "Au démarrage",
+            "en": "At startup"
+          }
+        },
+        {
+          "cle": "Uninstaller",
+          "nom": {
+            "fr": "Désinstaller",
+            "en": "Uninstall"
+          }
+        },
+        {
+          "cle": "Debloat",
+          "nom": {
+            "fr": "Applis de Windows",
+            "en": "Windows apps"
+          }
+        },
+        {
+          "cle": "WinFeatures",
+          "nom": {
+            "fr": "Éléments de Windows",
+            "en": "Windows features"
+          }
+        },
+        {
+          "cle": "WinServices",
+          "nom": {
+            "fr": "Services",
+            "en": "Services"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "drivers",
+      "nom": {
+        "fr": "Pilotes",
+        "en": "Drivers"
+      },
+      "icone": "M10.300 2H13.700V10L17.200 6.500L19.500 8.800L12 16.300L4.500 8.800L6.800 6.500L10.300 10ZM3 18.500H21V22H6L3 19Z",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Drivers",
+          "nom": {
+            "fr": "Mettre à jour",
+            "en": "Update"
+          }
+        },
+        {
+          "cle": "DpcLatency",
+          "nom": {
+            "fr": "Pilotes lents",
+            "en": "Slow drivers"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "clean",
+      "nom": {
+        "fr": "Entretien",
+        "en": "Maintenance"
+      },
+      "icone": "M8 1.500H16V4H21V7H3V4H8ZM4.500 9H19.500L18 20.500L16 22.500H8L6 20.500ZM9 11.500V19.500H11V11.500ZM13 11.500V19.500H15V11.500Z",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Cleanup",
+          "nom": {
+            "fr": "Nettoyer",
+            "en": "Clean"
+          }
+        },
+        {
+          "cle": "Diagnostic",
+          "nom": {
+            "fr": "Réparer",
+            "en": "Repair"
           }
         }
       ]
@@ -3085,17 +3089,42 @@
     {
       "cle": "hist",
       "nom": {
-        "fr": "Historique",
-        "en": "History"
+        "fr": "Historique et profils",
+        "en": "History and profiles"
       },
-      "icone": "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
-      "separateur": false,
+      "icone": "M7.500 1.500H16.500L22.500 7.500V16.500L16.500 22.500H7.500L1.500 16.500V7.500ZM10.700 6V13.300H17V10.700H13.300V6Z",
+      "separateur": true,
       "pages": [
         {
           "cle": "Journal",
           "nom": {
             "fr": "Historique",
             "en": "History"
+          }
+        },
+        {
+          "cle": "Share",
+          "nom": {
+            "fr": "Profils et partage",
+            "en": "Profiles and sharing"
+          }
+        }
+      ]
+    },
+    {
+      "cle": "settings",
+      "nom": {
+        "fr": "Paramètres",
+        "en": "Settings"
+      },
+      "icone": "M1.500 4.500H12V2H16V4.500H22.500V7.500H16V10H12V7.500H1.500ZM1.500 16.500H6V14H10V16.500H22.500V19.500H10V22H6V19.500H1.500Z",
+      "separateur": false,
+      "pages": [
+        {
+          "cle": "Settings",
+          "nom": {
+            "fr": "Réglages",
+            "en": "Settings"
           }
         }
       ]

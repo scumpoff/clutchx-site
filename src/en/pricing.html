@@ -1,128 +1,16 @@
 <!--
 title: Get ClutchX: €50, once
-description: ClutchX costs €50 as a one-time purchase: 110 settings, a Gaming pack, before-and-after measurements, every setting undoable. One license for your PC, lifetime updates. Windows 10 and 11.
+description: ClutchX costs €50 as a one-time purchase: three packs, every setting explained and undoable, monitoring, network, games and updates. One license for your PC, for life. Windows 10 and 11.
 nav: pricing
 alt: prix.html
 schema: app
-css: ui-v2
 js: ui-v2
+annexe: 1
 -->
-<div class="ux">
-
-<section class="o-h" data-fx="hero" aria-labelledby="t-get">
-  <div class="fx-fond" aria-hidden="true"></div>
-  <div class="in">
-    <span class="k">Get ClutchX</span>
-    <h1 id="t-get"><span class="p">{{price_en}}.</span><br>Once.</h1>
-    <p class="sub">No subscription, no crippled version. You pay once, you get everything, updates included.</p>
-    <div class="act" id="waitlist">
-<!--si vente_ouverte-->
-      <div class="btns action-btns"><a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a><a class="btn sec lg" href="try.html">Try the demo</a></div>
-      <p class="note">14 days to change your mind, refunded with no questions asked. Before buying, read the <a href="terms.html">Terms of Use</a> and the <a href="refund.html">refund policy</a>.</p>
-<!--sinon-->
-      {{inc:attente}}
-<!--fin-->
-    </div>
-  </div>
-  <div class="scene3">
-    <img class="app" data-fx="redresse" src="{{r}}assets/img/app-accueil.jpg" alt="ClutchX home screen: PC status, measurements and packs" width="1440" height="900">
-    <div class="ticket" aria-hidden="true"><b>{{price_en}}</b><small>VAT included · one time</small></div>
-    <div class="flot" aria-hidden="true"><i>✓</i><span><b>Restore point created</b><small>Before every pack</small></span></div>
-  </div>
-</section>
-
-<section class="bloc" aria-labelledby="t-inc">
-  <div class="in vitrine">
-    <div data-fx="apparait">
-      <span class="k">What you get</span>
-      <h2 class="t2" id="t-inc">Everything. From day one.</h2>
-      <div class="liste" role="tablist" aria-label="What is included" data-fx="vitrine">
-        <button role="tab" id="o-t1" aria-selected="true" aria-controls="o-v1"><span class="ico">{{icon:sliders}}</span><span><b>110 settings</b><small>Windows, network, GPU, services, BIOS</small></span><span class="fl">→</span></button>
-        <button role="tab" id="o-t2" aria-selected="false" tabindex="-1" aria-controls="o-v2"><span class="ico">{{icon:layers}}</span><span><b>One Gaming pack, 3 options</b><small>One click, one restore point</small></span><span class="fl">→</span></button>
-        <button role="tab" id="o-t3" aria-selected="false" tabindex="-1" aria-controls="o-v3"><span class="ico">{{icon:gauge}}</span><span><b>Before and after</b><small>DPC load, ping, temperatures</small></span><span class="fl">→</span></button>
-        <button role="tab" id="o-t4" aria-selected="false" tabindex="-1" aria-controls="o-v4"><span class="ico">{{icon:undo}}</span><span><b>History and undo</b><small>Every change, reversible</small></span><span class="fl">→</span></button>
-        <button role="tab" id="o-t5" aria-selected="false" tabindex="-1" aria-controls="o-v5"><span class="ico">{{icon:chip}}</span><span><b>Read-only BIOS</b><small>ClutchX reads and guides you, nothing is written</small></span><span class="fl">→</span></button>
-      </div>
-      <p class="note">All ten sections of the app, no limits. <a href="features.html">Full details</a></p>
-    </div>
-    <div class="vue" data-fx="tilt">
-      <img id="o-v1" class="o" src="{{r}}assets/img/app-tweaks.jpg" alt="ClutchX Optimizations screen" width="1440" height="900" loading="lazy">
-      <img id="o-v2" src="{{r}}assets/img/app-presets.jpg" alt="ClutchX Presets screen" width="1440" height="900" loading="lazy">
-      <img id="o-v3" src="{{r}}assets/img/app-dpc.jpg" alt="DPC load measurement in ClutchX" width="1440" height="900" loading="lazy">
-      <img id="o-v4" src="{{r}}assets/img/app-historique.jpg" alt="ClutchX History screen" width="1440" height="900" loading="lazy">
-      <img id="o-v5" src="{{r}}assets/img/app-bios.jpg" alt="ClutchX BIOS screen" width="1440" height="900" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="bloc sombre" aria-labelledby="t-steps">
-  <div class="in">
-    <span class="k">After payment</span>
-    <h2 class="t2" id="t-steps">Three steps, then you play.</h2>
-    <div class="rail" data-fx="rail">
-      <span class="fil" aria-hidden="true"></span>
-      <div class="et"><span class="n">1</span><h3>You pay on Polar</h3><p>Your key shows on Polar’s confirmation page right after payment, and stays in your Polar customer portal. Polar’s e-mail does not contain the key, only the link to that portal.</p>
-        <div class="mini" aria-hidden="true"><b>Payment confirmed</b><p>ClutchX · license · {{price_en}}</p><span class="bt g">Open the customer portal</span></div></div>
-      <div class="et"><span class="n">2</span><h3>You install</h3><p>The official installer downloads from this site. It is signed with ClutchX’s own certificate, not yet recognised by Windows: Windows shows “Unknown publisher”, click “More info”, then “Run anyway”.</p>
-        <div class="mini" aria-hidden="true"><b>Windows protected your PC</b><p>ClutchX-Setup.msi</p><span class="bt g">Run anyway</span></div></div>
-      <div class="et"><span class="n">3</span><h3>You activate</h3><p>You create your account (e-mail, password, code sent by e-mail), then paste your key, just once. The dashboard opens, then a 4-step tour shows you around.</p>
-        <div class="mini" aria-hidden="true"><b>My license</b><div class="cle">••••-••••-••••-••••</div><span class="bt">Activate</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="bloc" aria-labelledby="t-lic">
-  <div class="in lic">
-    <div data-fx="apparait">
-      <span class="k">The license</span>
-      <h2 class="t2" id="t-lic">Simple, and in writing.</h2>
-      <div class="onglets" role="tablist" aria-label="License rules">
-        <button role="tab" id="l-t1" aria-selected="true" aria-controls="l-p1">One PC</button>
-        <button role="tab" id="l-t2" aria-selected="false" tabindex="-1" aria-controls="l-p2">Changing PC</button>
-        <button role="tab" id="l-t3" aria-selected="false" tabindex="-1" aria-controls="l-p3">Offline</button>
-      </div>
-      <p class="note">14 days to change your mind, refunded with no questions asked, even after activation: read the <a href="refund.html">refund policy</a>. No FPS gain is guaranteed.</p>
-    </div>
-    <div class="geant" data-fx="lueur">
-      <div role="tabpanel" id="l-p1" aria-labelledby="l-t1"><b>1<small>PC at a time</small></b><p>Recognized by its motherboard. Reinstall Windows as often as you like, change your graphics card, drive or memory: nothing changes.</p></div>
-      <div role="tabpanel" id="l-p2" aria-labelledby="l-t2" hidden><b>1×<small>per 12 months</small></b><p>Move your license to a new PC from your <a href="account.html">account</a>. Motherboard died sooner? <a href="support.html">Support</a> reviews each case.</p></div>
-      <div role="tabpanel" id="l-p3" aria-labelledby="l-t3" hidden><b>30<small>days</small></b><p>The license is checked online at activation, then at launch. Without Internet, ClutchX keeps working for 30 days after the last check.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="bloc sombre" aria-labelledby="t-ver">
-  <div class="in verif">
-    <div class="g">
-      <span class="k">Official source</span>
-      <h3 id="t-ver">One place to download.</h3>
-      <p>The installer is signed with ClutchX’s own certificate, and the app checks the signature of every update. Download it only here and compare its SHA-256 fingerprint with the one shown on the Download page.</p>
-      <a class="btn sec" href="download.html">Download page</a>
-    </div>
-    <div class="term">
-      <button class="cp" type="button" data-copier="o-cmd" data-ok="Copied">Copy</button>
-      <span class="h"># PowerShell, in the file’s folder</span><br>
-      <span class="pr">PS&gt;</span> <code id="o-cmd">Get-FileHash .\ClutchX-Setup.msi -Algorithm SHA256</code><br><br>
-      <span class="h">Algorithm  Hash</span><br>
-      <span class="h">---------  ----</span><br>
-      SHA256     <span class="h">same as on the Download page</span>
-    </div>
-  </div>
-</section>
-
-<section class="bloc" aria-labelledby="t-qs">
-  <div class="in qr">
-    <div><span class="k">Before buying</span><h2 class="t2" id="t-qs">The real questions.</h2><p class="note">Everything else is in <a href="faq.html">help</a>.</p></div>
-    <div>
-      <details open><summary><span class="ico">{{icon:key}}</span>Where is my key?</summary><p class="rep">Your key shows on Polar’s confirmation page right after payment, and stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. Polar’s e-mail does not contain the key, only the link to that portal. Check your spam folder too.</p></details>
-      <details><summary><span class="ico">{{icon:card}}</span>Who takes the payment?</summary><p class="rep">Polar, our official reseller: payment, VAT and invoice. We never see your bank details.</p></details>
-      <details><summary><span class="ico">{{icon:shield}}</span>My antivirus blocks the install</summary><p class="rep">A common false positive for tools that touch system settings. The <a href="antivirus.html">antivirus guide</a> shows how to allow only the ClutchX folder, without turning your protection off.</p></details>
-      <details><summary><span class="ico">{{icon:windows}}</span>Windows 10 or 11?</summary><p class="rep">Both, 64-bit (x64), with an administrator account. No macOS, Linux, Windows 7 or 8, and no Windows on ARM.</p></details>
-      <details><summary><span class="ico">{{icon:refresh}}</span>What if I want to remove everything?</summary><p class="rep">History › Remove all: every setting goes back to its original state. The <a href="security.html">Security page</a> shows how.</p></details>
-    </div>
-  </div>
-</section>
-
-<div class="o-flot cache" data-fx="flot"><span><b>ClutchX · {{price_en}}</b> <small>one time</small></span>
-<!--si vente_ouverte--><a class="btn pri" href="{{purchase_url}}" rel="noopener">Buy</a><!--sinon--><a class="btn pri" href="#waitlist">Notify me at launch</a><!--fin--></div>
+<div class="an">
+<section class="an-s an-px" aria-labelledby="t-h"><div class="an-r"><i class="an-x bas" aria-hidden="true"></i><h1 id="t-h"><span>{{price_en}}</span>Once.<br>And it’s yours.</h1></div>
+<div class="an-b" id="waitlist"><!--si vente_ouverte--><h2>Your license, for life.</h2><p class="an-l">Payment through Polar, our reseller. VAT included.</p><div class="an-row"><a class="an-bt r" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a><a class="an-bt k" href="try.html">Try the demo</a></div><!--sinon--><h2>We’ll write to you on launch day.</h2>{{inc:attente}}<!--fin--><p class="f">One license, one PC, for life.<br>14 days to change your mind.</p></div></section>
+<section class="an-s an-g an-grd" aria-labelledby="t-inc"><div class="an-w an-pose"><img class="an-f" src="{{r}}assets/img/v10/packs-800.webp" srcset="{{r}}assets/img/v10/packs-800.webp 800w, {{r}}assets/img/v10/packs.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="The three packs in ClutchX"><div class="an-wg ro t2 q-g" aria-hidden="true"><div><b>Your crosshair</b><div class="an-vi"></div></div></div><div class="an-wg t1 q-h" aria-hidden="true"><div><b>Sound, app by app</b><div class="an-mx"><div><i class="v1"></i>Game</div><div><i class="v2"></i>Discord</div><div><i class="v3"></i>Spotify</div><div><i class="v4"></i>Chrome</div></div></div></div><div class="an-wg cl t1 q-i" aria-hidden="true"><div><small>Graphics card</small><b class="an-gn">64 °C</b><small>All good</small></div></div></div><div class="an-w an-sous"><p class="an-ap">Preview of version 1.0, shown in French. On-screen values are examples.</p><h2 id="t-inc">Everything is in it.</h2><ul class="an-inc"><li>Three packs<small>Performance, Latency, Connection</small></li><li>Every setting explained<small>And undoable</small></li><li>Overclocking and BIOS<small>Step by step</small></li><li>Monitoring<small>Live</small></li><li>Network test<small>Where lag comes from</small></li><li>Game profiles<small>Applied at launch</small></li><li>Crosshair and clips<small>Nothing in the game</small></li><li>Mouse, keyboard, display, sound<small>Tuned in one place</small></li><li>Drivers and cleanup<small>No extra software</small></li><li>Updates<small>Included</small></li></ul></div></section>
+<section class="an-s an-b" aria-labelledby="t-ap"><div class="an-w"><h2 id="t-ap">After payment.</h2><ol class="an-vo"><li><h3>Your key shows up</h3><p>On Polar, our reseller. It stays in your customer portal.</p></li><li><h3>You install</h3><p>Windows shows “Unknown publisher”. We show you where to click.</p></li><li><h3>You play</h3><p>One account, your key just once, and off you go.</p></li></ol></div></section>
+<section class="an-s an-g" aria-labelledby="t-q"><div class="an-w"><h2 id="t-q">Before you buy.</h2><div class="an-de"><details><summary>One PC at a time</summary><div class="t"><p>Recognized by its motherboard. Reinstall Windows as often as you like, change your graphics card, drive or memory: nothing changes.</p></div></details><details><summary>Changing PCs</summary><div class="t"><p>Move your license to a new PC from your <a href="account.html">account</a>. Motherboard died sooner? <a href="support.html">Support</a> reviews each case.</p></div></details><details><summary>Offline</summary><div class="t"><p>The license is checked online at activation, then at launch. Without Internet, ClutchX keeps working for 30 days after the last check.</p></div></details><details><summary>Where is my key?</summary><div class="t"><p>Your key shows on Polar’s confirmation page right after payment, and stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. Polar’s e-mail does not contain the key, only the link to that portal. Check your spam folder too.</p></div></details><details><summary>Who takes the payment?</summary><div class="t"><p>Polar, our official reseller: payment, VAT and invoice. We never see your bank details.</p></div></details><details><summary>My antivirus blocks the install</summary><div class="t"><p>A common false positive for tools that touch system settings. The <a href="antivirus.html">antivirus guide</a> shows how to allow only the ClutchX folder, without turning your protection off.</p></div></details><details><summary>Windows 10 or 11?</summary><div class="t"><p>Both, 64-bit (x64), with an administrator account. No macOS, Linux, Windows 7 or 8, and no Windows on ARM.</p></div></details><details><summary>What if I want to remove everything?</summary><div class="t"><p>History › Remove all: every setting goes back to its original state. The <a href="security.html">Security page</a> shows how.</p></div></details><details><summary>Check the downloaded file</summary><div class="t"><p>The installer is signed with ClutchX’s own certificate, and the app checks the signature of every update. Download it only here and compare its SHA-256 fingerprint with the one shown on the Download page.</p></div></details></div><p class="an-suite">Also read the <a href="terms.html">Terms of Use</a> and the <a href="refund.html">refund policy</a>.</p></div></section>
 </div>

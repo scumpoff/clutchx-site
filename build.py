@@ -561,12 +561,12 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     # Harmonisation : l'accueil est le modèle et ne change pas ; les autres pages prennent la couche
     # « pages » de commun.css (règles limitées à main.cm) et un visuel gris sous leur appel final.
     accueil = chemin in ("", "en/")
-    if not accueil and cfg.get("visuels_officiels"):
-        corps = fond_appel(corps, r, chemin)
-    if not accueil:
+    # Pages « annexe: 1 » (maquettes du 22/12/2026) : l'app en vedette, aucune jaquette de jeu, leur propre accroche.
+    if not accueil and not meta.get("annexe"):
         corps = phrase_humaine(lang, chemin, corps)
     # habillage v2 (gris, grain, X, bloc d'appel rouge) : toutes les pages sauf l'accueil, qui ne change pas
-    feuille_v2 = "" if accueil else f'<link rel="stylesheet" href="{r}assets/css/pages-v2.css">\n'
+    script_annexes = "" if accueil else f'<script src="{r}assets/js/annexes.js" defer></script>\n'
+    feuille_v2 = "" if accueil else f'<link rel="stylesheet" href="{r}assets/css/pages-v2.css">\n<link rel="stylesheet" href="{r}assets/css/annexes.css">\n'
     fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
     if fil:
         items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])
@@ -689,7 +689,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 {feuilles_page(meta, r)}<link rel="stylesheet" href="{r}assets/css/commun.css">
 {feuille_v2}<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
 <script src="{r}assets/js/site.js" defer></script>
-{script_page(meta, r)}{ldjson}
+{script_page(meta, r)}{script_annexes}{ldjson}
 </head>
 <body>
 <a class="skip" href="#contenu">{t["skip"]}</a>
@@ -705,7 +705,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
   <div class="gx-prog" aria-hidden="true"><i></i></div>
 </header>
 <div class="gx-bas"><span><b>ClutchX · {html.escape(cfg["price_" + lang])}</b><small>{act[3] if vente_ouverte() else act[4]}</small></span>{bouton_court}</div>
-<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"'}>
+<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"' if meta.get("annexe") else ' class="cm an-lp"'}>
 {corps}
 </main>
 <footer class="pd">
@@ -726,26 +726,6 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 def csp(cfg: dict) -> str:
     return ("default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; "
             f"connect-src 'self'{origine_api(cfg)}; base-uri 'self'; form-action 'none'; object-src 'none'")
-
-
-# Appels finaux des pages (même dessin que la section .aD de l'accueil : centrés sur un visuel en gris).
-APPELS = ("fx-fin", "sx-fin", "cx-fin", "ex-fin", "gd-act", "b3-act", "band")
-
-
-# Visuels de l'appel final (habillage v2 du 21/12/2026) : un jeu différent selon la page, pour que le bloc
-# rouge ne soit jamais le même. Fichiers déjà listés dans media/jeux/MARQUES.md, affichés seulement assombris.
-FONDS_APPEL = ("cs2-960.jpg", "apex-2-960.jpg", "lol-960.jpg", "cod-mw3-960.jpg", "valorant-action-960.jpg",
-               "cod-warzone-960.jpg")
-
-
-def fond_appel(corps: str, r: str, chemin: str = "") -> str:
-    """Glisse le visuel de l'appel final en tête de chaque section d'appel : un jeu choisi d'après l'adresse
-    de la page (toujours le même pour une page donnée). Les fiches jeu (v3-act) ont déjà le visuel de leur jeu."""
-    choix = FONDS_APPEL[sum(chemin.encode("utf-8")) % len(FONDS_APPEL)]
-    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/{choix}" alt="" '
-            'loading="lazy" decoding="async"></div>')
-    motif = r'(<(?:section|div) class="(?:' + "|".join(APPELS) + r')(?: [^"]*)?"[^>]*>)'
-    return re.sub(motif, lambda m: m.group(1) + fond, corps)
 
 
 # Phrase humaine sous le titre des pages (habillage v2 du 21/12/2026, comme sous les titres de l'app) :
@@ -1108,7 +1088,7 @@ def couverture(a: dict, classe: str, grande: bool = False) -> str:
             srcset = f' srcset="{html.escape(petit, quote=True)} 720w, {html.escape(src, quote=True)} 1440w" sizes="{"(max-width: 900px) 100vw, 1240px" if grande else "(max-width: 900px) 100vw, 420px"}"'
             src = src if grande else petit
         return (f'<div class="{classe}"><img src="{html.escape(src, quote=True)}"{srcset} '
-                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy" decoding="async"></div>')
+                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy" decoding="sync"></div>')
     return f'<div class="{classe} vide" aria-hidden="true"><span>{cat}</span></div>'
 
 
