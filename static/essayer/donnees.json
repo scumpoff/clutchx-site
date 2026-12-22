@@ -3402,8 +3402,15 @@
         {
           "cle": "Monitoring",
           "nom": {
-            "fr": "Surveillance",
-            "en": "Monitoring"
+            "fr": "En direct",
+            "en": "Live"
+          }
+        },
+        {
+          "cle": "Overlay",
+          "nom": {
+            "fr": "Affichage en jeu",
+            "en": "In-game display"
           }
         }
       ]
@@ -3425,17 +3432,17 @@
           }
         },
         {
+          "cle": "Serveurs",
+          "nom": {
+            "fr": "Serveurs de jeu",
+            "en": "Game servers"
+          }
+        },
+        {
           "cle": "Dns",
           "nom": {
             "fr": "DNS",
             "en": "DNS"
-          }
-        },
-        {
-          "cle": "AdapterSettings",
-          "nom": {
-            "fr": "Carte réseau",
-            "en": "Network card"
           }
         }
       ]
