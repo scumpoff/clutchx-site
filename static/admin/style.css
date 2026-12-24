@@ -1,9 +1,9 @@
 /* Administration de ClutchX (clutchx.fr/admin). Maquette sombre validée le 22/12/2026 :
-   design/maquette-annexes (admin2). Gris foncé, noir, blanc et rouge #FF1438 ; coupes en biais ; aucune photo.
+   design/maquette-annexes (admin2). Gris foncé, noir, blanc et rouge #C8102E ; coupes en biais ; aucune photo.
    Le rouge : l'action principale, ce qui presse, l'élément actif du menu. CSP « style-src 'self' » : aucun style en ligne. */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{color-scheme:dark;--bg:#26262A;--mn:#1C1C20;--n:#17171A;--s1:#34343A;--s2:#46464D;--s3:#505058;--ln:rgba(255,255,255,.12);
---ink:#F6F6F1;--ink2:#C6C6BF;--ink3:#A9A9A2;--r:#FF1438;
+--ink:#F6F6F1;--ink2:#C6C6BF;--ink3:#A9A9A2;--r:#C8102E;
 --f:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Inter',sans-serif;
 --m:Consolas,'SF Mono',ui-monospace,monospace;
 --t20:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));
@@ -90,7 +90,7 @@ label.li{cursor:pointer;position:relative}
 /* Aplats avec le X */
 .px{position:relative;overflow:hidden;color:#fff}.px>*{position:relative;z-index:1}.px p{color:#fff}
 .px::after{content:"";position:absolute;right:-60px;top:-40px;width:420px;height:330px;background:url(img/x-blanc.svg) center/contain no-repeat;opacity:.14;z-index:0}
-.pr{background:linear-gradient(160deg,#FF2A4B,#FF1438 50%,#DB0C2E)}.pn{background:#3E3E45}
+.pr{background:linear-gradient(160deg,#DB2340,#C8102E 50%,#DB0C2E)}.pn{background:#3E3E45}
 .pr .bt.r{background:var(--n)}.px .bt:not(.r){background:rgba(255,255,255,.2)}
 .px .ch{background:rgba(20,20,23,.55)}.px .champ,.px .champ>span{color:#fff}
 .hau{min-height:250px;padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
@@ -184,7 +184,7 @@ details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-
 .lb{display:block;font-size:13.5px;color:var(--ink3)}
 .dc{background:#3A3B42;padding:20px;display:flex;gap:14px;margin:6px 0 22px;color:#fff}.dc>i{width:42px;height:42px;border-radius:50%;background:var(--r) url(img/x-blanc.svg) center/20px no-repeat;flex:none}
 .dc>div{min-width:0;flex:1}.dc h2{margin:6px 0;overflow-wrap:anywhere}.dc .pre{color:#dcdcd6}
-.dc .mention{color:#fff;background:rgba(255,20,56,.35);padding:0 4px;font-weight:600}
+.dc .mention{color:#fff;background:rgba(200,16,46,.35);padding:0 4px;font-weight:600}
 .ml{background:#0E0E0E;color:var(--ink);padding:26px;margin-top:6px}
 .ml b{display:block;margin:16px 0 12px;overflow-wrap:anywhere}.ml .pre+.pre{margin-top:14px;color:#A9A9A2}.ml .pre{color:var(--ink)}
 .ml .pied{margin-top:22px;padding-top:14px;border-top:1px solid #2B2B2B;font-size:13px;color:#A9A9A2}
@@ -196,7 +196,7 @@ textarea.edt,.diff{display:block;width:100%;background:var(--mn);color:#E8E8E2;p
 textarea.edt{white-space:pre;overflow:auto;height:52vh}textarea.edt:focus{outline:2px solid var(--ink);outline-offset:-2px}
 .diff{white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:70vh}
 .dlg .diff,.dlg .apercu{min-height:0;max-height:240px;font-size:13px;padding:14px 16px}
-.diff span{display:block}.diff .moins{color:#B9B9B2;text-decoration:line-through}.diff .plus{color:#fff;background:rgba(255,20,56,.45)}
+.diff span{display:block}.diff .moins{color:#B9B9B2;text-decoration:line-through}.diff .plus{color:#fff;background:rgba(200,16,46,.45)}
 .editeur>*+*{margin-top:12px}
 
 /* Dossier, clés d'essai */
@@ -273,5 +273,5 @@ textarea.edt{padding:14px;font-size:13px}
 @media (prefers-reduced-motion:no-preference){.bt,.it,.lg,.gr em{transition:background .15s,color .15s,filter .15s,opacity .15s}.etapes li.cours::before{animation:battement 1.2s ease-in-out infinite}@keyframes battement{50%{opacity:.35}}}
 /* logotype : généré par design/logo-clutchx/generer.py */
 .logotype{display:inline-flex;align-items:baseline;gap:0.1071em;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;font-weight:800;font-size:16px;color:#F2F2F2;white-space:nowrap}
-.logotype .lx{display:inline-block;height:0.62em;width:0.7971em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20405%20315%22%3E%3Cpath%20d%3D%22M0%2C0%20L135%2C0%20L203%2C78%20L68%2C78%20Z%20M68%2C236%20L203%2C236%20L135%2C315%20L0%2C315%20Z%20M270%2C0%20L405%2C0%20L270%2C158%20L405%2C315%20L270%2C315%20L135%2C158%20Z%22%20fill%3D%22%23FF1438%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.logotype .lx{display:inline-block;height:0.62em;width:0.7971em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20405%20315%22%3E%3Cpath%20d%3D%22M0%2C0%20L135%2C0%20L203%2C78%20L68%2C78%20Z%20M68%2C236%20L203%2C236%20L135%2C315%20L0%2C315%20Z%20M270%2C0%20L405%2C0%20L270%2C158%20L405%2C315%20L270%2C315%20L135%2C158%20Z%22%20fill%3D%22%23C8102E%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 /* fin du logotype */

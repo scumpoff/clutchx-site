@@ -440,6 +440,12 @@
       }
     }
 
+    // ── Page de la démo : l'app garde sa vraie largeur (1440) et se met à l'échelle du cadre ──
+    [].forEach.call(document.querySelectorAll('.demo-cadre[data-echelle]'), function (c) {
+      var fit = function () { if (c.clientWidth) c.style.setProperty('--k', c.clientWidth / 1440); };
+      fit(); addEventListener('resize', fit);
+    });
+
     // ── Bouton « Copier » (chemin du dossier dans le guide antivirus) ──
     document.querySelectorAll('.copy button[data-copy]').forEach(function (b) {
       var lib = b.querySelector('span');
@@ -450,7 +456,14 @@
           if (lib) lib.textContent = fr ? 'Copié' : 'Copied';
           setTimeout(function () { if (lib) lib.textContent = initial; }, 1800);
         };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(ok, function () {});
+        // Presse-papiers refusé ou absent : le chemin est sélectionné, il reste à faire Ctrl + C.
+        var refus = function () {
+          var c = b.parentNode.querySelector('code'), s = window.getSelection && getSelection();
+          if (c && s) s.selectAllChildren(c);
+          if (lib) lib.textContent = fr ? 'Fais Ctrl + C' : 'Press Ctrl + C';
+          setTimeout(function () { if (lib) lib.textContent = initial; }, 4000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texte).then(ok, refus); else refus();
       });
     });
 
@@ -569,7 +582,8 @@
 
     // ── Fichier servi par le site (kit de réparation) : bouton désactivé tant qu'il n'est pas en ligne ──
     document.querySelectorAll('a[data-fichier]').forEach(function (lien) {
-      fetch(lien.getAttribute('href'), { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+      var u = new URL(lien.href);   // même site : chemin relatif, valable aussi sur une copie d'essai
+      fetch(u.host === 'clutchx.fr' ? u.pathname : u.href, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
         if (r.status !== 404) return;
         lien.setAttribute('aria-disabled', 'true');
         lien.removeAttribute('href');

@@ -1,9 +1,7 @@
 (function () {
   var r = document.getElementById('essai');
   if (r) {
-    var e = r.querySelector('.app-live'), f = e && e.querySelector('iframe'), b = r.querySelector('.rejouer');
-    var fit = function () { if (e) e.style.setProperty('--k', e.clientWidth / 1460); };
-    fit(); addEventListener('resize', fit);
+    var f = r.querySelector('.app-live iframe'), b = r.querySelector('.rejouer');
     if (b && f) { var s0 = f.src; b.addEventListener('click', function () { f.src = s0; }); }   // retour au début de la démo (FR ou EN)
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

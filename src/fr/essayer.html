@@ -1,14 +1,60 @@
 <!--
-title: Essayer ClutchX dans ton navigateur
-description: La démo de ClutchX : ouvre chaque page, choisis un pack, change un réglage. Une simulation sans installation : rien n’est modifié sur ton PC.
+title: Visiter ClutchX dans ton navigateur
+description: Visite ClutchX dans ton navigateur : clique dans le menu et regarde chaque page de l’app. Rien à installer, rien n’est modifié sur ton PC.
 nav: features
+css: motion, essayer
+js: motion
 alt: try.html
-annexe: 1
 -->
-<div class="an">
-<section class="an-s an-r an-dm" aria-labelledby="t-h"><i class="an-x gh" aria-hidden="true"></i><div class="an-w"><h1 id="t-h">Clique <em>partout.</em></h1><p>C’est un aperçu de la version 1.0, rejoué dans ton navigateur. Rien n’est lu ni modifié sur ton PC, et les valeurs affichées sont inventées.</p></div>
-<div class="an-dmc"><iframe src="{{r}}essayer/v2/index.html" title="Démo de ClutchX (simulation)" loading="lazy"></iframe></div>
-<div class="an-w an-dma"><p>Pour commencer : pose un pack, ouvre un jeu, ou regarde d’où vient le lag.</p><a class="an-bt w" href="{{r}}essayer/v2/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div>
-<div class="an-w an-dmm"><p>La démo s’ouvre sur un ordinateur. En attendant, voici quelques écrans.</p><figure><img class="an-f" src="{{r}}assets/img/v10/accueil-800.webp" srcset="{{r}}assets/img/v10/accueil-800.webp 800w, {{r}}assets/img/v10/accueil.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="Accueil"><figcaption>Accueil</figcaption></figure><figure><img class="an-f" src="{{r}}assets/img/v10/packs-800.webp" srcset="{{r}}assets/img/v10/packs-800.webp 800w, {{r}}assets/img/v10/packs.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="Les trois packs"><figcaption>Les trois packs</figcaption></figure><figure><img class="an-f" src="{{r}}assets/img/v10/gpu-800.webp" srcset="{{r}}assets/img/v10/gpu-800.webp 800w, {{r}}assets/img/v10/gpu.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="Carte graphique"><figcaption>Carte graphique</figcaption></figure><figure><img class="an-f" src="{{r}}assets/img/v10/surv-800.webp" srcset="{{r}}assets/img/v10/surv-800.webp 800w, {{r}}assets/img/v10/surv.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="Surveillance"><figcaption>Surveillance</figcaption></figure><figure><img class="an-f" src="{{r}}assets/img/v10/jeux-800.webp" srcset="{{r}}assets/img/v10/jeux-800.webp 800w, {{r}}assets/img/v10/jeux.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="Mes jeux"><figcaption>Mes jeux</figcaption></figure><figure><img class="an-f" src="{{r}}assets/img/v10/lag-800.webp" srcset="{{r}}assets/img/v10/lag-800.webp 800w, {{r}}assets/img/v10/lag.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="D’où vient le lag"><figcaption>D’où vient le lag</figcaption></figure></div></section>
-<section class="an-s an-b mini"><div class="an-w an-2"><h2>Tu as vu l’app. Voici le reste.</h2><div><p>Ce que fait chaque partie, et comment ClutchX se compare aux autres façons de régler un PC. Aucun gain n’est promis : tu mesures chez toi.</p><div class="an-row haut"><!--si vente_ouverte--><a class="an-bt r" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a><!--sinon--><a class="an-bt r" href="prix.html#attente">Préviens-moi à la sortie</a><!--fin--><a class="an-bt k" href="fonctionnalites.html">Les fonctionnalités</a><a class="an-bt g" href="comparatif.html">Le comparatif</a></div></div></div></section>
+<link rel="stylesheet" href="{{r}}essayer/page.css">
+<div class="ex">
+<section class="ex-h" data-fond="circuit lueurs grain" aria-labelledby="t-demo">
+  <div class="ex-w">
+    <span class="ex-k" data-apparition>Visite</span>
+    <h1 id="t-demo" data-titre>Visite ClutchX, <em>sans rien installer.</em></h1>
+    <p class="ex-lead" data-apparition data-delai="300">De vraies captures de l’app, telle qu’elle sera à la version 1.0. Clique dans le menu pour changer de page. Rien n’est mesuré, lu ni modifié sur ton PC, et les mesures affichées sont des exemples. Aucun gain n’est promis : l’app mesure avant et après, sur ton propre PC.</p>
+    <ul class="ex-pts" data-cascade="90" data-delai="400">
+        <li>De vraies captures de l’app</li>
+        <li>Rien n’est lu ni modifié sur ton PC</li>
+        <li>Les mesures affichées sont des exemples</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ex-demo">
+  <div class="ex-w">
+    <div class="demo-cadre frame ex-cadre" data-echelle data-apparition="coupe"><iframe src="{{r}}essayer/visite/index.html" title="Visite de ClutchX" loading="lazy"></iframe></div>
+    <p class="small demo-aide">À voir : les <strong>packs</strong>, <strong>tes jeux</strong>, ou <strong>d’où vient le lag</strong>. <a href="{{r}}essayer/visite/index.html" target="_blank" rel="noopener">Ouvrir la visite en plein écran</a></p>
+    <div class="demo-mobile">
+      <p class="lead">La visite s’ouvre sur un ordinateur. En attendant, voici quelques écrans. Valeurs d’exemple.</p>
+      <ul class="demo-caps">
+        <li><figure class="frame"><img src="{{r}}assets/img/app-accueil.jpg" srcset="{{r}}assets/img/app-accueil-720.jpg 720w, {{r}}assets/img/app-accueil.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Accueil : ton score et ce qu’il reste à faire"><figcaption>Accueil : ton score et ce qu’il reste à faire</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-packs.jpg" srcset="{{r}}assets/img/app-packs-720.jpg 720w, {{r}}assets/img/app-packs.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Les trois packs"><figcaption>Les trois packs</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Les réglages de la carte graphique"><figcaption>Les réglages de la carte graphique</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-surveillance.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Surveillance, en direct"><figcaption>Surveillance, en direct</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-jeux.jpg" srcset="{{r}}assets/img/app-jeux-720.jpg 720w, {{r}}assets/img/app-jeux.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Mes jeux : un profil par jeu"><figcaption>Mes jeux : un profil par jeu</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-reseau.jpg" srcset="{{r}}assets/img/app-reseau-720.jpg 720w, {{r}}assets/img/app-reseau.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="D’où vient le lag"><figcaption>D’où vient le lag</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-viseur.jpg" srcset="{{r}}assets/img/app-viseur-720.jpg 720w, {{r}}assets/img/app-viseur.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Ton viseur"><figcaption>Ton viseur</figcaption></figure></li>
+        <li><figure class="frame"><img src="{{r}}assets/img/app-historique.jpg" srcset="{{r}}assets/img/app-historique-720.jpg 720w, {{r}}assets/img/app-historique.jpg 1440w" sizes="92vw" width="1440" height="900" loading="lazy" alt="Historique : tout s’annule"><figcaption>Historique : tout s’annule</figcaption></figure></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ex-fin" data-fond="grille grain" aria-labelledby="t-fin">
+  <div class="ex-w">
+    <span class="ex-k">Et après</span>
+    <h2 id="t-fin" data-titre>Tu as vu l’app. <em>Voici le reste.</em></h2>
+    <p data-apparition>Ce que fait chaque section, et comment ClutchX se compare aux autres façons d’optimiser.</p>
+    <div class="ex-cta" data-apparition data-delai="150">
+<!--si vente_ouverte-->
+      <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>
+<!--sinon-->
+      <a class="mx-btn mx-pri mx-gd" href="prix.html#attente">Préviens-moi à la sortie</a>
+<!--fin-->
+      <a class="mx-btn mx-sec mx-gd" href="fonctionnalites.html">Les fonctionnalités</a>
+      <a class="mx-btn mx-fant mx-gd" href="comparatif.html">Le comparatif</a>
+    </div>
+  </div>
+</section>
 </div>

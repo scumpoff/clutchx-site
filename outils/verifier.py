@@ -56,7 +56,7 @@ def main() -> int:
         texte = p.read_text(encoding="utf-8")
         pg.feed(texte)
         rel = p.relative_to(DIST)
-        if rel.parts[0] == "demo-v2" or rel.parts[:2] == ("essayer", "v2"):
+        if rel.parts[0] == "demo-v2" or rel.parts[:2] in (("essayer", "v2"), ("essayer", "visite")):
             continue   # écrans de la démo de l'accueil, chargés dans un cadre et non indexés : pas des pages du site
         if "data-redirection=" in texte[:300]:
             redirections.add(p)

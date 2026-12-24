@@ -268,7 +268,7 @@
         if (dd < 14000) { p.x += ex / 40; p.y += ey / 60; }
         if (p.y < -10) neuve(p);
         var vie = borne(p.y / h, 0, 1), al = p.o * vie * (.6 + .4 * Math.sin(t / 300 + p.ph));
-        x.globalAlpha = al * .25; x.fillStyle = p.a ? '#F2B33D' : '#FF1438';
+        x.globalAlpha = al * .25; x.fillStyle = p.a ? '#F2B33D' : '#C8102E';
         x.fillRect(p.x - p.s * 2, p.y - p.s * 2, p.s * 4, p.s * 4);
         x.globalAlpha = al; x.fillStyle = p.a ? '#FFD27A' : '#FF4D6A';
         x.save(); x.translate(p.x, p.y); x.rotate(.785); x.fillRect(-p.s / 2, -p.s / 2, p.s, p.s); x.restore();

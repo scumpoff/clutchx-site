@@ -7,7 +7,7 @@
 .nv h1,.nv h2{letter-spacing:-.035em;line-height:1.05;font-weight:800}
 .nv h1 em{display:block}
 .nv p{line-height:1.6}
-.nv a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.nv a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(200,16,46,.6);text-underline-offset:3px}
 .nv a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
 .nv-k{display:inline-block;margin-bottom:14px}
 .nv-cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -27,7 +27,7 @@
 .nv .rel-list>li::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--mx-c);clip-path:var(--mx-cut)}
 .nv .rel-list>li::before{content:"";position:absolute;left:-30px;top:30px;width:14px;height:14px;background:var(--mx-c3);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .nv .rel-list>li:first-child::before{background:var(--mx-red)}
-.nv .rel-list>li:first-child::after{background:linear-gradient(180deg,rgba(255,20,56,.12),var(--mx-c) 70%)}
+.nv .rel-list>li:first-child::after{background:linear-gradient(180deg,rgba(200,16,46,.12),var(--mx-c) 70%)}
 .nv .rel-list h2{font-size:22px;letter-spacing:-.02em}
 .nv .rel-list h2+p{color:var(--mx-ink3);font-size:13px;margin:4px 0 0}
 .nv .rel-body ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}

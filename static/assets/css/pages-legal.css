@@ -4,7 +4,7 @@
    Aucun effet lourd : pas d'animation, seules les couleurs changent au survol. */
 
 .lg3-h{position:relative;border-bottom:1px solid var(--ln);overflow:hidden}
-.lg3-h::before{content:"";position:absolute;inset:-40% auto auto -10%;width:min(720px,80vw);height:480px;background:radial-gradient(closest-side,rgba(255,20,56,.10),transparent);pointer-events:none}
+.lg3-h::before{content:"";position:absolute;inset:-40% auto auto -10%;width:min(720px,80vw);height:480px;background:radial-gradient(closest-side,rgba(200,16,46,.10),transparent);pointer-events:none}
 .lg3-h .wrap{position:relative}
 .lg3-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600}
 
@@ -15,7 +15,7 @@
 .lg3-docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .lg3-docs a{padding:10px 16px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--ln2);clip-path:var(--cut5);color:var(--ink2);font-size:14.5px;font-weight:550;text-decoration:none;transition:color .15s,background-color .15s}
 .lg3-docs a:hover{color:var(--ink);background:var(--s2)}
-.lg3-docs a[aria-current]{background:rgba(255,20,56,.12);box-shadow:inset 0 0 0 1px rgba(255,20,56,.55);color:var(--ink)}
+.lg3-docs a[aria-current]{background:rgba(200,16,46,.12);box-shadow:inset 0 0 0 1px rgba(200,16,46,.55);color:var(--ink)}
 
 .lg3 .lg3-h+.lg3-s{padding-top:clamp(36px,4.4vw,60px)}
 .lg3-corps{max-width:70ch;font-size:17px;line-height:1.72}

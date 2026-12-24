@@ -12,7 +12,7 @@ js: motion, pages-jeux
 -->
 <div class="v3 j3">
 <section class="j3-h" aria-labelledby="t-h">
-  
+  <div class="j3-vis" aria-hidden="true"><!--si visuels_officiels--><img class="mx-lent" src="{{r}}media/jeux/fonds/fortnite-960.jpg" srcset="{{r}}media/jeux/fonds/fortnite-960.jpg 960w, {{r}}media/jeux/fonds/fortnite.jpg 1920w" sizes="100vw" alt="" decoding="async"><!--fin--></div>
   <div class="wrap j3-in">
     <div class="j3-txt" data-apparition>
       <span class="v3-k">Battle royale · Epic Games</span>
@@ -21,16 +21,15 @@ js: motion, pages-jeux
       <div class="btns"><a class="btn pri lg" href="#reglages">See the settings</a><a class="btn sec lg" href="try.html">Try ClutchX</a></div>
       <p class="j3-meta"><span>Updated 18 December 2026</span><span>Sources: the publisher’s official help</span><span>No promised gain figures</span></p>
     </div>
-    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/f-fortnite-800.webp" srcset="{{r}}assets/img/v10/f-fortnite-800.webp 800w, {{r}}assets/img/v10/f-fortnite.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Fortnite page in ClutchX"></div>
-  </div>
-  
-</section>
-<div class="an-ess"><div class="wrap"><aside class="j3-ess" aria-labelledby="t-ess">
-      <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-fortnite" src="{{r}}media/jeux/logos/fortnite.svg" alt="Fortnite" width="1581" height="441" decoding="sync"></span><!--fin-->
+    <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
+      <!--si visuels_officiels--><span class="lgo clair"><img class="jl jl-fortnite" src="{{r}}media/jeux/logos/fortnite.svg" alt="Fortnite" width="1581" height="441" decoding="async"></span><!--fin-->
       <h2 id="t-ess">The essentials</h2>
       <ul><li>Rendering mode<b>Performance</b></li><li>Vsync<b>Off</b></li><li>Reflex<b>On + Boost</b></li><li>Ping<b>Net debug stats</b></li><li>Connection<b>Wired, QoS</b></li></ul>
       <small>Based on Epic Games’ help pages, read on 18 December 2026.</small>
-    </aside></div></div>
+    </aside>
+  </div>
+  <div class="j3-xf mx-flotte" aria-hidden="true"><i>✓</i><div><b>Performance pack ready</b><small>restore point first</small></div></div>
+</section>
 <p class="j3-bandeau"><span class="wrap"><span><b>ClutchX tunes Windows, not the game.</b> Nothing injected, everything can be undone.</span></span></p>
 
 <section class="v3-sec" id="reglages" aria-labelledby="t-reglages">
@@ -53,10 +52,10 @@ js: motion, pages-jeux
       <div class="j3-col" data-apparition data-delai="120">
         <h3>In Windows</h3><p class="j3-q">Tick them off as you go</p>
         <ul class="j3-rg j3-sw" data-liste-windows>
-          <li><label><span><b>Up-to-date driver, performance mode</b><small>Graphics driver and power plan</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
-          <li><label><span><b>Laptop: high-performance graphics card</b><small>Forced for Fortnite on a laptop with two cards</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
-          <li><label><span><b>DirectX 12 stutter: DXCache cleared</b><small>Shaders are then rebuilt</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
-          <li><label><span><b>No overheating, apps closed</b><small>Before you start a match</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Up-to-date driver, performance mode</b><small>Graphics driver and power plan</small></span><button class="j3-swi" aria-label="Up-to-date driver, performance mode" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Laptop: high-performance graphics card</b><small>Forced for Fortnite on a laptop with two cards</small></span><button class="j3-swi" aria-label="Laptop: high-performance graphics card" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>DirectX 12 stutter: DXCache cleared</b><small>Shaders are then rebuilt</small></span><button class="j3-swi" aria-label="DirectX 12 stutter: DXCache cleared" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>No overheating, apps closed</b><small>Before you start a match</small></span><button class="j3-swi" aria-label="No overheating, apps closed" type="button" role="switch" aria-checked="false" disabled></button></label></li>
         </ul>
         <p class="j3-compte"><span data-compte data-modele="{n} of {t} ticked" aria-live="polite">0 of 4 ticked</span><span class="j3-ok" data-fait hidden>Windows is ready.</span></p>
         <div class="v3-alerte"><i aria-hidden="true">!</i><p><b>Don’t:</b> turn off Easy Anti-Cheat, TPM or Secure Boot. Easy Anti-Cheat is required, TPM and Secure Boot are required for some tournaments.</p></div>
@@ -100,9 +99,10 @@ js: motion, pages-jeux
         <span class="v3-k">The ClutchX pack</span>
         <h2 id="t-clutchx" data-titre>One pack, <em>one click.</em></h2>
         <p class="v3-lead">One click, a restore point first, everything undoable from History. ClutchX injects nothing into Fortnite and touches neither its files nor its settings. Start with the Performance pack: it targets a steady image. The effect depends on your hardware. Measure before and after.</p>
-        <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/packs-800.webp" srcset="{{r}}assets/img/v10/packs-800.webp 800w, {{r}}assets/img/v10/packs.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="The three packs in ClutchX"></div>
+        <figure class="cap"><img src="{{r}}assets/img/app-packperf.jpg" srcset="{{r}}assets/img/app-packperf-720.jpg 720w, {{r}}assets/img/app-packperf.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" loading="lazy" alt="The Performance pack in ClutchX"><figcaption>Preview of version 1.0, shown in French. Example values.</figcaption></figure>
       </div>
       <div class="j3-cartes">
+        <figure class="cap"><img src="{{r}}assets/img/app-jeux.jpg" srcset="{{r}}assets/img/app-jeux-720.jpg 720w, {{r}}assets/img/app-jeux.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" loading="lazy" alt="One profile per game in ClutchX"></figure>
         <div class="j3-non">
           <h3>What it doesn’t handle</h3>
           <ul><li>The game’s video settings.</li><li>Shader compilation.</li><li>Easy Anti-Cheat, TPM, Secure Boot.</li></ul>
@@ -110,6 +110,11 @@ js: motion, pages-jeux
         </div>
       </div>
     </div>
+    <figure class="j3-ov">
+      <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" srcset="{{r}}media/jeux/fonds/fortnite-960.jpg 960w, {{r}}media/jeux/fonds/fortnite.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
+      <figcaption data-apparition><b>During the match</b>Internet ping and graphics card temperature over the game, wherever you want them. It changes no setting. No FPS counter: the app doesn’t measure FPS.<br><span class="v3-ex">example values</span></figcaption>
+      <div class="cap-ov" role="group" aria-label="In-game display (example)"><span>Ping<b>18 ms</b></span><span>Temperature<b>64 °C</b></span></div>
+    </figure>
   </div>
 </section>
 
@@ -130,6 +135,7 @@ js: motion, pages-jeux
 </section>
 
 <section class="v3-act" aria-labelledby="t-action">
+  <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/fortnite-960.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
   <div class="wrap">
     <div data-apparition><h2 id="t-action">Tune Windows for Fortnite <em>with ClutchX.</em></h2><p>The game keeps its settings. ClutchX tunes Windows, measures, and undoes it all in one click.</p></div>
     {{inc:action-boutons}}

@@ -7,7 +7,7 @@
 .cx h1,.cx h2,.cx h3{letter-spacing:-.035em;line-height:1.05;font-weight:800}
 
 .cx p{line-height:1.6}
-.cx a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.cx a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(200,16,46,.6);text-underline-offset:3px}
 .cx a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
 .cx-k{display:inline-block;margin-bottom:14px}
 .cx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -59,7 +59,7 @@ html.mx-pret [data-onglets] .cx-tab-nom{position:absolute;width:1px;height:1px;o
 .cx-ch h3{font-size:19px;letter-spacing:-.02em}
 .cx-ch pre{margin:0;font:12.5px/1.65 Consolas,Menlo,monospace;color:#cfcfc8;background:#070707;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;clip-path:var(--mx-cut-s)}
 .cx-ch p{color:var(--mx-ink2);font-size:14px;margin:0;margin-top:auto}
-.cx-ch-x{background:linear-gradient(180deg,rgba(255,20,56,.13),var(--mx-c) 62%);outline:1px solid rgba(255,20,56,.5);outline-offset:-1px}
+.cx-ch-x{background:linear-gradient(180deg,rgba(200,16,46,.13),var(--mx-c) 62%);outline:1px solid rgba(200,16,46,.5);outline-offset:-1px}
 .cx-reglage{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--mx-c2);padding:16px 18px;clip-path:var(--mx-cut-s)}
 .cx-reglage>div{display:grid;gap:8px;justify-items:start}
 .cx-reglage b{font-size:15px}
@@ -73,7 +73,7 @@ html.mx-pret [data-onglets] .cx-tab-nom{position:absolute;width:1px;height:1px;o
 .cx-table thead th.cx-col-x{color:var(--mx-red)}
 .cx-table tbody th{font-weight:700;color:var(--mx-ink);width:22%;background:var(--mx-c)}
 .cx-table tbody td{color:var(--mx-ink2);background:var(--mx-c)}
-.cx-table tbody td.cx-col-x{color:var(--mx-ink);background:linear-gradient(90deg,rgba(255,20,56,.12),rgba(255,20,56,.05));box-shadow:inset 2px 0 0 var(--mx-red)}
+.cx-table tbody td.cx-col-x{color:var(--mx-ink);background:linear-gradient(90deg,rgba(200,16,46,.12),rgba(200,16,46,.05));box-shadow:inset 2px 0 0 var(--mx-red)}
 
 /* deux colonnes */
 .cx-deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}

@@ -97,7 +97,7 @@ def icone(nom: str) -> str:
 
 
 # ── Menu et pied de page (harmonisation validée par QCM le 18/12/2026) ─────────
-# Menu court, sans sous-menu, tourné vers l'achat : quatre liens, puis « Essayer la démo » (bouton gris)
+# Menu court, sans sous-menu, tourné vers l'achat : quatre liens, puis « Visiter l’app » (bouton gris)
 # et l'action (bouton rouge). Chaque lien : (clés « nav » qui l'allument, fichier, libellé, icône du panneau
 # téléphone). Guides, Jeux, Blog et Mon compte ne sont plus liés que par le pied de page.
 NAV = {
@@ -110,7 +110,7 @@ NAV = {
            (("pricing", "download"), "pricing.html", "Pricing", "card"),
            (("faq", "support", "repairkit"), "faq.html", "Help", "chat")],
 }
-DEMO = {"fr": ("essayer.html", "Essayer la démo"), "en": ("try.html", "Try the demo")}
+DEMO = {"fr": ("essayer.html", "Visiter l’app"), "en": ("try.html", "Tour the app")}
 # Action de la barre : achat quand la vente est ouverte, sinon liste d'attente (page Obtenir, ancre #attente).
 ACTION = {"fr": ("prix.html#attente", "Préviens-moi à la sortie", "Préviens-moi", "une fois", "Première version à venir"),
           "en": ("pricing.html#waitlist", "Notify me at launch", "Notify me", "one-time", "First release coming")}
@@ -123,7 +123,7 @@ ACTION = {"fr": ("prix.html#attente", "Préviens-moi à la sortie", "Préviens-m
 DISCORD = "https://discord.gg/knnXjyn68N"
 PIED = {
     "fr": [("Logiciel", [("fonctionnalites.html", "Fonctionnalités"), ("securite.html", "Sécurité"),
-                         ("comparatif.html", "Comparatif"), ("essayer.html", "Essayer la démo"),
+                         ("comparatif.html", "Comparatif"), ("essayer.html", "Visiter l’app"),
                          ("nouveautes.html", "Nouveautés"), ("prix.html", "Prix"), ("telecharger.html", "Télécharger")]),
            ("Jeux", [("par-jeu.html", "Tous les jeux"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
                      ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
@@ -139,7 +139,7 @@ PIED = {
            ("Légal", [("cgu.html", "CGU"), ("confidentialite.html", "Confidentialité"),
                       ("mentions-legales.html", "Mentions légales"), ("remboursement.html", "Remboursement")])],
     "en": [("Software", [("features.html", "Features"), ("security.html", "Security"),
-                         ("comparison.html", "Comparison"), ("try.html", "Try the demo"),
+                         ("comparison.html", "Comparison"), ("try.html", "Tour the app"),
                          ("changelog.html", "Changelog"), ("pricing.html", "Pricing"), ("download.html", "Download")]),
            ("Games", [("by-game.html", "All games"), ("fps-valorant.html", "Valorant"), ("fps-cs2.html", "Counter-Strike 2"),
                       ("fps-fortnite.html", "Fortnite"), ("fps-warzone.html", "Warzone"), ("fps-lol.html", "League of Legends")]),
@@ -561,12 +561,8 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     # Harmonisation : l'accueil est le modèle et ne change pas ; les autres pages prennent la couche
     # « pages » de commun.css (règles limitées à main.cm) et un visuel gris sous leur appel final.
     accueil = chemin in ("", "en/")
-    # Pages « annexe: 1 » (maquettes du 22/12/2026) : l'app en vedette, aucune jaquette de jeu, leur propre accroche.
-    if not accueil and not meta.get("annexe"):
-        corps = phrase_humaine(lang, chemin, corps)
-    # habillage v2 (gris, grain, X, bloc d'appel rouge) : toutes les pages sauf l'accueil, qui ne change pas
-    script_annexes = "" if accueil else f'<script src="{r}assets/js/annexes.js" defer></script>\n'
-    feuille_v2 = "" if accueil else f'<link rel="stylesheet" href="{r}assets/css/pages-v2.css">\n<link rel="stylesheet" href="{r}assets/css/annexes.css">\n<link rel="stylesheet" href="{r}assets/css/affiche.css">\n'
+    if not accueil and cfg.get("visuels_officiels"):
+        corps = fond_appel(corps, r)
     fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
     if fil:
         items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])
@@ -687,9 +683,9 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
 <link rel="stylesheet" href="{r}assets/css/site.css">
 {feuilles_page(meta, r)}<link rel="stylesheet" href="{r}assets/css/commun.css">
-{feuille_v2}<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
+<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
 <script src="{r}assets/js/site.js" defer></script>
-{script_page(meta, r)}{script_annexes}{ldjson}
+{script_page(meta, r)}{ldjson}
 </head>
 <body>
 <a class="skip" href="#contenu">{t["skip"]}</a>
@@ -705,7 +701,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
   <div class="gx-prog" aria-hidden="true"><i></i></div>
 </header>
 <div class="gx-bas"><span><b>ClutchX · {html.escape(cfg["price_" + lang])}</b><small>{act[3] if vente_ouverte() else act[4]}</small></span>{bouton_court}</div>
-<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"' if meta.get("annexe") else ' class="cm an-lp"'}>
+<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"'}>
 {corps}
 </main>
 <footer class="pd">
@@ -728,67 +724,17 @@ def csp(cfg: dict) -> str:
             f"connect-src 'self'{origine_api(cfg)}; base-uri 'self'; form-action 'none'; object-src 'none'")
 
 
-# Phrase humaine sous le titre des pages (habillage v2 du 21/12/2026, comme sous les titres de l'app) :
-# une phrase courte qui parle au joueur, sans chiffre ni promesse. Adresse exacte d'abord, puis le début d'adresse.
-HUMAIN = {
-    "fr": {
-        "logiciel/": "Tout ce que ClutchX fait sur ton PC, montré sans détour.",
-        "logiciel/fonctionnalites/": "Rien n’est caché : chaque réglage a son bouton Annuler.",
-        "logiciel/securite/": "Ton PC reste le tien. On te montre tout avant d’y toucher.",
-        "logiciel/comparatif/": "Tu peux tout faire à la main. Voilà ce que ça change de laisser faire ClutchX.",
-        "logiciel/nouveautes/": "Ce qui a bougé dans l’app, version après version.",
-        "essayer/": "Clique partout : rien ne touche à ton PC.",
-        "jeux/": "Ton jeu est là ? On a lu ses réglages de près.",
-        "jeux/*": "Avant ta prochaine partie, on passe tes réglages en revue.",
-        "guides/": "Comprendre ton PC, sans jargon et sans promesse en l’air.",
-        "guides/reglages/": "Chaque réglage Windows, expliqué comme à un pote.",
-        "guides/reglages/*": "Ce réglage en clair : ce qu’il fait, et quand le laisser tranquille.",
-        "guides/*": "Lis à ton rythme : le pourquoi d’abord, le comment ensuite.",
-        "obtenir/": "Un seul paiement, pas d’abonnement. L’app est à toi.",
-        "obtenir/telecharger/": "Installe, lance, et laisse ClutchX regarder ton PC.",
-        "aide/kit-reparation/": "Pas de panique : on remet tout comme avant, ensemble.",
-        "aide/reparation/": "Pas de panique : on remet tout comme avant, ensemble.",
-        "aide/antivirus/": "Ton antivirus fait son travail. On t’aide à lui dire que ClutchX est sûr.",
-        "aide/glossaire/": "Les mots du jeu PC, sans prise de tête.",
-        "compte/": "Ta licence et ton PC, au même endroit.",
-        "blog/": "Des lectures courtes pour mieux connaître ton PC.",
-        "404.html": "Cette page a pris un mauvais virage. On te ramène ?",
-    },
-    "en": {
-        "en/software/": "Everything ClutchX does on your PC, shown plainly.",
-        "en/software/features/": "Nothing hidden: every setting has its Undo button.",
-        "en/software/security/": "Your PC stays yours. We show you everything before touching it.",
-        "en/software/comparison/": "You can do it all by hand. Here is what changes when ClutchX does it.",
-        "en/software/changelog/": "What moved in the app, version after version.",
-        "en/try/": "Click anywhere: nothing touches your PC.",
-        "en/games/": "Is your game here? We read its settings closely.",
-        "en/games/*": "Before your next match, let’s go over your settings.",
-        "en/guides/": "Understand your PC, without jargon or empty promises.",
-        "en/guides/*": "Read at your pace: the why first, the how next.",
-        "en/get/": "One payment, no subscription. The app is yours.",
-        "en/get/download/": "Install, launch, and let ClutchX look at your PC.",
-        "en/help/repair-kit/": "Don’t panic: we put everything back together.",
-        "en/help/repair/": "Don’t panic: we put everything back together.",
-        "en/help/antivirus/": "Your antivirus is doing its job. We help you tell it ClutchX is safe.",
-        "en/account/": "Your license and your PC, in one place.",
-        "en/blog/": "Short reads to get to know your PC better.",
-        "en/404.html": "This page took a wrong turn. Shall we take you back?",
-    },
-}
+# Appels finaux des pages (même dessin que la section .aD de l'accueil : centrés sur un visuel en gris).
+APPELS = ("fx-fin", "sx-fin", "cx-fin", "ex-fin", "gd-act", "b3-act", "band")
 
 
-def phrase_humaine(lang: str, chemin: str, corps: str) -> str:
-    """Glisse la phrase humaine de la page juste sous son premier titre H1 (rien sur les pages légales)."""
-    table = HUMAIN.get(lang, {})
-    phrase = table.get(chemin)
-    if phrase is None:
-        for cle in sorted((c for c in table if c.endswith("*")), key=len, reverse=True):
-            if chemin.startswith(cle[:-1]) and chemin != cle[:-1]:
-                phrase = table[cle]
-                break
-    if not phrase or "</h1>" not in corps:
-        return corps
-    return corps.replace("</h1>", f'</h1>\n<p class="v2-hum">{html.escape(phrase, quote=False)}</p>', 1)
+def fond_appel(corps: str, r: str) -> str:
+    """Glisse le visuel gris de l'appel final (celui de l'accueil, cs2) en tête de chaque section d'appel.
+    Les fiches jeu (v3-act) ont déjà le visuel de leur jeu."""
+    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/cs2-960.jpg" alt="" '
+            'loading="lazy" decoding="async"></div>')
+    motif = r'(<(?:section|div) class="(?:' + "|".join(APPELS) + r')(?: [^"]*)?"[^>]*>)'
+    return re.sub(motif, lambda m: m.group(1) + fond, corps)
 
 
 def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
@@ -886,18 +832,18 @@ BLOG = {
 }
 # Appels à l'action en fin d'article : (titre, texte, [(libellé, lien, classe)])
 CTA = {
-    "fr": {"essayer": ("Voir ClutchX sans rien installer", "La démo tourne dans ton navigateur : coche des réglages, choisis un pack, rien ne change sur ton PC.",
-                       [("Essayer la démo", "essayer.html", "pri"), ("Voir les fonctionnalités", "fonctionnalites.html", "sec")]),
+    "fr": {"essayer": ("Voir ClutchX sans rien installer", "Visite l’app dans ton navigateur : clique dans le menu, regarde chaque page, rien ne change sur ton PC.",
+                       [("Visiter l’app", "essayer.html", "pri"), ("Voir les fonctionnalités", "fonctionnalites.html", "sec")]),
            "obtenir": ("Tout ton PC réglé, chaque réglage annulable", "Un paiement unique, sans abonnement. Chaque réglage est sauvegardé avant d’être appliqué et s’annule en un clic.",
                        [("Obtenir ClutchX", "prix.html", "pri"), ("Sécurité et confiance", "securite.html", "sec")]),
            "guides": ("Un problème précis ?", "Les guides répondent aux questions les plus courantes : FPS qui chutent, saccades, ping, input lag.",
-                      [("Voir les guides", "guides.html", "pri"), ("Essayer la démo", "essayer.html", "sec")])},
-    "en": {"essayer": ("See ClutchX without installing anything", "The demo runs in your browser: toggle settings, pick a pack, nothing changes on your PC.",
-                       [("Try the demo", "try.html", "pri"), ("See the features", "features.html", "sec")]),
+                      [("Voir les guides", "guides.html", "pri"), ("Visiter l’app", "essayer.html", "sec")])},
+    "en": {"essayer": ("See ClutchX without installing anything", "Tour the app in your browser: click the menu, look at every page, nothing changes on your PC.",
+                       [("Tour the app", "try.html", "pri"), ("See the features", "features.html", "sec")]),
            "obtenir": ("Your whole PC tuned, every setting undoable", "One payment, no subscription. Every setting is saved before it is applied and undone in one click.",
                        [("Get ClutchX", "pricing.html", "pri"), ("Security and trust", "security.html", "sec")]),
            "guides": ("A specific problem?", "The guides answer the most common questions: FPS drops, stutters, ping, input lag.",
-                      [("See the guides", "guides.html", "pri"), ("Try the demo", "try.html", "sec")])},
+                      [("See the guides", "guides.html", "pri"), ("Tour the app", "try.html", "sec")])},
 }
 CTA_CATEGORIE = {"dossier": "essayer", "nouveautes": "obtenir"}
 ARTICLES: list = []     # dicts : lang, slug, chemin, meta, corps (HTML), titres, mots, brouillon
@@ -1088,7 +1034,7 @@ def couverture(a: dict, classe: str, grande: bool = False) -> str:
             srcset = f' srcset="{html.escape(petit, quote=True)} 720w, {html.escape(src, quote=True)} 1440w" sizes="{"(max-width: 900px) 100vw, 1240px" if grande else "(max-width: 900px) 100vw, 420px"}"'
             src = src if grande else petit
         return (f'<div class="{classe}"><img src="{html.escape(src, quote=True)}"{srcset} '
-                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy" decoding="sync"></div>')
+                f'alt="{html.escape(m.get("couverture_alt", ""), quote=True)}" loading="lazy" decoding="async"></div>')
     return f'<div class="{classe} vide" aria-hidden="true"><span>{cat}</span></div>'
 
 

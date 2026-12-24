@@ -3,7 +3,7 @@
    (--l) est réservé au X du logotype, aux boutons d'action et à l'entrée active du menu. */
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0E0E0E;--s1:#161616;--s2:#1E1E1E;--s3:#272727;--ln:rgba(255,255,255,.06);--ink:#F6F6F1;--ink2:#A9A9A2;--ink3:#76766F;
-  --l:#FF1438;--n:#F6F6F1;--on:#1D1D1D;--amb:#F2B33D;--bad:#FF5A4E;
+  --l:#C8102E;--n:#F6F6F1;--on:#1D1D1D;--amb:#F2B33D;--bad:#FF5A4E;
   --f:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,'Inter',sans-serif;
   --cut:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
   --cutb:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
@@ -48,7 +48,7 @@ button:focus-visible,[tabindex]:focus-visible,input:focus-visible{outline:2px so
 .it{height:46px;display:flex;align-items:center;gap:12px;padding:0 8px;color:var(--ink2);font-size:14px;text-align:left;width:100%;position:relative}
 .it .tl{width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:#222;clip-path:var(--cuts)}
 .it:hover{color:var(--ink)}
-.it.on{color:var(--ink);font-weight:600;background:linear-gradient(90deg,rgba(255,20,56,.18),rgba(255,20,56,0) 80%)}
+.it.on{color:var(--ink);font-weight:600;background:linear-gradient(90deg,rgba(200,16,46,.18),rgba(200,16,46,0) 80%)}
 .it.on::before{content:"";position:absolute;left:-10px;top:0;bottom:0;width:3px;background:var(--l)}
 .it.on .tl{background:var(--l);color:#fff}
 .sub{display:flex;flex-direction:column;margin:2px 0 6px 40px}

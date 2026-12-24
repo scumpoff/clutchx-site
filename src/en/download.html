@@ -3,17 +3,91 @@ title: Download
 description: Download the latest version of ClutchX for Windows 10 and 11: official MSI installer, served by this website.
 nav: download
 alt: telecharger.html
-annexe: 1
+css: motion, telecharger
+js: motion
 -->
-<div class="an">
-<section class="an-s an-r an-hc tel" aria-labelledby="t-h"><i class="an-x d" aria-hidden="true"></i><div class="an-w"><h1 id="t-h">Ready <em>when you are.</em></h1><p>ClutchX for Windows 10 and 11, 64-bit.</p><div class="an-dl" data-release="{{r}}telechargement/infos.json"><a class="an-bt r" data-download href="{{r}}telechargement/ClutchX-Setup.msi">Download the installer</a><div class="dl-state" aria-live="polite">
+<div class="tx">
+<section class="tx-h" data-fond="lames lueurs grain" aria-labelledby="t-dl">
+  <div class="tx-w tx-h-g">
+    <div>
+      <span class="tx-k" data-apparition>Download</span>
+      <h1 id="t-dl" data-titre>ClutchX <em>for Windows.</em></h1>
+      <p class="tx-lead" data-apparition data-delai="300">The official installer is served by this website and signed with ClutchX’s certificate: as it is not yet issued by an authority Windows recognizes, SmartScreen shows “Unknown publisher”. You need a license key to activate it: if you don’t have one yet, <a href="pricing.html">buy ClutchX</a>.</p>
+      <ul class="tx-pts" data-cascade="90" data-delai="400">
+        <li>Windows 10 and 11, 64-bit</li>
+        <li>Official MSI installer, served by this website</li>
+        <li>Updates installed from the app</li>
+      </ul>
+    </div>
+
+    <div class="mx-carte tx-dl" data-release="{{r}}telechargement/infos.json" data-apparition="coupe" data-delai="250">
+      <div class="tx-dl-tete"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><h2>ClutchX for Windows</h2><p>Windows 10 and 11, 64-bit · file <code>ClutchX-Setup.msi</code></p></div></div>
+      <a class="mx-btn mx-pri mx-gd tx-bouton" data-download href="{{r}}telechargement/ClutchX-Setup.msi">Download the installer</a>
+      <div class="dl-state tx-etat" aria-live="polite">
         <p data-msg="wait">Looking for the latest version…</p>
         <p data-msg="nojs">Latest version: {{version_actuelle}}. The button always downloads the latest published version.</p>
         <p data-msg="ok">Version <b data-f="version"></b> · released <b data-f="date"></b> · <b data-f="size"></b><br>SHA-256 fingerprint: <code class="sha" data-f="sha"></code></p>
         <p data-msg="none"><strong>The first public version is being prepared.</strong> <a href="pricing.html#waitlist">Leave your e-mail</a> and we will tell you when it is out. You can also follow the <a href="{{discord_url}}" rel="noopener">Discord</a>.</p>
         <p data-msg="error">Can’t read the version right now; the button still works. The history is on the <a href="{{en:changelog.html}}">Changelog</a> page.</p>
-      </div></div><p class="an-ap">Official source: this page only. Never download ClutchX anywhere else: only this page serves the official installer, and the app checks every update itself.</p></div><div class="an-scene"><img class="an-f" src="{{r}}assets/img/v10/accueil-800.webp" srcset="{{r}}assets/img/v10/accueil-800.webp 800w, {{r}}assets/img/v10/accueil.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="ClutchX home"><div class="an-wg ro t1 q-j" aria-hidden="true"><div><small>Latency pack</small><b class="an-gr">9 settings applied</b><small>One click to undo it all</small></div></div><div class="an-wg cl t2 q-k" aria-hidden="true"><div><small>Graphics card</small><b class="an-gn">64 °C</b><small>All good</small></div></div></div></section>
-<section class="an-s an-g" aria-labelledby="t-i"><div class="an-w"><h2 id="t-i">Four steps, once.</h2><ol class="an-et"><li><h3>Open</h3><p>The ClutchX-Setup.msi file, taken from here and nowhere else.</p></li><li><h3>Get past the blue screen</h3><p>“More info”, then “Run anyway”.</p></li><li><h3>Create your account</h3><p>E-mail, password, and the code we send you.</p></li><li><h3>Paste your key</h3><p>Just once. It stays linked to your PC.</p></li></ol></div></section>
-<section class="an-s an-b" aria-labelledby="t-b"><div class="an-w"><div class="an-2"><div><h2 id="t-b">This blue screen is normal.</h2><p>Windows shows it for recent software. It turns nothing off and deletes nothing.</p></div><div class="an-sm" role="img" aria-label="Example of the Windows SmartScreen message"><p><b>Windows protected your PC</b></p><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p><u>More info</u><div><span>Run anyway</span><span>Don’t run</span></div></div></div>
-<div class="an-de"><details><summary>The steps in detail</summary><div class="t"><ol><li><strong>Open the installer.</strong> Open <code>ClutchX-Setup.msi</code> and accept the Windows permission prompt (ClutchX installs for all accounts, in <code>C:\Program Files\ClutchX</code>).</li><li><strong>Get past SmartScreen.</strong> If Windows SmartScreen shows “Windows protected your PC”, click <strong>More info</strong> then <strong>Run anyway</strong>. This message appears for recent software that hasn’t been downloaded much yet; it doesn’t turn anything off.</li><li><strong>Activate your license.</strong> On first launch, read and accept the <a href="terms.html">Terms of Use</a>, create your account (e-mail, password, code sent by e-mail), then paste your license key.</li><li><strong>Let it scan.</strong> Let ClutchX scan your PC, then follow the guided tour.</li></ol></div></details><details><summary>Your antivirus blocks the installation?</summary><div class="t"><p>It’s a common false positive for tools that change system settings. Follow the <a href="antivirus.html">antivirus guide</a>: it shows how to allow only ClutchX’s folder, without ever turning your protection off.</p></div></details><details id="check"><summary>Check the file</summary><div class="t"><p>Once the file is downloaded, this command computes its SHA-256 fingerprint. It must match the one shown with the published version, above.</p><p class="an-cmd"><code id="tx-cmd">Get-FileHash .\ClutchX-Setup.msi -Algorithm SHA256</code><button class="an-bt p k" type="button" data-an-copier="#tx-cmd" data-copie="Copied" data-refus="Copy refused">Copy</button></p></div></details><details><summary>Updates and uninstalling</summary><div class="t"><p>ClutchX checks for updates at launch and installs them from the app, verifying the file’s signature. You don’t need to come back here.</p><p>To uninstall and get Windows back as it was, start with <strong>History › Remove all</strong> in ClutchX. When uninstalling is started from ClutchX, the app offers it itself (option ticked by default). Otherwise: <strong>Windows Settings › Apps › ClutchX › Uninstall</strong>. Your settings and history, kept in <code>C:\ProgramData\ClutchX</code>, stay on the disk in case you reinstall.</p></div></details></div></div></section>
+      </div>
+      <p class="tx-source">Official source: this page only. Never download ClutchX anywhere else: only this page serves the official installer, and the app checks every update itself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tx-s" aria-labelledby="t-inst">
+  <div class="tx-w">
+    <div class="tx-tete">
+      <span class="tx-k">Installation</span>
+      <h2 id="t-inst" data-titre>Four steps, <em>once.</em></h2>
+    </div>
+    <div class="tx-deux">
+      <div class="mx-rail tx-rail" data-rail>
+        <span class="mx-rail-fil" aria-hidden="true"><i></i></span>
+        <div data-rail-etape><span class="mx-rail-n">1</span><div><h3>Open the installer</h3><p>Open <code>ClutchX-Setup.msi</code> and accept the Windows permission prompt (ClutchX installs for all accounts, in <code>C:\Program Files\ClutchX</code>).</p></div></div>
+        <div data-rail-etape><span class="mx-rail-n">2</span><div><h3>Get past SmartScreen</h3><p>If Windows SmartScreen shows “Windows protected your PC”, click <span class="tx-ui">More info</span> then <span class="tx-ui">Run anyway</span>. This message appears for recent software that hasn’t been downloaded much yet; it doesn’t turn anything off.</p></div></div>
+        <div data-rail-etape><span class="mx-rail-n">3</span><div><h3>Activate your license</h3><p>On first launch, read and accept the <a href="terms.html">Terms of Use</a>, create your account (e-mail, password, code sent by e-mail), then paste your license key.</p></div></div>
+        <div data-rail-etape><span class="mx-rail-n">4</span><div><h3>Let it scan</h3><p>Let ClutchX scan your PC, then follow the guided tour.</p></div></div>
+      </div>
+      <div class="tx-cote">
+        <div class="mx-carte tx-ss" data-apparition>
+          <p class="tx-ss-t">Windows protected your PC</p>
+          <p class="tx-ss-p">Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p>
+          <span class="tx-ss-lien">More info</span>
+          <div class="tx-ss-b"><span class="mx-btn mx-sec">Run anyway</span><span class="tx-ss-non">Don’t run</span></div>
+          <span class="mx-ex">example</span>
+        </div>
+        <div class="tx-av" data-apparition data-delai="150"><strong>Your antivirus blocks the installation?</strong><p>It’s a common false positive for tools that change system settings. Follow the <a href="antivirus.html">antivirus guide</a>: it shows how to allow only ClutchX’s folder, without ever turning your protection off.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tx-s tx-s2" aria-labelledby="t-verif">
+  <div class="tx-w tx-verif">
+    <div>
+      <span class="tx-k">Check the file</span>
+      <h2 id="t-verif" data-titre>Compare <em>the fingerprint.</em></h2>
+      <p>Once the file is downloaded, this command computes its SHA-256 fingerprint. It must match the one shown with the published version, above.</p>
+    </div>
+    <div class="tx-term" data-apparition>
+      <span class="tx-term-h"># PowerShell</span>
+      <code id="tx-cmd">Get-FileHash .\ClutchX-Setup.msi -Algorithm SHA256</code>
+      <button class="mx-btn mx-sec" type="button" data-copier="#tx-cmd" data-copie="Copied" data-refus="Copy refused">Copy</button>
+    </div>
+  </div>
+</section>
+
+<section class="tx-s" aria-labelledby="t-maj">
+  <div class="tx-w tx-deux tx-maj">
+    <div>
+      <span class="tx-k">After installing</span>
+      <h2 id="t-maj" data-titre>Updates <em>and uninstalling.</em></h2>
+    </div>
+    <div data-apparition>
+      <p>ClutchX checks for updates at launch and installs them from the app, verifying the file’s signature. You don’t need to come back here.</p>
+      <p>To uninstall and get Windows back as it was, start with <span class="tx-ui">History › Remove all</span> in ClutchX. When uninstalling is started from ClutchX, the app offers it itself (option ticked by default). Otherwise: <span class="tx-ui">Windows Settings › Apps › ClutchX › Uninstall</span>. Your settings and history, kept in <code>C:\ProgramData\ClutchX</code>, stay on the disk in case you reinstall.</p>
+    </div>
+  </div>
+</section>
 </div>

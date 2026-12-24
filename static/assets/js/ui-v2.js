@@ -91,12 +91,13 @@
   $$('[data-copier]').forEach(function (b) {
     b.addEventListener('click', function () {
       var cible = document.getElementById(b.getAttribute('data-copier'));
-      if (!cible || !navigator.clipboard) return;
-      navigator.clipboard.writeText(cible.textContent.trim()).then(function () {
-        var t = b.textContent;
-        b.textContent = b.getAttribute('data-ok') || 'Copié';
-        setTimeout(function () { b.textContent = t; }, 1600);
-      });
+      if (!cible || b.dataset.dit) return;
+      var fr = document.documentElement.lang !== 'en', t = b.textContent;
+      var dit = function (mot, ms) { b.dataset.dit = '1'; b.textContent = mot; setTimeout(function () { b.textContent = t; delete b.dataset.dit; }, ms); };
+      /* copie refusée par le navigateur : le texte est sélectionné, il reste à faire Ctrl + C */
+      var refus = function () { getSelection().selectAllChildren(cible); dit(fr ? 'Fais Ctrl + C' : 'Press Ctrl + C', 4000); };
+      if (!navigator.clipboard) return refus();
+      navigator.clipboard.writeText(cible.textContent.trim()).then(function () { dit(b.getAttribute('data-ok') || (fr ? 'Copié' : 'Copied'), 1600); }, refus);
     });
   });
 

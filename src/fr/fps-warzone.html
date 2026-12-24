@@ -12,7 +12,7 @@ js: motion, pages-jeux
 -->
 <div class="v3 j3">
 <section class="j3-h" aria-labelledby="t-h">
-  
+  <div class="j3-vis" aria-hidden="true"><!--si visuels_officiels--><img class="mx-lent" src="{{r}}media/jeux/fonds/cod-warzone-960.jpg" srcset="{{r}}media/jeux/fonds/cod-warzone-960.jpg 960w, {{r}}media/jeux/fonds/cod-warzone.jpg 1920w" sizes="100vw" alt="" decoding="async"><!--fin--></div>
   <div class="wrap j3-in">
     <div class="j3-txt" data-apparition>
       <span class="v3-k">Battle royale · Activision</span>
@@ -21,16 +21,15 @@ js: motion, pages-jeux
       <div class="btns"><a class="btn pri lg" href="#reglages">Voir les réglages</a><a class="btn sec lg" href="essayer.html">Essaie ClutchX</a></div>
       <p class="j3-meta"><span>Mis à jour le 18 décembre 2026</span><span>Sources : aide officielle de l’éditeur</span><span>Aucun gain chiffré promis</span></p>
     </div>
-    <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/f-cod-800.webp" srcset="{{r}}assets/img/v10/f-cod-800.webp 800w, {{r}}assets/img/v10/f-cod.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="eager" fetchpriority="high" decoding="sync" alt="Fiche Warzone dans ClutchX"></div>
-  </div>
-  
-</section>
-<div class="an-ess"><div class="wrap"><aside class="j3-ess" aria-labelledby="t-ess">
-      <!--si visuels_officiels--><span class="lgo"><img class="jl jl-cod" src="{{r}}media/jeux/logos/cod.png" alt="Call of Duty" width="900" height="160" decoding="sync"></span><!--fin-->
+    <aside class="j3-ess" aria-labelledby="t-ess" data-apparition="droite" data-delai="150">
+      <!--si visuels_officiels--><span class="lgo"><img class="jl jl-cod" src="{{r}}media/jeux/logos/cod.png" alt="Call of Duty" width="900" height="160" decoding="async"></span><!--fin-->
       <h2 id="t-ess">L’essentiel</h2>
       <ul><li>Shaders<b>Préchargement terminé</b></li><li>Pilote<b>Version conseillée</b></li><li>TPM 2.0 et Secure Boot<b>Obligatoires</b></li><li>Connexion<b>Filaire</b></li><li>Logiciels à côté<b>Le moins possible</b></li></ul>
       <small>D’après les pages d’aide d’Activision, lues le 18 décembre 2026.</small>
-    </aside></div></div>
+    </aside>
+  </div>
+  <div class="j3-xf mx-flotte" aria-hidden="true"><i>✓</i><div><b>Pack Performance prêt</b><small>point de restauration avant</small></div></div>
+</section>
 <p class="j3-bandeau"><span class="wrap"><span><b>ClutchX règle Windows, pas le jeu.</b> Rien d’injecté, tout est annulable.</span></span></p>
 
 <section class="v3-sec" id="reglages" aria-labelledby="t-reglages">
@@ -53,10 +52,10 @@ js: motion, pages-jeux
       <div class="j3-col" data-apparition data-delai="120">
         <h3>Dans Windows</h3><p class="j3-q">Coche au fur et à mesure</p>
         <ul class="j3-rg j3-sw" data-liste-windows>
-          <li><label><span><b>Pilote à la version conseillée</b><small>Celle qu’Activision indique</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
-          <li><label><span><b>Outils d’overclocking et de surveillance fermés</b><small>Si le jeu plante</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
-          <li><label><span><b>Dossier du jeu exclu de l’antivirus</b><small>Le dossier du jeu seulement · <a href="antivirus.html">comment faire</a></small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
-          <li><label><span><b>ASLR réactivé</b><small>Si tu l’avais coupé</small></span><button class="j3-swi" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Pilote à la version conseillée</b><small>Celle qu’Activision indique</small></span><button class="j3-swi" aria-label="Pilote à la version conseillée" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Outils d’overclocking et de surveillance fermés</b><small>Si le jeu plante</small></span><button class="j3-swi" aria-label="Outils d’overclocking et de surveillance fermés" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>Dossier du jeu exclu de l’antivirus</b><small>Le dossier du jeu seulement · <a href="antivirus.html">comment faire</a></small></span><button class="j3-swi" aria-label="Dossier du jeu exclu de l’antivirus" type="button" role="switch" aria-checked="false" disabled></button></label></li>
+          <li><label><span><b>ASLR réactivé</b><small>Si tu l’avais coupé</small></span><button class="j3-swi" aria-label="ASLR réactivé" type="button" role="switch" aria-checked="false" disabled></button></label></li>
         </ul>
         <p class="j3-compte"><span data-compte data-modele="{n} sur {t} cochés" aria-live="polite">0 sur 4 cochés</span><span class="j3-ok" data-fait hidden>Windows est prêt.</span></p>
         <div class="v3-alerte"><i aria-hidden="true">!</i><p><b>À ne pas faire :</b> couper le TPM 2.0 ou le Secure Boot. Ils sont obligatoires, sinon plus de modes en ligne.</p></div>
@@ -100,9 +99,10 @@ js: motion, pages-jeux
         <span class="v3-k">Le pack de ClutchX</span>
         <h2 id="t-clutchx" data-titre>Un pack, <em>un clic.</em></h2>
         <p class="v3-lead">Un clic, un point de restauration avant, tout annulable depuis l’Historique. ClutchX n’injecte rien dans Warzone et ne touche ni à ses fichiers ni à ses réglages. Commence par le pack Performance : il vise une image régulière. L’effet dépend de ton matériel. Mesure avant et après.</p>
-        <div class="an-lv"><img class="an-f" src="{{r}}assets/img/v10/packs-800.webp" srcset="{{r}}assets/img/v10/packs-800.webp 800w, {{r}}assets/img/v10/packs.webp 1600w" sizes="(max-width:900px) 150vw, 1020px" width="1600" height="1000" loading="lazy" decoding="sync" alt="Les trois packs dans ClutchX"></div>
+        <figure class="cap"><img src="{{r}}assets/img/app-packperf.jpg" srcset="{{r}}assets/img/app-packperf-720.jpg 720w, {{r}}assets/img/app-packperf.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" loading="lazy" alt="Le pack Performance dans ClutchX"><figcaption>Aperçu de la version 1.0, valeurs d’exemple.</figcaption></figure>
       </div>
       <div class="j3-cartes">
+        <figure class="cap"><img src="{{r}}assets/img/app-jeux.jpg" srcset="{{r}}assets/img/app-jeux-720.jpg 720w, {{r}}assets/img/app-jeux.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" loading="lazy" alt="Un profil par jeu dans ClutchX"></figure>
         <div class="j3-non">
           <h3>Ce qu’il ne règle pas</h3>
           <ul><li>Les réglages graphiques et les shaders.</li><li>Le serveur.</li><li>TPM, Secure Boot, ASLR.</li></ul>
@@ -110,6 +110,11 @@ js: motion, pages-jeux
         </div>
       </div>
     </div>
+    <figure class="j3-ov">
+      <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-warzone-960.jpg" srcset="{{r}}media/jeux/fonds/cod-warzone-960.jpg 960w, {{r}}media/jeux/fonds/cod-warzone.jpg 1920w" sizes="(max-width:900px) 100vw, 1240px" alt="" loading="lazy" decoding="async"><!--fin--></div>
+      <figcaption data-apparition><b>Pendant la partie</b>Le ping Internet et la température de ta carte graphique, par-dessus le jeu, là où tu veux. Il ne change aucun réglage. Aucun compteur de FPS : l’app n’en mesure pas.<br><span class="v3-ex">valeurs d’exemple</span></figcaption>
+      <div class="cap-ov" role="group" aria-label="Affichage en jeu (exemple)"><span>Ping<b>18 ms</b></span><span>Température<b>64 °C</b></span></div>
+    </figure>
   </div>
 </section>
 
@@ -130,6 +135,7 @@ js: motion, pages-jeux
 </section>
 
 <section class="v3-act" aria-labelledby="t-action">
+  <div class="j3-fond" aria-hidden="true"><!--si visuels_officiels--><img src="{{r}}media/jeux/fonds/cod-mw3-960.jpg" alt="" loading="lazy" decoding="async"><!--fin--></div>
   <div class="wrap">
     <div data-apparition><h2 id="t-action">Règle Windows pour Warzone <em>avec ClutchX.</em></h2><p>Le jeu garde ses réglages. ClutchX règle Windows, mesure, annule en un clic.</p></div>
     {{inc:action-boutons}}

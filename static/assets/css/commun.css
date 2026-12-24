@@ -3,15 +3,15 @@
    accueil-v2.css n'est pas touchée : l'accueil garde ses propres règles (.v2 …) et reste identique au pixel.
    Ici : les variables de l'accueil, le menu court (.hd) et le pied de page en colonnes (.pd). */
 
-/* Fond des boutons et pastilles à texte blanc : #E8143A donne 4,57:1 (AA) ; #FF1438 ne donnait que 3,88:1.
-   Le rouge vif reste pour les textes, puces et traits. Survol : #C20D2A. */
-:root{--red-fond:#E8143A;--red-fond2:#C20D2A}
+/* Fond des boutons et pastilles à texte blanc : #B00E28 donne 4,57:1 (AA) ; #C8102E ne donnait que 3,88:1.
+   Le rouge vif reste pour les textes, puces et traits. Survol : #9C0C23. */
+:root{--red-fond:#B00E28;--red-fond2:#9C0C23}
 
 /* ── Variables de l'accueil (.v2), posées sur le menu et le pied ── */
 .hd,.pd{--bg:#050505;--s1:#111111;--s2:#151515;--s3:#1E1E1E;--s4:#272727;
   --ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);
   --ink:#F6F6F1;--ink2:#B9B9B2;--ink3:#93938C;
-  --red:#FF1438;--red2:#E8143A;
+  --red:#C8102E;--red2:#B00E28;
   --f:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;
   --cut5:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));
   --btn:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
@@ -97,7 +97,7 @@ body:has(.end.cp) .pd{margin-top:0}
    ══════════════════════════════════════════════════════════════════════════════════════════ */
 
 /* Jetons de l'accueil (.v2) et leurs alias dans les familles de pages */
-.cm{--ink2:#B9B9B2;--ink3:#93938C;--red:#FF1438;--red2:#E8143A;--red3:#E8143A;
+.cm{--ink2:#B9B9B2;--ink3:#93938C;--red:#C8102E;--red2:#B00E28;--red3:#B00E28;
   --cut10:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
   --cut5:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,5px 100%,0 calc(100% - 5px));
   --btn:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);
@@ -106,13 +106,13 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .ux{--t2:#B9B9B2;--t3:#93938C;--c16:var(--cut10)}
 
 /* Étiquette au-dessus d'un titre (.v2 .pc .pt .eti) : 13 px, 600, rouge, sans carré */
-.cm :is(.fx-k,.sx-k,.cx-k,.nv-k,.ex-k,.tx-k,.gd-k,.v3-k,.cp3-k,.lg3-k,.kicker,.ey){font-size:13px;font-weight:600;color:var(--red);letter-spacing:0;line-height:1.4}
+.cm :is(.fx-k,.sx-k,.cx-k,.nv-k,.ex-k,.tx-k,.gd-k,.v3-k,.cp3-k,.lg3-k,.kicker,.ey){font-size:13px;font-weight:600;color:#E8374F;letter-spacing:0;line-height:1.4}
 .cm .b3 .v3-k{font-size:13px}
 .cm :is(.v3-k,.cp3-k,.lg3-k)::before{content:none}
 .cm .kicker .i,.cm .ey .i{display:none}
 /* Étiquette numérotée (.v2 .tete .eti) : texte gris, numéro rouge */
 .cm .sx-k:has(b){color:var(--ink3);font-weight:400}
-.cm .sx-k b{color:var(--red)}
+.cm .sx-k b{color:#E8374F}
 
 /* Titres (.v2 h1, .v2 h2, .v2 h2 em) : aucun trait dessous, mot en em en gris */
 .cm h1,.cm .page-h{font-size:clamp(40px,4.6vw,66px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
@@ -242,3 +242,19 @@ body:has(.end.cp) .pd{margin-top:0}
 .bios-lu i{font-style:normal;text-align:right;color:#a5a5a5}
 .bios-lu i.non{color:#fff;font-weight:600}
 .bios-lu em{position:absolute;right:4.5cqw;bottom:2.2cqw;font-style:normal;font-size:clamp(9px,1.75cqw,12px);color:#a5a5a5}
+
+/* Captures de l'app dans les pages (fiches jeux, guides) et petit affichage en jeu. */
+.cap{margin:0;position:relative}
+.cap img{display:block;width:100%;height:auto;clip-path:var(--cut10,none)}
+.cap figcaption{margin-top:10px;font-size:13px;color:var(--ink3)}
+.gd-vis>.cap.mx-carte{max-width:640px;padding:10px}
+.cap-ov{justify-self:end;display:grid;gap:8px;min-width:190px;padding:16px 18px;background:rgba(14,14,16,.88);clip-path:var(--cut10,none);color:var(--ink2);font-size:14px}
+.cap-ov span{display:flex;justify-content:space-between;gap:28px;align-items:baseline}
+.cap-ov b{font-size:19px;color:#fff;letter-spacing:-.02em}
+
+/* Au doigt : liens du fil d'Ariane, sommaires et petits boutons faciles à toucher. */
+@media (max-width:900px){
+  .crumbs a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .mx-som a,nav[aria-label="Sommaire"] a{min-height:42px;display:inline-flex;align-items:center}
+  .btn.sm,.mx-btn{min-height:42px}
+}

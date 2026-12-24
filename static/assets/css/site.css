@@ -1,6 +1,6 @@
 /* ClutchX · site de présentation, direction « Premium sobre » (planche design/planches-site/premium.html) :
    fond #050505, filets d'un pixel, gris chauds, angles taillés, beaucoup d'air, captures réelles en grand.
-   Le rouge #FF1438 ne sert qu'au X du logotype, aux boutons d'action principaux (.btn.pri) et à l'indicateur
+   Le rouge #C8102E ne sert qu'au X du logotype, aux boutons d'action principaux (.btn.pri) et à l'indicateur
    de la page courante ; tout le reste est en blanc, gris ou noir. La couche « Premium sobre » en fin de fichier
    prime sur les règles plus anciennes au-dessus. */
 *,*::before,*::after{box-sizing:border-box}
@@ -8,7 +8,7 @@
   --bg:#050505;--s1:#111111;--s2:#151515;--s3:#1E1E1E;--s4:#272727;
   --ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);
   --ink:#F6F6F1;--ink2:#B9B9B2;--ink3:#93938C;
-  --red:#FF1438;--red2:#E8143A;--red3:#C20D2A;--bad:#FF5A4E;--warn:#F2B33D;
+  --red:#C8102E;--red2:#B00E28;--red3:#9C0C23;--bad:#FF5A4E;--warn:#F2B33D;
   --f:'Segoe UI Variable Display','Segoe UI',-apple-system,BlinkMacSystemFont,Inter,Roboto,'Helvetica Neue',Arial,sans-serif;
   --cut16:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
   --cut10:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
@@ -908,14 +908,14 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 /* ── Traits de lumière rouge et grand X en filigrane ── */
 .rayons{position:relative;isolation:isolate;overflow:hidden}
 .rayons::before{content:"";position:absolute;inset:-10% -5%;z-index:-1;pointer-events:none;background:
-  linear-gradient(118deg,transparent 0 71%,rgba(255,20,56,.85) 71.15%,rgba(255,20,56,.85) 71.32%,transparent 71.5%),
-  linear-gradient(118deg,transparent 0 66%,rgba(255,20,56,.16) 69%,rgba(255,20,56,.26) 71.3%,rgba(255,20,56,.1) 74%,transparent 78%),
-  linear-gradient(62deg,transparent 0 12%,rgba(255,20,56,.55) 12.1%,rgba(255,20,56,.55) 12.24%,transparent 12.4%),
-  linear-gradient(62deg,transparent 0 8%,rgba(255,20,56,.12) 11%,rgba(255,20,56,.18) 12.2%,rgba(255,20,56,.06) 15%,transparent 19%),
-  radial-gradient(40% 60% at 100% 100%,rgba(255,20,56,.14),transparent 70%)}
+  linear-gradient(118deg,transparent 0 71%,rgba(200,16,46,.85) 71.15%,rgba(200,16,46,.85) 71.32%,transparent 71.5%),
+  linear-gradient(118deg,transparent 0 66%,rgba(200,16,46,.16) 69%,rgba(200,16,46,.26) 71.3%,rgba(200,16,46,.1) 74%,transparent 78%),
+  linear-gradient(62deg,transparent 0 12%,rgba(200,16,46,.55) 12.1%,rgba(200,16,46,.55) 12.24%,transparent 12.4%),
+  linear-gradient(62deg,transparent 0 8%,rgba(200,16,46,.12) 11%,rgba(200,16,46,.18) 12.2%,rgba(200,16,46,.06) 15%,transparent 19%),
+  radial-gradient(40% 60% at 100% 100%,rgba(200,16,46,.14),transparent 70%)}
 .filigrane{position:relative;isolation:isolate;overflow:hidden}
 .filigrane>.grand-x{position:absolute;right:16%;top:50%;z-index:-1;width:760px;aspect-ratio:1;transform:translate(50%,-50%) rotate(-8deg);pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,20,56,.34),rgba(255,20,56,.06));
+  background:linear-gradient(135deg,rgba(200,16,46,.34),rgba(200,16,46,.06));
   -webkit-mask:url("../img/x.svg") center/contain no-repeat;mask:url("../img/x.svg") center/contain no-repeat}
 .rayons .safe>div,.filigrane .pr-card{position:relative}
 
@@ -954,7 +954,7 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 /* Hub « Par jeu » et fiches par jeu (pages fps-*.html, 18/12/2026). Visuels seulement assombris, jamais recolorés. */
 .pj-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;list-style:none;margin:0;padding:0}
 .pj-carte{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:220px;height:100%;padding:22px 20px 20px;background:rgba(14,14,14,.94);clip-path:var(--cut10);box-shadow:inset 0 0 0 1px var(--ln2);color:var(--ink);text-decoration:none;overflow:hidden;transition:box-shadow .25s}
-.pj-carte:hover,.pj-carte:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,20,56,.9),inset 0 0 34px rgba(255,20,56,.16)}
+.pj-carte:hover,.pj-carte:focus-visible{box-shadow:inset 0 0 0 1px rgba(200,16,46,.9),inset 0 0 34px rgba(200,16,46,.16)}
 .pj-fond{position:absolute;inset:0;z-index:-1}
 .pj-fond img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.3)}
 .pj-carte .lgo{justify-content:flex-start;height:56px;--lh:34px}
@@ -1020,21 +1020,21 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 
 /* E4 · bordure qui s'allume au survol (cartes des sections, cartes de jeux) */
 .card.hov,.jeu{transition:box-shadow .25s,background .25s}
-.card.hov:hover,.card.hov:focus-visible,.jeu:hover,.jeu:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,20,56,.9),inset 0 0 34px rgba(255,20,56,.16);background:linear-gradient(180deg,#171214,#0e0e0e)}
-.card.hov:hover .go,.card.hov:focus-visible .go{color:var(--red)}
+.card.hov:hover,.card.hov:focus-visible,.jeu:hover,.jeu:focus-visible{box-shadow:inset 0 0 0 1px rgba(200,16,46,.9),inset 0 0 34px rgba(200,16,46,.16);background:linear-gradient(180deg,#171214,#0e0e0e)}
+.card.hov:hover .go,.card.hov:focus-visible .go{color:#E8374F}
 
 /* E5 · halo qui suit la souris dans la carte prix (--mx, --my posés par site.js) */
 .pr-card{position:relative;isolation:isolate}
 .pr-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(280px 280px at var(--mx,72%) var(--my,24%),rgba(255,20,56,.2),transparent 70%)}
+  background:radial-gradient(280px 280px at var(--mx,72%) var(--my,24%),rgba(200,16,46,.2),transparent 70%)}
 .pr-card:hover::before{opacity:1}
 
 /* E6 · capture de l'app inclinée, liseré rouge lumineux, se redresse au survol */
 .hx .ph-shot{perspective:1800px}
 .hx .ph-shot .frame{transform:rotateX(8deg) scale(.97);transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.7,.2,1);
-  filter:drop-shadow(0 0 1px rgba(255,20,56,.9)) drop-shadow(0 0 24px rgba(255,20,56,.3))}
+  filter:drop-shadow(0 0 1px rgba(200,16,46,.9)) drop-shadow(0 0 24px rgba(200,16,46,.3))}
 .hx .ph-shot:hover .frame{transform:rotateX(2deg) scale(.985)}
-.hx .ph-shot::before{background:radial-gradient(50% 50% at 50% 50%,rgba(255,20,56,.16),transparent 70%)}
+.hx .ph-shot::before{background:radial-gradient(50% 50% at 50% 50%,rgba(200,16,46,.16),transparent 70%)}
 
 /* E8 · reflet qui glisse sur les traits de lumière (.rayons, plus haut) */
 .rayons::after{content:"";position:absolute;top:0;bottom:0;left:0;width:300%;z-index:-1;pointer-events:none;
@@ -1065,13 +1065,13 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 .photo-fond::after{content:"";position:absolute;inset:0;background:radial-gradient(52% 62% at 50% 52%,rgba(5,5,5,.86),rgba(5,5,5,.35) 82%),linear-gradient(180deg,var(--bg),rgba(5,5,5,0) 26%,rgba(5,5,5,0) 74%,var(--bg))}
 
 /* E14 · trait lumineux devant chaque surtitre */
-.ey::before{content:"";flex:none;width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--red));box-shadow:0 0 8px rgba(255,20,56,.7)}
+.ey::before{content:"";flex:none;width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--red));box-shadow:0 0 8px rgba(200,16,46,.7)}
 
 /* E15 · câble lumineux : une impulsion court le long du trait au-dessus des chiffres */
 .cable{position:relative;height:13px;margin:0 0 -7px;overflow:hidden;pointer-events:none}
 .cable::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--ln)}
 .cable::after{content:"";position:absolute;top:6px;left:0;width:26%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);
-  box-shadow:0 0 10px 1px rgba(255,20,56,.75);transform:translateX(-110%);animation:cable 4.6s cubic-bezier(.5,0,.5,1) infinite}
+  box-shadow:0 0 10px 1px rgba(200,16,46,.75);transform:translateX(-110%);animation:cable 4.6s cubic-bezier(.5,0,.5,1) infinite}
 @keyframes cable{to{transform:translateX(400%)}}
 .cable+.stats{border-top-color:transparent}
 
@@ -1101,14 +1101,14 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 /* E17 · une ligne d'analyse rouge balaie une fois la capture de l'app quand elle apparaît */
 .hx .ph-shot .frame{position:relative}
 .hx .ph-shot .frame.scan::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,transparent 0 82%,rgba(255,20,56,.12) 94%,rgba(255,20,56,.9) 99.4%,transparent 99.6%);
+  background:linear-gradient(180deg,transparent 0 82%,rgba(200,16,46,.12) 94%,rgba(200,16,46,.9) 99.4%,transparent 99.6%);
   transform:translateY(-100%);animation:scan 2.6s cubic-bezier(.5,0,.5,1) .3s 1 both}
 @keyframes scan{0%{transform:translateY(-100%);opacity:1}82%{opacity:1}100%{transform:translateY(0);opacity:0}}
 
 /* E18 · le titre de rubrique se dévoile une fois, poussé par un trait rouge (classes posées par site.js) */
 .sec-h .h2.dv{position:relative;width:fit-content;clip-path:inset(-12px 100% -12px 0)}
 .sec-h .h2.dv.go{animation:devoile 1s cubic-bezier(.6,0,.2,1) forwards}
-.sec-h .h2.dv.go::after{content:"";position:absolute;top:-4px;bottom:-4px;left:0;width:3px;background:var(--red);box-shadow:0 0 14px rgba(255,20,56,.8);animation:trait 1s cubic-bezier(.6,0,.2,1) forwards}
+.sec-h .h2.dv.go::after{content:"";position:absolute;top:-4px;bottom:-4px;left:0;width:3px;background:var(--red);box-shadow:0 0 14px rgba(200,16,46,.8);animation:trait 1s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes devoile{to{clip-path:inset(-12px -12px -12px 0)}}
 @keyframes trait{0%{left:0;opacity:1}85%{left:100%;opacity:1}100%{left:100%;opacity:0}}
 
@@ -1119,7 +1119,7 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
 
 /* E20 · fine barre rouge de lecture sous le menu (pages longues) */
 .lu{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--lu,0));
-  background:linear-gradient(90deg,var(--red3),var(--red));box-shadow:0 0 10px rgba(255,20,56,.6)}
+  background:linear-gradient(90deg,var(--red3),var(--red));box-shadow:0 0 10px rgba(200,16,46,.6)}
 
 @media (prefers-reduced-motion:reduce){
   .jeu-fond{transition:none;transform:none}

@@ -47,7 +47,7 @@
 /* Étapes numérotées */
 .v2 .pas{list-style:none;counter-reset:pas;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .v2 .pas li{counter-increment:pas;position:relative;padding:26px 24px 24px;background:var(--s1);clip-path:var(--cut10);font-size:15px;line-height:1.55;color:var(--ink2)}
-.v2 .pas li::before{content:counter(pas,decimal-leading-zero);display:block;margin-bottom:12px;font-size:13px;font-weight:600;color:var(--red)}
+.v2 .pas li::before{content:counter(pas,decimal-leading-zero);display:block;margin-bottom:12px;font-size:13px;font-weight:600;color:#E8374F}
 .v2 .pas li b{display:block;margin-bottom:6px;color:var(--ink);font-size:16px;font-weight:600}
 
 /* Ce que ClutchX fait, ce qu’il ne fait pas */

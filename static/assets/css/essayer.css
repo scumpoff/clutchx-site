@@ -7,7 +7,7 @@
 .ex h1,.ex h2{letter-spacing:-.035em;line-height:1.05;font-weight:800}
 
 .ex p{line-height:1.6}
-.ex a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.ex a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(200,16,46,.6);text-underline-offset:3px}
 .ex-k{display:inline-block;margin-bottom:14px}
 
 .ex-h{padding:80px 0 70px}
@@ -20,7 +20,7 @@
 
 .ex-demo{padding:10px 0 110px}
 .ex-cadre{box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px var(--mx-ln)}
-.ex-cadre::after{content:"";position:absolute;left:10%;right:10%;bottom:-8%;height:20%;z-index:-1;background:radial-gradient(closest-side,rgba(255,20,56,.35),transparent);filter:blur(12px)}
+.ex-cadre::after{content:"";position:absolute;left:10%;right:10%;bottom:-8%;height:20%;z-index:-1;background:radial-gradient(closest-side,rgba(200,16,46,.35),transparent);filter:blur(12px)}
 .ex .demo-aide{color:var(--mx-ink2);font-size:14.5px;margin-top:20px}
 .ex .demo-mobile .lead{font-size:16px;color:var(--mx-ink2)}
 .ex .demo-caps figcaption{color:var(--mx-ink3)}

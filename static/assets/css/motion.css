@@ -7,7 +7,7 @@
    Numéros des effets (repris dans MOTION.md et la vitrine) : A = app vivante, F = fonds, S = défilement, I = micro-interactions, N = navigation et pages. */
 
 :root{
-  --mx-red:var(--red,#FF1438);--mx-red2:var(--red2,#E8143A);
+  --mx-red:var(--red,#C8102E);--mx-red2:var(--red2,#B00E28);
   --mx-ink:var(--ink,#F6F6F1);--mx-ink2:var(--ink2,#B9B9B2);--mx-ink3:var(--ink3,#93938C);
   --mx-bg:var(--bg,#050505);--mx-s1:#111;--mx-c:#151515;--mx-c2:#1E1E1E;--mx-c3:#272727;
   --mx-ln:rgba(255,255,255,.07);--mx-amb:#F2B33D;--mx-bad:#FF5A4E;--mx-on:#1D1D1D;
@@ -84,18 +84,18 @@ html[data-intensite=forte]{--mx-k:1.45}
 .mx-btn svg{width:17px;height:17px;flex:none}
 .mx-btn:hover{color:var(--t)}
 .mx-btn:hover::after,.mx-btn.mx-reflet::after{animation:mx-reflet .9s var(--mx-e2)}
-.mx-btn.mx-pri:hover{filter:drop-shadow(0 0 calc(18px * var(--mx-k)) rgba(255,20,56,.55)) drop-shadow(0 10px 22px rgba(255,20,56,.22));transform:translateY(-1px)}
-.mx-btn.mx-pri:hover::before{background:#FF2A4B}
+.mx-btn.mx-pri:hover{filter:drop-shadow(0 0 calc(18px * var(--mx-k)) rgba(200,16,46,.55)) drop-shadow(0 10px 22px rgba(200,16,46,.22));transform:translateY(-1px)}
+.mx-btn.mx-pri:hover::before{background:#DB2340}
 .mx-btn.mx-sec:hover::before{background:var(--mx-c3)}
 .mx-btn.mx-sec:hover{filter:drop-shadow(0 0 14px rgba(255,255,255,.08))}
 .mx-btn.mx-fant:hover{--t:var(--mx-ink)}
 .mx-btn:active{transform:translateY(0) scale(.975)}
 @keyframes mx-reflet{from{background-position:130% 0}to{background-position:-30% 0}}
 /* I6 · focus : cadre taillé blanc, lueur rouge */
-.mx-btn:focus-visible{outline:0;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 12px rgba(255,20,56,.6))}
+.mx-btn:focus-visible{outline:0;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 12px rgba(200,16,46,.6))}
 .mx-btn:focus-visible::after{animation:none;background:#fff;clip-path:polygon(evenodd,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px,10px 0,
   10.8px 2px,2px 10.8px,2px calc(100% - 2px),calc(100% - 10.8px) calc(100% - 2px),calc(100% - 2px) calc(100% - 10.8px),calc(100% - 2px) 2px,10.8px 2px)}
-:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--mx-ink);outline-offset:3px;box-shadow:0 0 0 6px rgba(255,20,56,.28)}
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--mx-ink);outline-offset:3px;box-shadow:0 0 0 6px rgba(200,16,46,.28)}
 :where(.mx-btn,[data-incline]):focus-visible{box-shadow:none}
 
 /* ───────────── I2 · cartes inclinées (data-incline) ─────────────
@@ -104,7 +104,7 @@ html[data-intensite=forte]{--mx-k:1.45}
 [data-incline]{position:relative;transform-style:preserve-3d;transition:transform .6s var(--mx-e);will-change:transform}
 [data-incline].mx-suit{transition:transform .12s linear}
 .mx-bord{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,40,72,.95),rgba(255,20,56,.25) 40%,rgba(255,255,255,.06) 70%);
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,40,72,.95),rgba(200,16,46,.25) 40%,rgba(255,255,255,.06) 70%);
   clip-path:polygon(evenodd,0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px),0 0,
     1px 1px,1px calc(100% - 18.4px),18.4px calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) 18.4px,calc(100% - 18.4px) 1px,1px 1px)}
 .mx-reflet3d{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .4s;
@@ -116,13 +116,13 @@ html[data-intensite=forte]{--mx-k:1.45}
 /* ───────────── I3 · curseur (body data-curseur) : anneau taillé qui suit, s'ouvre sur les éléments cliquables ───────────── */
 .mx-curseur{position:fixed;left:0;top:0;z-index:2147483000;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;
   transition:opacity .3s,width .3s var(--mx-e),height .3s var(--mx-e),margin .3s var(--mx-e)}
-.mx-curseur::before{content:"";position:absolute;inset:0;background:rgba(255,20,56,.9);transition:background .3s;
+.mx-curseur::before{content:"";position:absolute;inset:0;background:rgba(200,16,46,.9);transition:background .3s;
   clip-path:polygon(evenodd,0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px),0 0,
     1.5px 1.5px,1.5px calc(100% - 8.6px),8.6px calc(100% - 1.5px),calc(100% - 1.5px) calc(100% - 1.5px),calc(100% - 1.5px) 8.6px,calc(100% - 8.6px) 1.5px,1.5px 1.5px)}
 .mx-curseur::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:var(--mx-red);transition:opacity .2s}
 .mx-curseur.mx-vu{opacity:1}
 .mx-curseur.mx-lien{width:56px;height:56px;margin:-28px 0 0 -28px}
-.mx-curseur.mx-lien::before{background:rgba(255,20,56,.55)}
+.mx-curseur.mx-lien::before{background:rgba(200,16,46,.55)}
 .mx-curseur.mx-lien::after{opacity:0}
 .mx-curseur.mx-appui{width:26px;height:26px;margin:-13px 0 0 -13px}
 
@@ -136,7 +136,7 @@ html[data-intensite=forte]{--mx-k:1.45}
 .mx-dort .mx-fond *,.mx-dort.mx-fond *{animation-play-state:paused!important}
 /* base commune : vignette et lueur rouge basse */
 .mx-fond::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(120% 70% at 50% 120%,rgba(255,20,56,.20),transparent 60%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
+  background:radial-gradient(120% 70% at 50% 120%,rgba(200,16,46,.20),transparent 60%),radial-gradient(140% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.65))}
 
 /* F1 · grain vivant */
 .mx-grain{inset:-60px;opacity:calc(.075 * var(--mx-k));
@@ -146,7 +146,7 @@ html[data-intensite=forte]{--mx-k:1.45}
 
 /* F2 · lueurs : grandes nappes rouges qui dérivent et suivent un peu la souris */
 .mx-lueur{width:70vmax;height:70vmax;left:calc(var(--x) - 35vmax);top:calc(var(--y) - 35vmax);
-  --g:radial-gradient(closest-side,rgba(255,20,56,calc(.34 * var(--mx-k))),rgba(255,20,56,.08) 55%,transparent);
+  --g:radial-gradient(closest-side,rgba(200,16,46,calc(.34 * var(--mx-k))),rgba(200,16,46,.08) 55%,transparent);
   transform:translate3d(calc((var(--mx,.5) - .5) * 80px * var(--p,1)),calc((var(--my,.5) - .5) * 60px * var(--p,1)),0);transition:transform 1.2s var(--mx-e)}
 .mx-lueur>i{position:absolute;inset:0;border-radius:50%;background:var(--g);animation:mx-derive 22s ease-in-out infinite alternate}
 .mx-lueur.mx-l2{--x:85%;--y:20%;--p:-1;--g:radial-gradient(closest-side,rgba(194,13,42,calc(.36 * var(--mx-k))),transparent)}
@@ -162,7 +162,7 @@ html[data-intensite=forte]{--mx-k:1.45}
 .mx-circuit .mx-z{fill:rgba(255,255,255,.09)}
 .mx-circuit .mx-zh{fill:var(--mx-red)}
 .mx-circuit .mx-im{stroke:var(--mx-red);stroke-width:2.2;stroke-dasharray:60 1000;stroke-dashoffset:1060;animation:mx-impulsion var(--t,6s) linear var(--r,0s) infinite;opacity:calc(.62 * var(--mx-k))}
-.mx-circuit .mx-im.mx-lg{stroke-width:7;stroke:rgba(255,20,56,.22)}
+.mx-circuit .mx-im.mx-lg{stroke-width:7;stroke:rgba(200,16,46,.22)}
 @keyframes mx-impulsion{to{stroke-dashoffset:0}}
 .mx-circuit-hi{inset:0;width:100%;height:100%;opacity:.95;
   -webkit-mask-image:radial-gradient(240px circle at calc(var(--mx,.5) * 100%) calc(var(--my,.5) * 100%),#000,transparent 75%);
@@ -172,11 +172,11 @@ html[data-intensite=forte]{--mx-k:1.45}
 .mx-trame{inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;
   -webkit-mask-image:radial-gradient(ellipse 70% 70% at calc(var(--mx,.5) * 100%) calc(var(--my,.5) * 100%),#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at calc(var(--mx,.5) * 100%) calc(var(--my,.5) * 100%),#000 10%,transparent 75%)}
 .mx-faisceau{top:-50%;bottom:-50%;width:34%;left:-40%;transform:skewX(-24deg);
-  background:linear-gradient(90deg,transparent,rgba(255,20,56,calc(.16 * var(--mx-k))) 45%,rgba(255,120,140,calc(.22 * var(--mx-k))) 50%,rgba(255,20,56,calc(.16 * var(--mx-k))) 55%,transparent);
+  background:linear-gradient(90deg,transparent,rgba(200,16,46,calc(.16 * var(--mx-k))) 45%,rgba(255,120,140,calc(.22 * var(--mx-k))) 50%,rgba(200,16,46,calc(.16 * var(--mx-k))) 55%,transparent);
   animation:mx-faisceau 9s cubic-bezier(.6,0,.3,1) infinite}
 .mx-faisceau.mx-f2{width:12%;animation-delay:-4.5s;animation-duration:12s;opacity:.7}
 @keyframes mx-faisceau{0%{transform:translate3d(0,0,0) skewX(-24deg)}60%,100%{transform:translate3d(520%,0,0) skewX(-24deg)}}
-.mx-analyse{left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,rgba(255,20,56,.8),transparent);box-shadow:0 0 18px 2px rgba(255,20,56,.35);animation:mx-analyse 7s linear infinite}
+.mx-analyse{left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,rgba(200,16,46,.8),transparent);box-shadow:0 0 18px 2px rgba(200,16,46,.35);animation:mx-analyse 7s linear infinite}
 @keyframes mx-analyse{from{transform:translate3d(0,-10px,0)}to{transform:translate3d(0,var(--h,800px),0)}}
 
 /* F5 · grille : sol en perspective qui avance, horizon rouge (perspective suit la souris) */
@@ -184,10 +184,10 @@ html[data-intensite=forte]{--mx-k:1.45}
   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%);mask-image:linear-gradient(to bottom,transparent,#000 40%)}
 .mx-sol>i{position:absolute;left:0;right:0;top:0;height:200%;transform-origin:50% 0;transform:rotateX(72deg);overflow:hidden}
 .mx-sol>i>b{position:absolute;left:0;right:0;top:-64px;bottom:0;
-  background-image:linear-gradient(rgba(255,20,56,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(255,20,56,.42) 1.5px,transparent 1.5px);background-size:64px 64px;
+  background-image:linear-gradient(rgba(200,16,46,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(200,16,46,.42) 1.5px,transparent 1.5px);background-size:64px 64px;
   animation:mx-sol 2.4s linear infinite}
 @keyframes mx-sol{to{transform:translate3d(0,64px,0)}}
-.mx-horizon{left:0;right:0;bottom:62%;height:2px;margin-bottom:-1px;background:linear-gradient(90deg,transparent,rgba(255,60,90,.9),transparent);box-shadow:0 0 40px 10px rgba(255,20,56,calc(.35 * var(--mx-k)))}
+.mx-horizon{left:0;right:0;bottom:62%;height:2px;margin-bottom:-1px;background:linear-gradient(90deg,transparent,rgba(255,60,90,.9),transparent);box-shadow:0 0 40px 10px rgba(200,16,46,calc(.35 * var(--mx-k)))}
 
 /* F6 · braises : particules en canvas (ordinateur seulement, arrêtées hors écran) */
 .mx-braises{inset:0;width:100%;height:100%}
@@ -196,9 +196,9 @@ html[data-intensite=forte]{--mx-k:1.45}
 .mx-lames{right:-6%;top:50%;width:min(78vw,1100px);aspect-ratio:405/315;transform:translate3d(calc((var(--mx,.5) - .5) * -40px),calc(-50% + (var(--my,.5) - .5) * -30px),0);transition:transform 1.4s var(--mx-e)}
 .mx-lames svg{width:100%;height:100%;overflow:visible}
 .mx-lames .mx-c{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1.2;vector-effect:non-scaling-stroke}
-.mx-lames .mx-pl{fill:rgba(255,20,56,calc(.05 * var(--mx-k)))}
+.mx-lames .mx-pl{fill:rgba(200,16,46,calc(.05 * var(--mx-k)))}
 .mx-lames .mx-im{fill:none;stroke:var(--mx-red);stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-dasharray:60 1000;stroke-dashoffset:1060;animation:mx-impulsion var(--t,7s) linear var(--r,0s) infinite}
-.mx-lames .mx-im.mx-lg{stroke-width:9;stroke:rgba(255,20,56,.2)}
+.mx-lames .mx-im.mx-lg{stroke-width:9;stroke:rgba(200,16,46,.2)}
 
 /* ───────────── S2 · profondeur 3D (data-profondeur) · S3 · parallaxe (data-parallaxe) ─────────────
    --mx-p (0 → 1) est la progression de l'élément dans l'écran, posée par motion.js. */
@@ -216,7 +216,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-scene-visuel>*.mx-on{opacity:1;transform:translate3d(0,0,0) rotateY(calc(-7deg * var(--mx-k))) rotateX(calc(3deg * var(--mx-k)))}
 .mx-scene-visuel>*.mx-avant{transform:translate3d(0,-40px,-160px) rotateX(-8deg) rotateY(-4deg)}
 .mx-scene-visuel img{width:100%;height:100%;object-fit:cover;display:block}
-.mx-scene-visuel::after{content:"";position:absolute;left:8%;right:8%;bottom:-14%;height:30%;z-index:-1;background:radial-gradient(closest-side,rgba(255,20,56,.4),transparent);filter:blur(10px)}
+.mx-scene-visuel::after{content:"";position:absolute;left:8%;right:8%;bottom:-14%;height:30%;z-index:-1;background:radial-gradient(closest-side,rgba(200,16,46,.4),transparent);filter:blur(10px)}
 .mx-scene-textes{order:1;position:relative}
 .mx-scene [data-etape]{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.72;transform:translate3d(-10px,0,0);transition:opacity .5s,transform .6s var(--mx-e)}
 .mx-scene [data-etape].mx-on{opacity:1;transform:none}
@@ -236,7 +236,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
    <div class="mx-lame" data-transition></div> : une lame rouge taillée se déploie entre deux sections.
    <section class="mx-pente">…</section> : bord haut en biais, liseré rouge qui court le long du biais. */
 .mx-lame{position:relative;height:2px;margin:0 auto;width:min(1180px,100% - 48px)}
-.mx-lame::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--mx-red) 20%,var(--mx-red) 80%,transparent);box-shadow:0 0 24px rgba(255,20,56,.55);transform:scaleX(0);transition:transform 1.2s var(--mx-e2)}
+.mx-lame::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--mx-red) 20%,var(--mx-red) 80%,transparent);box-shadow:0 0 24px rgba(200,16,46,.55);transform:scaleX(0);transition:transform 1.2s var(--mx-e2)}
 .mx-lame::after{content:"";position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;background:var(--mx-red);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:scale(0);transition:transform .6s var(--mx-e) .7s}
 .mx-lame.mx-in::before{transform:scaleX(1)}
 .mx-lame.mx-in::after{transform:scale(1)}
@@ -291,7 +291,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-courbe .mx-g{fill:none;stroke:#7A7A74;stroke-width:1.6;vector-effect:non-scaling-stroke}
 .mx-courbe stop{stop-color:var(--mx-red)}
 .mx-courbe-c{position:relative}
-.mx-point{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;left:var(--px,100%);top:var(--py,50%);border-radius:50%;background:var(--mx-red);box-shadow:0 0 0 4px rgba(255,20,56,.18)}
+.mx-point{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;left:var(--px,100%);top:var(--py,50%);border-radius:50%;background:var(--mx-red);box-shadow:0 0 0 4px rgba(200,16,46,.18)}
 .mx-point::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--mx-red);animation:mx-pouls 1.8s ease-out infinite}
 @keyframes mx-pouls{from{transform:scale(1);opacity:.7}to{transform:scale(3);opacity:0}}
 .mx-seg{display:inline-flex;gap:2px;padding:3px;background:var(--mx-s1);font-size:12.5px;color:var(--mx-ink2)}
@@ -349,7 +349,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-hl:first-child .mx-r{border-top:0}
 .mx-hl.mx-attend{grid-template-rows:0fr;opacity:0}
 .mx-hl.mx-neuf .mx-r{animation:mx-neuf 1.6s var(--mx-e)}
-@keyframes mx-neuf{from{background:rgba(255,20,56,.12)}to{background:transparent}}
+@keyframes mx-neuf{from{background:rgba(200,16,46,.12)}to{background:transparent}}
 .mx-hl time{width:44px;flex:none;font-size:12.5px;color:var(--mx-ink3);font-variant-numeric:tabular-nums}
 .mx-hl .mx-o{width:32px;height:32px;flex:none;display:grid;place-items:center;background:#232323;clip-path:var(--mx-cut-s)}
 .mx-hl .mx-o svg{width:15px;height:15px;fill:none;stroke:var(--mx-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -360,7 +360,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-annuler svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--mx-e)}
 .mx-annuler:hover{color:var(--mx-ink)}
 .mx-annuler:hover svg{transform:rotate(-200deg)}
-.mx-hl.mx-annule .mx-t b{color:var(--mx-ink3);text-decoration:line-through;text-decoration-color:rgba(255,20,56,.7)}
+.mx-hl.mx-annule .mx-t b{color:var(--mx-ink3);text-decoration:line-through;text-decoration-color:rgba(200,16,46,.7)}
 .mx-hl.mx-annule .mx-chip{background:#222;color:var(--mx-ink3)}
 @media (max-width:560px){.mx-hl time{display:none}.mx-hl .mx-chip{display:none}}
 
@@ -389,7 +389,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-sh b{font-size:19px;font-weight:700;letter-spacing:-.015em}
 .mx-sh span{font-size:12.5px;color:var(--mx-ink3)}
 /* onde rouge qui traverse une carte quand un réglage s'active (Fx.Wave de l'app) */
-.mx-onde::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,20,56,.28) 50%,transparent 70%);transform:translateX(-100%);animation:mx-onde .9s var(--mx-e) forwards}
+.mx-onde::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(200,16,46,.28) 50%,transparent 70%);transform:translateX(-100%);animation:mx-onde .9s var(--mx-e) forwards}
 @keyframes mx-onde{to{transform:translateX(100%)}}
 /* bandeau de chiffres */
 .mx-stats{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--mx-c);clip-path:var(--mx-cut)}
@@ -450,7 +450,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-pk-bas.mx-appuie{background:#2A2A2A}
 .mx-pk-bas.mx-appuie::after{transition:transform .75s linear;transform:scaleX(1)}
 .mx-pk:not(.mx-on) .mx-pk-actif,.mx-pk.mx-on .mx-pk-bas{display:none}
-.mx-pk.mx-on .mx-tl{background:#2a050c;box-shadow:inset 0 0 0 1px rgba(255,20,56,.45)}
+.mx-pk.mx-on .mx-tl{background:#2a050c;box-shadow:inset 0 0 0 1px rgba(200,16,46,.45)}
 .mx-pk.mx-on .mx-tl svg{stroke:var(--mx-red)}
 .mx-packs>p{margin-top:14px;font-size:12px;line-height:1.45;color:var(--mx-ink3)}
 .mx-calme .mx-onde::before,.mx-calme .mx-ov-live::before,.mx-calme .mx-bat{animation:none!important}
@@ -463,7 +463,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 
 /* N1 · filet de progression de lecture (data-progression) */
 .mx-prog{position:relative;height:2px;background:var(--mx-ln);overflow:hidden}
-.mx-prog>i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--mx-v,0));background:linear-gradient(90deg,var(--mx-red2),var(--mx-red));box-shadow:0 0 10px rgba(255,20,56,.6)}
+.mx-prog>i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--mx-v,0));background:linear-gradient(90deg,var(--mx-red2),var(--mx-red));box-shadow:0 0 10px rgba(200,16,46,.6)}
 
 /* N2 · en-tête collant (data-entete) : ombre et fond plus dense une fois le haut de page quitté */
 [data-entete]{transition:background-color .3s,box-shadow .3s,border-color .3s}
@@ -480,18 +480,18 @@ html.mx-pret .mx-flottant:not(.mx-vu){opacity:0;visibility:hidden;transform:tran
 /* N4 · rail d'étapes (data-rail) : le fil se remplit, chaque étape s'allume à son tour */
 .mx-rail{position:relative}
 .mx-rail-fil{position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:var(--mx-ln)}
-.mx-rail-fil>i{position:absolute;inset:0;transform-origin:50% 0;transform:scaleY(var(--mx-v,0));background:linear-gradient(var(--mx-red),var(--mx-red2));box-shadow:0 0 12px rgba(255,20,56,.7);transition:transform .15s linear}
+.mx-rail-fil>i{position:absolute;inset:0;transform-origin:50% 0;transform:scaleY(var(--mx-v,0));background:linear-gradient(var(--mx-red),var(--mx-red2));box-shadow:0 0 12px rgba(200,16,46,.7);transition:transform .15s linear}
 .mx-rail.mx-h .mx-rail-fil{left:20px;right:20px;top:19px;bottom:auto;width:auto;height:2px}
 .mx-rail.mx-h .mx-rail-fil>i{transform-origin:0 50%;transform:scaleX(var(--mx-v,0))}
 .mx-rail-n{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;background:var(--mx-c2);color:var(--mx-ink3);font-weight:700;clip-path:var(--mx-cut-s);transition:background-color .4s,color .4s}
 [data-rail-etape]{transition:opacity .5s var(--mx-e)}
 html.mx-pret [data-rail-etape]:not(.mx-vu){opacity:.55}
-[data-rail-etape].mx-vu .mx-rail-n{background:#2a050c;color:var(--mx-red);box-shadow:inset 0 0 0 1px rgba(255,20,56,.5)}
+[data-rail-etape].mx-vu .mx-rail-n{background:#2a050c;color:var(--mx-red);box-shadow:inset 0 0 0 1px rgba(200,16,46,.5)}
 
 /* N5 · onglets (data-onglets) : liste qui change l'image (.mx-choix), bascule segmentée (.mx-bascule), vues en fondu (.mx-vues) */
 .mx-choix{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;background:transparent;color:var(--mx-ink2);font:500 16px/1.3 var(--mx-f);text-align:left;cursor:pointer;clip-path:var(--mx-cut-s);transition:transform .35s var(--mx-e),background-color .35s,color .3s}
 .mx-choix:hover{color:var(--mx-ink)}
-.mx-choix[aria-selected=true]{transform:translateX(8px);color:var(--mx-ink);background:linear-gradient(90deg,rgba(255,20,56,.18),rgba(255,20,56,0) 85%)}
+.mx-choix[aria-selected=true]{transform:translateX(8px);color:var(--mx-ink);background:linear-gradient(90deg,rgba(200,16,46,.18),rgba(200,16,46,0) 85%)}
 .mx-choix .mx-fl{margin-left:auto;color:var(--mx-ink3);transition:transform .35s var(--mx-e),color .3s}
 .mx-choix[aria-selected=true] .mx-fl{color:var(--mx-red);transform:translateX(4px)}
 .mx-bascule{display:inline-flex;gap:4px;padding:4px;background:var(--mx-s1);clip-path:var(--mx-cut-s)}
@@ -500,7 +500,7 @@ html.mx-pret [data-rail-etape]:not(.mx-vu){opacity:.55}
 .mx-bascule [role=tab][aria-selected=true]{background:var(--mx-ink);color:#111;box-shadow:inset 0 -2px 0 var(--mx-red)}
 [data-onglets] [role=tabpanel][hidden]{display:none!important}
 .mx-vues{position:relative;display:grid}
-.mx-vues::before{content:"";position:absolute;inset:12% 8%;z-index:-1;background:radial-gradient(closest-side,rgba(255,20,56,.35),transparent);filter:blur(30px);pointer-events:none}
+.mx-vues::before{content:"";position:absolute;inset:12% 8%;z-index:-1;background:radial-gradient(closest-side,rgba(200,16,46,.35),transparent);filter:blur(30px);pointer-events:none}
 .mx-vues>*{grid-area:1/1;transition:opacity .5s var(--mx-e),transform .5s var(--mx-e),visibility .5s}
 html.mx-pret .mx-vues>:not(.mx-on){opacity:0;visibility:hidden;transform:scale(.97)}
 
@@ -508,7 +508,7 @@ html.mx-pret .mx-vues>:not(.mx-on){opacity:0;visibility:hidden;transform:scale(.
 .mx-som{position:sticky;top:var(--mx-som-haut,80px);display:flex;flex-direction:column;gap:2px;align-self:start}
 .mx-som a{padding:7px 12px;color:var(--mx-ink3);font-size:14px;line-height:1.35;text-decoration:none;box-shadow:inset 2px 0 0 var(--mx-ln);transition:color .25s,box-shadow .25s,background-color .25s}
 .mx-som a:hover{color:var(--mx-ink)}
-.mx-som a.mx-on{color:var(--mx-ink);box-shadow:inset 2px 0 0 var(--mx-red);background:linear-gradient(90deg,rgba(255,20,56,.1),transparent)}
+.mx-som a.mx-on{color:var(--mx-ink);box-shadow:inset 2px 0 0 var(--mx-red);background:linear-gradient(90deg,rgba(200,16,46,.1),transparent)}
 @media (max-width:900px){
   .mx-som{top:var(--mx-som-haut-tel,56px);z-index:5;flex-direction:row;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0;background:rgba(5,5,5,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .mx-som::-webkit-scrollbar{display:none}
@@ -518,7 +518,7 @@ html.mx-pret .mx-vues>:not(.mx-on){opacity:0;visibility:hidden;transform:scale(.
 
 /* N7 · jauge linéaire (data-jauge) */
 .mx-jl{position:relative;display:block;height:6px;background:var(--mx-c3);overflow:hidden}
-.mx-jl>i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--mx-v,1));background:linear-gradient(90deg,var(--mx-red2),var(--mx-red));box-shadow:0 0 12px rgba(255,20,56,.55);transition:transform 1.6s var(--mx-e)}
+.mx-jl>i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--mx-v,1));background:linear-gradient(90deg,var(--mx-red2),var(--mx-red));box-shadow:0 0 12px rgba(200,16,46,.55);transition:transform 1.6s var(--mx-e)}
 html:not(.mx-pret) .mx-jl>i{opacity:.35}
 .mx-jl.mx-amb>i{background:var(--mx-amb);box-shadow:none}
 .mx-jl.mx-gris>i{background:var(--mx-ink3);box-shadow:none}
@@ -531,7 +531,7 @@ html:not(.mx-pret) .mx-jl>i{opacity:.35}
 .mx-faq>summary{display:flex;align-items:center;gap:16px;padding:18px 16px;list-style:none;cursor:pointer;font-weight:600}
 .mx-faq>summary::-webkit-details-marker{display:none}
 .mx-faq>summary::after{content:"+";margin-left:auto;color:var(--mx-red);font:400 26px/1 var(--mx-f);transition:transform .3s var(--mx-e)}
-.mx-faq[open]{background:linear-gradient(90deg,rgba(255,20,56,.1),transparent 70%)}
+.mx-faq[open]{background:linear-gradient(90deg,rgba(200,16,46,.1),transparent 70%)}
 .mx-faq[open]>summary::after{transform:rotate(45deg)}
 .mx-faq>:not(summary){padding:0 16px 18px;color:var(--mx-ink2)}
 .mx-faq::details-content{block-size:0;overflow:hidden;transition:block-size .35s var(--mx-e),content-visibility .35s allow-discrete}
@@ -542,7 +542,7 @@ html:not(.mx-pret) .mx-jl>i{opacity:.35}
 .mx-flotte.mx-f2{animation-delay:-3s}
 @keyframes mx-flotte{50%{transform:translate3d(0,calc(-10px * var(--mx-k)),0)}}
 .mx-appel{animation:mx-appel 2.2s var(--mx-e) infinite}
-@keyframes mx-appel{0%{filter:drop-shadow(0 0 0 rgba(255,20,56,.55))}70%,100%{filter:drop-shadow(0 0 14px rgba(255,20,56,0))}}
+@keyframes mx-appel{0%{filter:drop-shadow(0 0 0 rgba(200,16,46,.55))}70%,100%{filter:drop-shadow(0 0 14px rgba(200,16,46,0))}}
 .mx-defilant{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .mx-defilant>*{flex:none;display:flex;align-items:center;gap:var(--mx-defilant-gap,48px);padding-right:var(--mx-defilant-gap,48px)}
 .mx-defilant.mx-boucle>*{animation:mx-defilant var(--mx-defilant-duree,30s) linear infinite}

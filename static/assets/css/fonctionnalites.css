@@ -7,7 +7,7 @@
 .fx h1,.fx h2,.fx h3{letter-spacing:-.035em;line-height:1.05;font-weight:800}
 
 .fx p{line-height:1.6}
-.fx a:not(.mx-btn):not(.fx-lien):not(.fx-som a){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.fx a:not(.mx-btn):not(.fx-lien):not(.fx-som a){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(200,16,46,.6);text-underline-offset:3px}
 .fx-k{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px}
 .fx-k svg{width:15px;height:15px}
 .fx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}

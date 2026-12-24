@@ -8,7 +8,7 @@
 .tx h1,.tx h2,.tx h3{letter-spacing:-.035em;line-height:1.05;font-weight:800}
 
 .tx p{line-height:1.6}
-.tx a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(255,20,56,.6);text-underline-offset:3px}
+.tx a:not(.mx-btn){color:var(--mx-ink);text-decoration:underline;text-decoration-color:rgba(200,16,46,.6);text-underline-offset:3px}
 .tx a:not(.mx-btn):hover{text-decoration-color:var(--mx-red)}
 .tx code{font-size:.9em;background:var(--mx-c2);padding:1px 6px;overflow-wrap:anywhere}
 .tx-k{display:inline-block;margin-bottom:14px}
@@ -23,7 +23,7 @@
 .tx-pts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
 .tx-pts li{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
 .tx-pts li::before{content:"";background:var(--mx-red);flex:none}
-.tx-dl{padding:28px;display:grid;gap:20px;background:linear-gradient(180deg,rgba(255,20,56,.12),var(--mx-c) 55%);outline:1px solid rgba(255,20,56,.45);outline-offset:-1px}
+.tx-dl{padding:28px;display:grid;gap:20px;background:linear-gradient(180deg,rgba(200,16,46,.12),var(--mx-c) 55%);outline:1px solid rgba(200,16,46,.45);outline-offset:-1px}
 .tx-dl-tete{display:flex;gap:16px;align-items:center}
 .tx-dl-tete h2{font-size:24px;letter-spacing:-.02em}
 .tx-dl-tete p{color:var(--mx-ink2);font-size:14px;margin:4px 0 0}
