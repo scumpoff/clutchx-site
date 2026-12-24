@@ -129,3 +129,6 @@
 
 /* titre centré : le trait rouge de data-titre se centre aussi */
 .sx-fin [data-titre]::after{left:50%;margin-left:-28px;transform-origin:center}
+
+/* Haut de page : les boutons partent de la même ligne que le texte. */
+main .sx-w.sx-h-g .sx-cta{justify-content:flex-start}
