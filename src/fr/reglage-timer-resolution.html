@@ -95,7 +95,7 @@ js: motion
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <p>ClutchX propose un réglage dans <span class="ui">Réglages</span> › <span class="ui">Processeur et mémoire</span> :</p>
     <ul>
-      <li><strong>« Requêtes globales de résolution du timer »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé non expert, redémarrage requis, dans aucun pack : la clé n’est pas documentée par Microsoft, son effet reste à mesurer sous Windows 11. Elle ne fait rien seule : il faut qu’un programme demande un timer plus fin.</li>
+      <li><strong>« Horloge fine pour tout le PC »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé non expert, redémarrage requis, dans aucun pack : la clé n’est pas documentée par Microsoft, son effet reste à mesurer sous Windows 11. Elle ne fait rien seule : il faut qu’un programme demande un timer plus fin.</li>
       <li>L’ancien réglage <strong>« Résolution du timer à 0,5 ms »</strong>, qui faisait cette demande tant que ClutchX était ouvert, a été retiré : sous Windows 10 récent il ne profitait pas aux autres programmes, et son coût en énergie n’était pas justifié. S’il était actif, <span class="ui">Historique</span> sait toujours l’annuler.</li>
     </ul>
     <p>Le réglage est réversible : <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur de registre d’origine.</p>

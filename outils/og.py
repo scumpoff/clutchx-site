@@ -13,8 +13,8 @@ BOLD = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
 REG = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
 TEXTES = {
-    "fr": ("Ton PC,", "sans le lag.", "Tout reste réversible.", "130 tweaks expliqués · 50 € une seule fois"),
-    "en": ("Your PC,", "minus the lag.", "Everything stays reversible.", "130 explained tweaks · €50, one time"),
+    "fr": ("Tout ton PC,", "réglé pour clutch.", "Tout reste réversible.", "284 réglages expliqués · 50 € une seule fois"),
+    "en": ("Your whole PC,", "tuned to clutch.", "Everything stays reversible.", "284 explained settings · €50, one time"),
 }
 
 
@@ -43,7 +43,7 @@ def image(lang: str) -> None:
     fond.paste(logo, (64, 78), logo)
 
     t1, t2, t3, t4 = TEXTES[lang]
-    gros = ImageFont.truetype(BOLD, 64)
+    gros = ImageFont.truetype(BOLD, 56)
     d.text((70, 212), t1, font=gros, fill=(246, 246, 241))
     d.text((70, 286), t2, font=gros, fill=(246, 246, 241))
     d.text((70, 372), t3, font=ImageFont.truetype(BOLD, 34), fill=(138, 138, 132))
