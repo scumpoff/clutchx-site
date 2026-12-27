@@ -1,12 +1,12 @@
 <!--
 title: Augmenter ses FPS sur PC : l’optimisation FPS qui marche
-description: Augmenter ses FPS et booster ton PC sans fausse promesse : réglages graphiques, DLSS, FSR, XeSS, pilotes, XMP/EXPO. Ce qui marche et ce qui ne sert à rien.
+description: Augmenter tes FPS sans fausse promesse : réglages graphiques, DLSS, FSR, XeSS, pilotes, XMP/EXPO. Ce qui marche et ce qui ne sert à rien.
 nav: guides
 noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-18
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,7 +18,7 @@ js: motion
       <span class="gd-k" data-apparition>Guide · Les bases</span>
       <h1 id="t-guide" data-titre="nu" class="gd-long">Augmenter ses FPS sur PC : <em>ce qui marche, et ce qui ne sert à rien</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">Pour augmenter ses FPS sur PC, les leviers qui pèsent vraiment sont dans le jeu lui-même : les réglages graphiques, la résolution et la mise à l’échelle (DLSS, FSR, XeSS). Viennent ensuite le pilote, la RAM et l’alimentation. Les réglages de Windows jouent surtout sur la régularité et la réactivité, rarement sur le nombre moyen d’images.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>13 min de lecture</span><span>Mis à jour le 18 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>13 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-packs.jpg" srcset="{{r}}assets/img/app-packs-720.jpg 720w, {{r}}assets/img/app-packs.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Les trois packs dans ClutchX"></figure></div>
   </div>
@@ -53,7 +53,7 @@ js: motion
     <h2 id="avant-tout">Avant tout : les erreurs qui coûtent le plus de FPS</h2>
     <ul>
       <li><strong>L’écran branché sur la carte mère</strong> au lieu de la carte graphique : le jeu peut alors tourner sur la puce graphique du processeur, bien moins puissante.</li>
-      <li><strong>Un PC portable sur batterie</strong>, ou dont le jeu tourne sur la puce graphique intégrée. Vérifie dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Écran</span> › <span class="ui">Graphiques</span> que ton jeu utilise la carte « Hautes performances ».</li>
+      <li><strong>Un PC portable sur batterie</strong>, ou dont le jeu tourne sur la puce graphique intégrée. Vérifie dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Affichage</span> › <span class="ui">Graphiques</span> que ton jeu utilise la carte « Hautes performances ».</li>
       <li><strong>Un PC qui chauffe</strong> et se bride après quelques minutes. Voir <a href="fps-qui-chutent.html">pourquoi tes FPS chutent</a>.</li>
     </ul>
 
@@ -94,7 +94,7 @@ js: motion
     <p>Les fabricants publient régulièrement des pilotes optimisés pour les jeux récents. Sur un jeu sorti il y a quelques semaines, un pilote à jour peut faire une vraie différence ; sur un jeu ancien, souvent aucune. Télécharge-le sur le site du fabricant (<a href="https://www.nvidia.com/fr-fr/drivers/" rel="noopener">NVIDIA</a>, <a href="https://www.amd.com/fr/support/download/drivers.html" rel="noopener">AMD</a>, Intel), pas via un « updater » tiers. Si une nouvelle version fait baisser tes FPS, reviens à la précédente.</p>
 
     <h2 id="alimentation">Le mode d’alimentation</h2>
-    <p>Dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation</span>, le mode <span class="ui">Performances optimales</span> laisse le processeur monter plus vite et plus haut en fréquence. Sur un PC fixe récent, l’effet sur les FPS moyens est souvent faible ; il se voit plutôt sur la régularité. Sur un portable, et surtout sur secteur avec le mode performances du constructeur, la différence peut être nette. Les plans plus poussés, comme « Performances ultimes », sont situationnels : voir <a href="reglage-plan-alimentation.html">notre fiche sur le plan d’alimentation</a>.</p>
+    <p>Dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Alimentation</span>, le mode <span class="ui">Meilleures performances</span> laisse le processeur monter plus vite et plus haut en fréquence. Sur un PC fixe récent, l’effet sur les FPS moyens est souvent faible ; il se voit plutôt sur la régularité. Sur un portable, et surtout sur secteur avec le mode performances du constructeur, la différence peut être nette. Les plans plus poussés, comme « Performances optimales » (<em>Ultimate Performance</em> ; dans ClutchX, le réglage « Puissance maximum de Windows »), sont situationnels : voir <a href="reglage-plan-alimentation.html">notre fiche sur le plan d’alimentation</a>.</p>
 
     <h2 id="ram">La RAM : XMP/EXPO et dual channel</h2>
     <p>Sans réglage, la plupart des barrettes tournent à une vitesse standard, plus basse que celle écrite sur la boîte. Le profil <a href="https://www.intel.com/content/www/us/en/gaming/extreme-memory-profile-xmp.html" rel="noopener">XMP</a> ou <a href="https://www.amd.com/en/products/processors/technologies/expo.html" rel="noopener">EXPO</a>, à activer dans le BIOS, applique la vitesse prévue par le fabricant. Le gain est surtout visible dans les jeux où le processeur limite, et plus sur les 1 % low que sur la moyenne.</p>
@@ -144,8 +144,8 @@ js: motion
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <ul>
       <li>Le <strong>pack Performance</strong> règle l’alimentation, le processeur, la carte graphique et la priorité donnée au jeu. Ton PC consomme et chauffe un peu plus. N’en attends pas un bond du nombre moyen d’images : il joue surtout sur la régularité. Le <strong>pack Latence</strong> vise le délai entre ton clic et l’écran. Les deux se retirent comme ils sont venus. Aucun pack ne touche aux protections de Windows : l’isolation du noyau et les protections Spectre/Meltdown restent actives, et ne se coupent qu’à la main, réglage par réglage, avec un avertissement. Regarde quand même la liste des réglages avant de poser un pack.</li>
-      <li>Le catalogue compte 284 réglages ; la page <strong>Réglages</strong> affiche ceux qui s’appliquent à ton PC, rangés en onze familles, de la carte graphique au réseau. Chaque réglage est étiqueté selon son impact (fort, situationnel, léger) et son risque.</li>
-      <li>La page <strong>Éléments de Windows</strong> permet de couper des fonctionnalités optionnelles de Windows comme Hyper-V et la plateforme de machine virtuelle, avec un redémarrage à chaque changement.</li>
+      <li>Le catalogue compte 284 réglages ; la page <strong>Réglages</strong> affiche ceux qui s’appliquent à ton PC, rangés par familles, de la carte graphique au réseau (onze sur un PC fixe, douze sur un portable). Chaque réglage dit son risque et s’il faut redémarrer ; l’aperçu d’un pack ajoute son impact (fort, moyen ou léger).</li>
+      <li>La page <strong>Éléments de Windows</strong>, puis « Toutes les fonctionnalités de Windows » › Voir, permet de couper des fonctionnalités optionnelles de Windows comme Hyper-V et la plateforme de machine virtuelle, avec un redémarrage à chaque changement.</li>
       <li>La page <strong>Composants</strong> montre l’état de chaque pièce de ton PC et signale une RAM qui tourne sous sa vitesse prévue, faute de XMP/EXPO.</li>
       <li>La <strong>Surveillance</strong> indique en direct si tu es limité par la carte graphique ou par le processeur.</li>
     </ul>

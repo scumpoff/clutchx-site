@@ -29,7 +29,7 @@ js: motion
       <h2 class="h3">Trois règles avant de commencer</h2>
       <ul class="ticks">
         <li><strong>Ne désactive jamais ton antivirus</strong>, même un instant. Ce guide n’en a pas besoin.</li>
-        <li>N’autorise que le dossier de ClutchX, jamais un disque entier ni ton dossier Téléchargements.</li>
+        <li>N’autorise que le dossier de ClutchX, et au besoin le seul fichier de l’installeur. Jamais un disque entier ni ton dossier Téléchargements.</li>
         <li>Fais-le uniquement pour un ClutchX téléchargé depuis notre <a href="telecharger.html">page officielle</a>.</li>
       </ul>
     </div>
@@ -48,6 +48,7 @@ js: motion
 <section class="sec tight" aria-label="Choisis ton antivirus">
   <div class="wrap">
     <ul class="av-nav">
+      <li><a href="#smartscreen">{{icon:windows}} Écran bleu SmartScreen</a></li>
       <li><a href="#defender">{{icon:windows}} Windows Defender</a></li>
       <li><a href="#avast">{{icon:shield}} Avast</a></li>
       <li><a href="#avg">{{icon:shield}} AVG</a></li>
@@ -61,6 +62,18 @@ js: motion
 </section>
 
 <div class="wrap">
+  <section class="av" id="smartscreen" aria-labelledby="a0">
+    <div class="narrow prose">
+      <h2 id="a0">« Windows a protégé votre ordinateur »</h2>
+      <p>Cet écran bleu ne vient pas de ton antivirus, mais de Windows SmartScreen. Il apparaît pour les logiciels récents encore peu téléchargés, et aucune exception n’est à ajouter.</p>
+      <ol>
+        <li>Vérifie que l’installeur vient de notre <a href="telecharger.html">page officielle</a>.</li>
+        <li>Clique sur <span class="ui">Informations complémentaires</span>.</li>
+        <li>Clique sur <span class="ui">Exécuter quand même</span>. Ça ne désactive rien.</li>
+      </ol>
+    </div>
+  </section>
+
   <section class="av" id="defender" aria-labelledby="a1">
     <div class="av-in">
       <div>
@@ -248,16 +261,23 @@ js: motion
   <section class="av" id="quarantaine" aria-labelledby="a8">
     <div class="narrow prose">
       <h2 id="a8">L’installeur ou ClutchX est déjà en quarantaine</h2>
-      <p>Si ton antivirus a supprimé <code>ClutchX-Setup.msi</code> au téléchargement ou <code>ClutchX.exe</code> après l’installation :</p>
+      <p>La quarantaine se trouve dans ton antivirus (Sécurité Windows : <span class="ui">Protection contre les virus et menaces › Historique de protection</span>).</p>
+      <p><strong>L’installeur</strong>, <code>ClutchX-Setup.msi</code>, a été bloqué au téléchargement :</p>
       <ol>
-        <li>Ajoute d’abord l’exception du dossier comme expliqué plus haut.</li>
-        <li>Si c’est l’installeur qui a été bloqué, ne le restaure pas : <a href="telecharger.html">retélécharge-le</a> depuis la page officielle, puis réinstalle.</li>
-        <li>Si c’est <code>ClutchX.exe</code>, restaure-le depuis la quarantaine de ton antivirus (Sécurité Windows : <span class="ui">Protection contre les virus et menaces › Historique de protection</span>) ou réinstalle ClutchX par-dessus.</li>
-        <li>Signale le faux positif à l’éditeur avec le lien de ton antivirus ci-dessus.</li>
+        <li>Restaure-le depuis la quarantaine, <strong>sans l’ouvrir</strong>.</li>
+        <li>Calcule son empreinte avec la commande de la <a href="telecharger.html#t-verif">page Télécharger</a>, et compare-la à celle affichée avec la version publiée.</li>
+        <li>Identique : tu peux l’installer. Différente : supprime-le et <a href="support.html">écris-nous</a>.</li>
+        <li>S’il repart aussitôt en quarantaine, ajoute une exception pour ce seul fichier, avec son chemin exact, puis reprends à l’étape 1. Retire cette exception une fois ClutchX installé.</li>
       </ol>
+      <p><strong>L’app</strong>, <code>ClutchX.exe</code>, a été bloquée après l’installation :</p>
+      <ol>
+        <li>Ajoute l’exception du dossier comme expliqué plus haut.</li>
+        <li>Restaure <code>ClutchX.exe</code> depuis la quarantaine, ou réinstalle ClutchX par-dessus.</li>
+      </ol>
+      <p>Dans les deux cas, signale le faux positif à l’éditeur avec le lien de ton antivirus ci-dessus.</p>
       <h2>Retirer l’exception plus tard</h2>
       <p>Si tu désinstalles ClutchX, retire aussi l’exception : même chemin dans ton antivirus, puis supprime la ligne <code>C:\Program Files\ClutchX</code>.</p>
-      <div class="callout"><strong>Toujours bloqué ?</strong><p>Passe sur le <a href="support.html">support</a> avec le nom de ton antivirus et le nom exact de la menace affiché. Nous le signalerons aussi de notre côté.</p></div>
+      <div class="callout"><strong>Toujours bloqué ?</strong><p>Passe sur le <a href="support.html">support</a> avec le nom de ton antivirus et le nom exact de la menace affiché. Nous le signalerons aussi de notre côté. Si l’alerte vise un fichier du dossier <code>C:\ProgramData\ClutchX\tools</code> (les outils fournis avec l’app), n’exclus pas ce dossier : écris-nous.</p></div>
     </div>
   </section>
 </div>

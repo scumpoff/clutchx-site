@@ -1,6 +1,6 @@
 <!--
 title: Kit de réparation
-description: ClutchX-Reparation.exe remet les réglages d’origine, ouvre la restauration de Windows, répare l’installation et prépare un rapport pour le support, même quand ClutchX ne démarre plus.
+description: ClutchX-Reparation.exe remet les réglages d’origine, répare l’installation et prépare un rapport pour le support, même quand ClutchX ne démarre plus.
 nav: repairkit
 alt: repair-kit.html
 css: motion, pages-aide
@@ -23,13 +23,14 @@ js: motion
       <h2 class="h2">Télécharger le kit</h2>
       <p>Windows 10 et 11, 64 bits. Un seul fichier d’environ 65 Mo, rien à installer : garde-le sur ton Bureau ou sur une clé USB. Comme pour ClutchX, Windows affiche « Éditeur inconnu » : la page <a href="telecharger.html">Télécharger</a> explique quoi faire.</p>
       <div class="btns"><a class="btn dark lg" data-fichier href="{{repair_url}}">{{icon:download}} Télécharger le kit de réparation</a></div>
-      <p class="small" data-absent hidden><strong>Le kit sera en ligne avec la première version publique.</strong> Rejoins le <a href="{{discord_url}}" rel="noopener">Discord</a> pour être prévenu de sa sortie.</p>
+      <p class="small" data-absent hidden><strong>Le kit sera en ligne avec la première version publique.</strong> <a href="prix.html#attente">Préviens-moi&nbsp;à&nbsp;la&nbsp;sortie</a></p>
     </div>
   </div>
 </section>
 
 <section class="sec tight">
   <div class="narrow prose">
+    <div class="callout" data-kit="{{r}}telechargement/infos.json" hidden><strong>Vérifier le fichier</strong><p>Kit de la version <b data-k="version"></b> (<b data-k="size"></b>). Empreinte SHA-256 : <code class="sha" data-k="sha"></code></p><p>Dans PowerShell, <code>Get-FileHash "$HOME\Downloads\ClutchX-Reparation.exe" -Algorithm SHA256</code> doit afficher la même. Si tu as rangé le fichier ailleurs, change le chemin.</p></div>
     <h2 class="rv">Quand l’utiliser</h2>
     <div>
       <ul>
@@ -38,7 +39,8 @@ js: motion
         <li>Tu as désinstallé ClutchX et tu veux que Windows retrouve ses réglages d’origine.</li>
         <li>Le support te demande un rapport de diagnostic.</li>
       </ul>
-      <p>Si ClutchX s’ouvre normalement, pas besoin du kit : <span class="ui">Historique</span> › <span class="ui">Annuler</span> ou <span class="ui">Tout retirer</span> fait la même chose, plus simplement. Le kit ne fait rien de magique : il utilise les mêmes valeurs d’origine que ClutchX a gardées au moment de chaque réglage.</p>
+      <p>Si ClutchX s’ouvre normalement, pas besoin du kit : <span class="ui">Historique</span> › <span class="ui">Annuler</span> ou <span class="ui">Tout remettre</span> fait la même chose, plus simplement. Le kit ne fait rien de magique : il utilise les mêmes valeurs d’origine que ClutchX a gardées au moment de chaque réglage.</p>
+      <p>Ces valeurs sont sur ton disque. Si tu as supprimé le dossier <code>C:\ProgramData\ClutchX</code>, le kit ne peut plus les retrouver : utilise alors un point de restauration de Windows. Après une réinstallation de Windows, il n’y a plus rien à remettre.</p>
     </div>
 
     <h2 class="rv">À quoi sert chaque bouton</h2>
@@ -59,8 +61,8 @@ js: motion
       <p>Le kit te montre tes points de restauration, puis ouvre l’outil de Windows. C’est toi qui choisis le point, dans la fenêtre de Windows, qui t’indique ce qu’il va changer. Le kit ne restaure rien lui-même et ne modifie pas la protection du système. Tes fichiers personnels ne bougent pas.</p>
 
       <h3>Réparer l’installation</h3>
-      <p>Windows réinstalle les fichiers de ClutchX, comme au premier jour. Les préférences de l’app repartent de zéro : interrupteurs des Réglages, seuils d’alerte, ordre de l’Accueil. Les anciennes sont gardées à côté, renommées. Les droits du dossier de données de ClutchX sont aussi remis comme à l’installation.</p>
-      <p>Tes réglages gardés, ta licence et ton historique ne sont pas touchés. Si ClutchX n’est plus installé, le kit te le dit : télécharge alors l’installeur sur la page <a href="telecharger.html">Télécharger</a>.</p>
+      <p>Windows réinstalle les fichiers de ClutchX, comme au premier jour. Les préférences de l’app repartent de zéro : interrupteurs des Paramètres, seuils d’alerte, ordre de l’Accueil. Les anciennes sont gardées à côté, renommées. Les droits du dossier de données de ClutchX sont aussi remis comme à l’installation.</p>
+      <p>Tes réglages gardés, ta licence et ton historique ne sont pas touchés. Si ClutchX n’est plus installé, ou si Windows ne retrouve plus l’installeur d’origine, le kit te le dit : télécharge alors l’installeur sur la page <a href="telecharger.html">Télécharger</a> et lance-le, même par-dessus ClutchX.</p>
 
       <h3>Rapport de diagnostic</h3>
       <p>Le kit prépare un fichier ZIP pour le support : un résumé (version de Windows, version de ClutchX, état des réglages gardés) et les journaux de l’app et du kit. Avant de créer quoi que ce soit, il te montre chaque fichier et son texte exact.</p>
@@ -87,7 +89,7 @@ js: motion
       <ol>
         <li>Redémarre le PC, puis relance le bouton qui a échoué : un réglage tenu par Windows se libère souvent au redémarrage.</li>
         <li>Si le kit ne s’ouvre pas, ou si le problème reste, passe par <span class="ui">Point de restauration Windows</span>. Tu peux aussi taper <code>rstrui</code> dans le menu Démarrer.</li>
-        <li>Si Windows ne démarre plus du tout, le kit ne peut rien : passe par l’environnement de récupération de Windows, partie 3 du <a href="reparation.html">guide de réparation</a>.</li>
+        <li>Si Windows ne démarre plus du tout, le kit ne peut rien : passe par l’environnement de récupération de Windows, partie 3 du <a href="reparation.html">guide de réparation</a>. S’il démarre en mode sans échec, essaie le kit depuis là.</li>
         <li>Toujours bloqué ? Écris au support, même sans rapport : dis ce que tu as essayé et à quelle étape ça coince. On t’aide à t’en sortir.</li>
       </ol>
       <div class="callout"><strong>Ce que le kit ne fait jamais</strong><p>Il ne touche pas à ton antivirus, n’envoie rien sur Internet, ne supprime aucun de tes fichiers et ne lance aucune restauration sans toi. Chaque étape est notée dans un journal, dans <code>%LocalAppData%\ClutchX-Reparation\journal.txt</code>.</p></div>

@@ -113,58 +113,80 @@
   /* liste d'attente (fonction liste-attente, contrat de la session 10 du 18/12/2026) :
      <form data-attente data-api="…" data-langue="fr" data-source="obtenir" data-m-ok="…">.
      200 dans tous les cas valides (aucune énumération des adresses). Sans data-api : renvoi vers le Discord. */
-  var t0 = window.performance ? performance.now() : Date.now();
+  var heure = function () { return window.performance ? performance.now() : Date.now(); }, t0 = heure();
   $$('form[data-attente]').forEach(function (f) {
     var api = f.getAttribute('data-api'), sortie = f.querySelector('.retour');
     var dire = function (cle, bon) { sortie.textContent = f.getAttribute('data-m-' + cle) || ''; sortie.className = 'retour ' + (bon ? 'ok' : 'ko'); };
+    /* champ refusé : marqué et relié au message, jusqu'à la saisie suivante */
+    var faute = function (champ, cle) {
+      dire(cle);
+      sortie.id = sortie.id || 'attente-retour';
+      champ.setAttribute('aria-invalid', 'true');
+      champ.setAttribute('aria-describedby', sortie.id);
+      champ.focus();
+    };
+    f.addEventListener('input', function (ev) { ev.target.removeAttribute('aria-invalid'); ev.target.removeAttribute('aria-describedby'); });
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var email = f.querySelector('input[type=email]'), ok = f.querySelector('input[name=accepte]'), piege = f.querySelector('input[name=piege]');
-      if (!email.value || !email.checkValidity()) { dire('invalide'); email.focus(); return; }
-      if (!ok.checked) { dire('consentement'); ok.focus(); return; }
+      if (!email.value || !email.checkValidity()) { faute(email, 'invalide'); return; }
+      if (!ok.checked) { faute(ok, 'consentement'); return; }
       if (!api) { dire('bientot'); return; }
       var bt = f.querySelector('button[type=submit]');
       bt.disabled = true;
-      var maintenant = window.performance ? performance.now() : Date.now();
-      fetch(api, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'inscrire', email: email.value.trim(), langue: f.getAttribute('data-langue') || 'fr',
-          accepte: true, consentement: ok.value, source: f.getAttribute('data-source') || 'site',
-          piege: piege ? piege.value : '', delai: Math.round(maintenant - t0)
+      var corps = {
+        action: 'inscrire', email: email.value.trim(), langue: f.getAttribute('data-langue') || 'fr',
+        accepte: true, consentement: ok.value, source: f.getAttribute('data-source') || 'site',
+        piege: piege ? piege.value : ''
+      };
+      /* moins de 3 s après l'affichage, le serveur croit à un robot et jette la demande sans le dire : on attend */
+      new Promise(function (suite) { setTimeout(suite, Math.max(0, 3200 - (heure() - t0))); })
+        .then(function () {
+          corps.delai = Math.round(heure() - t0);
+          return fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) });
         })
-      })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j || {} }; }); })
         .then(function (x) {
           if (x.s === 200) { dire('ok', true); f.reset(); return; }
           var e = x.j.error;
-          dire(x.s === 429 ? 'limite' : x.s === 503 ? 'indisponible' : e === 'email' ? 'invalide' : e === 'consentement' ? 'consentement' : 'erreur');
+          if (e === 'email') faute(email, 'invalide');
+          else if (e === 'consentement') faute(ok, 'consentement');
+          else dire(x.s === 429 ? 'limite' : x.s === 503 ? 'indisponible' : 'erreur');
         })
         .catch(function () { dire('erreur'); })
         .then(function () { bt.disabled = false; });
     });
   });
 
-  /* page de confirmation : lit #j=<64 hex>, l'efface de l'adresse, puis confirme */
+  /* page de confirmation : lit #j=<64 hex>, l'efface de l'adresse, puis confirme au clic seulement
+     (les antivirus de messagerie ouvrent les liens : l'ouverture seule ne prouve aucun accord) */
   var conf = document.querySelector('[data-confirmer]');
   if (conf) {
     var m = /(?:^#|&)j=([0-9a-f]{64})(?:&|$)/.exec(location.hash);
     var etat = function (e) {
-      $$('[data-etat]', conf).forEach(function (p) { p.hidden = p.getAttribute('data-etat') !== e; });
+      $$('[data-etat]', conf).forEach(function (p) {
+        p.hidden = p.getAttribute('data-etat') !== e;
+        var t = !p.hidden && p.getAttribute('data-titre-etat');   // le grand titre dit le résultat, lui aussi
+        if (t) conf.querySelector('h1').textContent = t;
+      });
     };
     if (!m) etat('inconnu');
     else {
       if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
-      fetch(conf.getAttribute('data-api'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'confirmer', jeton: m[1] })
-      })
-        .then(function (r) { return r.json().catch(function () { return {}; }); })
-        .then(function (j) {
-          var e = j && j.etat;
-          etat(e === 'confirme' || e === 'deja_confirme' ? 'confirme' : e === 'expire' || e === 'desinscrit' ? e : e === 'inconnu' ? 'inconnu' : 'erreur');
+      etat('pret');
+      conf.querySelector('[data-confirmer-clic]').addEventListener('click', function () {
+        etat('attente');
+        fetch(conf.getAttribute('data-api'), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'confirmer', jeton: m[1] })
         })
-        .catch(function () { etat('erreur'); });
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .then(function (j) {
+            var e = j && j.etat;
+            etat(e === 'confirme' || e === 'deja_confirme' ? 'confirme' : e === 'expire' || e === 'desinscrit' ? e : e === 'inconnu' ? 'inconnu' : 'erreur');
+          })
+          .catch(function () { etat('erreur'); });
+      });
     }
   }
 })();

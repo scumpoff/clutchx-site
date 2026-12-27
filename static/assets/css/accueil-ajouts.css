@@ -14,3 +14,16 @@
 @media (max-width:600px){
   .v2 .at2 .aD .score{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto}
 }
+
+/* Visite de l’accueil : sous 820 px (même seuil que la page Essayer), les boutons de l’app feraient 10 px de haut.
+   Le cadre reste, comme une image ; seuls les mots changent. .visite-tel : page qui a les deux textes. */
+.v2 .visite-tel .v-tel{display:none}
+@media (max-width:820px){
+  .v2 .visite-tel .v-ord,.v2 .visite-tel .bas .aide{display:none}
+  .v2 .visite-tel h2 .v-tel{display:inline}
+  .v2 .visite-tel p.v-tel{display:block}
+  .v2 .visite-tel .app-live iframe{pointer-events:none}
+}
+/* Bouton « Revenir au début » : zone de clic de 44 px de haut, sans changer son dessin */
+.v2 .essai .rejouer{position:relative}
+.v2 .essai .rejouer::after{content:"";position:absolute;inset:-13px -12px}

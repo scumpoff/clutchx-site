@@ -59,7 +59,7 @@ js: motion
         <p>Oui, sans frais, tant que ClutchX est développé et distribué (section 16 des <a href="cgu.html">CGU</a>). L’app les vérifie au lancement et les installe pour toi.</p>
       </div></details>
       <details data-c="install"><summary>Mon antivirus dit que ClutchX est dangereux. Pourquoi ?</summary><div class="a3-r">
-        <p>Un logiciel qui modifie le registre, les services et l’alimentation ressemble, pour certains antivirus, à un comportement suspect. C’est un faux positif. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX et signaler l’erreur à l’éditeur de l’antivirus. Ne désactive jamais ta protection.</p>
+        <p>Un logiciel qui modifie le registre, les services et l’alimentation ressemble, pour certains antivirus, à un comportement suspect. C’est un faux positif. Le <a href="antivirus.html">guide antivirus</a> explique quoi faire si l’installeur est bloqué, comment autoriser seulement le dossier de ClutchX et signaler l’erreur à l’éditeur de l’antivirus. Ne désactive jamais ta protection.</p>
       </div></details>
       <details data-c="install"><summary>Mon PC est un portable, ça marche ?</summary><div class="a3-r">
         <p>Oui, tant qu’il tourne sous Windows 10 ou 11 en 64 bits. Certains réglages (alimentation, BIOS) dépendent du constructeur : l’app indique ce qui s’applique à ta machine. Sur batterie, les réglages de performance peuvent réduire l’autonomie.</p>
@@ -77,7 +77,7 @@ js: motion
         <p>Oui, plus que le reste. Une mauvaise valeur dans le BIOS peut empêcher le PC de démarrer. C’est pour cela que ClutchX n’écrit rien dans ton BIOS : il lit tes réglages, explique chacun et te dit où le changer toi-même dans l’UEFI. Si tu n’es pas sûr de toi, ne change rien. Tu n’as pas à couper le démarrage sécurisé (Secure Boot), que Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent exiger. En cas de problème, le <a href="reparation.html">guide de réparation</a> explique comment remettre le BIOS par défaut.</p>
       </div></details>
       <details data-c="secu"><summary>Qu’est-ce que ClutchX envoie sur Internet ?</summary><div class="a3-r">
-        <p>Le strict nécessaire : ta clé et une empreinte hachée (non réversible) de ta carte mère au serveur de licences, ton e-mail et ton mot de passe quand tu te connectes à ton compte, la vérification des mises à jour, et les tests réseau que tu lances toi-même (ping, débit ; le test de débit passe par les serveurs de Cloudflare). Aucun fichier personnel, aucun historique de navigation, aucune publicité. Le détail est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+        <p>Le strict nécessaire : ta clé et une empreinte hachée (non réversible) de ta carte mère au serveur de licences, ton e-mail et ton mot de passe quand tu te connectes à ton compte, la vérification des mises à jour, un ping régulier vers Cloudflare (1.1.1.1) quand l’accueil, une page de mesures ou l’affichage en jeu est à l’écran, pendant une séance de Surveillance et pendant une partie suivie, et les tests réseau que tu lances (ping, débit ; le test de débit passe aussi par Cloudflare). Aucun fichier personnel, aucun historique de navigation, aucune publicité. Le détail est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
       </div></details>
       <details data-c="effi"><summary>Est-ce que ça va augmenter mes FPS ?</summary><div class="a3-r">
         <p>On ne te promet pas de chiffre. ClutchX agit surtout sur la réactivité de Windows : latence des pilotes, planification du processeur, alimentation, réseau, tâches en arrière-plan. Sur certains PC, ça se sent nettement ; sur un PC déjà bien réglé, beaucoup moins.</p>
@@ -99,14 +99,14 @@ js: motion
       <div class="p">
         <span class="a3-et"><i></i>Le plus rapide</span>
         <h3>{{icon:chat}}Discord</h3>
-        <p>Pose ta question dans les salons publics. Pour tout ce qui touche à ta licence (changement de carte mère, clé non reçue), écris-nous plutôt par e-mail à {{email_link}} : jamais de clé dans un salon public.</p>
+        <p>Pose ta question dans le salon questions, ou ouvre un ticket privé dans le salon aide : activation, achat, problème technique. Tu peux aussi nous écrire à {{email_link}}. Ne colle jamais ta clé dans un message, même dans un ticket.</p>
         <a class="btn pri" href="{{discord_url}}" rel="noopener">Rejoindre le Discord</a>
       </div>
       <div>
         <span class="a3-et"><i></i>Facture, licence, données</span>
         <h3>{{icon:mail}}E-mail</h3>
         <p>Pour la facturation, la licence ou une demande liée à tes données personnelles : {{email_link}}</p>
-        <p class="a3-pt">Indique l’adresse utilisée lors de l’achat. Ne nous envoie jamais ta clé de licence en entier : les 4 derniers caractères suffisent, ceux qui restent visibles dans l’indice de clé (CLUTCHX-••••-••••-XXXX).</p>
+        <p class="a3-pt">Indique l’adresse utilisée lors de l’achat. C’est elle qui nous permet de te retrouver. Ne nous envoie jamais ta clé de licence.</p>
       </div>
       <div>
         <span class="a3-et"><i></i>Si ClutchX ne démarre plus</span>

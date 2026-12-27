@@ -53,8 +53,8 @@ a.v3-k:hover{color:var(--ink)}
 .a3-qs details[data-c=install]>summary::after{content:"Installation"}
 .a3-qs details[data-c=secu]>summary::after{content:"Sécurité"}
 .a3-qs details[data-c=effi]>summary::after{content:"Efficacité"}
-.a3-qs:lang(en) details[data-c=achat]>summary::after{content:"Purchase"}
-.a3-qs:lang(en) details[data-c=licence]>summary::after{content:"Licence"}
+.a3-qs:lang(en) details[data-c=achat]>summary::after{content:"Buying"}
+.a3-qs:lang(en) details[data-c=licence]>summary::after{content:"License"}
 .a3-qs:lang(en) details[data-c=install]>summary::after{content:"Install"}
 .a3-qs:lang(en) details[data-c=secu]>summary::after{content:"Safety"}
 .a3-qs:lang(en) details[data-c=effi]>summary::after{content:"Results"}
@@ -108,10 +108,15 @@ a.v3-k:hover{color:var(--ink)}
 .a3-sub .callout strong{color:var(--ink)}
 .a3-sub .card{background:var(--v3-c2);box-shadow:inset 0 0 0 1px var(--ln)}
 .a3-sub .prose h2{display:flex;align-items:baseline;gap:12px}
+/* guide antivirus : écart sous « Le dossier à autoriser » */
+.a3-sub .narrow>.h2{margin-bottom:14px}
 
 .a3-sub .steps li.on::before{background:var(--red)}
 .a3-sub .av-nav a{background:var(--v3-c2);box-shadow:inset 0 0 0 1px var(--ln)}
 .a3-sub .av-nav a:hover{background:var(--v3-c3)}
+/* neuf entrées : trois rangées de trois ; sur deux colonnes, la dernière prend toute la largeur */
+@media (min-width:1081px){.a3-sub .av-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.a3-sub .av-nav li:last-child:nth-child(odd){grid-column:1/-1}}
 .a3-sub .av-nav .i{color:#E8374F}
 
 @media (max-width:1000px){

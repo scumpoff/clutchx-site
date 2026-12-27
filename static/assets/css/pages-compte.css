@@ -31,6 +31,6 @@
 
 /* Questions fréquentes, à droite en grand écran */
 .cp3-faq{font-size:16px}
-.cp3-faq>h2{margin:0 0 6px;font-size:1.3rem}
+.cp3-faq>h2{margin:0 0 16px;font-size:1.3rem}
 @media (min-width:981px){.cp3-faq{position:sticky;top:96px}}
 @media (max-width:980px){.cp3-g{grid-template-columns:minmax(0,1fr)}.cp3-faq{margin-top:12px}}

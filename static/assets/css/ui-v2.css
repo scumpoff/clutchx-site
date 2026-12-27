@@ -18,11 +18,8 @@
 .ux .note a{color:var(--t2)}
 .ux .ico{flex:none;width:40px;height:40px;display:grid;place-items:center;background:var(--d3);clip-path:var(--c6);color:#E8374F}
 .ux .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-/* fond rouge animé et grain */
+/* fond du haut de page : le quadrillage vient de commun.css */
 .ux .fx-fond{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.ux .fx-fond::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:35%;top:-35%;background:radial-gradient(closest-side,rgba(200,16,46,.5),transparent);filter:blur(30px);animation:ux-derive 14s ease-in-out infinite alternate}
-.ux .fx-fond::after{content:"";position:absolute;inset:0;opacity:.16;background-image:radial-gradient(rgba(255,255,255,.4) .6px,transparent .7px);background-size:3px 3px}
-@keyframes ux-derive{to{transform:translate(-30%,25%) scale(1.2)}}
 @keyframes ux-flot{50%{transform:translateY(-10px)}}
 /* lueur sur les bords au survol */
 .ux [data-fx~=lueur]{position:relative;isolation:isolate}
@@ -53,10 +50,19 @@
 .ux .ticket small{color:var(--t2);font-size:13px}
 .ux .scene3 .flot{left:-3%;bottom:24%}
 /* formulaire de liste d'attente */
-.ux .attente{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ux .attente{display:contents}   /* le champ se place dans la grille de .attente-f, plus bas */
 .ux .attente input[type=email]{flex:1 1 240px;min-width:0;font:inherit;font-size:16px;background:rgba(20,20,20,.92);border:1px solid var(--l2);color:var(--ink,#F6F6F1);padding:13px 14px;min-height:50px}
+.ux .attente input[type=email][aria-invalid=true]{border-color:#FF5A4E}
 .ux .attente input[type=email]:focus-visible{outline:2px solid var(--rouge);outline-offset:1px}
-.ux .attente .btn{min-height:50px}
+/* grille : champ, accord puis bouton, dans l’ordre du code (clavier, lecteur d’écran) ; sur ordinateur, le bouton monte à droite du champ */
+.ux .attente-f{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+.ux .attente-f>*{grid-column:1/-1}
+.ux .attente-f>.btn{grid-area:1/2;min-height:50px}
+@media (max-width:560px){
+  .ux .attente-f{grid-template-columns:minmax(0,1fr)}
+  .ux .attente-f>.btn{grid-area:auto/1;margin-top:16px;justify-content:center}
+  .ux .attente-f .consent{justify-content:flex-start}
+}
 .ux .consent{display:flex;gap:10px;align-items:flex-start;justify-content:center;font-size:13.5px;color:var(--t2);margin-top:12px;text-align:left}
 .ux .consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--rouge);flex:none}
 .piege{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -64,8 +70,8 @@
 .ux .retour.ok{color:var(--ink,#F6F6F1)}
 .ux .retour.ko{color:#FF5A4E}
 /* barre d'action qui apparaît après le hero (ordinateur) */
-.ux .o-flot{position:fixed;left:50%;bottom:20px;z-index:45;display:flex;gap:14px;align-items:center;background:rgba(16,16,16,.92);backdrop-filter:blur(12px);clip-path:var(--c10);outline:1px solid var(--l2);outline-offset:-1px;padding:8px 8px 8px 18px;font-size:14px;transform:translate(-50%,0);transition:opacity .4s,transform .4s}
-.ux .o-flot.cache{opacity:0;transform:translate(-50%,30px);pointer-events:none}
+.ux .o-flot{position:fixed;left:50%;bottom:20px;z-index:45;display:flex;gap:14px;align-items:center;background:rgba(16,16,16,.92);backdrop-filter:blur(12px);clip-path:var(--c10);outline:1px solid var(--l2);outline-offset:-1px;padding:8px 8px 8px 18px;font-size:14px;transform:translate(-50%,0);transition:opacity .4s,transform .4s,visibility .4s}
+.ux .o-flot.cache{opacity:0;visibility:hidden;transform:translate(-50%,30px);pointer-events:none}
 .ux .o-flot small{color:var(--t3)}
 
 .ux .conf{min-height:70vh;padding-bottom:90px}
@@ -84,8 +90,8 @@
 .ux .vitrine .liste button:focus-visible{outline:2px solid var(--ink,#F6F6F1);outline-offset:2px}
 .ux .vitrine .vue{position:relative;aspect-ratio:16/10}
 .ux .vitrine .vue::before{content:"";position:absolute;inset:8% -6% -8% 6%;background:radial-gradient(closest-side,rgba(200,16,46,.35),transparent);filter:blur(30px)}
-.ux .vitrine .vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;clip-path:var(--c16);outline:1px solid var(--l2);outline-offset:-1px;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s}
-.ux .vitrine .vue img.o{opacity:1;transform:none}
+.ux .vitrine .vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;clip-path:var(--c16);outline:1px solid var(--l2);outline-offset:-1px;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .5s,transform .5s,visibility .5s}
+.ux .vitrine .vue img.o{opacity:1;visibility:visible;transform:none}
 
 /* ===== Rail en trois temps ===== */
 .ux .rail{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:54px}
@@ -94,8 +100,10 @@
 .ux .rail .n{width:46px;height:46px;display:grid;place-items:center;background:var(--d2);clip-path:var(--c10);font-weight:700;color:var(--t2);position:relative;z-index:1;transition:.4s}
 .ux .rail .et.vu .n{background:var(--red-fond,#B00E28);color:#fff}
 .ux .rail h3{font-size:22px;margin:18px 0 6px;letter-spacing:-.02em}
-.ux .rail .et>p{color:var(--t2);font-size:15px}
-.ux .mini{margin-top:18px;background:#121212;clip-path:var(--c16);outline:1px solid var(--l2);outline-offset:-1px;padding:16px;font-size:13.5px;min-height:150px}
+/* les trois cartes s’alignent en bas, quelle que soit la longueur du texte */
+.ux .rail .et{display:flex;flex-direction:column}
+.ux .rail .et>p{color:var(--t2);font-size:15px;margin-bottom:18px}
+.ux .mini{margin-top:auto;background:#121212;clip-path:var(--c16);outline:1px solid var(--l2);outline-offset:-1px;padding:16px;font-size:13.5px;min-height:150px}
 .ux .mini p{color:var(--t3);margin-top:4px}
 .ux .mini .bt{display:inline-block;margin-top:10px;font-size:12.5px;padding:7px 12px;background:var(--rouge);color:#fff;clip-path:var(--c6)}
 .ux .mini .bt.g{background:#262626;color:var(--ink,#F6F6F1)}
@@ -115,7 +123,9 @@
 .ux .geant p{color:var(--t2);font-size:17px;margin-top:16px;max-width:400px}
 
 /* ===== Vérifier le fichier ===== */
-.ux .verif{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);clip-path:var(--c16);outline:1px solid var(--l2);outline-offset:-1px;overflow:hidden}
+.ux .verif{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);clip-path:var(--c16);overflow:hidden}
+/* le filet passe au-dessus des deux moitiés : il fait le tour, bloc noir compris */
+.ux .verif::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px var(--l2)}
 .ux .verif>div{padding:32px}
 .ux .verif .g{background:linear-gradient(160deg,rgba(200,16,46,.18),var(--d1) 60%)}
 .ux .verif h3{font-size:26px}
@@ -123,9 +133,9 @@
 .ux .verif .g .btn{margin-top:20px}
 .ux .term{background:#070707;font:13px/1.7 Consolas,'SF Mono',Menlo,monospace;color:#d8d8d2;position:relative;overflow-x:auto}
 .ux .term .cp{position:absolute;right:14px;top:14px;font:600 13px var(--f);background:#1f1f1f;color:var(--ink,#F6F6F1);border:0;padding:8px 12px;cursor:pointer;clip-path:var(--c6);min-height:36px}
-.ux .term .pr{color:#E8374F}
+.ux .term .pr{display:inline;color:#E8374F}
 .ux .term .h{color:var(--t3)}
-.ux .term code{display:inline;background:none;padding:0;color:inherit;font:inherit;white-space:pre;border:0}
+.ux .term code{display:inline;background:none;padding:0;color:inherit;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;border:0}
 
 /* ===== FAQ à icônes ===== */
 .ux .qr{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
@@ -158,7 +168,14 @@
   .ux .vitrine,.ux .lic,.ux .qr,.ux .verif,.ux .dl{grid-template-columns:minmax(0,1fr);gap:30px}
   .ux .rail{grid-template-columns:minmax(0,1fr)}
   .ux .rail::before,.ux .rail .fil{display:none}
+  .ux .mini{min-height:0}
   .ux .vitrine .liste [aria-selected=true]{transform:none}
+  /* Titre, capture collée sous l'en-tête, puis la liste : l'écran qui change reste visible pendant qu'on touche les lignes */
+  .ux .vitrine{gap:18px}
+  .ux .vitrine>div:first-child{display:contents}
+  .ux .vitrine .vue{order:1;position:sticky;top:76px;z-index:3}
+  .ux .vitrine .liste{order:2;margin-top:0}
+  .ux .vitrine .note{order:3;margin-top:0}
   .ux .o-h{padding:48px 20px 0}
   .ux .ticket{right:2%;top:-16%;padding:12px 14px}
   .ux .ticket b{font-size:30px}
@@ -166,6 +183,7 @@
   .ux .scene3{margin-top:70px}
   .ux .qr .rep{padding-left:18px}
   .ux .o-flot{display:none}
+  .ux .verif{gap:0}
   .ux .verif>div{padding:24px 20px}
   .ux .verif>.term{padding-top:60px}
 }

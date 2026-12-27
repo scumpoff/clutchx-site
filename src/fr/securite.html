@@ -1,6 +1,6 @@
 <!--
 title: Sécurité et méthode : ce que ClutchX fait de ton PC
-description: Sauvegarde avant chaque changement, retour arrière depuis l’Historique, protections de Windows jamais coupées par un pack, BIOS en lecture seule, étiquettes d’impact et de risque, aucun gain de FPS promis : notre méthode.
+description: Sauvegarde avant chaque changement, retour arrière, protections de Windows jamais coupées par un pack, BIOS en lecture seule, aucun gain de FPS promis.
 nav: trust
 alt: security.html
 css: motion, securite
@@ -18,7 +18,7 @@ js: motion
       <ul class="sx-pts" data-cascade="90" data-delai="400">
         <li>Sauvegarde avant chaque changement</li>
         <li>Un clic pour revenir en arrière</li>
-        <li>Rien ne touche à tes jeux</li>
+        <li>Rien n’est injecté dans tes jeux</li>
       </ul>
       <div class="sx-cta" data-apparition data-delai="550">
         <a class="mx-btn mx-pri mx-gd" href="#retour">Comment on revient en arrière</a>
@@ -30,12 +30,12 @@ js: motion
       <div class="mx-carte mx-app" data-app="historique" id="h-secu">
         <div class="sx-histo-tete"><b>Historique</b><span><span data-histo-total>4</span> actions · essaie Annuler</span></div>
         <div class="mx-histo">
-          <div class="mx-hl"><div class="mx-r"><time>22:41</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span class="mx-t"><b>Pack Latence posé</b><span data-alt="Chaque réglage revenu à sa valeur sauvegardée">Point de restauration créé avant</span></span><span class="mx-chip" data-alt="Annulé">Pack</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
-          <div class="mx-hl"><div class="mx-r"><time>11:42</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>Planification GPU accélérée</b><span data-alt="Revenu à la valeur sauvegardée">Carte graphique · Désactivé → Activé</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+          <div class="mx-hl" data-annule="Pack annulé" data-retabli="Pack rétabli"><div class="mx-r"><time>22:41</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span class="mx-t"><b>Pack Latence posé</b><span data-alt="Chaque réglage à sa valeur sauvegardée">Point de restauration créé avant</span></span><span class="mx-chip" data-alt="Annulé">Pack</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
+          <div class="mx-hl"><div class="mx-r"><time>11:42</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="mx-t"><b>La carte graphique gère sa file</b><span data-alt="Revenu à la valeur sauvegardée">Carte graphique · Désactivé → Activé</span></span><span class="mx-chip" data-alt="Annulé">Activé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
           <div class="mx-hl"><div class="mx-r"><time>10:12</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="mx-t"><b>Steam au démarrage</b><span data-alt="Revenu à la valeur sauvegardée">Démarrage · Activé → Désactivé</span></span><span class="mx-chip" data-alt="Annulé">Désactivé</span><button class="mx-annuler" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-alt="Rétablir">Annuler</span></button></div></div>
-          <div class="mx-hl"><div class="mx-r"><time>10:05</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16h.01"/></svg></span><span class="mx-t"><b>Ne jamais arrêter le disque</b><span>Accès refusé par Windows · rien n’a changé</span></span><span class="mx-chip mx-bad">Échec</span><span></span></div></div>
+          <div class="mx-hl"><div class="mx-r"><time>10:05</time><span class="mx-o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><span class="mx-t"><b>Disque dur jamais arrêté</b><span>Accès refusé par Windows · rien n’a changé</span></span><span class="mx-chip mx-bad">Échec</span><span></span></div></div>
         </div>
-        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small>Valeur sauvegardée remise · exemple</small></div><i class="mx-toast-temps"></i></div>
+        <div class="mx-toast mx-toast-bas" data-toast data-annule="Réglage annulé" data-retabli="Réglage rétabli" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b data-toast-titre>Réglage annulé</b><small data-toast-detail data-annule="Valeurs sauvegardées remises · exemple" data-retabli="Appliqué de nouveau · exemple">Valeurs sauvegardées remises · exemple</small></div><i class="mx-toast-temps"></i></div>
         <span class="mx-ex">exemple</span>
       </div>
       <div class="sx-flotte mx-flotte" aria-hidden="true">
@@ -56,21 +56,21 @@ js: motion
     <div class="sx-tete"><span class="sx-k"><b>01</b>Revenir en arrière</span><h2 id="t-retour" data-titre>Avant, pendant, <em>après.</em></h2><p data-apparition>Trois filets de sécurité, du plus fin au plus large. Fais défiler : l’app montre chacun.</p></div>
     <div class="mx-scene" data-scene>
       <div class="mx-scene-visuel">
-        <figure><img src="{{r}}assets/img/app-tweaks.jpg" alt="Les réglages de ClutchX, chacun expliqué" width="1440" height="900" loading="lazy">
-          <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>État d’origine sauvegardé</b><small>Planification GPU · exemple</small></div><i class="mx-toast-temps"></i></div></figure>
-        <figure><img src="{{r}}assets/img/app-packs.jpg" alt="Les trois packs de ClutchX" width="1440" height="900" loading="lazy">
+        <figure><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Les réglages de ClutchX, chacun expliqué" width="1440" height="900" loading="lazy">
+          <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>État d’origine sauvegardé</b><small>La carte graphique gère sa file · exemple</small></div><i class="mx-toast-temps"></i></div></figure>
+        <figure><img src="{{r}}assets/img/app-packs.jpg" srcset="{{r}}assets/img/app-packs-720.jpg 720w, {{r}}assets/img/app-packs.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Les trois packs de ClutchX" width="1440" height="900" loading="lazy">
           <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Pack appliqué</b><small>Point de restauration créé · exemple</small></div><i class="mx-toast-temps"></i></div></figure>
-        <figure><img src="{{r}}assets/img/app-historique.jpg" alt="Historique de ClutchX : chaque changement daté avec un bouton Annuler" width="1440" height="900" loading="lazy">
-          <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Tout retiré</b><small>Chaque réglage revenu à sa valeur sauvegardée · exemple</small></div><i class="mx-toast-temps"></i></div></figure>
+        <figure><img src="{{r}}assets/img/app-historique.jpg" srcset="{{r}}assets/img/app-historique-720.jpg 720w, {{r}}assets/img/app-historique.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Historique de ClutchX : chaque changement daté avec un bouton Annuler" width="1440" height="900" loading="lazy">
+          <div class="mx-toast mx-toast-bas mx-app" data-app="toast" data-delai="600" role="status"><span class="mx-ck mx-rouge mx-on"></span><div><b>Tout remis</b><small>Chaque réglage à sa valeur d’avant · exemple</small></div><i class="mx-toast-temps"></i></div></figure>
       </div>
       <div class="mx-scene-textes">
         <div class="mx-scene-num" data-scene-num aria-hidden="true"></div>
         <article class="sx-etape" data-etape id="sauvegarde"><span class="sx-k">Avant : il sauvegarde</span><h3>L’état exact est gardé.</h3><p>Avant de modifier une valeur, ClutchX enregistre celle de ton PC, pas une valeur « par défaut » supposée. Pour un service Windows, il note son mode de démarrage précis. C’est cette sauvegarde qui sert au retour.</p></article>
         <article class="sx-etape" data-etape><span class="sx-k">Pendant : un point de restauration</span><h3>Un filet Windows en plus.</h3><p>Un point de restauration est créé avant les changements importants, comme un pack. Windows en limite la création à un toutes les 24 heures : un point récent sert alors de filet. Si Windows refuse, ClutchX te prévient et te laisse choisir.</p></article>
-        <article class="sx-etape" data-etape><span class="sx-k">Après : tu annules</span><h3>Un réglage, un pack, ou tout.</h3><p>L’Historique garde chaque action datée. Tu annules un réglage, ou tout d’un coup avec <span class="sx-ui">Tout retirer</span>.</p></article>
+        <article class="sx-etape" data-etape><span class="sx-k">Après : tu annules</span><h3>Un réglage, un pack, ou tout.</h3><p>L’Historique garde chaque action datée. Tu annules un réglage, un pack, ou tout d’un coup avec <span class="sx-ui">Tout remettre</span>.</p></article>
       </div>
     </div>
-    <p class="sx-note" data-apparition>Si Windows ne démarre plus ou se comporte mal, le <a href="reparation.html">guide de réparation</a> et le <a href="kit-reparation.html">kit de réparation</a> expliquent comment revenir à un état sain sans l’app.</p>
+    <p class="sx-note" data-apparition>Si ClutchX ne s’ouvre plus, le <a href="kit-reparation.html">kit de réparation</a> remet les réglages d’origine sans l’app. Si Windows ne démarre plus ou se comporte mal, suis le <a href="reparation.html">guide de réparation</a>.</p>
   </div>
 </section>
 
@@ -91,7 +91,7 @@ js: motion
   <div class="sx-w sx-deux">
     <div>
       <span class="sx-k"><b>03</b>Pilotes et BIOS</span>
-      <h2 id="t-bios" data-titre>Le BIOS, <em>en lecture seule.</em></h2>
+      <h2 id="t-bios" data-titre>Le BIOS, <em>en&nbsp;lecture&nbsp;seule.</em></h2>
       <p data-apparition>Pour mesurer la charge des pilotes (DPC) et la température de la carte graphique, ClutchX lit les compteurs de Windows, sans installer de pilote noyau.</p>
       <p data-apparition data-delai="100">Le module BIOS est l’exception. Pour lire les réglages d’une carte mère AMI, il passe par SCEWIN, l’outil d’AMI, qui charge son propre pilote (<code>amifldrv64.sys</code>). Si Windows bloque ce pilote (intégrité de la mémoire, Smart App Control), ClutchX te le dit et ne te demande pas de couper ces protections. ClutchX ne modifie pas ton BIOS : il lit tes réglages, explique chacun et te guide pour le changer toi-même dans l’UEFI. Tu n’as pas besoin de couper le démarrage sécurisé (Secure Boot), que Valorant, League of Legends, Warzone et certains tournois Fortnite peuvent exiger.</p>
       <ol class="sx-pas" data-cascade="140">
@@ -119,9 +119,9 @@ js: motion
       </div>
       <div class="sx-quatre" id="sx-p-oui" role="tabpanel" aria-labelledby="sx-t-oui">
         <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 8-8M4 4v5h5"/></svg></span><b>Sauvegarder avant de changer</b><p>L’état exact, avant chaque écriture.</p></div>
-        <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><b>Mesurer avant et après</b><p>La page Pilotes lents compare les deux.</p></div>
+        <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8 3 4"/></svg></span><b>Te laisser mesurer</b><p>Pilotes lents : tu mesures, tu changes, tu refais la mesure.</p></div>
         <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><b>Vérifier chaque mise à jour</b><p>Sa signature, avant de l’installer.</p></div>
-        <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b>Expliquer chaque réglage</b><p>Ce qu’il écrit, son impact, son risque.</p></div>
+        <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b>Expliquer chaque réglage</b><p>Ce qu’il change, son risque, et s’il faut redémarrer.</p></div>
       </div>
       <div class="sx-quatre sx-non" id="sx-p-non" role="tabpanel" aria-labelledby="sx-t-non">
         <div class="mx-carte sx-c"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><b>Appliquer sans toi</b><p>Chaque changement part d’une action de ta part.</p></div>
@@ -145,8 +145,8 @@ js: motion
     <div class="sx-deux sx-haut" id="choix">
       <div>
         <h3 class="sx-h3">Comment on choisit un réglage</h3>
-        <p>Un réglage entre dans ClutchX s’il a une raison technique documentée d’agir sur la latence, la stabilité ou les performances en jeu. Avant, on vérifie trois choses.</p>
-        <p class="sx-mut">Quand un effet est surtout situationnel ou de confort, on le garde mais on le dit. Quand son gain n’est pas démontré, sa description l’écrit en toutes lettres : c’est le cas de la réduction des files d’attente de la souris et du clavier.</p>
+        <p>Un réglage entre dans ClutchX s’il a une raison technique d’être là : la latence, la stabilité, les performances en jeu, ou un Windows plus calme et plus privé. Avant, on vérifie trois choses.</p>
+        <p class="sx-mut">Quand un effet est surtout situationnel ou de confort, on le garde mais on le dit. Quand son gain n’est pas démontré, sa description l’écrit en toutes lettres : c’est le cas de « Partager les réveils entre les cœurs » et de « Espacer les réveils de Windows ».</p>
       </div>
       <div class="mx-rail" data-rail>
         <span class="mx-rail-fil" aria-hidden="true"><i></i></span>
@@ -157,7 +157,7 @@ js: motion
     </div>
 
     <div id="etiquettes">
-      <h3 class="sx-h3">Ce que veulent dire les étiquettes</h3>
+      <h3 class="sx-h3">Ce que veulent dire les&nbsp;étiquettes</h3>
       <div class="sx-etiq" data-cascade="70">
         <div class="mx-carte"><span class="mx-imp mx-fort">Impact fort</span><p>Un effet qui peut se mesurer en jeu : latence d’entrée, régularité du frametime, processeur ou carte graphique qui ne redescendent plus en fréquence au mauvais moment.</p></div>
         <div class="mx-carte"><span class="mx-imp">Impact moyen</span><p>Un effet situationnel : il dépend de ta mémoire, de ton disque, de ton réseau ou de ta version de Windows.</p></div>
@@ -166,7 +166,7 @@ js: motion
         <div class="mx-carte"><span class="mx-chip">Recommandé</span><p>Les réglages que l’app propose pour ta machine. Tu restes libre de n’en activer aucun.</p></div>
         <div class="mx-carte"><span class="mx-chip mx-gris">Mode expert</span><p>Les réglages à risque sont à part. Chacun affiche un avertissement et demande une confirmation.</p></div>
       </div>
-      <p class="sx-note">Un pack applique d’un coup une sélection de réglages. La liste complète s’affiche avant l’application : tu décoches ce que tu ne veux pas.</p>
+      <p class="sx-note">Le risque se lit sur chaque réglage. L’impact s’affiche dans la liste d’un pack, avant de le poser, et dans les filtres de la page Réglages. Un pack applique d’un coup une sélection de réglages. La liste complète s’affiche avant l’application : tu décoches ce que tu ne veux pas.</p>
     </div>
 
     <div class="sx-promesse" id="promesse">
@@ -176,7 +176,7 @@ js: motion
       </div>
       <div data-apparition data-delai="120">
         <p>Le gain d’un réglage dépend de ton processeur, de ta carte graphique, de tes pilotes, de ton jeu, de ce qui tourne en fond et de l’état de départ de ton Windows. Un chiffre sur une boîte serait au mieux une moyenne qui ne te concerne pas, au pire une invention.</p>
-        <p>À la place, on t’explique chaque réglage et on te donne de quoi vérifier : la page <span class="sx-ui">Pilotes lents</span> de l’app mesure avant et après, et le guide <a href="frametime-1-low.html">FPS 1 % low et frametime</a> explique comment comparer avec des outils gratuits.</p>
+        <p>À la place, on t’explique chaque réglage et on te donne de quoi vérifier : la page <span class="sx-ui">Pilotes lents</span> de l’app mesure tes pilotes quand tu veux, et le guide <a href="frametime-1-low.html">FPS 1 % low et frametime</a> explique comment comparer avec des outils gratuits.</p>
       </div>
     </div>
 
@@ -192,9 +192,9 @@ js: motion
 
 <section class="sx-s" id="pratique" aria-labelledby="t-pratique">
   <div class="sx-w">
-    <div class="sx-tete"><span class="sx-k"><b>06</b>Le reste</span><h2 id="t-pratique" data-titre>Installer, payer, <em>tes données.</em></h2></div>
+    <div class="sx-tete"><span class="sx-k"><b>06</b>Le reste</span><h2 id="t-pratique" data-titre>Installer, payer, <em>tes&nbsp;données.</em></h2></div>
     <div class="sx-quatre sx-pratique" data-cascade="90">
-      <div class="mx-carte sx-c" id="installeur"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Installeur officiel</h3><p>Servi par ce site et signé avec le certificat de ClutchX, qui n’est pas encore délivré par une autorité reconnue par Windows : SmartScreen affiche donc « Éditeur inconnu ». L’app vérifie l’empreinte et la signature de chaque mise à jour. Ne le télécharge que sur la page <a href="telecharger.html">Télécharger</a>.</p></div>
+      <div class="mx-carte sx-c" id="installeur"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span><h3>Installeur officiel</h3><p>Servi par ce site et signé avec notre propre certificat, que Windows ne connaît pas : SmartScreen affiche donc « Éditeur inconnu ». L’app vérifie l’empreinte et la signature de chaque mise à jour. Ne le télécharge que sur la page <a href="telecharger.html">Télécharger</a>.</p></div>
       <div class="mx-carte sx-c" id="antivirus"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Antivirus</h3><p>ClutchX ne te demandera jamais de couper ton antivirus, ni Microsoft Defender : un outil qui te le demande est suspect. Un signalement est un faux positif fréquent. Le <a href="antivirus.html">guide antivirus</a> explique comment autoriser seulement le dossier de ClutchX, sans couper ta protection.</p></div>
       <div class="mx-carte sx-c" id="donnees"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><h3>Aucun cookie, aucun traceur</h3><p>Sur ce site. Ce que l’app envoie, et pourquoi, est dans la <a href="confidentialite.html">politique de confidentialité</a>.</p></div>
       <div class="mx-carte sx-c" id="remboursement"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><h3>Achat et remboursement</h3><p>Paiement encaissé par Polar, marchand de référence. 14 jours pour changer d’avis, remboursés sans question, même après activation ; un achat en double (licence jamais activée) est aussi remboursé. Tout est sur <a href="remboursement.html">Remboursement et rétractation</a>.</p></div>
@@ -206,7 +206,7 @@ js: motion
   <div class="sx-w">
     <span class="sx-k">Avant d’acheter</span>
     <h2 id="t-fin" data-titre>Compare, <em>puis essaie.</em></h2>
-    <p data-apparition>Le <a href="comparatif.html">comparatif</a> met ClutchX face aux réglages faits à la main et aux packs de tweaks à télécharger, sans chiffre inventé. La visite de l’app montre l’Historique.</p>
+    <p data-apparition>Le <a href="comparatif.html">comparatif</a> met ClutchX face aux réglages faits à la main et aux scripts à télécharger, sans chiffre inventé. La visite de l’app montre l’Historique.</p>
     <div class="sx-cta" data-apparition data-delai="150">
 <!--si vente_ouverte-->
       <a class="mx-btn mx-pri mx-gd" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a>

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Contrôles statiques du site généré (dist/) : liens internes et ancres, images sans texte
-alternatif, variables {{…}} oubliées, identifiants en double, titres et descriptions, liens qui
+"""Contrôles statiques du site généré (dist/) : liens internes et ancres, images manquantes (src, srcset,
+poster, image de partage, url() des feuilles de style), images sans texte alternatif, variables {{…}} oubliées, identifiants en double, titres et descriptions, liens qui
 visent encore une ancienne adresse (page de redirection), adresses du plan du site, pages
-orphelines (non atteintes depuis l'accueil) et guides absents du hub /guides/.
+orphelines (non atteintes depuis l'accueil) et guides absents du hub /guides/, anciennes démos qui
+partiraient en ligne. Dès qu'une version est publiée, donc que la vente est ouverte : pages légales
+encore « À compléter » et adresses du bac à sable Polar.
 Les pages de redirection (<html data-redirection>) ne sont contrôlées que sur leur cible ;
 outils/redirections.py les vérifie une par une.
 
@@ -15,13 +17,17 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-DIST = Path(__file__).resolve().parent.parent / "dist"
+SITE = Path(__file__).resolve().parent.parent
+DIST = SITE / "dist"
+sys.path.insert(0, str(SITE))
+import build  # noqa: E402
 
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.liens, self.ids, self.imgs_sans_alt, self.h1 = [], [], 0, 0
+        self.partage = []   # images de partage : adresses absolues du site
         self.title = self.desc = None
         self._t = False
 
@@ -33,6 +39,12 @@ class Page(HTMLParser):
             self.liens.append(a["href"])
         if tag in ("img", "script", "source", "video") and a.get("src"):
             self.liens.append(a["src"])
+        if tag in ("img", "source") and a.get("srcset"):
+            self.liens += [c.split()[0] for c in a["srcset"].split(",") if c.strip()]
+        if tag == "video" and a.get("poster"):
+            self.liens.append(a["poster"])
+        if tag == "meta" and (a.get("property") == "og:image" or a.get("name") == "twitter:image") and a.get("content"):
+            self.partage.append(a["content"])
         if tag == "img" and "alt" not in a:
             self.imgs_sans_alt += 1
         if tag == "h1":
@@ -48,16 +60,56 @@ class Page(HTMLParser):
             self._t = False
 
 
-def main() -> int:
+def vente_pas_prete(versions: list, cfg: dict, dist: Path) -> list:
+    """Une version publiée (non retirée) ouvre la vente : le site ne doit alors pas partir avec une identité de
+    vendeur incomplète ni un paiement d'essai. Sans version, rien à signaler : les champs vides sont attendus."""
+    if not versions:
+        return []
     erreurs = []
+    vides = [k for k, v in cfg.get("editeur", {}).items() if not v]
+    for dossier in ("legal", "en/legal"):
+        for p in sorted((dist / dossier).rglob("*.html")):
+            n = p.read_text(encoding="utf-8").count('class="todo"')
+            if n:
+                erreurs.append(f"{p.relative_to(dist)} : {n} champ(s) « À compléter » alors que la version {versions[0]['version']} "
+                               f"ouvre la vente ; à remplir dans config.json › editeur : {', '.join(vides) or 'voir la page'}")
+    for cle in ("purchase_url", "portal_url"):
+        if "sandbox" in str(cfg.get(cle, "")):
+            erreurs.append(f"config.json › {cle} : bac à sable Polar alors que la version {versions[0]['version']} ouvre la vente")
+    return erreurs
+
+
+def images_manquantes(pages: dict, cfg: dict, dist: Path) -> list:
+    """Images de partage des pages et url() des feuilles de style dont le fichier n'est pas dans le site généré."""
+    erreurs = []
+    for p, pg in pages.items():
+        for adresse in pg.partage:
+            if not adresse.startswith(cfg["base_url"]) or not (dist / urlparse(adresse[len(cfg["base_url"]):]).path).is_file():
+                erreurs.append(f"{p.relative_to(dist)} : image de partage absente {adresse}")
+    for css in sorted(dist.rglob("*.css")):
+        for lien in re.findall(r"""url\(\s*["']?([^"')]+)""", css.read_text(encoding="utf-8")):
+            if lien.startswith(("data:", "#", "%23", "http:", "https:")):
+                continue
+            if "media/jeux/" in lien and not cfg.get("visuels_officiels"):
+                continue   # visuels de jeux coupés dans config.json : la règle reste, le fichier n'est pas copié
+            chemin = urlparse(lien).path
+            cible = dist / chemin.lstrip("/") if chemin.startswith("/") else (css.parent / chemin).resolve()
+            if not cible.is_file():
+                erreurs.append(f"{css.relative_to(dist)} : image absente {lien}")
+    return erreurs
+
+
+def main() -> int:
+    erreurs = vente_pas_prete(build.lire_versions(), build.lire_config(), DIST)
+    erreurs += [f"{c} : ancienne démo dans le site généré (build.py › HORS_LIGNE)" for c in build.HORS_LIGNE if (DIST / c).exists()]
     redirections = set()
     pages = {p: Page() for p in DIST.rglob("*.html")}
     for p, pg in pages.items():
         texte = p.read_text(encoding="utf-8")
         pg.feed(texte)
         rel = p.relative_to(DIST)
-        if rel.parts[0] == "demo-v2" or rel.parts[:2] in (("essayer", "v2"), ("essayer", "visite")):
-            continue   # écrans de la démo de l'accueil, chargés dans un cadre et non indexés : pas des pages du site
+        if rel.parts[:2] == ("essayer", "visite"):
+            continue   # visite de l'app, chargée dans un cadre et non indexée : pas une page du site
         if "data-redirection=" in texte[:300]:
             redirections.add(p)
             continue
@@ -88,7 +140,7 @@ def main() -> int:
                 cible = (p.parent / u.path).resolve() if u.path else p
             if cible.is_dir():
                 cible = cible / "index.html"
-            if "media/" in lien:
+            if "media/showroom-" in lien:
                 continue   # vidéos du showroom : facultatives, chargées seulement si présentes
             if "telechargement/" in lien:
                 continue   # installeur et manifeste : recopiés du stockage privé à la mise en ligne (pages.yml)
@@ -101,6 +153,7 @@ def main() -> int:
                 ids = pages[cible].ids if cible in pages else []
                 if u.fragment not in ids:
                     erreurs.append(f"{rel} : ancre absente {lien}")
+    erreurs += images_manquantes(pages, build.lire_config(), DIST)
     for p in (DIST / "en").rglob("*.html"):
         if p in redirections:
             continue
@@ -123,6 +176,11 @@ def main() -> int:
             erreurs.append(f"sitemap.xml : adresse absente ou redirigée {loc}")
         elif 'name="robots" content="noindex"' in cible.read_text(encoding="utf-8"):
             erreurs.append(f"sitemap.xml : page noindex au plan du site {loc}")
+    # Règle de sécurité (CSP) sur chaque page publiée, visite et redirections comprises : toutes partagent l'origine
+    # de l'espace client et de l'admin. Aucune exception.
+    for p in sorted(pages):
+        if 'http-equiv="Content-Security-Policy"' not in p.read_text(encoding="utf-8"):
+            erreurs.append(f"{p.relative_to(DIST)} : règle de sécurité (Content-Security-Policy) absente")
     # Pages orphelines : chaque page du plan du site doit être atteinte en suivant les liens depuis
     # l'accueil (FR ou EN) ; chaque guide (problème ou réglage) doit être lié directement depuis /guides/.
     def cible_de(p, lien):

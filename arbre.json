@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Arborescence du site : adresse de chaque page source (src/<langue>/<fichier>.html), sans .html, en dossiers (build.py écrit chemin/index.html). Une page peut aussi donner sa place elle-même par une ligne « chemin: /jeux/valorant/ » dans son bloc de métadonnées. Sans entrée ni « chemin: », règles par défaut : fps-<jeu>.html → jeux/<jeu>/, reglage-<x>.html → guides/reglages/<x>/, page avec « crumb: guides » → guides/<nom>/ ; sinon build.py s'arrête. Chaque ancienne adresse .html d'une page déplacée reçoit une page de redirection (outils/redirections.py la vérifie). « rubriques » : dossiers sans page source, servis par une page-liste générée (titre, intro, une carte par page du dossier). « indexer »: false garde une page-liste hors du plan du site (noindex) quand aucun lien du site n'y mène. « fusions » : pages retirées et fondues dans une autre ; leur ancienne adresse .html et leur ancien dossier renvoient vers « chemin/#ancre », et les liens du site vers elles sont réécrits. « libelles » : nom des dossiers dans le fil d'Ariane.",
+  "_lisez_moi": "Arborescence du site : adresse de chaque page source (src/<langue>/<fichier>.html), sans .html, en dossiers (build.py écrit chemin/index.html). Une page peut aussi donner sa place elle-même par une ligne « chemin: /jeux/valorant/ » dans son bloc de métadonnées. Sans entrée ni « chemin: », règles par défaut : fps-<jeu>.html → jeux/<jeu>/, reglage-<x>.html → guides/reglages/<x>/, page avec « crumb: guides » → guides/<nom>/ ; sinon build.py s'arrête. Chaque ancienne adresse .html d'une page déplacée reçoit une page de redirection (outils/redirections.py la vérifie). « rubriques » : dossiers sans page source, servis par une page-liste générée (titre, intro, une carte par page du dossier). « indexer »: false garde une page-liste hors du plan du site (noindex) quand aucun lien du site n'y mène. « cartes » (facultatif) : titre ou texte court de la carte d'une page, à la place de son h1 et de sa description ; « suite » (facultatif) : cartes en plus à la fin de la liste. « fusions » : pages retirées et fondues dans une autre ; leur ancienne adresse .html et leur ancien dossier renvoient vers « chemin/#ancre », et les liens du site vers elles sont réécrits. « libelles » : nom des dossiers dans le fil d'Ariane.",
   "fr": {
     "index.html": "",
     "404.html": "404.html",
@@ -76,9 +76,31 @@
     "en/help/faq/": "en/help/#questions"
   },
   "rubriques": {
-    "guides/reglages/": {"lang": "fr", "nav": "guides", "title": "Réglages Windows pour jouer : ce que vaut chacun", "h1": "Réglages Windows", "description": "HPET, mode MSI, plan d’alimentation, planification GPU, Game Bar… Ce que fait chaque réglage Windows pour le jeu, quand l’activer et quand ne pas y toucher.", "lead": "Un guide par réglage : ce qu’il fait vraiment, ce qu’on peut en attendre, et quand il vaut mieux ne pas y toucher."},
+    "guides/reglages/": {"lang": "fr", "nav": "guides", "title": "Réglages Windows pour jouer : ce que vaut chacun", "h1": "Réglages Windows", "description": "HPET, mode MSI, plan d’alimentation, planification GPU, Game Bar… Ce que fait chaque réglage Windows pour le jeu, quand l’activer et quand ne pas y toucher.", "lead": "Un guide par réglage : ce qu’il fait vraiment, ce qu’on peut en attendre, et quand il vaut mieux ne pas y toucher.",
+      "cartes": {
+        "guides/reglages/game-bar/": {"texte": "L’enregistrement en arrière-plan, à garder ou à couper."},
+        "guides/reglages/hpet/": {"texte": "Les mythes, les commandes et les risques."},
+        "guides/reglages/isolation-noyau/": {"texte": "Intégrité de la mémoire : le compromis sécurité et performance."},
+        "guides/reglages/mode-jeu/": {"texte": "Ce qu’il fait réellement, et les rares cas où le couper aide."},
+        "guides/reglages/mode-msi/": {"texte": "Les interruptions de la carte graphique, avec précaution."},
+        "guides/reglages/plan-alimentation/": {"texte": "Performances élevées, optimales : ce que ça change sur un PC fixe ou un portable."},
+        "guides/reglages/planification-gpu/": {"texte": "Ce que ça change, et quand c’est obligatoire."},
+        "guides/reglages/services-windows/": {"texte": "Ceux à faible risque, ceux à ne pas toucher, et pourquoi le gain est minime."},
+        "guides/reglages/timer-resolution/": {"texte": "Une horloge à 0,5 ms : ses vrais effets et ses limites."},
+        "guides/reglages/xmp-expo/": {"texte": "Faire tourner ta RAM à sa vraie vitesse, et vérifier qu’elle est stable."}
+      },
+      "suite": [
+        {"vers": "guides/", "titre": "Tous les guides", "texte": "FPS qui chutent, saccades, ping élevé, input lag : pars de ton problème."},
+        {"vers": "logiciel/securite/#methode", "titre": "Notre méthode", "texte": "Comment on choisit les réglages, ce qu’on mesure, ce qu’on ne promet jamais."}
+      ]},
     "legal/": {"lang": "fr", "indexer": false, "alt": "en/legal/", "title": "Informations légales", "h1": "Informations légales", "description": "Conditions générales d’utilisation, politique de confidentialité, mentions légales, remboursement et droit de rétractation de ClutchX.", "lead": "Les documents qui encadrent l’achat et l’utilisation de ClutchX."},
-    "en/software/": {"lang": "en", "indexer": false, "nav": "app", "title": "The ClutchX software", "h1": "The software", "description": "All about ClutchX: what it tunes, how it protects your PC, how it compares with other ways to optimize, and what is new.", "lead": "What ClutchX does, how it keeps every change undoable, and what is new."},
+    "en/software/": {"lang": "en", "indexer": false, "nav": "app", "title": "The ClutchX software", "h1": "The software", "description": "All about ClutchX: what it tunes, how it protects your PC, how it compares with other ways to optimize, and what is new.", "lead": "What ClutchX does, how it keeps every change undoable, and what is new.",
+      "cartes": {
+        "en/software/features/": {"titre": "Features"},
+        "en/software/security/": {"titre": "Security"},
+        "en/software/comparison/": {"titre": "Comparison"},
+        "en/software/changelog/": {"titre": "Changelog"}
+      }},
     "en/legal/": {"lang": "en", "indexer": false, "alt": "legal/", "title": "Legal information", "h1": "Legal information", "description": "ClutchX terms of use, privacy policy, legal notice, refunds and right of withdrawal.", "lead": "The documents that govern buying and using ClutchX."}
   },
   "libelles": {

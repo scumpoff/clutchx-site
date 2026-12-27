@@ -6,10 +6,18 @@
  * suppression du compte (mot de passe ressaisi juste avant, phrase tapée, vérifiés par le serveur).
  * La session ne vit que dans l'onglet (sessionStorage) ; aucune donnée n'est mise dans l'adresse.
  * Le jeton du lien de récupération arrive dans l'ancre (#recuperation=… / #recovery=…), jamais
- * envoyée au serveur du site ; elle est effacée dès sa lecture.
+ * envoyée au serveur du site ; elle est effacée dès sa lecture. Le jeton ne sert qu'à l'enregistrement du
+ * nouveau mot de passe : un antivirus de messagerie qui ouvre le lien ne le consomme pas.
  */
 (function () {
   'use strict';
+  /* Anti-cadre, comme l'admin (admin/garde.js) : GitHub Pages ne permet ni X-Frame-Options ni frame-ancestors.
+     Dans le cadre d'un autre site, la page se masque, tente d'en sortir et rien d'autre ne s'exécute. */
+  if (window.top !== window.self) {
+    document.documentElement.style.display = 'none';
+    try { window.top.location.replace(window.self.location.href); } catch (e) { /* cadre d'une autre origine : la page reste masquée */ }
+    return;
+  }
   var racine = document.querySelector('[data-compte]');
   if (!racine) return;
 
@@ -25,11 +33,16 @@
     identifiants: 'E-mail ou mot de passe incorrect.',
     non_confirme: 'Ton adresse n’est pas encore confirmée : saisis dans ClutchX le code reçu par e-mail.',
     trop: 'Trop de tentatives. Réessaie dans quelques minutes.',
+    rate_limited: 'Trop de demandes : réessaie dans une heure.',
+    attends: 'Attends une minute avant de redemander un code.',
+    envoi_charge: 'Ton code n’a pas pu partir : il y a beaucoup de demandes en ce moment. Réessaie dans quelques minutes.',
+    envoi_panne: 'Le code n’a pas pu être envoyé. Réessaie dans quelques minutes ; si ça dure, écris à support@clutchx.fr.',
     reseau: 'Impossible de joindre le serveur. Vérifie ta connexion et réessaie.',
     inconnu: 'Une erreur est survenue. Réessaie, ou écris au support.',
     code_invalide: 'Code incorrect ou expiré. Demande un nouveau code.',
     lien_invalide: 'Ce lien n’est plus valable. Demande un nouveau code ci-dessous.',
     mdp_faible: 'Au moins 10 caractères, avec au moins une lettre et un chiffre.',
+    mdp_fuite: 'Ce mot de passe figure dans des fuites connues : choisis-en un autre.',
     mdp_different: 'Les deux mots de passe ne sont pas identiques.',
     mdp_identique: 'Choisis un mot de passe différent de l’actuel.',
     mdp_actuel: 'Mot de passe actuel incorrect.',
@@ -50,7 +63,7 @@
     invalide: 'Licence désactivée (remboursement ou blocage). Écris au support si c’est une erreur.',
     liee: function (d) { return 'Liée à ton compte le ' + d; },
     restants: function (n, max) { return max === 1 ? 'Tu peux déplacer ta licence 1 fois par période de 12 mois.' : n + (n > 1 ? ' déplacements restants' : ' déplacement restant') + ' sur ' + max + ' par période de 12 mois.'; },
-    limite: function (max, d) { return (max === 1 ? 'Tu as déjà déplacé ta licence ces 12 derniers mois.' : 'Limite atteinte : ' + max + ' déplacements par période de 12 mois.') + ' Prochain déplacement possible le ' + d + '. Besoin d’aide ? Écris au support.'; },
+    limite: function (max, d) { return !max || !d ? 'Le déplacement n’est pas disponible pour le moment. Besoin d’aide ? Écris au support.' : (max === 1 ? 'Tu as déjà déplacé ta licence ces 12 derniers mois.' : 'Limite atteinte : ' + max + ' déplacements par période de 12 mois.') + ' Prochain déplacement possible le ' + d + '. Besoin d’aide ? Écris au support.'; },
     deplacer: 'Déplacer vers un nouveau PC',
     confirmer_texte: 'Le PC actuel repasse en mode non activé à sa prochaine vérification et ClutchX y annule ses réglages. Ensuite, ouvre ClutchX sur le nouveau PC et connecte-toi avec ce compte. Tu ne pourras plus déplacer ta licence pendant 12 mois.',
     confirmer: 'Confirmer le déplacement',
@@ -71,11 +84,16 @@
     identifiants: 'Wrong e-mail or password.',
     non_confirme: 'Your address is not confirmed yet: enter the code you received by e-mail in ClutchX.',
     trop: 'Too many attempts. Try again in a few minutes.',
+    rate_limited: 'Too many requests: try again in an hour.',
+    attends: 'Wait a minute before asking for another code.',
+    envoi_charge: 'Your code could not be sent: there are many requests right now. Try again in a few minutes.',
+    envoi_panne: 'The code could not be sent. Try again in a few minutes; if it keeps happening, write to support@clutchx.fr.',
     reseau: 'Cannot reach the server. Check your connection and try again.',
     inconnu: 'Something went wrong. Try again, or contact support.',
     code_invalide: 'Wrong or expired code. Ask for a new one.',
     lien_invalide: 'This link is no longer valid. Ask for a new code below.',
     mdp_faible: 'At least 10 characters, with at least one letter and one digit.',
+    mdp_fuite: 'This password appears in known data leaks: pick another one.',
     mdp_different: 'The two passwords do not match.',
     mdp_identique: 'Pick a password different from the current one.',
     mdp_actuel: 'Current password is wrong.',
@@ -96,7 +114,7 @@
     invalide: 'License disabled (refund or block). Contact support if this is a mistake.',
     liee: function (d) { return 'Linked to your account on ' + d; },
     restants: function (n, max) { return max === 1 ? 'You can move your license once per 12-month period.' : n + (n > 1 ? ' moves left' : ' move left') + ' out of ' + max + ' per 12-month period.'; },
-    limite: function (max, d) { return (max === 1 ? 'You already moved your license in the last 12 months.' : 'Limit reached: ' + max + ' moves per 12-month period.') + ' Next move possible on ' + d + '. Need help? Contact support.'; },
+    limite: function (max, d) { return !max || !d ? 'Moving is not available right now. Need help? Contact support.' : (max === 1 ? 'You already moved your license in the last 12 months.' : 'Limit reached: ' + max + ' moves per 12-month period.') + ' Next move possible on ' + d + '. Need help? Contact support.'; },
     deplacer: 'Move to a new PC',
     confirmer_texte: 'The current PC goes back to non-activated mode at its next check and ClutchX reverts its settings there. Then open ClutchX on the new PC and sign in with this account. You will not be able to move your license again for 12 months.',
     confirmer: 'Confirm the move',
@@ -129,6 +147,16 @@
     el.hidden = !texte;
     el.classList.toggle('err', !!erreur);
   }
+  // Erreur de saisie : le champ fautif est marqué et relié au message, jusqu'à la saisie suivante.
+  var numero = 0;
+  function faute(m, texte, champ) {
+    message(m, texte, true);
+    if (!m.id) m.id = 'compte-msg-' + (++numero);
+    champ.setAttribute('aria-invalid', 'true');
+    champ.setAttribute('aria-describedby', m.id);
+  }
+  function corrige(champ) { champ.removeAttribute('aria-invalid'); champ.removeAttribute('aria-describedby'); }
+  racine.addEventListener('input', function (ev) { corrige(ev.target); });
   function dateCourte(iso) {
     if (!iso) return '';
     var d = new Date(iso);
@@ -141,13 +169,21 @@
   function erreurAuth(r, corps) {
     var code = (corps && (corps.error_code || corps.error)) || '';
     var msg = ((corps && (corps.msg || corps.error_description || corps.message)) || '').toLowerCase();
+    // Même code pour deux cas : la minute d'attente entre deux codes (« you can only request this after 42 seconds »)
+    // et la limite d'envoi du projet entier, où le client n'y est pour rien.
+    if (msg.indexOf('only request this') >= 0) return T.attends;
+    if (code === 'over_email_send_rate_limit' || msg.indexOf('email rate limit') >= 0) return T.envoi_charge;
     if (r.status === 429 || /rate_limit/.test(code)) return T.trop;
+    if (r.status >= 500) return T.indispo;   // le serveur a répondu : la connexion du client marche
     if (code === 'invalid_credentials' || msg.indexOf('invalid login') >= 0) return T.identifiants;
     if (code === 'email_not_confirmed') return T.non_confirme;
     if (code === 'otp_expired' || code === 'otp_disabled' || msg.indexOf('expired') >= 0 || msg.indexOf('invalid') >= 0) return T.code_invalide;
-    if (code === 'weak_password') return T.mdp_faible;
+    if (code === 'weak_password') {
+      // « pwned » : mot de passe assez long, mais présent dans une fuite (protection de Supabase Auth).
+      var raisons = (corps.weak_password && corps.weak_password.reasons) || [];
+      return raisons.indexOf('pwned') >= 0 ? T.mdp_fuite : T.mdp_faible;
+    }
     if (code === 'same_password') return T.mdp_identique;
-    if (r.status >= 500) return T.reseau;
     return T.inconnu;
   }
 
@@ -200,7 +236,6 @@
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
           if (r.status === 401) { oublierSession(); throw Object.assign(new Error(T.session), { status: 401 }); }
-          if (r.status === 429) throw Object.assign(new Error(T.trop), { status: 429 });
           if (!r.ok) throw Object.assign(new Error(T[j.error] || T.indispo), { status: r.status, code: j.error, prochain: j.prochain });
           return j;
         });
@@ -219,8 +254,8 @@
     ev.preventDefault();
     var email = fConnexion.email.value.trim(), mdp = fConnexion.password.value;
     var m = $('[data-msg]', fConnexion);
-    if (!emailValide(email)) { message(m, T.email_invalide, true); return; }
-    if (!mdp) { message(m, T.identifiants, true); return; }
+    if (!emailValide(email)) { faute(m, T.email_invalide, fConnexion.email); return; }
+    if (!mdp) { faute(m, T.mdp_requis, fConnexion.password); return; }
     message(m, ''); occupe(fConnexion, true);
     auth('/token?grant_type=password', { email: email, password: mdp }).then(function (j) {
       garderSession(j, email);
@@ -237,53 +272,83 @@
       var cible = b.getAttribute('data-aller');
       if (cible === 'oubli' && fConnexion.email.value) fOubli.email.value = fConnexion.email.value.trim();
       racine.querySelectorAll('[data-msg]').forEach(function (m) { message(m, ''); });
+      racine.querySelectorAll('[aria-invalid]').forEach(corrige);
       vue(cible);
     });
   });
   fOubli.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var email = fOubli.email.value.trim(), m = $('[data-msg]', fOubli);
-    if (!emailValide(email)) { message(m, T.email_invalide, true); return; }
+    if (!emailValide(email)) { faute(m, T.email_invalide, fOubli.email); return; }
     message(m, ''); occupe(fOubli, true);
-    auth('/recover', { email: email }).then(function () {
+    // Page anglaise : son adresse accompagne la demande, l'e-mail part alors en anglais (server/supabase/templates/generer.ts).
+    auth('/recover' + (fr ? '' : '?redirect_to=' + encodeURIComponent('https://clutchx.fr/en/account/')), { email: email }).then(function () {
       fCode.setAttribute('data-email', email);
       vue('code');
       message($('[data-msg]', fCode), T.code_envoye, false);
-    }, function (e) { message(m, e.message, true); }).then(function () { occupe(fOubli, false); });
+    }, function (e) { message(m, e.status >= 500 ? T.envoi_panne : e.message, true); }).then(function () { occupe(fOubli, false); });
   });
   fCode.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var email = fCode.getAttribute('data-email') || '', code = fCode.code.value.replace(/\D/g, '');
     var mdp = fCode.password.value, m = $('[data-msg]', fCode);
-    if (code.length !== 6) { message(m, T.code_forme, true); return; }
-    if (!mdpValide(mdp)) { message(m, T.mdp_faible, true); return; }
+    var accepte = false;
+    if (code.length !== 6) { faute(m, T.code_forme, fCode.code); return; }
+    if (!mdpValide(mdp)) { faute(m, T.mdp_faible, fCode.password); return; }
     message(m, ''); occupe(fCode, true);
     auth('/verify', { type: 'recovery', email: email, token: code }).then(function (j) {
       garderSession(j, email);
+      accepte = true;
       return auth('/user', { password: mdp }, session.at, 'PUT');
     }).then(function () {
       fCode.reset();
       ouvrirEspace(T.mdp_change);
-    }, function (e) { message(m, e.message, true); }).then(function () { occupe(fCode, false); });
+    }, function (e) {
+      if (!accepte) { message(m, e.message, true); return; }
+      // Le code ne sert qu'une fois : la session est ouverte, il ne reste qu'à choisir un autre mot de passe.
+      fCode.reset();
+      if (sessionPerdue(e)) return;
+      vue('nouveau');
+      message($('[data-msg]', fNouveau), e.message, true);
+    }).then(function () { occupe(fCode, false); });
   });
 
   // ── Lien de récupération reçu par e-mail (#recuperation=… ou #recovery=…) ──
   var fNouveau = $('[data-form="nouveau"]');
+  var jetonLien = '';   // jeton du lien, tant qu'il n'a pas servi
   fNouveau.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var mdp = fNouveau.password.value, conf = fNouveau.confirm.value, m = $('[data-msg]', fNouveau);
-    if (!mdpValide(mdp)) { message(m, T.mdp_faible, true); return; }
-    if (mdp !== conf) { message(m, T.mdp_different, true); return; }
+    if (!mdpValide(mdp)) { faute(m, T.mdp_faible, fNouveau.password); return; }
+    if (mdp !== conf) { faute(m, T.mdp_different, fNouveau.confirm); return; }
     message(m, ''); occupe(fNouveau, true);
-    jetonValide().then(function (jeton) { return auth('/user', { password: mdp }, jeton, 'PUT'); }).then(function () {
+    var refuse = false;
+    (jetonLien ? auth('/verify', { type: 'recovery', token_hash: jetonLien }).then(function (j) {
+      jetonLien = '';
+      oublierSession();
+      garderSession(j, '');
+    }, function (e) {
+      // Lien expiré ou déjà utilisé. Coupure ou serveur en panne : le lien est gardé pour un nouvel essai.
+      refuse = e.status >= 400 && e.status < 500 && e.status !== 429;
+      throw e;
+    }) : Promise.resolve()).then(jetonValide).then(function (jeton) { return auth('/user', { password: mdp }, jeton, 'PUT'); }).then(function () {
       fNouveau.reset();
       ouvrirEspace(T.mdp_change);
-    }, function (e) { if (!sessionPerdue(e)) message(m, e.message, true); }).then(function () { occupe(fNouveau, false); });
+    }, function (e) {
+      if (refuse) {
+        jetonLien = '';
+        fNouveau.reset();
+        vue('oubli');
+        message($('[data-msg]', fOubli), T.lien_invalide, true);
+      } else if (!sessionPerdue(e)) message(m, e.message, true);
+    }).then(function () { occupe(fNouveau, false); });
   });
 
   // ── Espace : licences ──
   var liste = $('[data-licences]');
   var msgEspace = $('[data-vue="espace"] [data-msg="espace"]');
+  // Licence sur aucun PC : sans compte, seule la clé permet de la reprendre. On le dit avant la suppression.
+  var supprLibre = $('[data-suppr-libre]');
 
   function el(tag, cls, texte) {
     var e = document.createElement(tag);
@@ -371,6 +436,7 @@
     appelCompte({ action: 'etat' }).then(function (j) {
       liste.textContent = '';
       var l = (j && j.licences) || [];
+      if (supprLibre) supprLibre.hidden = !l.some(function (x) { return x.statut === 'active' && !x.pc; });
       if (!l.length) { liste.appendChild(el('p', 'muted', T.aucune)); return; }
       l.forEach(function (x) { liste.appendChild(carteLicence(x)); });
     }, function (e) {
@@ -390,8 +456,8 @@
   fChanger.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var ancien = fChanger.current.value, mdp = fChanger.password.value, m = $('[data-msg]', fChanger);
-    if (!mdpValide(mdp)) { message(m, T.mdp_faible, true); return; }
-    if (mdp === ancien) { message(m, T.mdp_identique, true); return; }
+    if (!mdpValide(mdp)) { faute(m, T.mdp_faible, fChanger.password); return; }
+    if (mdp === ancien) { faute(m, T.mdp_identique, fChanger.password); return; }
     if (!session) { sessionPerdue({ status: 401 }); return; }
     var email = session.email;
     message(m, ''); occupe(fChanger, true);
@@ -421,8 +487,8 @@
     ev.preventDefault();
     var mdp = fSupprimer.password.value, m = $('[data-msg]', fSupprimer);
     var phrase = fSupprimer.confirmation.value.replace(/\s+/g, ' ').trim().toUpperCase();
-    if (!mdp) { message(m, T.mdp_requis, true); return; }
-    if (phrase !== T.phrase) { message(m, T.phrase_fausse, true); return; }
+    if (!mdp) { faute(m, T.mdp_requis, fSupprimer.password); return; }
+    if (phrase !== T.phrase) { faute(m, T.phrase_fausse, fSupprimer.confirmation); return; }
     if (!session) { sessionPerdue({ status: 401 }); return; }
     var email = session.email;
     message(m, ''); occupe(fSupprimer, true);
@@ -452,14 +518,8 @@
   var ancre = location.hash.match(/^#(?:recuperation|recovery)=([A-Za-z0-9_-]{10,200})$/);
   if (ancre) {
     history.replaceState(null, '', location.pathname + location.search);
-    vue('chargement');
-    auth('/verify', { type: 'recovery', token_hash: ancre[1] }).then(function (j) {
-      garderSession(j, '');
-      vue('nouveau');
-    }, function () {
-      vue('oubli');
-      message($('[data-msg]', fOubli), T.lien_invalide, true);
-    });
+    jetonLien = ancre[1];
+    vue('nouveau');
   } else if (session) {
     ouvrirEspace();
   } else {

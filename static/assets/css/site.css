@@ -201,6 +201,19 @@ a.card .more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;colo
 .prose th,.prose td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--ln)}
 .prose th{color:var(--ink);font-weight:650;background:var(--s2)}
 .prose .tbl{overflow-x:auto}
+/* Téléphone : un tableau de texte (.fiches) se lit en fiches, une par ligne, le nom de la colonne (data-col, posé par
+   build.py) au-dessus de chaque valeur. Sinon les dernières colonnes sortent de l'écran sans que rien ne le dise. */
+@media (max-width:640px){
+  .prose .fiches{position:relative}
+  .prose .fiches :is(table,tbody,tr,td){display:block}
+  .prose .fiches thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .prose .fiches tr{padding:14px 12px;border-bottom:1px solid var(--ln)}
+  .prose .fiches tbody tr:last-child{border-bottom:0}
+  .prose .fiches td{padding:0;border:0}
+  .prose .fiches td:first-child{color:var(--ink)}
+  .prose .fiches td+td{margin-top:10px}
+  .prose .fiches td+td::before{content:attr(data-col);content:attr(data-col) / "";display:block;font-size:13px;font-weight:600;color:var(--ink3)}
+}
 .prose dl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:0;margin:0 0 1.4em}
 .prose dt,.prose dd{padding:11px 0;border-bottom:1px solid var(--ln);margin:0}
 .prose dt{color:var(--ink);font-weight:600;padding-right:16px}
@@ -426,6 +439,7 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 a.card .go{position:absolute;right:18px;top:20px;color:var(--ink3);transition:transform .25s,color .25s}
 a.card .go .i{width:16px;height:16px;transform:rotate(-45deg)}
 a.card:hover .go{color:var(--ink);transform:translate(2px,-2px)}
+a.card .go~h2{padding-right:28px}   /* place de la flèche */
 
 /* ── Comparatif ── */
 .cmp-wrap{background:var(--s2);clip-path:var(--cut16);padding:8px clamp(8px,1.6vw,20px)}
@@ -514,6 +528,11 @@ a.card:hover .go{color:var(--ink);transform:translate(2px,-2px)}
 .crumbs a{color:var(--ink2);text-decoration:none}
 .crumbs a:hover{color:#fff;text-decoration:underline}
 .crumbs li[aria-current]{color:var(--ink3);max-width:46ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Téléphone : le grand titre, juste dessous, dit déjà le nom de la page. Le fil tient sur une ligne ; les lecteurs d'écran le lisent en entier */
+@media (max-width:640px){
+  .crumbs{padding-bottom:14px}
+  .crumbs li:nth-child(n+3)[aria-current]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 .crumbs+.page-hero{padding-top:clamp(24px,4vw,48px)}
 .prose .faq details{margin-bottom:10px}
 .prose .faq summary{color:var(--ink)}
@@ -674,7 +693,7 @@ a.card:hover .go{color:var(--ink)}
 .faq h3.h3{padding:22px 0 6px}
 .faq details{background:none;clip-path:none;margin:0;border-bottom:1px solid var(--ln)}
 .faq summary{padding:22px 0;font-weight:500;font-size:17.5px;letter-spacing:-.01em}
-.faq summary::after{border-color:var(--ink2);border-width:0 1.6px 1.6px 0}
+.faq summary::after{border-color:var(--ink2);border-width:0 1.6px 1.6px 0;margin-right:5px}
 .faq .ans{padding:0 0 22px;max-width:46em}
 .faq>p{margin-top:22px}
 .prose .faq details{margin-bottom:0}
@@ -821,6 +840,7 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 .champ{display:block;margin:0 0 16px}
 .champ span{display:block;margin-bottom:6px;font-weight:600;font-size:14.5px;color:var(--ink2)}
 .champ input{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;background:var(--s2);color:var(--ink);border:1px solid var(--ln2);font:400 16px var(--f);clip-path:var(--cut5);transition:border-color .15s}
+.champ input[aria-invalid=true]{border-color:var(--bad)}
 .champ input:focus{outline:none;border-color:var(--ink)}
 .compte-msg{margin:0 0 16px;padding:12px 14px;background:var(--s2);color:var(--ink);font-size:15px;box-shadow:inset 3px 0 0 var(--ink3)}
 .compte-msg.err{box-shadow:inset 3px 0 0 var(--bad)}
@@ -842,7 +862,7 @@ ol.how>li:last-child::before{background:var(--ink);color:var(--bg)}
 @media (max-width:640px){.licence-act{margin-left:0}}
 
 /* ═══ Jeux (planches V2 validées le 16/12/2026) : bande « Tu joues à quoi ? », collage du héros, fonds de rubriques,
-   traits de lumière, page « Par jeu ». Logos et visuels : site/media/jeux (voir MARQUES.md), affichés seulement
+   traits de lumière, page « Par jeu ». Logos et visuels : site/media/jeux (voir docs/site/MARQUES.md), affichés seulement
    si config.json › visuels_officiels vaut true. Logos jamais recolorés ni déformés ; visuels Epic seulement assombris. */
 
 /* ── Bande de jeux, sous l'accroche ── */
@@ -1239,7 +1259,7 @@ body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opa
   .gx-bas b{font-size:15px}
   .gx-bas small{font-size:12.5px;color:var(--ink3)}
   .gx-bas .btn{min-height:44px;padding:0 18px;flex:none}
-  body{padding-bottom:72px}
+  body:not(.sans-barre){padding-bottom:72px}
   .stick{display:none!important}
 }
 @media print{.gx-bas,.gx-prog{display:none}}

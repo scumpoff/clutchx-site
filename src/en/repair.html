@@ -1,6 +1,6 @@
 <!--
 title: Repair guide
-description: A setting causes trouble after ClutchX? Undo from the History, go back to a Windows restore point, fix a PC that no longer boots, reset the BIOS to defaults.
+description: Something wrong after changing a setting? Undo from the History, go back to a Windows restore point, fix a PC that no longer boots, reset the BIOS to defaults.
 nav: support
 alt: reparation.html
 css: motion, pages-aide
@@ -12,7 +12,7 @@ js: motion
   <div class="wrap">
     <a class="v3-k" href="faq.html">Help</a>
     <h1 id="t-h" data-titre="nu">Repair guide</h1>
-    <p class="a3-lead">Something is wrong since a setting? Don’t panic: everything ClutchX changes can be put back. Follow the steps in order, from simplest to most advanced.</p>
+    <p class="a3-lead">Something wrong after changing a setting? Don’t panic: everything ClutchX changes can be put back. Follow the steps in order, from simplest to most advanced.</p>
   </div>
 </section>
 
@@ -20,8 +20,8 @@ js: motion
   <div class="wrap">
     <div class="band">
       <span class="kicker">{{icon:wrench}} Repair kit</span>
-      <h2 class="h2">ClutchX won’t open? The kit does all this for you</h2>
-      <p>ClutchX-Reparation.exe is a small separate tool that works even when ClutchX no longer starts or has been uninstalled. It restores the original settings, opens Windows System Restore, repairs the installation and prepares a report for support. The steps below still work if you’d rather do it by hand.</p>
+      <h2 class="h2">ClutchX won’t open? Get the repair kit</h2>
+      <p>ClutchX-Reparation.exe is a small separate tool that works even when ClutchX no longer starts or has been uninstalled. It restores the original settings, opens Windows System Restore, repairs the installation and prepares a report for support. The steps below still work if you’d rather do it by hand. If Windows no longer starts, go to part 3.</p>
       <div class="btns"><a class="btn dark" href="repair-kit.html">{{icon:wrench}} See the repair kit</a></div>
     </div>
   </div>
@@ -42,12 +42,12 @@ js: motion
     <h2 class="rv">1. Undo from ClutchX</h2>
     <div>
       <ol>
-        <li>Open <span class="ui">History</span> in the left menu.</li>
-        <li>Find the change made just before the problem (actions are grouped by day) and click <span class="ui">Undo</span>.</li>
-        <li>If you don’t know which one is at fault, use <span class="ui">Remove all</span>: every tweak, including failed ones and graphics card tweaks, returns to its original value.</li>
+        <li>Open <span class="ui" lang="fr">Historique</span> (History) in the left menu.</li>
+        <li>Find the change made just before the problem (actions are grouped by day) and click <span class="ui" lang="fr">Annuler</span> (Undo).</li>
+        <li>If you don’t know which one is at fault, use <span class="ui" lang="fr">Tout remettre</span> (Put everything back): every setting, including failed ones and graphics card settings, returns to its original value.</li>
         <li>Restart the PC if ClutchX asks you to.</li>
       </ol>
-      <p>An active pack can also be turned off from the Packs page. DNS, services and Windows features return exactly to their previous state.</p>
+      <p>An applied pack can also be removed from <span class="ui" lang="fr">Optimiser › Packs</span> (Optimize › Packs). DNS, services and Windows features return exactly to their previous state.</p>
     </div>
 
     <h2 class="rv">2. Go back to a Windows restore point</h2>
@@ -60,21 +60,24 @@ js: motion
         <li>The PC restarts and applies the restore. Don’t turn it off during the operation.</li>
       </ol>
       <p class="small">Shortcut: Windows key + R, type <code>rstrui</code>, Enter.</p>
+      <p>No restore point in the list? Use <span class="ui" lang="fr">Tout remettre comme avant</span> (Put everything back) in the <a href="repair-kit.html">repair kit</a>.</p>
     </div>
 
     <h2 class="rv">3. The PC no longer boots normally</h2>
     <div>
       <p>Windows opens its recovery environment after two or three failed boots. You can also force it: turn the PC on, and as soon as the logo appears, hold the power button to turn it off. Do it twice more; on the third boot, the “Automatic Repair” screen appears.</p>
+      <div class="callout warn"><strong>Windows asks for a recovery key?</strong><p>Your drive is encrypted with BitLocker: your files are not lost. From a phone, find this 48-digit key at <a href="https://aka.ms/myrecoverykey" rel="noopener">aka.ms/myrecoverykey</a>, with your Microsoft account. It may also be on the sheet printed when encryption was turned on, or with the PC’s administrator (school, company).</p></div>
       <ol>
         <li>Click <span class="ui">Advanced options</span>, then <span class="ui">Troubleshoot</span> › <span class="ui">Advanced options</span>.</li>
         <li>Choose <span class="ui">System Restore</span> and the point created just before the problem.</li>
-        <li>If no point fits, try <span class="ui">Startup Settings</span> › <span class="ui">Enable Safe Mode</span>: from Safe Mode, open ClutchX and use <span class="ui">History › Remove all</span>.</li>
+        <li>If no point fits, try <span class="ui">Startup Settings</span> › <span class="ui">Enable Safe Mode</span>: from Safe Mode, open ClutchX and use <span class="ui" lang="fr">Historique › Tout remettre</span> (History › Put everything back). If it won’t open, try the <a href="repair-kit.html">repair kit</a> › <span class="ui" lang="fr">Tout remettre comme avant</span> (Put everything back), downloaded on another PC to a USB stick. In this mode, Windows may refuse to create the restore point: the kit then offers to continue without it.</li>
       </ol>
     </div>
 
     <h2 class="rv">4. After a BIOS setting</h2>
     <div>
       <div class="callout warn"><strong>The PC powers on but shows nothing, or keeps restarting?</strong><p>Most motherboards’ BIOS returns to safe settings on its own after several failed boots. Give it two or three tries.</p></div>
+      <p>Before you reset the BIOS to defaults, make sure you have your BitLocker recovery key (part 3): if your drive is encrypted, Windows may ask for it at the next start.</p>
       <ol>
         <li>If the PC reaches the BIOS screen (<kbd>Del</kbd>, <kbd>F2</kbd> or <kbd>F10</kbd> at boot depending on the brand), choose <span class="ui">Load Optimized Defaults</span> or the equivalent (often <kbd>F5</kbd> or <kbd>F9</kbd>), then save and exit.</li>
         <li>If it doesn’t get there, reset the BIOS (“Clear CMOS”): button or jumper on the motherboard, or remove the battery for a few minutes with the PC unplugged. The exact method is in your motherboard manual.</li>
@@ -85,7 +88,7 @@ js: motion
 
     <h2 class="rv">5. Still stuck</h2>
     <div>
-      <p>Write to <a href="support.html">support</a> describing what you did, which level of this guide you reached, and what is displayed. If Windows starts, attach the diagnostic report from the <a href="repair-kit.html">repair kit</a>: it saves a lot of time. We’ll help you out.</p>
+      <p>Write to <a href="support.html">support</a> describing what you did, which part of this guide you reached, and what is displayed. If Windows starts, attach the diagnostic report from the <a href="repair-kit.html">repair kit</a>: it saves a lot of time. We’ll help you out.</p>
     </div>
   </div>
 </section>

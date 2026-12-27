@@ -424,7 +424,7 @@ Le fil se remplit avec la lecture (`--mx-v`), l’étape *i* s’allume (`.mx-vu
 </nav>
 ```
 
-Le lien de la section au milieu de l’écran reçoit `.mx-on` et `aria-current`. `.mx-som` : colonne collante (`--mx-som-haut`, 80 px par défaut) ; sous 900 px, rangée collante qui défile seule jusqu’au lien actif (`--mx-som-haut-tel`, 56 px). `data-sommaire` marche aussi sur les pastilles du menu.
+Le lien de la section lue (le dernier titre arrivé en haut de l’écran, là où un lien du sommaire le pose) reçoit `.mx-on` et `aria-current`. `.mx-som` : colonne collante (`--mx-som-haut`, 80 px par défaut) ; sous 900 px, rangée collante qui défile seule jusqu’au lien actif (`--mx-som-haut-tel`, 56 px). `data-sommaire` marche aussi sur les pastilles du menu.
 
 ### N7 · Jauge linéaire
 

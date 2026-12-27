@@ -64,13 +64,18 @@ html.mx-pret [data-onglets] .cx-tab-nom{position:absolute;width:1px;height:1px;o
 .cx-reglage>div{display:grid;gap:8px;justify-items:start}
 .cx-reglage b{font-size:15px}
 .cx-ch .mx-ex{position:absolute;top:22px;right:22px}
+/* côte à côte : titres, blocs du milieu et textes partagent les mêmes lignes d’une carte à l’autre */
+@media (min-width:821px){
+  .cx-ch{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  .cx-ch p{margin-top:0}
+}
 
 /* tableau côte à côte */
 .cx-table{overflow-x:auto}
 .cx-table table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14.5px}
 .cx-table th,.cx-table td{text-align:left;vertical-align:top;padding:16px 18px;line-height:1.5}
 .cx-table thead th{font-size:13px;font-weight:600;color:var(--mx-ink3);padding-top:0;padding-bottom:6px}
-.cx-table thead th.cx-col-x{color:var(--mx-red)}
+.cx-table thead th.cx-col-x{color:#E8374F}
 .cx-table tbody th{font-weight:700;color:var(--mx-ink);width:22%;background:var(--mx-c)}
 .cx-table tbody td{color:var(--mx-ink2);background:var(--mx-c)}
 .cx-table tbody td.cx-col-x{color:var(--mx-ink);background:linear-gradient(90deg,rgba(200,16,46,.12),rgba(200,16,46,.05));box-shadow:inset 2px 0 0 var(--mx-red)}

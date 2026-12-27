@@ -20,8 +20,8 @@ js: motion
   <div class="wrap">
     <div class="band">
       <span class="kicker">{{icon:wrench}} Kit de réparation</span>
-      <h2 class="h2">ClutchX ne s’ouvre plus ? Le kit fait tout ça pour toi</h2>
-      <p>ClutchX-Reparation.exe est un petit outil à part, qui marche même quand ClutchX ne démarre plus ou a été désinstallé. Il remet les réglages d’origine, ouvre la restauration de Windows, répare l’installation et prépare un rapport pour le support. Les étapes ci-dessous restent valables si tu préfères faire à la main.</p>
+      <h2 class="h2">ClutchX ne s’ouvre plus ? Prends le kit de réparation</h2>
+      <p>ClutchX-Reparation.exe est un petit outil à part, qui marche même quand ClutchX ne démarre plus ou a été désinstallé. Il remet les réglages d’origine, ouvre la restauration de Windows, répare l’installation et prépare un rapport pour le support. Les étapes ci-dessous restent valables si tu préfères faire à la main. Si Windows ne démarre plus, va à la partie 3.</p>
       <div class="btns"><a class="btn dark" href="kit-reparation.html">{{icon:wrench}} Voir le kit de réparation</a></div>
     </div>
   </div>
@@ -44,10 +44,10 @@ js: motion
       <ol>
         <li>Ouvre <span class="ui">Historique</span> dans le menu de gauche.</li>
         <li>Repère le changement fait juste avant le problème (les actions sont classées par jour) et clique sur <span class="ui">Annuler</span>.</li>
-        <li>Si tu ne sais pas lequel est en cause, utilise <span class="ui">Tout retirer</span> : tous les réglages, y compris ceux en échec et ceux de la carte graphique, reviennent à leur valeur d’origine.</li>
+        <li>Si tu ne sais pas lequel est en cause, utilise <span class="ui">Tout remettre</span> : tous les réglages, y compris ceux en échec et ceux de la carte graphique, reviennent à leur valeur d’origine.</li>
         <li>Redémarre le PC si ClutchX te le demande.</li>
       </ol>
-      <p>Un pack activé se désactive aussi depuis l’Accueil. Le DNS, les services et les fonctionnalités Windows reviennent exactement à leur état d’avant.</p>
+      <p>Un pack posé se retire aussi depuis <span class="ui">Optimiser › Packs</span>. Le DNS, les services et les fonctionnalités Windows reviennent exactement à leur état d’avant.</p>
     </div>
 
     <h2 class="rv">2. Revenir à un point de restauration Windows</h2>
@@ -60,21 +60,24 @@ js: motion
         <li>Le PC redémarre et applique la restauration. Ne l’éteins pas pendant l’opération.</li>
       </ol>
       <p class="small">Raccourci : touche Windows + R, tape <code>rstrui</code>, Entrée.</p>
+      <p>Aucun point dans la liste ? Utilise <span class="ui">Tout remettre comme avant</span> dans le <a href="kit-reparation.html">kit de réparation</a>.</p>
     </div>
 
     <h2 class="rv">3. Le PC ne démarre plus normalement</h2>
     <div>
       <p>Windows ouvre son environnement de récupération après deux ou trois démarrages ratés. Tu peux aussi le forcer : allume le PC, et dès que le logo apparaît, coupe-le en restant appuyé sur le bouton d’alimentation. Recommence deux fois ; au troisième démarrage, l’écran « Réparation automatique » s’affiche.</p>
+      <div class="callout warn"><strong>Windows te demande une clé de récupération ?</strong><p>Ton disque est chiffré par BitLocker : tes fichiers ne sont pas perdus. Depuis un téléphone, retrouve cette clé de 48 chiffres sur <a href="https://aka.ms/myrecoverykey" rel="noopener">aka.ms/myrecoverykey</a>, avec ton compte Microsoft. Elle peut aussi être sur la feuille imprimée à l’activation, ou chez l’administrateur du PC (école, entreprise).</p></div>
       <ol>
         <li>Clique sur <span class="ui">Options avancées</span>, puis <span class="ui">Dépannage</span> › <span class="ui">Options avancées</span>.</li>
         <li>Choisis <span class="ui">Restauration du système</span> et le point créé juste avant le problème.</li>
-        <li>Si aucun point ne convient, essaie <span class="ui">Paramètres</span> › <span class="ui">Activer le mode sans échec</span> : depuis le mode sans échec, ouvre ClutchX et utilise <span class="ui">Historique › Tout retirer</span>.</li>
+        <li>Si aucun point ne convient, essaie <span class="ui">Paramètres</span> › <span class="ui">Activer le mode sans échec</span> : depuis le mode sans échec, ouvre ClutchX et utilise <span class="ui">Historique › Tout remettre</span>. S’il ne s’ouvre pas, essaie le <a href="kit-reparation.html">kit de réparation</a> › <span class="ui">Tout remettre comme avant</span>, téléchargé depuis un autre PC sur une clé USB. Dans ce mode, Windows peut refuser le point de restauration : le kit te propose alors de continuer sans.</li>
       </ol>
     </div>
 
     <h2 class="rv">4. Après un réglage du BIOS</h2>
     <div>
       <div class="callout warn"><strong>Le PC s’allume mais n’affiche rien, ou redémarre en boucle ?</strong><p>Le BIOS de la plupart des cartes mères revient de lui-même aux réglages sûrs après plusieurs échecs de démarrage. Laisse-lui deux ou trois essais.</p></div>
+      <p>Avant de remettre le BIOS par défaut, assure-toi d’avoir ta clé de récupération BitLocker (partie 3) : si ton disque est chiffré, Windows peut la demander au démarrage suivant.</p>
       <ol>
         <li>Si le PC atteint l’écran du BIOS (touche <kbd>Suppr</kbd>, <kbd>F2</kbd> ou <kbd>F10</kbd> au démarrage selon la marque), choisis <span class="ui">Load Optimized Defaults</span> ou l’équivalent (souvent <kbd>F5</kbd> ou <kbd>F9</kbd>), puis enregistre et quitte.</li>
         <li>S’il n’y arrive pas, réinitialise le BIOS (« Clear CMOS ») : bouton ou cavalier sur la carte mère, ou pile retirée quelques minutes, PC débranché. La méthode exacte est dans le manuel de ta carte mère.</li>
@@ -85,7 +88,7 @@ js: motion
 
     <h2 class="rv">5. Toujours bloqué</h2>
     <div>
-      <p>Écris au <a href="support.html">support</a> en indiquant ce que tu as fait, à quel niveau de ce guide tu es arrivé, et ce qui s’affiche. Si Windows démarre, joins le rapport de diagnostic du <a href="kit-reparation.html">kit de réparation</a> : on gagne beaucoup de temps. On t’aide à t’en sortir.</p>
+      <p>Écris au <a href="support.html">support</a> en indiquant ce que tu as fait, à quelle partie de ce guide tu es arrivé, et ce qui s’affiche. Si Windows démarre, joins le rapport de diagnostic du <a href="kit-reparation.html">kit de réparation</a> : on gagne beaucoup de temps. On t’aide à t’en sortir.</p>
     </div>
   </div>
 </section>

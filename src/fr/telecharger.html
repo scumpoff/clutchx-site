@@ -12,7 +12,7 @@ js: motion
     <div>
       <span class="tx-k" data-apparition>Télécharger</span>
       <h1 id="t-dl" data-titre>ClutchX <em>pour Windows.</em></h1>
-      <p class="tx-lead" data-apparition data-delai="300">L’installeur officiel est servi par ce site et signé avec le certificat de ClutchX : comme il n’est pas encore délivré par une autorité reconnue par Windows, SmartScreen affiche « Éditeur inconnu ». Il te faut une clé de licence pour l’activer : si tu n’en as pas encore, <a href="prix.html">achète ClutchX</a>.</p>
+      <p class="tx-lead" data-apparition data-delai="300">L’installeur officiel est servi par ce site et signé avec notre propre certificat, que Windows ne connaît pas : SmartScreen affiche « Éditeur inconnu ». Il te faut une clé de licence pour l’activer<!--si vente_ouverte--> : si tu n’en as pas encore, <a href="prix.html">achète ClutchX</a>.<!--sinon-->. Les clés seront en vente à la sortie : <a href="prix.html#attente">laisse ton e-mail</a>.<!--fin--></p>
       <ul class="tx-pts" data-cascade="90" data-delai="400">
         <li>Windows 10 et 11, 64 bits</li>
         <li>Installeur MSI officiel, servi par ce site</li>
@@ -22,13 +22,14 @@ js: motion
 
     <div class="mx-carte tx-dl" data-release="{{r}}telechargement/infos.json" data-apparition="coupe" data-delai="250">
       <div class="tx-dl-tete"><span class="mx-tl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><div><h2>ClutchX pour Windows</h2><p>Windows 10 et 11, 64 bits · fichier <code>ClutchX-Setup.msi</code></p></div></div>
-      <a class="mx-btn mx-pri mx-gd tx-bouton" data-download href="{{r}}telechargement/ClutchX-Setup.msi">Télécharger l’installeur</a>
+      <a class="mx-btn mx-pri mx-gd tx-bouton" data-download<!--si vente_ouverte--> href="{{r}}telechargement/ClutchX-Setup.msi"<!--sinon--> aria-disabled="true"<!--fin-->>Télécharger l’installeur</a>
       <div class="dl-state tx-etat" aria-live="polite">
+        <p data-msg="tel"><strong>Ouvre cette page sur ton PC :</strong> l’installeur ne marche que sous Windows.</p>
         <p data-msg="wait">Recherche de la dernière version…</p>
-        <p data-msg="nojs">Dernière version : {{version_actuelle}}. Le bouton télécharge toujours la dernière version publiée.</p>
+        <p data-msg="nojs"><!--si vente_ouverte-->Dernière version : {{version_actuelle}}. Le bouton télécharge toujours la dernière version publiée.<!--sinon--><strong>La première version publique est en préparation.</strong> La sortie sera annoncée sur le <a href="{{discord_url}}" rel="noopener">Discord</a> ; la <a href="prix.html#attente">liste d’attente</a> demande JavaScript.<!--fin--></p>
         <p data-msg="ok">Version <b data-f="version"></b> · publiée le <b data-f="date"></b> · <b data-f="size"></b><br>Empreinte SHA-256 : <code class="sha" data-f="sha"></code></p>
         <p data-msg="none"><strong>La première version publique est en préparation.</strong> <a href="prix.html#attente">Laisse ton e-mail</a>, on te prévient à la sortie. Tu peux aussi suivre le <a href="{{discord_url}}" rel="noopener">Discord</a>.</p>
-        <p data-msg="error">Impossible de lire la version en ce moment ; le bouton reste valable. L’historique est sur la page <a href="{{fr:nouveautes.html}}">Nouveautés</a>.</p>
+        <p data-msg="error"><!--si vente_ouverte-->Impossible de lire la version en ce moment ; le bouton reste valable.<!--sinon-->Impossible de lire la version en ce moment. Recharge la page dans un moment.<!--fin--> L’historique est sur la page <a href="{{fr:nouveautes.html}}">Nouveautés</a>.</p>
       </div>
       <p class="tx-source">Source officielle : cette page uniquement. Ne télécharge jamais ClutchX ailleurs : seule cette page sert l’installeur officiel, et l’app vérifie elle-même chaque mise à jour.</p>
     </div>
@@ -44,10 +45,10 @@ js: motion
     <div class="tx-deux">
       <div class="mx-rail tx-rail" data-rail>
         <span class="mx-rail-fil" aria-hidden="true"><i></i></span>
-        <div data-rail-etape><span class="mx-rail-n">1</span><div><h3>Ouvre l’installeur</h3><p>Ouvre <code>ClutchX-Setup.msi</code> et accepte la demande d’autorisation de Windows (ClutchX s’installe pour tous les comptes, dans <code>C:\Program Files\ClutchX</code>).</p></div></div>
-        <div data-rail-etape><span class="mx-rail-n">2</span><div><h3>Passe SmartScreen</h3><p>Si Windows SmartScreen affiche « Windows a protégé votre ordinateur », clique sur <span class="tx-ui">Informations complémentaires</span> puis <span class="tx-ui">Exécuter quand même</span>. Ce message apparaît pour les logiciels récents encore peu téléchargés ; il ne désactive rien.</p></div></div>
+        <div data-rail-etape><span class="mx-rail-n">1</span><div><h3>Ouvre l’installeur</h3><p>Ouvre <code>ClutchX-Setup.msi</code>. ClutchX s’installe pour tous les comptes, dans <code>C:\Program Files\ClutchX</code>.</p></div></div>
+        <div data-rail-etape><span class="mx-rail-n">2</span><div><h3>Passe SmartScreen</h3><p>Si Windows SmartScreen affiche « Windows a protégé votre ordinateur », clique sur <span class="tx-ui">Informations complémentaires</span> puis <span class="tx-ui">Exécuter quand même</span>. Ce message apparaît pour les logiciels peu téléchargés et signés par un éditeur que Windows ne connaît pas ; passer outre ne désactive rien. Windows te demande ensuite l’autorisation d’installer : accepte.</p></div></div>
         <div data-rail-etape><span class="mx-rail-n">3</span><div><h3>Active ta licence</h3><p>Au premier lancement, lis et accepte les <a href="cgu.html">CGU</a>, crée ton compte (e-mail, mot de passe, code reçu par e-mail), puis colle ta clé de licence.</p></div></div>
-        <div data-rail-etape><span class="mx-rail-n">4</span><div><h3>Laisse-le analyser</h3><p>Laisse ClutchX analyser ton PC, puis suis la visite guidée.</p></div></div>
+        <div data-rail-etape><span class="mx-rail-n">4</span><div><h3>Suis la visite</h3><p>Le tableau de bord s’ouvre, puis une visite en 4 étapes te montre l’essentiel.</p></div></div>
       </div>
       <div class="tx-cote">
         <div class="mx-carte tx-ss" data-apparition>
@@ -57,7 +58,7 @@ js: motion
           <div class="tx-ss-b"><span class="mx-btn mx-sec">Exécuter quand même</span><span class="tx-ss-non">Ne pas exécuter</span></div>
           <span class="mx-ex">exemple</span>
         </div>
-        <div class="tx-av" data-apparition data-delai="150"><strong>Ton antivirus bloque l’installation ?</strong><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Suis le <a href="antivirus.html">guide antivirus</a> : il explique comment autoriser seulement le dossier de ClutchX, sans jamais couper ta protection.</p></div>
+        <div class="tx-av" data-apparition data-delai="150"><strong>Ton antivirus bloque l’installation ?</strong><p>C’est un faux positif fréquent pour les outils qui modifient des réglages système. Suis le <a href="antivirus.html">guide antivirus</a> : il explique quoi faire si l’installeur est bloqué, sans jamais couper ta protection.</p></div>
       </div>
     </div>
   </div>
@@ -68,11 +69,11 @@ js: motion
     <div>
       <span class="tx-k">Vérifier le fichier</span>
       <h2 id="t-verif" data-titre>Compare <em>l’empreinte.</em></h2>
-      <p>Une fois le fichier téléchargé, cette commande calcule son empreinte SHA-256. Elle doit être identique à celle affichée avec la version publiée, plus haut.</p>
+      <p>Une fois le fichier téléchargé, cette commande calcule son empreinte SHA-256. Elle doit être identique à celle affichée avec la version publiée, plus haut. Si tu as rangé le fichier ailleurs que dans Téléchargements, change le chemin.</p>
     </div>
     <div class="tx-term" data-apparition>
       <span class="tx-term-h"># PowerShell</span>
-      <code id="tx-cmd">Get-FileHash .\ClutchX-Setup.msi -Algorithm SHA256</code>
+      <code id="tx-cmd">Get-FileHash "$HOME\Downloads\ClutchX-Setup.msi" -Algorithm SHA256</code>
       <button class="mx-btn mx-sec" type="button" data-copier="#tx-cmd" data-copie="Copié" data-refus="Copie refusée">Copier</button>
     </div>
   </div>
@@ -86,7 +87,8 @@ js: motion
     </div>
     <div data-apparition>
       <p>ClutchX vérifie les mises à jour au lancement et les installe depuis l’app, en vérifiant la signature du fichier. Tu n’as pas besoin de revenir ici.</p>
-      <p>Pour désinstaller, si tu veux retrouver Windows comme avant, commence par <span class="tx-ui">Historique › Tout retirer</span> dans ClutchX. Quand la désinstallation est lancée depuis ClutchX, l’app te le propose elle-même (option cochée par défaut). Sinon : <span class="tx-ui">Paramètres Windows › Applications › ClutchX › Désinstaller</span>. Tes réglages et ton historique, gardés dans <code>C:\ProgramData\ClutchX</code>, restent sur le disque pour une éventuelle réinstallation.</p>
+      <p>Pour désinstaller : <span class="tx-ui">Paramètres › Applications › Applications installées</span> (« Applications et fonctionnalités » sous Windows 10), puis <span class="tx-ui">ClutchX › Désinstaller</span>. Une fenêtre de ClutchX s’ouvre. S’il reste des réglages appliqués, elle propose de remettre Windows comme avant : la case est déjà cochée. Une autre case, décochée, efface aussi tes préférences, tes journaux et ta session.</p>
+      <p>Les valeurs d’origine de Windows restent dans <code>C:\ProgramData\ClutchX</code>, un dossier caché : le <a href="kit-reparation.html">kit de réparation</a> s’en sert si tu veux tout remettre plus tard. Pour tout remettre sans désinstaller : <span class="tx-ui">Historique › Tout remettre</span> dans ClutchX.</p>
     </div>
   </div>
 </section>

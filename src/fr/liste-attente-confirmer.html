@@ -4,6 +4,7 @@ description: Confirme ton adresse pour être prévenu à la sortie de ClutchX.
 alt: waitlist-confirm.html
 chemin: /liste-attente/confirmer/
 noindex: 1
+sans_barre: 1
 css: ui-v2
 js: ui-v2
 -->
@@ -14,12 +15,13 @@ js: ui-v2
     <span class="k">Liste d’attente</span>
     <h1 id="t-conf">Préviens-moi.</h1>
     <div class="conf-etat" aria-live="polite">
+      <div data-etat="pret" hidden><p class="sub">Plus qu’un clic pour être prévenu à la sortie de ClutchX.</p><div class="btns action-btns"><button class="btn pri lg" type="button" data-confirmer-clic>Confirmer mon inscription</button></div></div>
       <p class="sub" data-etat="attente">Confirmation en cours…</p>
-      <div data-etat="confirme" hidden><p class="sub"><b>C’est confirmé.</b> Tu recevras un e-mail à la sortie de ClutchX, et rien d’autre que ses nouvelles importantes.</p><div class="btns action-btns"><a class="btn pri lg" href="essayer.html">Visiter l’app en attendant</a><a class="btn sec lg" href="{{discord_url}}" rel="noopener">Rejoindre le Discord</a></div></div>
-      <div data-etat="expire" hidden><p class="sub">Ce lien a plus de 7 jours et n’est plus valable. Réinscris-toi : un nouvel e-mail de confirmation partira.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div></div>
-      <div data-etat="desinscrit" hidden><p class="sub">Cette adresse s’est désinscrite. Pour être de nouveau prévenu, réinscris-toi.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div></div>
-      <div data-etat="inconnu" hidden><p class="sub">Ce lien de confirmation n’est pas reconnu. Copie le lien complet depuis l’e-mail, ou réinscris-toi.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div></div>
-      <div data-etat="erreur" hidden><p class="sub">La confirmation n’a pas abouti. Rouvre le lien de l’e-mail dans un moment.</p></div>
+      <div data-etat="confirme" data-titre-etat="C’est confirmé." hidden><!--si vente_ouverte--><p class="sub">Ton inscription est confirmée. ClutchX est sorti : tu peux l’obtenir dès maintenant.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html">Obtenir ClutchX</a></div><!--sinon--><p class="sub">Ton inscription est confirmée. Tu recevras un <span class="insec">e-mail</span> à la sortie de ClutchX, et rien d’autre que ses nouvelles importantes.</p><div class="btns action-btns"><a class="btn pri lg" href="essayer.html">Visiter l’app en attendant</a><a class="btn sec lg" href="{{discord_url}}" rel="noopener">Rejoindre le Discord</a></div><!--fin--></div>
+      <div data-etat="expire" data-titre-etat="Lien expiré." hidden><!--si vente_ouverte--><p class="sub">Ce lien a plus de 7 jours et n’est plus valable. ClutchX est sorti : tu peux l’obtenir dès maintenant.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html">Obtenir ClutchX</a></div><!--sinon--><p class="sub">Ce lien a plus de 7 jours et n’est plus valable. Réinscris-toi : un nouvel <span class="insec">e-mail</span> de confirmation partira.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div><!--fin--></div>
+      <div data-etat="desinscrit" data-titre-etat="Adresse désinscrite." hidden><!--si vente_ouverte--><p class="sub">Cette adresse s’est désinscrite des <span class="insec">e-mails</span> de ClutchX. ClutchX est sorti : tu peux l’obtenir dès maintenant.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html">Obtenir ClutchX</a></div><!--sinon--><p class="sub">Cette adresse s’est désinscrite des <span class="insec">e-mails</span> de ClutchX. Pour être de nouveau prévenu, écris au support depuis cette adresse.</p><div class="btns action-btns"><a class="btn pri lg" href="support.html">Écrire au support</a></div><!--fin--></div>
+      <div data-etat="inconnu" data-titre-etat="Lien non reconnu." hidden><!--si vente_ouverte--><p class="sub">Ce lien de confirmation n’est pas reconnu. ClutchX est sorti : tu peux l’obtenir dès maintenant.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html">Obtenir ClutchX</a></div><!--sinon--><p class="sub">Ce lien n’est pas reconnu. Ouvre le lien complet du dernier <span class="insec">e-mail</span> reçu, ou réinscris-toi. Si tu t’étais désinscrit de nos <span class="insec">e-mails</span>, écris au <a href="support.html">support</a>.</p><div class="btns action-btns"><a class="btn pri lg" href="prix.html#attente">Me réinscrire</a></div><!--fin--></div>
+      <div data-etat="erreur" data-titre-etat="Ça n’a pas marché." hidden><p class="sub">La confirmation n’a pas abouti. Rouvre le lien de l’<span class="insec">e-mail</span> dans un moment.</p></div>
     </div>
     <noscript><p class="sub">Active JavaScript pour confirmer ton adresse : la confirmation passe par un envoi sécurisé.</p></noscript>
   </div>

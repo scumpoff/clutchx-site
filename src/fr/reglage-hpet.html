@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,7 +18,7 @@ js: motion
       <span class="gd-k" data-apparition>Réglage Windows</span>
       <h1 id="t-guide" data-titre="nu" class="gd-long">HPET : activer ou désactiver ? <em>Ce que font vraiment les commandes bcdedit</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">HPET : activer ou désactiver ? Dans la grande majorité des cas, ni l’un ni l’autre : laisse Windows choisir son horloge. Le vrai réglage n’est pas de « couper le HPET », mais de ne pas le <em>forcer</em>. Et les options <code>disabledynamictick</code> ou <code>useplatformtick</code>, très partagées dans les guides, sont décrites par Microsoft comme réservées au débogage.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-proc.jpg" srcset="{{r}}assets/img/app-proc-720.jpg 720w, {{r}}assets/img/app-proc.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages Processeur et mémoire dans ClutchX"></figure></div>
   </div>
@@ -52,7 +52,7 @@ js: motion
 
     <h2 id="commandes">Les trois commandes bcdedit dont tout le monde parle</h2>
     <p>La documentation officielle de <a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/bcdedit--set" rel="noopener">BCDEdit /set</a> décrit ces options ainsi :</p>
-    <div class="tbl"><table><thead><tr><th>Option</th><th>Ce qu’elle fait selon Microsoft</th><th>Mention de Microsoft</th></tr></thead><tbody>
+    <div class="tbl fiches"><table><thead><tr><th>Option</th><th>Ce qu’elle fait selon Microsoft</th><th>Mention de Microsoft</th></tr></thead><tbody>
       <tr><td><code>useplatformclock</code></td><td>Force l’horloge de plateforme comme compteur de performance du système</td><td>À utiliser seulement pour le débogage</td></tr>
       <tr><td><code>disabledynamictick</code></td><td>Active ou désactive le tick dynamique (la mise en pause du tick quand le système est inactif)</td><td>À utiliser seulement pour le débogage</td></tr>
       <tr><td><code>useplatformtick</code></td><td>Force une horloge adossée à une source de la plateforme, sans minuteries synthétiques</td><td>À utiliser seulement pour le débogage</td></tr>
@@ -78,7 +78,7 @@ js: motion
     <h2 id="activer">Comment vérifier et modifier ces réglages</h2>
     <ol>
       <li>Ouvre un <span class="ui">Terminal (administrateur)</span> : clic droit sur le bouton Démarrer.</li>
-      <li>Tape <code>bcdedit /enum {current}</code> et regarde si les lignes <code>useplatformclock</code>, <code>disabledynamictick</code> ou <code>useplatformtick</code> apparaissent. Si elles sont absentes, Windows est sur ses réglages par défaut.</li>
+      <li>Tape <code>bcdedit /enum "{current}"</code> (avec les guillemets) et regarde si les lignes <code>useplatformclock</code>, <code>disabledynamictick</code>, <code>useplatformtick</code> ou <code>tscsyncpolicy</code> apparaissent. Si elles sont absentes, Windows est sur ses réglages par défaut.</li>
       <li>Pour retirer un forçage du HPET : <code>bcdedit /deletevalue useplatformclock</code>.</li>
       <li>Redémarre pour appliquer.</li>
     </ol>
@@ -90,21 +90,22 @@ js: motion
       <li><code>bcdedit /deletevalue useplatformclock</code></li>
       <li><code>bcdedit /deletevalue disabledynamictick</code></li>
       <li><code>bcdedit /deletevalue useplatformtick</code></li>
+      <li><code>bcdedit /deletevalue tscsyncpolicy</code></li>
     </ul>
     <p>Redémarre ensuite. Un message d’erreur sur une valeur absente veut simplement dire qu’elle n’était pas définie. Si le PC ne démarre plus, suis le <a href="reparation.html">guide de réparation</a> (point de restauration ou environnement de récupération).</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX ne propose plus aucun de ces réglages :</p>
+    <p>ClutchX ne propose aucun de ces réglages :</p>
     <ul>
-      <li><strong>Pas de réglage « Désactiver le HPET »</strong> : il ne changeait rien sur un PC qui ne forçait pas déjà le HPET, c’est-à-dire presque tous. ClutchX l’a retiré. S’il avait été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
-      <li><strong>« Désactiver le tick dynamique »</strong> (<code>disabledynamictick yes</code>), <strong>« Tick d’horloge matériel forcé »</strong> (<code>useplatformtick yes</code>) et <strong>« Synchronisation TSC améliorée »</strong> (<code>tscsyncpolicy Enhanced</code>) ont aussi été retirés : ce sont des options que Microsoft réserve au débogage, sans effet démontré en jeu. Même chose : appliqués avec une ancienne version, <span class="ui">Historique</span> sait toujours les annuler.</li>
+      <li><strong>Désactiver le HPET</strong> ne change rien sur un PC qui ne le force pas déjà, c’est-à-dire presque tous.</li>
+      <li><strong>Couper le tick dynamique</strong> (<code>disabledynamictick</code>), <strong>forcer l’horloge matérielle</strong> (<code>useplatformtick</code>) ou <strong>durcir la synchronisation TSC</strong> (<code>tscsyncpolicy</code>) : ce sont des options que Microsoft réserve au débogage, sans effet démontré en jeu.</li>
     </ul>
-    <p>Pour un réglage appliqué avec une ancienne version, <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la configuration de démarrage d’avant, à partir de la valeur d’origine enregistrée à l’époque. ClutchX ne désactive pas le HPET dans le BIOS ni dans le Gestionnaire de périphériques.</p>
+    <p>ClutchX ne désactive pas non plus le HPET dans le BIOS ni dans le Gestionnaire de périphériques. Si un autre outil a forcé une de ces options, les commandes <a href="#revenir">un peu plus haut</a> remettent les réglages par défaut de Windows.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">
       <details class="mx-faq"><summary>Faut-il désactiver le HPET dans le BIOS ?</summary><p>Non. Windows n’utilise pas le HPET comme compteur principal sauf si on le force. Le couper dans le BIOS n’a pas de bénéfice documenté et peut gêner certains logiciels.</p></details>
-      <details class="mx-faq"><summary>Comment savoir si le HPET est forcé chez moi ?</summary><p>Lance <code>bcdedit /enum {current}</code> dans un terminal administrateur. Si la ligne <code>useplatformclock</code> vaut <code>Yes</code>, il est forcé. Si elle n’apparaît pas, il ne l’est pas.</p></details>
+      <details class="mx-faq"><summary>Comment savoir si le HPET est forcé chez moi ?</summary><p>Lance <code>bcdedit /enum "{current}"</code> dans un terminal administrateur. Si la ligne <code>useplatformclock</code> vaut <code>Yes</code>, il est forcé. Si elle n’apparaît pas, il ne l’est pas.</p></details>
       <details class="mx-faq"><summary>Le HPET a-t-il un lien avec le timer resolution ?</summary><p>Ils touchent tous deux aux horloges, mais ce sont deux réglages différents. Le timer resolution règle la fréquence de réveil demandée par les programmes : voir <a href="reglage-timer-resolution.html">notre page dédiée</a>.</p></details>
       <details class="mx-faq"><summary>Et sur un portable ?</summary><p>Évite <code>disabledynamictick</code> : il empêche le processeur de dormir aussi longtemps et réduit l’autonomie, pour un gain incertain.</p></details>
     </div>
@@ -112,10 +113,11 @@ js: motion
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
       <a href="reglage-timer-resolution.html"><small>Réglage Windows</small><b>Timer resolution sous Windows 10 et 11</b></a>
-      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC : trouver le pilote qui fait saccader</b></a>
+      <a href="latence-dpc.html"><small>Guide · Diagnostic</small><b>Latence DPC : trouver le pilote qui fait saccader</b></a>
       <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
-      <a href="saccades-windows-11.html"><small>À lire</small><b>Saccades sous Windows 11</b></a>
-      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+      <a href="saccades-windows-11.html"><small>Guide · Les bases</small><b>Saccades sous Windows 11</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Les mots du PC gamer</b></a>
     </div>
   </article>
 </div>
@@ -123,8 +125,8 @@ js: motion
 <section class="gd-act" data-fond="grain" aria-labelledby="t-action">
   <div class="gd-w gd-act-g">
     <div>
-      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <h2 id="t-action">Les réglages utiles, sans les mythes</h2>
+      <p>ClutchX laisse le HPET tranquille et te propose les réglages qui ont une raison d’être, chacun expliqué et annulable. Aucun gain de FPS promis.</p>
     </div>
     {{inc:action-boutons}}
   </div>

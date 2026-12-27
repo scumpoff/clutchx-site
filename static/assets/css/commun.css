@@ -84,7 +84,7 @@ body:has(.end.cp) .pd{margin-top:0}
 @media (max-width:980px){
   .pd-cols{grid-template-columns:1fr 1fr;gap:36px 24px}
   .pd-marque{grid-column:1/-1}
-  .pd-mentions{flex-direction:column}
+  .pd-mentions{flex-direction:column;font-size:13px}
   .pd-w{padding:48px 22px 40px}
 }
 @media print{.pd,.top.hd{display:none}}
@@ -107,6 +107,8 @@ body:has(.end.cp) .pd{margin-top:0}
 
 /* Étiquette au-dessus d'un titre (.v2 .pc .pt .eti) : 13 px, 600, rouge, sans carré */
 .cm :is(.fx-k,.sx-k,.cx-k,.nv-k,.ex-k,.tx-k,.gd-k,.v3-k,.cp3-k,.lg3-k,.kicker,.ey){font-size:13px;font-weight:600;color:#E8374F;letter-spacing:0;line-height:1.4}
+/* Haut des fiches de jeu : posée sur l’image, l’étiquette rouge ne se lit pas partout. Gris clair, au-dessus de 4,5 même sur Warzone */
+.cm .j3-h .v3-k{color:#D2D2CB}
 .cm .b3 .v3-k{font-size:13px}
 .cm :is(.v3-k,.cp3-k,.lg3-k)::before{content:none}
 .cm .kicker .i,.cm .ey .i{display:none}
@@ -127,6 +129,10 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm [data-titre]::after,.cm .mx-pt h3::after,.cm :is(.h1,.h2,.page-h)::after,.cm .a3-sub .prose h2::before{content:none;display:none}
 /* Titres des textes longs (guides, légal, blog, aide) : 30 px, même dessin */
 .cm :is(.gd-art,.ba3-corps,.lg3-corps,.prose) h2{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+/* Pages de vente et guides : pas de mot seul sur la dernière ligne d’un titre */
+.cm :is(.fx,.sx,.cx,.ux,.gd) :is(h1,h2,h3){text-wrap:balance}
+/* Mot à ne pas couper sur son trait d’union (V-Sync, e-mail) */
+.cm .insec{white-space:nowrap}
 
 /* Fil d'Ariane : 13 px gris */
 .cm .crumbs ol{font-size:13px;color:var(--ink3)}
@@ -141,13 +147,16 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .btn.sm{min-height:0;padding:12px 18px;font-size:14px}
 .cm .btn.pri{background:var(--red-fond);color:#fff;filter:none}
 .cm .btn.pri:hover{background:var(--red-fond2);filter:none}
-.cm .btn.sec,.cm .btn.dark,.cm .band .btn.sec,.cm .band .btn.dark{background:var(--s3);color:var(--ink)}
-.cm .btn.sec:hover,.cm .btn.dark:hover,.cm .band .btn.sec:hover,.cm .band .btn.dark:hover{background:var(--s4)}
+.cm .btn.sec,.cm .btn.dark,.cm .band .btn.sec{background:var(--s3);color:var(--ink)}
+.cm .btn.sec:hover,.cm .btn.dark:hover,.cm .band .btn.sec:hover{background:var(--s4)}
+/* Bouton gris sur le visuel gris de .band : plus clair, sinon il se confond avec le fond. Reste AVANT la règle du bouton indisponible */
+.cm .band .btn.dark{background:#333}
+.cm .band .btn.dark:hover{background:#404040}
 .cm .btn.pri::after{content:none;display:none}
 /* Boutons inactifs (fichier pas encore en ligne, vente fermée) : gris, sans survol ni clic.
    .cm .btn met filter:none : l'ancien gris de site.css (filtre) ne s'appliquait plus. */
 .cm :is(.btn,.mx-btn)[aria-disabled=true],.cm .btn.off{cursor:not-allowed;pointer-events:none}
-.cm .btn[aria-disabled=true],.cm .btn.off{background:#1E1E1E;color:var(--ink3)}
+.cm .btn[aria-disabled=true],.cm .band .btn[aria-disabled=true],.cm .btn.off{background:#1E1E1E;color:var(--ink3)}
 .cm .mx-btn[aria-disabled=true]{--t:var(--ink3);color:var(--ink3)}
 .cm .mx-btn[aria-disabled=true]::before{background:#1E1E1E}
 .cm .mx-btn{min-height:0;padding:12px 18px;gap:8px;font:600 14px/1 var(--mx-f);letter-spacing:0}
@@ -160,6 +169,13 @@ body:has(.end.cp) .pd{margin-top:0}
 .cm .mx-btn.mx-fant::before{background:var(--s3);clip-path:var(--btn)}
 .cm .mx-btn.mx-fant:hover::before{background:var(--s4)}
 .cm .mx-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Au clavier : la forme taillée (clip-path) efface un contour posé dehors, il se dessine donc à l’intérieur.
+   Vaut aussi pour le menu, le pied et l’accueil. Contour sombre sur les boutons à fond clair. */
+html :is(.btn,.hd .burger,.dlb,.copy button,.card.hov,.a3-cats button,.a3-guides a,.av-nav a,.gd-lies a,.gd-abc a,.gh-flt button,.gh-plus a,
+  .gh-g a,.b3-lie,.fx-som a,.j3-autres a,.j3-jeu,.lg3-docs a,.mx-bascule button,.term .cp):focus-visible,
+html .ux .vitrine .liste button:focus-visible,html .ux .onglets button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+html :is(.dlb,.gh-flt button[aria-pressed=true],.mx-bascule .mx-on):focus-visible{outline-color:#0A0A0A}
+html .j3-sw .j3-swi:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 
 /* Cartes (.v2 .pc .cd, .zst) : dégradé #121212 → #0A0A0A, coupe 10 px, filet de 1 px */
 .cm .mx-carte:not(.mx-ecran),.cm .card,.cm .j3-col,.cm .j3-non,.cm .j3-tous>div,.cm .j3-pas li{
@@ -176,6 +192,9 @@ body:has(.end.cp) .pd{margin-top:0}
 
 /* Encadré (.v2 .pc .zfi) : boîte #171717, coupe 10 px, icône dans un carré #222 de 40 px */
 .cm .callout,.cm .fx-note,.cm .sx-etat,.cm .tx-av,.cm .feat .note,.cm .v3-alerte,.cm .gd-dans{background:#171717;clip-path:var(--cut10);border-left:0;box-shadow:none}
+/* Bouton gris sur l’encadré gris : un ton au-dessus, sinon il se confond avec le fond */
+.cm .gd-dans .btn.sec{background:#2a2a2a}
+.cm .gd-dans .btn.sec:hover{background:#353535}
 .cm .callout,.cm .fx-note,.cm .sx-etat,.cm .tx-av,.cm .feat .note{position:relative;padding:18px 20px 18px 74px;min-height:76px;color:var(--ink2)}
 .cm .callout::before,.cm .fx-note::before,.cm .sx-etat::before,.cm .tx-av::before,.cm .feat .note::before{content:"";position:absolute;left:18px;top:18px;width:40px;height:40px;clip-path:var(--cut5);
   background:#222 url("../img/encadre-info.svg") center/18px no-repeat}
@@ -189,14 +208,18 @@ body:has(.end.cp) .pd{margin-top:0}
 
 /* Appel final (.v2 .aD) : section centrée sur un visuel en gris, 110 px au-dessus, 120 px dessous */
 .cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act){position:relative;isolation:isolate;overflow:hidden;padding:110px 0 120px;background:#050505;border-top:0;text-align:center}
-.cm .band{position:relative;isolation:isolate;overflow:hidden;padding:110px 22px 120px;background:#050505;text-align:center;clip-path:none}
+.cm .band{position:relative;isolation:isolate;overflow:hidden;padding:110px 22px 120px;background:#050505;text-align:center;clip-path:none;box-shadow:none}
 .cm .cm-fond,.cm .v3-act>.j3-fond{position:absolute;inset:0;z-index:-2;pointer-events:none}
 .cm .cm-fond img,.cm .v3-act>.j3-fond img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.3) contrast(1.1);opacity:1}
 .cm .cm-fond::after,.cm .v3-act>.j3-fond::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505,transparent 30%,transparent 70%,#050505)}
 .cm .v3-act::before{content:none}
+/* .band est dans la colonne de texte, pas sur toute la largeur : son visuel fond aussi à gauche et à droite */
+.cm .band>.cm-fond{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .cm :is(.v3-act .wrap,.gd-act-g,.b3-act .wrap){display:flex;flex-direction:column;align-items:center;gap:0}
 .cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act,.band) p{color:var(--ink2);font-size:15.5px;margin:18px auto 0;max-width:520px}
-.cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act,.band) h2{max-width:22ch;margin-left:auto;margin-right:auto}
+/* fiches de jeu : la phrase finale tient sur une ligne */
+.cm .v3-act p{max-width:560px}
+.cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act,.band) h2{max-width:22ch;margin-left:auto;margin-right:auto;text-wrap:balance}
 .cm :is(.gd-act,.b3-act,.v3-act,.band) .btns{justify-content:center;margin:34px 0 0}
 .cm :is(.fx-cta,.sx-cta,.cx-cta,.ex-cta){justify-content:center;margin-top:34px}
 .cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act) .mx-fond::after{background:none}
@@ -214,7 +237,9 @@ body:has(.end.cp) .pd{margin-top:0}
 
 /* Sections (.v2 .bloc) : 1 200 px, 70 px en haut et en bas */
 .cm .fx{--fx-w:1200px}
-.cm .ex-w,.cm .ux .in{max-width:1144px}
+.cm .ux .in{max-width:1144px}
+/* .ex-w garde 28 px de marge intérieure : 1 200 px pour s’aligner sur les autres pages */
+.cm .ex-w{max-width:1200px}
 .cm .gd-w{width:min(1144px,100% - 56px)}
 .cm .wrap,.cm .narrow{width:min(1144px,100% - 56px)}
 .cm :is(.fx-s,.sx-s,.cx-s,.tx-s,.nv-s){padding-top:70px;padding-bottom:70px}
@@ -224,6 +249,8 @@ body:has(.end.cp) .pd{margin-top:0}
   .cm :is(.fx-fin,.sx-fin,.cx-fin,.ex-fin,.gd-act,.b3-act,.v3-act){padding:70px 0 80px}
   .cm .band{padding:70px 22px 80px}
 }
+/* Un bloc étroit posé dans une section déjà réduite ne retire pas la marge une seconde fois */
+.cm .wrap .narrow{width:100%}
 
 /* Halos : plus de lueur rouge fixe sous les captures, une lueur grise discrète comme sur l'accueil */
 .cm .mx-scene-visuel::after,.cm .ex-cadre::after,.cm .ux .vitrine .vue::before{background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
@@ -242,6 +269,17 @@ body:has(.end.cp) .pd{margin-top:0}
 .bios-lu i{font-style:normal;text-align:right;color:#a5a5a5}
 .bios-lu i.non{color:#fff;font-weight:600}
 .bios-lu em{position:absolute;right:4.5cqw;bottom:2.2cqw;font-style:normal;font-size:clamp(9px,1.75cqw,12px);color:#a5a5a5}
+/* Téléphone : la fiche prend la hauteur de son texte ; nom et emplacement sur toute la largeur, valeurs dessous */
+@media (max-width:640px){
+  .bios-lu{aspect-ratio:auto}
+  .bios-lu>div{height:auto;padding:16px;gap:12px}
+  .cm .bios-lu p{font-size:15px}
+  .cm .bios-lu ul{gap:8px}
+  .cm .bios-lu li{grid-template-columns:1fr 1fr auto;gap:8px 12px;padding:12px;font-size:13px}
+  .bios-lu li>span:first-child{grid-column:1/-1}
+  .bios-lu li small{font-size:13px}
+  .bios-lu em{position:static;text-align:right;font-size:13px}
+}
 
 /* Captures de l'app dans les pages (fiches jeux, guides) et petit affichage en jeu. */
 .cap{margin:0;position:relative}
@@ -254,7 +292,9 @@ body:has(.end.cp) .pd{margin-top:0}
 
 /* Au doigt : liens du fil d'Ariane, sommaires et petits boutons faciles à toucher. */
 @media (max-width:900px){
-  .crumbs a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .crumbs a,.lg3-k a{display:inline-block;padding:12px 0;margin:-12px 0}
+  a.v3-k{padding:12px 0;margin:-12px 0 0}
   .mx-som a,nav[aria-label="Sommaire"] a{min-height:42px;display:inline-flex;align-items:center}
   .btn.sm,.mx-btn{min-height:42px}
+  .cm .btn.sm,.cm .mx-btn,.mx-annuler,.mx-bascule [role=tab],.ux .term .cp{min-height:44px}
 }

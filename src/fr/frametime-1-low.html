@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,9 +18,9 @@ js: motion
       <span class="gd-k" data-apparition>Guide · Diagnostic</span>
       <h1 id="t-guide" data-titre="nu">FPS 1 % low et frametime : <em>la vraie mesure de la fluidité</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">Les FPS 1 % low et le frametime disent ce que la moyenne de FPS cache : les images qui arrivent en retard, celles que tu ressens comme des saccades. Voici comment les mesurer avec des outils gratuits, lire un graphique et comparer deux réglages sans te raconter d’histoires.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-surveillance.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Surveillance en direct dans ClutchX"></figure></div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-surveillance.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Surveillance en direct dans ClutchX"><figcaption>Valeurs d’exemple.</figcaption></figure></div>
   </div>
 </section>
 
@@ -57,7 +57,7 @@ js: motion
     <p>La moyenne écrase les pics, alors que ton œil les remarque. C’est pour ça que les tests sérieux de cartes graphiques publient les 1 % low à côté de la moyenne, et que la fluidité se juge sur le graphique de frametime. Si tes FPS moyens sont bons mais que le jeu te paraît haché, c’est presque toujours là que ça se voit. Le guide <a href="saccades-windows-11.html">saccades sous Windows 11</a> liste les causes les plus courantes.</p>
 
     <h2 id="outils">Avec quels outils mesurer ?</h2>
-    <div class="tbl"><table><thead><tr><th>Outil</th><th>À quoi il sert</th><th>Points à savoir</th></tr></thead><tbody>
+    <div class="tbl fiches"><table><thead><tr><th>Outil</th><th>À quoi il sert</th><th>Points à savoir</th></tr></thead><tbody>
       <tr><td><a href="https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/" rel="noopener">RTSS</a> (RivaTuner Statistics Server)</td><td>Overlay en jeu : FPS, frametime, graphique en direct. Aussi limiteur de FPS.</td><td>Gratuit. Souvent installé avec MSI Afterburner. Télécharge-le depuis Guru3D, des sites frauduleux le copient.</td></tr>
       <tr><td><a href="https://github.com/GameTechDev/PresentMon" rel="noopener">PresentMon</a> (Intel)</td><td>Enregistre chaque image dans un fichier CSV, overlay intégré, estimations de latence.</td><td>Gratuit et libre. Fonctionne avec toutes les cartes graphiques, en DirectX, Vulkan et OpenGL.</td></tr>
       <tr><td><a href="https://www.nvidia.com/en-us/geforce/technologies/frameview/" rel="noopener">FrameView</a> (NVIDIA)</td><td>Enregistre FPS, frametime et consommation de la carte graphique.</td><td>Gratuit. Basé sur PresentMon. La consommation détaillée concerne surtout les cartes NVIDIA.</td></tr>
@@ -100,8 +100,8 @@ js: motion
     </tbody></table></div>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX ne mesure pas les FPS ni les frametimes de tes jeux : pour ça, les outils ci-dessus sont les bons, et ils sont gratuits. La page <span class="ui">Surveillance</span> suit chaque seconde la charge et les températures du processeur, de la carte graphique et de la mémoire, signale un bridage possible ou détecté, et exporte les mesures en CSV. Utile pour repérer une surchauffe pendant une passe, mais ce n’est pas une mesure image par image.</p>
-    <p>La page <span class="ui">Pilotes lents</span> mesure le temps processeur pris par les pilotes, à refaire après chaque changement. Les pics de quelques millisecondes lui échappent : LatencyMon les voit. Tous les réglages de ClutchX sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
+    <p>ClutchX ne mesure pas les FPS ni les frametimes de tes jeux : pour ça, les outils ci-dessus sont les bons, et ils sont gratuits. La page <span class="ui">Surveillance</span> suit chaque seconde la charge du processeur, de la carte graphique et de la mémoire, avec la température de la carte graphique, et te prévient si elle chauffe au point de ralentir. Le bilan se copie en un clic. Utile pour repérer une carte graphique trop chaude pendant une passe, mais ce n’est pas une mesure image par image.</p>
+    <p>La page <span class="ui">Pilotes lents</span> écoute les pilotes pendant trente secondes et donne le temps le plus long pris par chacun. Lance un jeu ou de la musique pendant la mesure, et refais-la après chaque changement. Un pilote qui ne se réveille que de temps en temps peut passer à côté : LatencyMon, laissé dix minutes, le verra. Tous les réglages de ClutchX sont sauvegardés avant d’être changés et s’annulent depuis l’Historique, ce qui permet justement la méthode décrite ici : un changement, plusieurs passes, puis on garde ou on annule.</p>
 
     <div class="gd-dans">
       <div>
@@ -127,10 +127,11 @@ js: motion
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
       <a href="saccades-windows-11.html"><small>Guide · Les bases</small><b>Saccades sous Windows 11 : les causes et les corrections</b></a>
-      <a href="augmenter-fps.html"><small>À lire</small><b>Augmenter ses FPS sans promesses en l’air</b></a>
+      <a href="augmenter-fps.html"><small>Guide · Les bases</small><b>Augmenter ses FPS sans promesses en l’air</b></a>
       <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag sur PC</b></a>
-      <a href="methode.html"><small>Notre méthode</small><b>Notre méthode : ce qu’on teste, ce qu’on ne promet pas</b></a>
-      <a href="glossaire.html#frametime"><small>Glossaire</small><b>Glossaire : frametime, 1 % low, stuttering…</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
+      <a href="latence-dpc.html"><small>Guide · Diagnostic</small><b>Latence DPC : la trouver et la corriger</b></a>
+      <a href="glossaire.html#frametime"><small>Glossaire</small><b>Frametime, 1 % low, stuttering…</b></a>
     </div>
   </article>
 </div>
@@ -139,7 +140,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures quand tu veux.</p>
     </div>
     {{inc:action-boutons}}
   </div>

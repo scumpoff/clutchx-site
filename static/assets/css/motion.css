@@ -220,16 +220,19 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-scene-textes{order:1;position:relative}
 .mx-scene [data-etape]{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.72;transform:translate3d(-10px,0,0);transition:opacity .5s,transform .6s var(--mx-e)}
 .mx-scene [data-etape].mx-on{opacity:1;transform:none}
+/* Étape estompée : étiquette en gris clair, le rouge à cette opacité ne se lit plus ; il revient avec l’étape. */
+html.mx-pret .mx-scene [data-etape]:not(.mx-on) :is(.fx-k,.sx-k){color:var(--ink2)}
 .mx-scene-prog{position:absolute;left:calc(-1 * clamp(14px,2.4vw,28px));top:0;bottom:0;width:2px;background:var(--mx-ln)}
 .mx-scene-prog>i{position:sticky;top:30vh;display:block;width:2px;height:40vh;background:linear-gradient(var(--mx-red),transparent);transform-origin:top;transform:scaleY(var(--mx-sp,0))}
 .mx-scene-num{display:flex;gap:6px;margin-bottom:18px}
 .mx-scene-num>i{width:22px;height:3px;background:rgba(255,255,255,.14);transition:background .4s,width .4s}
 .mx-scene-num>i.mx-on{background:var(--mx-red);width:40px}
 @media (max-width:820px){
-  .mx-scene{grid-template-columns:1fr;gap:0}
-  .mx-scene-visuel{order:0;top:64px;z-index:1;width:100%}
-  .mx-scene [data-etape]{min-height:62vh;padding-top:12vh}
-  .mx-scene-prog{display:none}
+  .mx-scene{grid-template-columns:minmax(0,1fr);gap:0}
+  /* La capture reste collée en haut et le texte passe derrière : fond plein, marge comprise, et texte sans décalage. */
+  .mx-scene-visuel{order:0;top:64px;z-index:1;width:100%;background:var(--mx-bg);box-shadow:0 0 0 20px var(--mx-bg)}
+  .mx-scene [data-etape]{min-height:62vh;padding-top:12vh;transform:none}
+  .mx-scene-prog,.mx-scene-num{display:none}
 }
 
 /* ───────────── S7 · transitions entre sections ─────────────
@@ -322,7 +325,15 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-toast small{display:block;font-size:12.5px;color:var(--mx-ink2);margin-top:3px}
 .mx-toast .mx-ck{width:30px;height:30px}
 .mx-toast .mx-ck::after{left:10.5px;top:6px;width:7px;height:13px}
+/* Téléphone : bulle basse et courte, pour laisser voir la capture de la scène. */
+@media (max-width:820px){
+  .mx-scene .mx-toast{padding:8px 10px;gap:10px}
+  .mx-scene .mx-toast b{font-size:13px}
+  .mx-scene .mx-toast .mx-ck{width:24px;height:24px}
+  .mx-scene .mx-toast .mx-ck::after{left:8px;top:4px;width:6px;height:11px}
+}
 .mx-toast-bas{position:absolute;left:50%;bottom:18px;z-index:5;width:max-content;max-width:calc(100% - 32px);transform:translateX(-50%)}
+@media (max-width:820px){.mx-scene .mx-toast-bas{bottom:6px}}
 .mx-toast[data-app=toast],.mx-toast-bas{transition:transform .7s cubic-bezier(.2,1.3,.4,1),opacity .4s}
 .mx-pret .mx-toast[data-app=toast]:not(.mx-vu){transform:translate3d(0,24px,0) scale(.96);opacity:0}
 .mx-pret .mx-toast-bas:not(.mx-vu),.mx-pret .mx-toast[data-toast]:not(.mx-vu){transform:translate3d(-50%,30px,0) scale(.96);opacity:0}
@@ -354,7 +365,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-hl .mx-o{width:32px;height:32px;flex:none;display:grid;place-items:center;background:#232323;clip-path:var(--mx-cut-s)}
 .mx-hl .mx-o svg{width:15px;height:15px;fill:none;stroke:var(--mx-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mx-hl .mx-t{flex:1;min-width:0}
-.mx-hl .mx-t b{display:block;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-hl .mx-t b{display:block;font-weight:500;font-size:14px}
 .mx-hl .mx-t span{display:block;font-size:12.5px;color:var(--mx-ink3)}
 .mx-annuler{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:0;background:none;color:var(--mx-ink2);font:500 13px var(--mx-f);cursor:pointer;transition:color .2s}
 .mx-annuler svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--mx-e)}
@@ -362,7 +373,9 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-annuler:hover svg{transform:rotate(-200deg)}
 .mx-hl.mx-annule .mx-t b{color:var(--mx-ink3);text-decoration:line-through;text-decoration-color:rgba(200,16,46,.7)}
 .mx-hl.mx-annule .mx-chip{background:#222;color:var(--mx-ink3)}
-@media (max-width:560px){.mx-hl time{display:none}.mx-hl .mx-chip{display:none}}
+@media (max-width:560px){.mx-hl time{display:none}.mx-hl .mx-chip{display:none}.mx-hl .mx-r{gap:10px}}
+/* Deux colonnes étroites : l’heure laisse sa place au nom du réglage */
+@media (min-width:821px) and (max-width:1000px){.mx-hl time{display:none}}
 
 /* ───────────── A8 à A11 · écrans de l'app reconstitués (Manette, Souris & clavier, overlay de mesures, carte Pack) ─────────────
    Pièces communes : en-tête de page, interrupteur taillé, puces d'impact, carte de réglage compacte, onde d'activation.
@@ -379,6 +392,7 @@ html:not(.mx-pret) .mx-scene-visuel>:first-child{opacity:1;transform:none}
 .mx-sw.mx-on::after{transform:translateX(18px);background:var(--mx-on)}
 .mx-imp{display:inline-flex;align-items:center;height:20px;padding:0 7px;font:500 11px var(--mx-f);color:var(--mx-ink2);background:#262626;clip-path:var(--mx-cut-s);white-space:nowrap}
 .mx-imp.mx-fort{background:var(--mx-ink);color:#111}
+@media (max-width:820px){.mx-chip,.mx-ex,.mx-imp{font-size:13px}}
 .mx-tw{position:relative;display:flex;align-items:center;gap:16px;padding:16px 20px;background:var(--mx-c);clip-path:var(--mx-cut-s);overflow:hidden}
 .mx-tw>div{flex:1;min-width:0}
 .mx-tw b{font-size:14px;font-weight:600}
@@ -485,7 +499,7 @@ html.mx-pret .mx-flottant:not(.mx-vu){opacity:0;visibility:hidden;transform:tran
 .mx-rail.mx-h .mx-rail-fil>i{transform-origin:0 50%;transform:scaleX(var(--mx-v,0))}
 .mx-rail-n{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;background:var(--mx-c2);color:var(--mx-ink3);font-weight:700;clip-path:var(--mx-cut-s);transition:background-color .4s,color .4s}
 [data-rail-etape]{transition:opacity .5s var(--mx-e)}
-html.mx-pret [data-rail-etape]:not(.mx-vu){opacity:.55}
+html.mx-pret [data-rail-etape]:not(.mx-vu){opacity:.65}
 [data-rail-etape].mx-vu .mx-rail-n{background:#2a050c;color:var(--mx-red);box-shadow:inset 0 0 0 1px rgba(200,16,46,.5)}
 
 /* N5 · onglets (data-onglets) : liste qui change l'image (.mx-choix), bascule segmentée (.mx-bascule), vues en fondu (.mx-vues) */

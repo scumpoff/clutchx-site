@@ -1,5 +1,5 @@
 /* Fiches jeu (/jeux/<jeu>/) et hub « Par jeu » (/jeux/) : maquette v3 « Fiche jeu · Valorant » (18/12/2026).
-   Se charge après site.css et motion.css (métadonnée « css: motion, pages-jeux »). N’emprunte rien à accueil-v2.css ni à fiches.css.
+   Se charge après site.css et motion.css (métadonnée « css: motion, pages-jeux »). N’emprunte rien à accueil-v2.css.
    Visuels de jeux seulement assombris, jamais recolorés. Tout taillé (biseaux), aucun arrondi.
    Mouvement : seulement par motion.js (data-apparition, data-titre, data-app…) et .mx-lent / .mx-flotte, tous coupés
    par prefers-reduced-motion ; les transitions ci-dessous sont aussi coupées en bas de fichier. */
@@ -14,7 +14,7 @@
 .v3-ex{display:inline-block;font-size:11px;font-weight:500;letter-spacing:0;color:var(--ink3);background:rgba(255,255,255,.06);padding:2px 6px;vertical-align:middle}
 .v3-sec{padding:clamp(56px,8vw,96px) 0;position:relative}
 .v3-sec.s{background:var(--v3-bg2)}
-.v3-sec h2{max-width:18ch}
+.v3-sec h2{max-width:18ch;text-wrap:balance}
 .v3-lead{color:var(--ink2);font-size:17px;margin:14px 0 0;max-width:56ch}
 .v3-alerte{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;margin-top:14px;padding:14px 16px;background:linear-gradient(90deg,rgba(242,179,61,.12),var(--v3-c2) 65%);clip-path:var(--cut10);font-size:14.5px;color:var(--ink2)}
 .v3-alerte i{width:30px;height:30px;display:grid;place-items:center;background:var(--warn);color:#1D1D1D;font-style:normal;font-weight:800;clip-path:var(--cut5)}
@@ -41,14 +41,26 @@
 .j3-ess li b{color:var(--ink);font-weight:600;text-align:right}
 .j3-ess small{display:block;margin-top:12px;font-size:12.5px;color:var(--ink3)}
 .j3-ess .lgo{justify-content:flex-start;height:48px;--lh:32px;margin-bottom:12px}
-.j3-xf{position:absolute;right:max(24px,4vw);top:110px;z-index:2;display:flex;gap:12px;align-items:center;padding:13px 16px;background:rgba(22,22,22,.96);clip-path:var(--cut10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px rgba(0,0,0,.6);font-size:13px}
+.j3-xf{position:absolute;right:max(28px,calc((100vw - 1144px)/2));top:110px;z-index:2;display:flex;gap:12px;align-items:center;padding:13px 16px;background:rgba(22,22,22,.96);clip-path:var(--cut10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 60px rgba(0,0,0,.6);font-size:13px}
 .j3-xf i{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--red);clip-path:var(--cut5);font-style:normal;color:#fff;font-weight:700}
 .j3-xf b{display:block;font-size:13.5px}
 .j3-xf small{color:var(--ink3);font-size:12px}
+/* Fenêtre basse : la vignette mordrait sur la carte « L’essentiel » */
+@media (max-height:800px){.j3-xf{display:none}}
 .j3-bandeau{margin:0;padding:16px 0;background:var(--v3-bg2);border-block:1px solid var(--ln);font-size:14.5px;color:var(--ink2)}
 .j3-bandeau .wrap{display:flex;gap:10px;align-items:center}
 .j3-bandeau .wrap::before{content:"";flex:none;width:8px;height:8px;background:var(--red)}
 .j3-bandeau b{color:var(--ink)}
+
+/* L’image se cadre par le haut, pour garder les visages entiers. Sur grand écran, elle monte derrière le fil
+   d’Ariane (43 px, sa hauteur) au lieu de commencer sur un bord net ; rien d’autre ne bouge. Sur écran
+   étroit, l’image reste sous le fil. */
+.j3-vis img{object-position:50% 0;transform-origin:50% 0}
+@media (min-width:901px){
+  .crumbs{position:relative;z-index:2}
+  .crumbs+.v3 .j3-h{margin-top:-43px;padding-top:163px;min-height:calc(clamp(560px,78vh,720px) + 43px)}
+  .crumbs+.v3 .j3-xf{top:153px}
+}
 
 /* ── Deux endroits : le jeu face à Windows ── */
 .j3-cote{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:stretch;margin-top:36px}
@@ -94,7 +106,7 @@
 
 /* ── ClutchX : le pack qui s’applique ── */
 .j3-pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.j3-pk .mx-packs{margin-top:26px}
+.j3-pk .v3-lead+.cap{margin-top:26px}
 .j3-cartes{display:grid;gap:12px}
 .j3-cartes .mx-pack .mx-ch b{font-size:17px}
 /* mouvement réduit : la notification resterait posée sur l’état du pack, qui dit déjà « Appliqué » */
@@ -108,12 +120,12 @@ html.mx-calme .j3-cartes .mx-pack .mx-toast{display:none}
 .j3-non .btns{margin-top:16px}
 /* overlay de mesures posé sur le visuel du jeu */
 .j3-ov{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(40px,6vw,64px);min-height:420px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:24px;padding:28px;clip-path:var(--cut16);box-shadow:inset 0 0 0 1px var(--ln2);background:#000}
-.j3-ov>.j3-fond{position:absolute;inset:0;z-index:-1}
+.j3-ov>.j3-fond{position:absolute;inset:0;z-index:-2}   /* sous le voile sombre de ::before */
 .j3-ov>.j3-fond img{width:100%;height:100%;object-fit:cover;filter:brightness(.42)}
 .j3-ov::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,5,.85),transparent 60%)}
 .j3-ov figcaption{max-width:40ch;font-size:15px;color:var(--ink2)}
 .j3-ov figcaption b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px;letter-spacing:-.02em}
-.j3-ov figcaption .v3-ex{margin-top:10px}
+.j3-ov figcaption .v3-ex{margin-top:10px;font-size:12px;color:var(--ink2)}
 .j3-ov .mx-ov{justify-self:end}
 
 /* ── Questions, sources, autres fiches ── */
@@ -129,6 +141,7 @@ html.mx-calme .j3-cartes .mx-pack .mx-toast{display:none}
 
 /* ── Bande d’action commune ── */
 .v3-act{position:relative;isolation:isolate;overflow:hidden}
+.v3-act h2 em{white-space:nowrap}
 
 
 
@@ -151,10 +164,15 @@ html.mx-calme .j3-cartes .mx-pack .mx-toast{display:none}
 .j3-jeu b{font-size:22px;letter-spacing:-.02em}
 .j3-hub li:first-child .j3-jeu b{font-size:clamp(28px,3vw,40px)}
 .j3-jeu small{font-size:13.5px;color:var(--ink2)}
-.j3-jeu .j3-bas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:600}
+.j3-jeu .j3-bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:600}
 .j3-jeu .j3-bas>span:last-child{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .j3-jeu .j3-bas .i{width:16px;height:16px;transition:transform .25s}
 .j3-jeu:hover .j3-bas .i{transform:translateX(4px)}
+/* petites tuiles : « Pack Performance » et « Voir la fiche » tiennent ensemble dans la marge */
+@media (min-width:901px){
+  .j3-hub li:not(:first-child) .j3-bas{gap:8px;font-size:13px}
+  .j3-hub li:not(:first-child) .v3-chip{font-size:12px;padding:5px 8px}
+}
 .j3-tous{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
 .j3-tous>div{padding:22px;font-size:15px;color:var(--ink2)}
 .j3-tous b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
@@ -174,8 +192,13 @@ html.mx-calme .j3-cartes .mx-pack .mx-toast{display:none}
   
   
   .j3-ov{grid-template-columns:minmax(0,1fr);min-height:0;padding:22px}
-  .j3-ov::before{background:linear-gradient(0deg,rgba(5,5,5,.85),transparent 70%)}
+  .j3-ov::before{background:linear-gradient(180deg,rgba(5,5,5,.8) 50%,transparent)}   /* le texte est en haut */
   .j3-ov .mx-ov{justify-self:stretch;width:auto;max-width:100%}
+}
+/* Téléphone : date, source et « Aucun gain chiffré promis » sont posés en pleine image, assombrie à mi-hauteur */
+@media (max-width:760px){
+  .j3-meta{color:var(--ink2)}
+  .j3-h::before{background:linear-gradient(0deg,var(--bg) 6%,rgba(5,5,5,.55) 55%),radial-gradient(50% 60% at 85% 18%,rgba(200,16,46,.32),transparent 70%)}
 }
 @media (max-width:560px){
   .j3-h{min-height:0;padding:96px 0 44px}

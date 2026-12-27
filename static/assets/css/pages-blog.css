@@ -1,5 +1,5 @@
 /* Blog (liste /blog/ et articles /blog/<article>/) : maquettes v3 « Blog · liste » et « Blog · article » (18/12/2026).
-   Remplace accueil-v2.css et blog.css sur ces pages (métadonnées posées par build.py). Tout taillé, aucun arrondi.
+   Remplace accueil-v2.css sur ces pages (métadonnées posées par build.py). Tout taillé, aucun arrondi.
    Seuls mouvements : survol des cartes et filet de lecture (pages-blog.js), coupés par prefers-reduced-motion. */
 
 .b3{--b3-c1:#0e0e0e;--b3-c2:#101010;--b3-c3:#161616;--b3-c4:#1c1c1c}

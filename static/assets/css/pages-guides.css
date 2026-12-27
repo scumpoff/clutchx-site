@@ -11,6 +11,8 @@
 .gd-chip.a{background:rgba(242,179,61,.14);color:var(--warn)}
 
 /* ===== Guide : haut de page (titre + visuel d'app propre au sujet) ===== */
+/* le fil d’Ariane est centré dans sa bande : le haut de page a son propre fond */
+.crumbs:has(+.gd){padding-bottom:18px}
 .gd-h{position:relative;padding:clamp(24px,3.5vw,44px) 0 clamp(64px,7vw,88px)}
 .gd-h-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
 
@@ -51,7 +53,7 @@
 .gd-abc>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .gd-abc a{display:grid;place-items:center;height:44px;background:#161616;clip-path:var(--cut5);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;transition:background-color .2s,color .2s}
 .gd-abc a:hover,.gd-abc a:focus-visible{background:var(--red);color:#fff}
-.gd-gl{max-width:1040px;padding-bottom:clamp(48px,6vw,72px)}
+.gd-gl{max-width:1040px;padding-top:32px;padding-bottom:clamp(48px,6vw,72px)}
 .gd-gl>.gd-call{margin:0 0 22px}
 .gd-gl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 .gd-gl-g>div{padding:18px 20px;background:#101010;clip-path:var(--cut10);scroll-margin-top:96px}
@@ -103,6 +105,10 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
 .gd-art h3{scroll-margin-top:96px}
 .gd-art p{margin:0 0 1em}
 .gd-art .tbl{margin:6px 0 18px}
+/* un nom de commande ou de fichier ne se coupe pas : le tableau défile dans son cadre sur téléphone */
+.gd-art .tbl code{white-space:nowrap;overflow-wrap:normal}
+/* téléphone, tableau en fiches (site.css) : la première case sert de titre à la fiche */
+@media (max-width:640px){.gd-art .fiches td:first-child{font-weight:650}}
 
 /* encadrés */
 .gd-call{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:16px 18px;margin:26px 0;background:linear-gradient(90deg,rgba(200,16,46,.12),#101010 60%);clip-path:var(--cut10);color:var(--ink2)}
@@ -127,6 +133,7 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
 .gd-lies>a,.gd-lies>div{display:flex;flex-direction:column;gap:6px;min-height:104px;padding:16px 18px;background:#101010;clip-path:var(--cut10);text-decoration:none;color:var(--ink);transition:background-color .25s}
 .gd-lies>a:hover{background:#181818}
 .gd-lies>div b{font-weight:500}
+.gd-lies>div:last-child:nth-child(3n+1){grid-column:1/-1}
 .gd-lies>div a{color:var(--ink);font-weight:650}
 .gd-lies small{font-size:12.5px;color:var(--ink3)}
 .gd-lies b{font-size:15.5px;line-height:1.3}
@@ -140,18 +147,15 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
 
 /* ===== Hub Guides ===== */
 .gh-h{position:relative;padding:clamp(28px,4vw,56px) 0 22px;overflow:hidden}
-.gh-h::before{content:"";position:absolute;width:min(760px,80vw);aspect-ratio:1;right:-12%;top:-55%;background:radial-gradient(closest-side,rgba(200,16,46,.42),transparent);filter:blur(30px);pointer-events:none;animation:gh-derive 16s ease-in-out infinite alternate}
-.gh-h::after{content:"";position:absolute;inset:0;opacity:.14;background-image:radial-gradient(rgba(255,255,255,.4) .6px,transparent .7px);background-size:3px 3px;pointer-events:none}
-@keyframes gh-derive{to{transform:translate(-18%,14%) scale(1.15)}}
 .gh-h>.gd-w{position:relative;z-index:1}
 
 
 .gh-lead{color:var(--ink2);font-size:18px;line-height:1.55;max-width:640px;margin-top:18px!important}
 .gh-note{color:var(--ink3);font-size:14px;margin-top:10px!important}
 .gh-srch{position:relative;max-width:640px;margin-top:28px;display:flex;align-items:center;gap:10px;background:#111;outline:1px solid var(--gd-ln2);outline-offset:-1px;clip-path:var(--cut10);padding:0 16px}
-.gh-srch:focus-within{outline-color:var(--red)}
+.gh-srch:focus-within{outline-color:var(--ink)}
 .gh-srch svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round}
-.gh-srch input{flex:1;min-width:0;font:inherit;font-size:17px;background:none;border:0;color:var(--ink);padding:15px 0;outline:none}
+.gh-srch input{flex:1;min-width:0;text-overflow:ellipsis;font:inherit;font-size:17px;background:none;border:0;color:var(--ink);padding:15px 0;outline:none}
 .gh-srch input::placeholder{color:var(--ink3)}
 .gh-srch input::-webkit-search-cancel-button{filter:invert(1) opacity(.5)}
 .gh-srch kbd{font:12px var(--f);color:var(--ink3);background:#1f1f1f;padding:3px 7px}
@@ -169,11 +173,12 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
 .gh-g a:hover{transform:translateY(-3px);color:var(--ink)}
 .gh-g a.gh-big{grid-column:span 2;grid-row:span 2}
 .gh-g a.gh-wide{grid-column:span 2}
-.gh-g img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% top;opacity:.32;transition:opacity .4s,transform .6s}
+.gh-g img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% top;opacity:.5;transition:opacity .4s,transform .6s}
 .gh-g a.gh-big img{object-position:left top}
-.gh-g a:hover img,.gh-g a:focus-visible img{opacity:.55;transform:scale(1.04)}
-.gh-g a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#050505 12%,rgba(5,5,5,.15) 85%)}
-.gh-g .gd-chip{align-self:flex-start;margin-bottom:auto}
+.gh-g a:hover img,.gh-g a:focus-visible img{opacity:.65;transform:scale(1.04)}
+.gh-g a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101010 0,rgba(16,16,16,.86) 45%,rgba(16,16,16,.1) 90%)}
+.gh-g .gd-chip{align-self:flex-start;margin-bottom:auto;background:#1c1c1c}
+.gh-g .gd-chip.r{background:#3a0f18}
 .gh-g b{font-size:18px;line-height:1.18;letter-spacing:-.015em}
 .gh-g a.gh-big b{font-size:clamp(24px,2.6vw,32px)}
 .gh-g small{color:var(--ink2);font-size:13.5px;line-height:1.4}
@@ -191,7 +196,7 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
   .gd-h-g,.gd-act-g,.gd-dans{grid-template-columns:minmax(0,1fr)}
   .gd-c{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px}
   .gd-som-t,.gd-som .mx-prog{display:none}
-  .gd-art h2,.gd-art h3{scroll-margin-top:124px}
+  .gd-art h2,.gd-art h3{scroll-margin-top:48px}   /* s’ajoute aux 84 px de scroll-padding-top : juste sous le sommaire collant */
   .gd-bref{margin-top:-28px}
   .gh-g{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
 }
@@ -212,7 +217,6 @@ html:not(.mx-pret) .gd-det>:not(.gd-defaut){display:none}
   .gh-g a.gh-big small{display:block}
 }
 @media (prefers-reduced-motion:reduce){
-  .gh-h::before{animation:none}
   .gh-g a,.gh-g img,.gd-bar [role=tab],.gd-lies a,.gh-plus a{transition:none}
   .gh-g a:hover{transform:none}
   .gh-g a:hover img{transform:none}

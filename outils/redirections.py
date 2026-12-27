@@ -31,7 +31,11 @@ import build  # noqa: E402
 CITEES = ["telecharger.html", "telecharger", "support.html", "en/support.html", "aide/support/", "en/help/support/", "aide/faq/", "en/help/faq/", "compte.html", "compte",
           "en/account.html", "desinscription.html", "en/unsubscribe.html", "nouveautes.html", "en/changelog.html",
           "en/download.html", "antivirus.html", "antivirus", "en/antivirus.html", "kit-reparation", "prix.html",
-          "cgu.html", "confidentialite.html", "mentions-legales.html", "remboursement.html"]
+          "cgu.html", "confidentialite.html", "mentions-legales.html", "remboursement.html",
+          # Adresses d'aujourd'hui : l'app (AppConfig.cs), les e-mails et les fonctions du serveur, le bot Discord.
+          "compte/", "en/account/", "obtenir/telecharger/", "en/get/download/", "aide/kit-reparation/", "en/help/repair-kit/",
+          "obtenir/", "en/get/", "aide/", "en/help/", "legal/confidentialite/", "en/legal/privacy/", "legal/remboursement/", "en/legal/refund/",
+          "logiciel/nouveautes/", "desinscription/", "liste-attente/confirmer/", "en/waitlist/confirm/", "admin/"]
 
 
 def servie(chemin: str) -> Path | None:

@@ -3,10 +3,13 @@
 src/fr/cgu.html et src/en/terms.html, pour que le site affiche exactement le même texte.
 
 À lancer depuis le dossier site/ du dépôt clutchx, après toute modification des CGU :
-    python3 outils/cgu.py
+    python3 outils/cgu.py                               lit la copie de ce dépôt (../src)
+    python3 outils/cgu.py <chemin de TermsI18n.cs>      lit celle de l'app, si elle est sur une autre branche ;
+                                                        code de sortie 1 si la copie de ce dépôt dit autre chose
 """
 import html
 import re
+import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
@@ -21,9 +24,9 @@ PAGES = {
            "Texte identique à celui affiché dans l’app (version de décembre 2026)."),
     "En": ("en/terms.html", "cgu.html", "Terms of Use",
            "Terms of Use of the ClutchX software: license bound to one PC, use, risks, payment, data.",
-           "This is the text you accept in the app on first launch. The publisher’s identity is given in the "
+           "This is a translation of the terms you accept in the app, which are shown in French. The publisher’s identity is given in the "
            "<a href=\"legal-notice.html\">legal notice</a>. In case of discrepancy, the French version prevails.",
-           "Same text as shown in the app (December 2026 version)."),
+           "English translation of the December 2026 version."),
 }
 
 # Liens entre les quatre documents légaux, lien vers la page « Informations légales » et titre du sommaire
@@ -33,6 +36,17 @@ DOCS = {
             ("remboursement.html", "Remboursement")], "Informations légales", "{{r}}legal/", "Documents légaux", "Sommaire"),
     "En": ([("terms.html", "Terms of Use"), ("privacy.html", "Privacy"), ("legal-notice.html", "Legal notice"),
             ("refund.html", "Refunds")], "Legal information", "{{r}}en/legal/", "Legal documents", "Contents"),
+}
+
+
+# Adresses citées dans le texte et page source correspondante : elles deviennent des liens, le texte affiché ne change pas.
+LIENS = {
+    "clutchx.fr/compte": "compte.html",
+    "clutchx.fr/legal/remboursement": "remboursement.html",
+    "clutchx.fr/legal/confidentialite": "confidentialite.html",
+    "clutchx.fr/en/account": "account.html",
+    "clutchx.fr/en/legal/refund": "refund.html",
+    "clutchx.fr/en/legal/privacy": "privacy.html",
 }
 
 
@@ -55,6 +69,13 @@ def titre(ligne: str) -> str:
     return num + " " + " ".join(mots)
 
 
+def lier(texte: str) -> str:
+    """Rend cliquables l'adresse du support et les pages du site citées."""
+    texte = re.sub(r"support@clutchx\.fr", r'<a href="mailto:\g<0>">\g<0></a>', texte)
+    return re.sub(r"(?<![\w@./])clutchx\.fr/[a-z/-]*[a-z]",
+                  lambda m: f'<a href="{LIENS[m.group(0)]}">{m.group(0)}</a>' if m.group(0) in LIENS else m.group(0), texte)
+
+
 def en_html(texte: str) -> str:
     sortie, liste = [], False
     for para in texte.split("\n\n"):
@@ -67,15 +88,22 @@ def en_html(texte: str) -> str:
             sortie.append("<ul>" + "".join(f"<li>{html.escape(l[2:], quote=False)}</li>" for l in puces) + "</ul>")
         elif lignes:
             sortie.append("<p>" + "<br>".join(html.escape(l, quote=False) for l in lignes) + "</p>")
-    return "\n".join(sortie)
+    return lier("\n".join(sortie))
 
 
-def main() -> None:
-    src = CS.read_text(encoding="utf-8")
-    for cle, (chemin, alt, h1, desc, intro, maj) in PAGES.items():
+def textes(fichier: Path) -> dict:
+    """Le texte des CGU par langue, tel que l'app l'affiche."""
+    src, sortie = fichier.read_text(encoding="utf-8"), {}
+    for cle in PAGES:
         debut = src.index(f"Dictionary<string, string> {cle} = new()")
-        fin = src.index("};", debut)
-        texte = extraire(src[debut:fin + 2])
+        sortie[cle] = extraire(src[debut:src.index("};", debut) + 2])
+    return sortie
+
+
+def main(source: Path = CS) -> int:
+    lus = textes(source)
+    for cle, (chemin, alt, h1, desc, intro, maj) in PAGES.items():
+        texte = lus[cle]
         docs, k, hub, lib_docs, som = DOCS[cle]
         nav = "".join(f'<a href="{f}"' + (' aria-current="page"' if f == Path(chemin).name else "") + f'>{l}</a>'
                       for f, l in docs)
@@ -109,7 +137,12 @@ js: pages-legal
 """
         (SITE / "src" / chemin).write_text(corps, encoding="utf-8")
         print("Écrit :", chemin)
+    if source != CS and textes(CS) != lus:
+        print(f"ATTENTION : {CS} dit autre chose que {source}. Recopie-le aussi dans ce dépôt, sinon le prochain "
+              "lancement sans chemin remettrait l'ancien texte sur le site.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(*map(Path, sys.argv[1:2])))

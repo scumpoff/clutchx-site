@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -16,11 +16,11 @@ js: motion
   <div class="gd-w gd-h-g">
     <div>
       <span class="gd-k" data-apparition>Guide · Les bases</span>
-      <h1 id="t-guide" data-titre="nu" class="gd-long">Jeu qui saccade sous Windows 11 : <em>diagnostiquer le stuttering</em> avant de toucher à quoi que ce soit</h1>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Jeu qui saccade sous Windows&nbsp;11 : <em>diagnostiquer le stuttering</em> avant de toucher à quoi que ce soit</h1>
       <p class="gd-lead" data-apparition data-delai="150">Un jeu qui saccade alors que le compteur affiche des FPS élevés, c’est un problème de régularité, pas de puissance. Les causes les plus fréquentes : la compilation des shaders, un réglage G-Sync, FreeSync ou V-Sync mal accordé, l’absence de limite de FPS, un pilote qui monopolise le processeur, ou une tâche de fond. Ce guide t’aide à trouver laquelle, puis à la corriger.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>14 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>14 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-surveillance.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Surveillance en direct dans ClutchX"></figure></div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-surveillance.jpg" srcset="{{r}}assets/img/app-surveillance-720.jpg 720w, {{r}}assets/img/app-surveillance.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Surveillance en direct dans ClutchX"><figcaption>Valeurs d’exemple.</figcaption></figure></div>
   </div>
 </section>
 
@@ -57,7 +57,7 @@ js: motion
       <thead><tr><th>Quand ça saccade</th><th>Cause la plus probable</th><th>Section</th></tr></thead>
       <tbody>
         <tr><td>La première fois qu’un effet, une arme ou une zone apparaît, puis plus</td><td>Compilation des shaders</td><td><a href="#shaders">Shaders</a></td></tr>
-        <tr><td>En permanence, frametime en dents de scie, FPS qui dépassent la fréquence de l’écran</td><td>Synchronisation ou limite de FPS mal réglée</td><td><a href="#vrr-vsync">VRR et V-Sync</a></td></tr>
+        <tr><td>En permanence, frametime en dents de scie, FPS qui dépassent la fréquence de l’écran</td><td>Synchronisation ou limite de FPS mal réglée</td><td><a href="#vrr-vsync">VRR et <span class="insec">V-Sync</span></a></td></tr>
         <tr><td>À intervalle régulier (toutes les quelques secondes), même dans un menu</td><td>Pilote, tâche de fond, logiciel de monitoring ou de RGB</td><td><a href="#dpc">Latence DPC</a>, <a href="#rgb">RGB</a></td></tr>
         <tr><td>Avec des craquements audio en même temps</td><td>Pilote audio, réseau ou latence DPC</td><td><a href="#dpc">Latence DPC</a></td></tr>
         <tr><td>En tournant vite la caméra ou en arrivant dans une nouvelle zone</td><td>Mémoire vidéo, RAM ou stockage</td><td><a href="#stockage">Stockage</a>, <a href="#ram">RAM</a></td></tr>
@@ -90,10 +90,10 @@ js: motion
     <p>Le réglage le plus souvent recommandé, documenté en détail par <a href="https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/" rel="noopener">Blur Busters</a> :</p>
     <ol>
       <li>Active G-Sync ou FreeSync dans le menu de l’écran <strong>et</strong> dans le logiciel du pilote graphique.</li>
-      <li>Active le V-Sync dans le panneau du pilote (pas forcément dans le jeu) : avec le VRR, il sert de filet de sécurité contre la déchirure.</li>
+      <li>Active le V-Sync dans le panneau du pilote (pas forcément dans le jeu) : avec le VRR, il sert de filet de sécurité contre la déchirure. Si tu poses le pack Latence de ClutchX avec une carte NVIDIA, décoche « Ne plus attendre l’écran » dans son aperçu : ce réglage coupe le V-Sync du pilote.</li>
       <li>Limite les FPS quelques images sous la fréquence de l’écran, par exemple autour de 140 FPS pour 144 Hz. Ainsi les FPS ne sortent jamais de la plage du VRR.</li>
     </ol>
-    <p>Vérifie aussi dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Écran</span> › <span class="ui">Écran avancé</span> que l’écran tourne à sa vraie fréquence : un écran 144 Hz laissé à 60 Hz rend tout moins fluide.</p>
+    <p>Vérifie aussi dans <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Affichage</span> › <span class="ui">Affichage avancé</span> que l’écran tourne à sa vraie fréquence : un écran 144 Hz laissé à 60 Hz rend tout moins fluide.</p>
 
     <h2 id="limite-fps">La limite de FPS et la régularité du frametime</h2>
     <p>Un jeu qui tourne sans limite oscille en permanence : 180 FPS face à un mur, 110 dans une fusillade. Ces variations se ressentent comme un manque de fluidité, même si les chiffres sont hauts. Une limite que ton PC tient presque tout le temps donne un frametime plat, donc une sensation plus fluide.</p>
@@ -145,12 +145,12 @@ js: motion
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <ul>
       <li>La page <strong>Pilotes lents</strong> (Windows › Pilotes) mesure le temps processeur pris par les pilotes et montre ceux qui traînent. Tu refais la mesure après un changement pour comparer.</li>
-      <li>La <strong>Surveillance</strong> montre la charge, la RAM et les températures en direct, et signale un bridage thermique.</li>
-      <li>La page <strong>Réglages</strong> propose des réglages liés à la régularité, comme la planification GPU ou le Multi-Plane Overlay, chacun avec son niveau de risque et une explication. Le <strong>pack Performance</strong> en regroupe une partie ; la planification GPU est dans le pack Latence.</li>
+      <li>La <strong>Surveillance</strong> montre la charge, la mémoire et la température de la carte graphique en direct, et signale quand elle ralentit à cause de la chaleur.</li>
+      <li>La page <strong>Réglages</strong> propose des réglages liés à la régularité, comme la planification GPU, chacun avec son niveau de risque et une explication. Le <strong>pack Performance</strong> en regroupe une partie ; la planification GPU est dans le pack Latence. Un écran qui clignote ? Le réglage « Corriger un écran qui clignote » (Multi-Plane Overlay) se pose à la main, il n’est dans aucun pack.</li>
       <li>La section <strong>Windows</strong> permet de vider le cache de shaders si tu en as besoin, et de trier les applications au démarrage.</li>
       <li>Chaque réglage est sauvegardé avant d’être changé et annulable depuis l’<strong>Historique</strong> ; un point de restauration est créé avant les changements importants.</li>
     </ul>
-    <p>ClutchX n’affiche pas de graphique du frametime en jeu : pour ça, utilise PresentMon ou RivaTuner. Il ne règle ni G-Sync, ni FreeSync, ni la limite de FPS de tes jeux, et ne peut rien contre la compilation des shaders d’un jeu. Il ne promet aucun gain chiffré. Voir <a href="fonctionnalites.html">les fonctionnalités</a> et <a href="methode.html">notre méthode</a>.</p>
+    <p>ClutchX n’affiche pas de graphique du frametime en jeu : pour ça, utilise PresentMon ou RivaTuner. Le pack Latence coupe le V-Sync du pilote NVIDIA et, sauf sur un portable, active la fréquence d’actualisation variable de Windows pour les jeux en fenêtre. La limite de FPS du pilote et G-SYNC en fenêtré se posent un par un, dans <span class="ui">Réglages</span> › <span class="ui">Carte graphique</span>. Les options à l’intérieur de tes jeux restent à toi, et ClutchX ne peut rien contre la compilation des shaders. Il ne promet aucun gain chiffré. Voir <a href="fonctionnalites.html">les fonctionnalités</a> et <a href="methode.html">notre méthode</a>.</p>
 
     <div class="gd-dans">
       <div>
@@ -176,11 +176,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC : la trouver et la corriger</b></a>
-      <a href="frametime-1-low.html"><small>À lire</small><b>Frametime et 1 % low expliqués</b></a>
-      <a href="fps-qui-chutent.html"><small>À lire</small><b>Pourquoi mes FPS chutent</b></a>
+      <a href="latence-dpc.html"><small>Guide · Diagnostic</small><b>Latence DPC : la trouver et la corriger</b></a>
+      <a href="frametime-1-low.html"><small>Guide · Diagnostic</small><b>Frametime et 1 % low expliqués</b></a>
+      <a href="fps-qui-chutent.html"><small>Guide · Les bases</small><b>Pourquoi mes FPS chutent</b></a>
       <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
-      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser son PC gamer : le guide complet</b></a>
+      <a href="optimiser-pc-gamer.html"><small>Guide · Les bases</small><b>Optimiser son PC gamer : le guide complet</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
     </div>
   </article>
 </div>
@@ -189,7 +190,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures quand tu veux.</p>
     </div>
     {{inc:action-boutons}}
   </div>

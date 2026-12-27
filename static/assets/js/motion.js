@@ -320,7 +320,7 @@
   }, { rootMargin: '25% 0px' });
   function defile() {
     var vh = innerHeight;
-    majProgs(vh); majFlottants(vh); majRails(vh);
+    majProgs(vh); majFlottants(vh); majRails(vh); majSommaires();
     suivis.forEach(function (el) {
       if (el.hasAttribute('data-parallaxe')) {
         var q = (el.parentElement || el).getBoundingClientRect();
@@ -541,7 +541,8 @@
       }, 900 + n * dt);
     },
     historique: function (el, prep) {
-      var ls = $$('.mx-hl', el), c = el.querySelector('[data-histo-total]');
+      var ls = $$('.mx-hl', el), c = el.querySelector('[data-histo-total]'), bulle = el.querySelector('.mx-toast[data-toast]');
+      if (bulle) { clearTimeout(bulle._mxPart); bulle.classList.remove('mx-vu'); }
       ls.forEach(function (l) { l.classList.remove('mx-annule', 'mx-neuf'); l.classList.add('mx-attend'); });
       $$('.mx-hl [data-alt-init]', el).forEach(function (x) { x.textContent = x.getAttribute('data-alt-init'); });
       if (c) c.textContent = '0';
@@ -637,8 +638,13 @@
       a.setAttribute('aria-pressed', annule);
       if (t) {
         var tt = t.querySelector('[data-toast-titre]');
-        if (tt) tt.textContent = annule ? (t.getAttribute('data-annule') || 'Réglage annulé') : (t.getAttribute('data-retabli') || 'Réglage rétabli');
+        var at = annule ? 'data-annule' : 'data-retabli';   // une ligne de pack a son propre titre
+        if (tt) tt.textContent = l.getAttribute(at) || t.getAttribute(at) || (annule ? 'Réglage annulé' : 'Réglage rétabli');
+        var td = t.querySelector('[data-toast-detail]');   // la seconde ligne suit le titre
+        if (td) td.textContent = td.getAttribute(annule ? 'data-annule' : 'data-retabli');
         t.classList.remove('mx-vu'); void t.offsetWidth; t.classList.add('mx-vu');
+        // La bulle s'en va au bout de sa barre de temps (4 s), même en mode calme : elle cachait une ligne de la liste.
+        clearTimeout(t._mxPart); t._mxPart = setTimeout(function () { t.classList.remove('mx-vu'); }, 4000);
       }
     }
   });
@@ -650,7 +656,7 @@
     var f = function () { tic(defile); };
     addEventListener('scroll', f, { passive: true }); addEventListener('resize', f);
   }
-  var progs = [], rails = [], flottants = [], entetes = [];
+  var progs = [], rails = [], flottants = [], entetes = [], soms = [];
 
   /* N1 · progression de lecture : <div class="mx-prog" data-progression="#article"><i></i></div> (vide = toute la page) */
   function progressions(r) {
@@ -698,6 +704,9 @@
       var q = el.getBoundingClientRect();
       if (q.bottom < -vh || q.top > vh * 2) return;
       var p = borne((vh * .75 - q.top) / q.height, 0, 1), et = $$('[data-rail-etape]', el), n = et.length - 1;
+      // Le fil s'arrête derrière le dernier numéro, quelle que soit la hauteur de son texte.
+      var fil = el.querySelector('.mx-rail-fil'), der = n >= 0 && et[n].querySelector('.mx-rail-n');
+      if (fil && der && !el.classList.contains('mx-h')) { var z = der.getBoundingClientRect(); pose(fil, 'bottom', Math.round(q.bottom - z.top - z.height / 2) + 'px'); }
       pose(el, '--mx-v', p.toFixed(4));
       et.forEach(function (e, i) { e.classList.toggle('mx-vu', n ? p >= i / n - .001 : p > 0); });
     });
@@ -738,19 +747,26 @@
   function sommaires(r) {
     $$('[data-sommaire]', r).forEach(function (nav) {
       if (nav._mxs) return; nav._mxs = 1;
-      var liens = $$('a[href^="#"]', nav), cibles = [];
+      var liens = $$('a[href^="#"]', nav), cibles = [], actif = null;
       liens.forEach(function (a) { var c = d.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); if (c) { c._mxl = a; cibles.push(c); } });
       var marque = function (a) {
+        if (a === actif) return; actif = a;
         liens.forEach(function (x) { x.classList.toggle('mx-on', x === a); if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
         if (nav.scrollWidth > nav.clientWidth + 4) nav.scrollTo({ left: a.offsetLeft - 16, behavior: calme ? 'auto' : 'smooth' });
       };
-      var o = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) marque(e.target._mxl); });
-      }, { rootMargin: '-40% 0px -55% 0px' });
-      cibles.forEach(function (c) { o.observe(c); });
-      if (liens[0]) marque(liens[0]);
+      // Le chapitre lu : le dernier titre arrivé là où un lien du sommaire le pose (à 24 px près), dans les deux sens.
+      soms.push(function () {
+        var haut = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0, lu = liens[0];
+        cibles.forEach(function (c) {
+          if (c.getBoundingClientRect().top <= haut + (parseFloat(getComputedStyle(c).scrollMarginTop) || 0) + 24) lu = c._mxl;
+        });
+        if (lu) marque(lu);
+      });
     });
+    majSommaires();
+    if (soms.length) ecoute();
   }
+  function majSommaires() { soms.forEach(function (f) { f(); }); }
 
   /* N7 · jauge linéaire qui se remplit en entrant dans l'écran : <span class="mx-jl" data-jauge="72"><i></i></span> */
   function jauges(r) {

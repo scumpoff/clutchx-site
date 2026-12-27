@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -16,9 +16,9 @@ js: motion
   <div class="gd-w gd-h-g">
     <div>
       <span class="gd-k" data-apparition>Réglage Windows</span>
-      <h1 id="t-guide" data-titre="nu" class="gd-long">Timer resolution sous Windows 10 et 11 : <em>ce qui a changé</em>, et si ça vaut le coup</h1>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Timer resolution sous Windows&nbsp;10 et&nbsp;11 : <em>ce qui a changé,</em> et si ça vaut le&nbsp;coup</h1>
       <p class="gd-lead" data-apparition data-delai="150">Le timer resolution sous Windows 10 et 11 n’est plus le réglage magique d’il y a dix ans. Depuis Windows 10 version 2004, une demande de timer plus fin ne s’applique plus à tout le système, et sous Windows 11 elle peut même être ignorée pour une fenêtre cachée. Les outils qui « forcent 0,5 ms » ont donc souvent moins d’effet qu’annoncé.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-proc.jpg" srcset="{{r}}assets/img/app-proc-720.jpg 720w, {{r}}assets/img/app-proc.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages Processeur et mémoire dans ClutchX"></figure></div>
   </div>
@@ -95,8 +95,8 @@ js: motion
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <p>ClutchX propose un réglage dans <span class="ui">Réglages</span> › <span class="ui">Processeur et mémoire</span> :</p>
     <ul>
-      <li><strong>« Horloge fine pour tout le PC »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé non expert, redémarrage requis, dans aucun pack : la clé n’est pas documentée par Microsoft, son effet reste à mesurer sous Windows 11. Elle ne fait rien seule : il faut qu’un programme demande un timer plus fin.</li>
-      <li>L’ancien réglage <strong>« Résolution du timer à 0,5 ms »</strong>, qui faisait cette demande tant que ClutchX était ouvert, a été retiré : sous Windows 10 récent il ne profitait pas aux autres programmes, et son coût en énergie n’était pas justifié. S’il était actif, <span class="ui">Historique</span> sait toujours l’annuler.</li>
+      <li><strong>« Horloge fine pour tout le PC »</strong> : passe <code>GlobalTimerResolutionRequests</code> à 1. Classé expert (confirmation et point de restauration), redémarrage requis, dans aucun pack : la clé n’est pas documentée par Microsoft, son effet reste à mesurer sous Windows 11. Elle ne fait rien seule : il faut qu’un programme demande un timer plus fin.</li>
+      <li>ClutchX <strong>ne force pas 0,5 ms en continu</strong> : sous Windows 10 récent, les autres programmes n’en profitent pas, et ça consomme plus.</li>
     </ul>
     <p>Le réglage est réversible : <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur de registre d’origine.</p>
 
@@ -110,11 +110,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="reglage-hpet.html"><small>À lire</small><b>HPET : activer ou désactiver ?</b></a>
+      <a href="reglage-hpet.html"><small>Réglage Windows</small><b>HPET : activer ou désactiver ?</b></a>
       <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
-      <a href="frametime-1-low.html"><small>À lire</small><b>Frametime et 1 % low</b></a>
-      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC</b></a>
-      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+      <a href="frametime-1-low.html"><small>Guide · Diagnostic</small><b>Frametime et 1 % low</b></a>
+      <a href="latence-dpc.html"><small>Guide · Diagnostic</small><b>Latence DPC</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Les mots du PC gamer</b></a>
     </div>
   </article>
 </div>
@@ -123,7 +124,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase, demande ton accord quand il y a un risque et garde l’état d’origine de ton PC. Aucun gain de FPS promis, des mesures quand tu veux.</p>
     </div>
     {{inc:action-boutons}}
   </div>

@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,7 +18,7 @@ js: motion
       <span class="gd-k" data-apparition>Réglage Windows</span>
       <h1 id="t-guide" data-titre="nu" class="gd-long">Désactiver des services Windows pour jouer : <em>lesquels à faible risque, lesquels jamais</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">Désactiver des services Windows pour jouer fait partie des conseils les plus répandus, et des plus surestimés. Un service arrêté libère surtout un peu de mémoire et d’activité en arrière-plan, rarement des FPS. Certains services peuvent être coupés sans souci si tu n’utilises pas la fonction ; d’autres cassent Windows Update, le son, le réseau ou la sécurité.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>9 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>9 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-services.jpg" srcset="{{r}}assets/img/app-services-720.jpg 720w, {{r}}assets/img/app-services.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Applis de Windows en arrière-plan dans ClutchX"></figure></div>
   </div>
@@ -84,16 +84,17 @@ js: motion
       <li>Double-clique sur le service. Note son <span class="ui">Type de démarrage</span> actuel avant de toucher à quoi que ce soit.</li>
       <li>Choisis <span class="ui">Manuel</span> (recommandé) ou <span class="ui">Désactivé</span>, puis <span class="ui">Appliquer</span>. Le bouton <span class="ui">Arrêter</span> stoppe le service tout de suite.</li>
     </ol>
-    <p>En ligne de commande, dans un terminal administrateur : <code>sc config NomDuService start= demand</code> pour Manuel, <code>sc config NomDuService start= disabled</code> pour Désactivé. L’espace après <code>start=</code> est obligatoire. Le nom du service est celui affiché dans ses propriétés (par exemple <code>DiagTrack</code>), pas le nom long.</p>
+    <p>En ligne de commande, dans un terminal administrateur : <code>sc.exe config NomDuService start= demand</code> pour Manuel, <code>sc.exe config NomDuService start= disabled</code> pour Désactivé. Garde bien <code>sc.exe</code> en entier (dans PowerShell, <code>sc</code> tout court est une autre commande) et l’espace après <code>start=</code>. Le nom du service est celui affiché dans ses propriétés (par exemple <code>DiagTrack</code>), pas le nom long.</p>
 
     <h2 id="revenir">Comment revenir en arrière</h2>
     <p>Remets le type de démarrage que tu avais noté et clique sur <span class="ui">Démarrer</span>. Si tu ne l’as pas noté, la page de Microsoft citée plus haut donne le type par défaut de nombreux services. En cas de gros souci (Windows Update ou réseau cassé), un point de restauration créé avant les changements remet les services comme avant : voir le <a href="reparation.html">guide de réparation</a>.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX a une page dédiée : <span class="ui">Windows</span> › <span class="ui">Applis</span> › <span class="ui">Éléments de Windows</span>. Les services y sont classés en trois groupes : <strong>Sans risque</strong>, <strong>Modéré</strong> (« utiles selon ton usage ») et <strong>Sensible</strong> (sécurité et connexion). Seuls les services présents sur ton PC s’affichent, chacun avec une phrase qui explique à quoi il sert.</p>
+    <p>ClutchX a une page dédiée : <span class="ui">Windows</span> › <span class="ui">Applis</span> › <span class="ui">Éléments de Windows</span>, puis <span class="ui">Services de Windows</span> › <span class="ui">Voir</span>. Les services y sont classés en trois groupes : <strong>Sans risque</strong>, <strong>Modéré</strong> (« utiles selon ton usage ») et <strong>Sensible</strong> (connexion, accessoires et Xbox). Seuls les services présents sur ton PC s’affichent, chacun avec une phrase qui explique à quoi il sert.</p>
     <ul>
       <li>Un bouton propose de désactiver d’un coup les services <strong>sans risque</strong> encore actifs au démarrage ; tu peux décocher ceux que tu veux garder.</li>
-      <li>Pour un service <strong>sensible</strong> (pare-feu, antivirus, Wi-Fi, Bluetooth, Xbox, impression…), ClutchX affiche un avertissement et demande de cocher une case avant d’agir.</li>
+      <li>Pour un service <strong>sensible</strong> (Bluetooth, Xbox, impression, partage de connexion…), ClutchX affiche un avertissement, demande de cocher une case et crée un point de restauration. Si ton PC se sert du service (imprimante installée, casque Bluetooth, jeux du Game Pass…), il refuse de le couper et dit pourquoi.</li>
+      <li>ClutchX ne propose pas de couper le <strong>pare-feu</strong>, l’<strong>antivirus</strong> ni le <strong>Wi-Fi</strong>.</li>
       <li>Avant chaque changement, ClutchX enregistre le type de démarrage d’origine. Le remettre en marche restaure exactement cet état.</li>
     </ul>
     <p>Point important : ClutchX passe les services en <strong>Désactivé</strong>, pas en Manuel. C’est sans conséquence pour les services sans risque, mais c’est une raison de plus de bien lire l’avertissement des services sensibles. Aucun des trois packs ne désactive de service. Cette page ne propose ni Windows Update ni l’Optimisation de la distribution.</p>
@@ -108,11 +109,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer sans casser Windows</b></a>
-      <a href="reglage-game-bar.html"><small>À lire</small><b>Xbox Game Bar et Game DVR</b></a>
-      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent</b></a>
+      <a href="optimiser-pc-gamer.html"><small>Guide · Les bases</small><b>Optimiser un PC gamer sans casser Windows</b></a>
+      <a href="reglage-game-bar.html"><small>Réglage Windows</small><b>Xbox Game Bar et Game DVR</b></a>
+      <a href="fps-qui-chutent.html"><small>Guide · Les bases</small><b>FPS qui chutent</b></a>
       <a href="antivirus.html"><small>Aide</small><b>Guide antivirus</b></a>
-      <a href="methode.html"><small>Notre méthode</small><b>Notre méthode de mesure</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
+      <a href="reglage-mode-jeu.html"><small>Réglage Windows</small><b>Mode jeu de Windows 11</b></a>
     </div>
   </article>
 </div>
@@ -121,7 +123,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures quand tu veux.</p>
     </div>
     {{inc:action-boutons}}
   </div>

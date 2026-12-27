@@ -1,5 +1,5 @@
 {
-  "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. « stockage_versions » : dépôt privé où la publication range les versions ; le site en recopie la dernière dans /telechargement/ à chaque mise en ligne (.github/workflows/pages.yml). Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : true (site référencé) ; false remettrait noindex et un robots.txt fermé. « visuels_officiels » : true affiche les vrais logos et visuels de jeux (media/jeux, sources dans media/jeux/MARQUES.md) ; false affiche les noms des jeux en texte, sans aucun visuel de jeu.",
+  "_lisez_moi": "Seul fichier à modifier pour les adresses et l'identité de l'éditeur. « stockage_versions » : dépôt privé où la publication range les versions ; le site en recopie la dernière dans /telechargement/ à chaque mise en ligne (.github/workflows/pages.yml). Un champ vide s'affiche sur le site comme « [À compléter : …] » surligné. Après modification : python3 build.py, puis ./publier.sh. « indexable » : true (site référencé) ; false remettrait noindex et un robots.txt fermé. « visuels_officiels » : true affiche les vrais logos et visuels de jeux (media/jeux) ; false affiche les noms des jeux en texte, sans aucun visuel de jeu.",
   "base_url": "https://clutchx.fr/",
   "indexable": true,
   "visuels_officiels": true,
@@ -30,6 +30,7 @@
   "hebergeur": {
     "nom": "GitHub, Inc.",
     "adresse": "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA",
+    "telephone": "",
     "site": "https://github.com"
   },
   "_etiquettes": {
@@ -69,12 +70,16 @@
       "fr": "médiateur de la consommation (nom et site)",
       "en": "consumer mediator (name and website)"
     },
+    "hebergeur.telephone": {
+      "fr": "téléphone de l'hébergeur (GitHub), à relever sur son site officiel",
+      "en": "host phone number (GitHub), as given on its official website"
+    },
     "serveur_licences_region": {
       "fr": "région d'hébergement du projet Supabase (ex. : Union européenne, Francfort)",
       "en": "Supabase project hosting region (e.g. European Union, Frankfurt)"
     }
   },
-  "serveur_licences_region": "Paris, France (AWS eu-west-3)",
+  "serveur_licences_region": "Paris, France, AWS eu-west-3",
   "google_site_verification": "",
   "bing_site_verification": ""
 }

@@ -2,12 +2,14 @@
   data-m-ok="Regarde ta boîte mail pour confirmer ton inscription. Sans ce clic, tu ne recevras rien."
   data-m-invalide="Cette adresse e-mail ne semble pas valide."
   data-m-consentement="Coche la case pour accepter de recevoir l’e-mail de sortie."
-  data-m-limite="Trop d’essais d’un coup. Réessaie dans quelques minutes."
+  data-m-limite="Trop d’essais d’un coup. Réessaie dans une heure."
   data-m-erreur="L’inscription n’a pas abouti. Réessaie dans un moment, ou rejoins le Discord."
   data-m-indisponible="Le service d’inscription est indisponible pour le moment. Réessaie plus tard, ou rejoins le Discord."
   data-m-bientot="La liste d’attente ouvre très bientôt. En attendant, rejoins le Discord : la sortie y sera annoncée.">
-  <div class="attente"><label class="vh" for="attente-email">Ton adresse e-mail</label><input id="attente-email" type="email" name="email" autocomplete="email" placeholder="ton@email.fr" required><button class="btn pri lg" type="submit">Préviens-moi à la sortie</button></div>
+  <div class="attente"><label class="vh" for="attente-email">Ton adresse e-mail</label><input id="attente-email" type="email" name="email" autocomplete="email" placeholder="ton@email.fr" required></div>
   <label class="consent"><input type="checkbox" name="accepte" value="2026-12-18"><span>J’accepte de recevoir un e-mail de ClutchX à la sortie de la version 1.0 et ses nouvelles importantes. Je peux me désinscrire à tout moment. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
+  <button class="btn pri lg" type="submit">Préviens-moi à la sortie</button>
   <div class="piege" aria-hidden="true"><label>Ne pas remplir<input type="text" name="piege" tabindex="-1" autocomplete="off"></label></div>
   <p class="retour" aria-live="polite"></p>
+  <noscript><p>Active JavaScript pour t’inscrire, ou rejoins le <a href="{{discord_url}}" rel="noopener">Discord</a> : la sortie y sera annoncée.</p></noscript>
 </form>

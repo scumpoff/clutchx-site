@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,7 +18,7 @@ js: motion
       <span class="gd-k" data-apparition>Réglage Windows</span>
       <h1 id="t-guide" data-titre="nu" class="gd-long">Isolation du noyau et intégrité de la mémoire : <em>faut-il les désactiver pour jouer ?</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">Isolation du noyau : faut-il la désactiver ? Pour la plupart des joueurs, non. L’intégrité de la mémoire (HVCI) et la sécurité basée sur la virtualisation (VBS) peuvent coûter un peu de performance, surtout sur les processeurs anciens, mais elles bloquent une famille d’attaques sérieuses. Et certains anti-triches, comme Vanguard chez Riot ou celui de FACEIT, peuvent exiger qu’elles soient actives pour te laisser jouer.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-proc.jpg" srcset="{{r}}assets/img/app-proc-720.jpg 720w, {{r}}assets/img/app-proc.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages Processeur et mémoire dans ClutchX"></figure></div>
   </div>
@@ -90,14 +90,14 @@ js: motion
     <p>ClutchX propose ces réglages dans <span class="ui">Réglages</span> › <span class="ui">Processeur et mémoire</span> :</p>
     <ul>
       <li><strong>« Couper l’isolation du noyau »</strong> : passe la valeur <code>Enabled</code> de l’intégrité de la mémoire à 0.</li>
-      <li><strong>« Couper la couche de virtualisation »</strong> : <code>bcdedit /set hypervisorlaunchtype off</code>. Sans hyperviseur, le mode sécurisé virtuel (VSM) ne démarre pas non plus : l’ancien réglage « Désactiver le mode sécurisé virtuel (VSM) » faisait doublon et a été retiré. S’il a été appliqué avec une ancienne version, <span class="ui">Historique</span> sait toujours l’annuler.</li>
+      <li><strong>« Couper la couche de virtualisation »</strong> : <code>bcdedit /set hypervisorlaunchtype off</code>. Sans hyperviseur, le mode sécurisé virtuel (VSM) ne démarre pas non plus.</li>
     </ul>
     <p>Les deux sont classés <strong>Impact fort</strong>, <strong>Expert</strong>, avec <strong>risque élevé</strong> et <strong>redémarrage requis</strong>. Avant de les appliquer, ClutchX demande de cocher une case « j’ai compris » et crée un point de restauration. Ils ne font <strong>partie d’aucun pack</strong>. Pour les appliquer, il faut aller les chercher un par un dans <span class="ui">Réglages</span>, et leur description rappelle que Vanguard et FACEIT peuvent exiger l’intégrité de la mémoire.</p>
-    <p>Chaque réglage garde l’état d’origine : un clic dans <span class="ui">Historique</span> le remet comme avant. En revanche, ClutchX <strong>ne détecte pas</strong> si tu joues à un jeu protégé par Vanguard ou FACEIT : c’est pour cela que ces réglages restent hors du pack, et c’est à toi de ne pas les activer dans ce cas. ClutchX ne modifie pas non plus le démarrage sécurisé ni le TPM, et sa page BIOS n’écrit rien : elle lit tes réglages et te guide, sans te demander de couper le démarrage sécurisé, que Vanguard peut exiger.</p>
+    <p>Chaque réglage garde l’état d’origine : un clic dans <span class="ui">Historique</span> le remet comme avant. Si Valorant, League of Legends ou FACEIT est installé, ClutchX <strong>verrouille</strong> ces réglages et dit pourquoi. Si tu installes un de ces jeux plus tard, remets-les d’abord comme avant depuis l’Historique : le verrou empêche de les poser, il ne les retire pas. ClutchX ne modifie pas le démarrage sécurisé ni le TPM, et sa page BIOS n’écrit rien : elle lit tes réglages et te guide, sans te demander de couper le démarrage sécurisé, que Vanguard peut exiger.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">
-      <details class="mx-faq"><summary>VBS on or off pour jouer : quelle est la bonne réponse ?</summary><p>Laisse VBS et l’intégrité de la mémoire activés par défaut. Envisage de les couper seulement si tu ne joues à aucun jeu dont l’anti-triche les exige, si ton processeur est ancien et si une mesure sérieuse montre un gain net chez toi.</p></details>
+      <details class="mx-faq"><summary>VBS activée ou désactivée pour jouer : quelle est la bonne réponse ?</summary><p>Laisse la VBS et l’intégrité de la mémoire activées par défaut. Envisage de les couper seulement si tu ne joues à aucun jeu dont l’anti-triche les exige, si ton processeur est ancien et si une mesure sérieuse montre un gain net chez toi.</p></details>
       <details class="mx-faq"><summary>Valorant ne se lance plus avec l’erreur VAN: RESTRICTION, c’est lié ?</summary><p>Très probablement, si le message mentionne l’intégrité de la mémoire (code 5). Réactive-la dans Sécurité Windows, vérifie que la virtualisation est activée dans le BIOS, redémarre, puis relance le jeu.</p></details>
       <details class="mx-faq"><summary>Couper l’intégrité de la mémoire, est-ce que c’est dangereux ?</summary><p>Ce n’est pas dangereux pour le matériel. C’est une protection en moins contre des attaques visant le noyau. Le risque augmente surtout si tu installes des logiciels de sources douteuses.</p></details>
       <details class="mx-faq"><summary>Mon antivirus remplace-t-il l’intégrité de la mémoire ?</summary><p>Non. Un antivirus analyse les fichiers et les comportements ; l’intégrité de la mémoire empêche du code non validé de s’exécuter dans le noyau. Les deux se complètent.</p></details>
@@ -105,11 +105,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer sans casser Windows</b></a>
-      <a href="augmenter-fps.html"><small>À lire</small><b>Augmenter ses FPS : ce qui marche vraiment</b></a>
+      <a href="optimiser-pc-gamer.html"><small>Guide · Les bases</small><b>Optimiser un PC gamer sans casser Windows</b></a>
+      <a href="augmenter-fps.html"><small>Guide · Les bases</small><b>Augmenter ses FPS : ce qui marche vraiment</b></a>
       <a href="reglage-planification-gpu.html"><small>Réglage Windows</small><b>Planification GPU (HAGS) : on ou off ?</b></a>
       <a href="reglage-mode-jeu.html"><small>Réglage Windows</small><b>Mode jeu de Windows 11 : activer ou pas ?</b></a>
-      <a href="methode.html"><small>Notre méthode</small><b>Notre méthode de mesure</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
+      <a href="reglage-services-windows.html"><small>Réglage Windows</small><b>Désactiver des services Windows pour jouer</b></a>
     </div>
   </article>
 </div>
@@ -117,8 +118,8 @@ js: motion
 <section class="gd-act" data-fond="grain" aria-labelledby="t-action">
   <div class="gd-w gd-act-g">
     <div>
-      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <h2 id="t-action">La sécurité d’abord, le choix ensuite</h2>
+      <p>ClutchX te laisse décider : il explique le risque, demande ton accord et garde l’état d’origine. Aucun gain de FPS promis.</p>
     </div>
     {{inc:action-boutons}}
   </div>

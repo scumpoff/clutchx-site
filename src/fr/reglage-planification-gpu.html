@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,9 +18,9 @@ js: motion
       <span class="gd-k" data-apparition>Réglage Windows</span>
       <h1 id="t-guide" data-titre="nu" class="gd-long">Planification GPU à accélération matérielle (HAGS) : <em>on ou off ?</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">HAGS, on ou off ? Si tu as une carte NVIDIA RTX 40 ou plus récente et que tu veux la génération d’images DLSS, la question ne se pose pas : la planification GPU à accélération matérielle doit être activée. Dans les autres cas, l’effet est en général faible, et le bon choix se décide en mesurant sur ton PC.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>7 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>7 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages de la carte graphique dans ClutchX"></figure></div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages de la carte graphique dans ClutchX"><figcaption>Valeurs d’exemple.</figcaption></figure></div>
   </div>
 </section>
 
@@ -66,7 +66,7 @@ js: motion
 
     <h2 id="activer">Comment activer ou désactiver HAGS</h2>
     <ol>
-      <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Écran</span>.</li>
+      <li>Ouvre <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Affichage</span>.</li>
       <li>Descends jusqu’à <span class="ui">Graphiques</span>, puis clique sur <span class="ui">Modifier les paramètres graphiques par défaut</span>.</li>
       <li>Bascule l’interrupteur <span class="ui">Planification GPU à accélération matérielle</span>.</li>
       <li>Redémarre le PC.</li>
@@ -78,13 +78,13 @@ js: motion
     <p>Reprends le même chemin, remets l’interrupteur dans sa position d’origine et redémarre. Si tu ne te souviens plus de l’état de départ, repère-toi à ton usage : si tu utilises la génération d’images DLSS, laisse-le activé.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX propose le réglage <strong>« Elle gère sa file seule »</strong> dans <span class="ui">Réglages</span> › <span class="ui">Carte graphique</span>. Il <strong>active</strong> HAGS en passant <code>HwSchMode</code> à 2. Dans l’app, il est classé <strong>Impact moyen</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et il fait partie du <strong>pack Latence</strong>. Comme tout réglage expert, il demande une confirmation avant d’être appliqué.</p>
+    <p>ClutchX propose le réglage <strong>« La carte graphique gère sa file »</strong> dans <span class="ui">Réglages</span> › <span class="ui">Carte graphique</span>. Il <strong>active</strong> HAGS en passant <code>HwSchMode</code> à 2. Dans l’app, il est classé <strong>Impact moyen</strong>, <strong>Expert</strong>, avec <strong>redémarrage requis</strong>, et il fait partie du <strong>pack Latence</strong>. Comme tout réglage expert, il demande une confirmation avant d’être appliqué.</p>
     <p>Soyons clairs sur l’étiquette : « Impact moyen » est le classement interne de l’app, pas une promesse de gain. Sur beaucoup de PC, l’effet de HAGS se mesure à peine ; il devient indispensable surtout pour la génération d’images DLSS.</p>
     <p>ClutchX ne propose pas de <em>désactiver</em> HAGS en tant que réglage séparé. Si tu l’as activé avec ClutchX et que tu veux revenir à l’état précédent, <span class="ui">Historique</span> › <span class="ui">Annuler</span> remet la valeur d’origine, puis un redémarrage applique le changement. Tu peux aussi décocher ce réglage dans l’aperçu d’un pack avant de l’appliquer.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">
-      <details class="mx-faq"><summary>HAGS on or off pour les jeux compétitifs ?</summary><p>Il n’existe pas de réponse universelle. Garde-le activé par défaut, et coupe-le seulement si tu constates des saccades que tu peux reproduire, puis compare avec une mesure.</p></details>
+      <details class="mx-faq"><summary>HAGS activé ou désactivé pour les jeux compétitifs ?</summary><p>Il n’existe pas de réponse universelle. Garde-le activé par défaut, et coupe-le seulement si tu constates des saccades que tu peux reproduire, puis compare avec une mesure.</p></details>
       <details class="mx-faq"><summary>Pourquoi l’option DLSS Frame Generation est-elle grisée ?</summary><p>Vérifie trois choses : une carte compatible, un pilote récent et HAGS activé, suivi d’un redémarrage. NVIDIA liste HAGS parmi les prérequis de la génération d’images.</p></details>
       <details class="mx-faq"><summary>HAGS marche-t-il avec les cartes AMD et Intel ?</summary><p>Oui sur les modèles et pilotes compatibles. Si l’interrupteur n’apparaît pas dans les Paramètres, ta carte ou ton pilote ne le gère pas.</p></details>
       <details class="mx-faq"><summary>Faut-il redémarrer après avoir changé HAGS ?</summary><p>Oui. Le changement n’est pris en compte qu’au démarrage suivant.</p></details>
@@ -92,11 +92,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="reglage-mode-msi.html"><small>À lire</small><b>Mode MSI pour carte graphique</b></a>
+      <a href="reglage-mode-msi.html"><small>Réglage Windows</small><b>Mode MSI pour carte graphique</b></a>
       <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
-      <a href="saccades-windows-11.html"><small>À lire</small><b>Saccades sous Windows 11</b></a>
-      <a href="reglage-isolation-noyau.html"><small>À lire</small><b>Isolation du noyau : faut-il la désactiver ?</b></a>
-      <a href="augmenter-fps.html"><small>À lire</small><b>Augmenter ses FPS</b></a>
+      <a href="saccades-windows-11.html"><small>Guide · Les bases</small><b>Saccades sous Windows 11</b></a>
+      <a href="reglage-isolation-noyau.html"><small>Réglage Windows</small><b>Isolation du noyau : faut-il la désactiver ?</b></a>
+      <a href="augmenter-fps.html"><small>Guide · Les bases</small><b>Augmenter ses FPS</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
     </div>
   </article>
 </div>
@@ -105,7 +106,7 @@ js: motion
   <div class="gd-w gd-act-g">
     <div>
       <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures quand tu veux.</p>
     </div>
     {{inc:action-boutons}}
   </div>

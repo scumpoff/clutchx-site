@@ -24,7 +24,9 @@ Chaque page commence par un bloc de métadonnées :
   description: Description pour les moteurs de recherche
   nav: identifiant du lien de menu actif (features, pricing, faq, support, download)
   alt: nom du fichier de la même page dans l'autre langue
+  updated: (facultatif) AAAA-MM-JJ, date du dernier vrai changement de contenu ; donne lastmod au plan du site
   chemin: (facultatif) adresse de la page, ex. /jeux/valorant/ ; sinon arbre.json
+  sans_barre: (facultatif) 1 = pas de barre « Préviens-moi » / « Obtenir » en bas sur téléphone
   -->
 Dans le contenu, {{cle}} est remplacé par la valeur de config.json (ou par une marque
 « À compléter » bien visible si la valeur est vide), {{r}} par la racine du site (« / »),
@@ -36,6 +38,7 @@ Dans le contenu, {{cle}} est remplacé par la valeur de config.json (ou par une 
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -338,7 +341,7 @@ def inclure(contenu: str, lang: str) -> str:
 
 def conditions(contenu: str, plat: dict) -> str:
     """<!--si cle-->…<!--sinon-->…<!--fin--> : garde le premier bloc si la clé de config.json est vraie, sinon le second.
-    Sert à l'interrupteur « visuels_officiels » (logos et visuels de jeux, voir media/jeux/MARQUES.md)."""
+    Sert à l'interrupteur « visuels_officiels » (logos et visuels de jeux, voir docs/site/MARQUES.md)."""
     def rep(m: re.Match) -> str:
         if m.group(1) not in plat:
             sys.exit(f"Condition inconnue : {m.group(1)}")
@@ -412,6 +415,28 @@ def origine_api(cfg: dict) -> str:
     return "".join(" " + o for o in origines)
 
 
+MARQUES: dict = {}      # « css/site.css » -> début de l'empreinte du fichier
+
+
+def ressource(r: str, nom: str) -> str:
+    """Adresse d'une feuille ou d'un script de static/assets/, avec une marque tirée de son contenu
+    (« site.css?v=1a2b3c4d ») : les fichiers restent 10 minutes en cache, une page neuve ne doit pas
+    recevoir l'ancien style. Pas pour redirection.js (outils/redirections.py cherche son adresse exacte)."""
+    if nom not in MARQUES:
+        MARQUES[nom] = hashlib.sha256((ICI / "static" / "assets" / nom).read_bytes()).hexdigest()[:8]
+    return f"{r}assets/{nom}?v={MARQUES[nom]}"
+
+
+def marquer_ressources(page_html: str) -> str:
+    """Même marque pour une feuille ou un script appelé à la main dans une page (accueil-v2.css, pages-aide.js).
+    Une adresse inconnue reste telle quelle : outils/verifier.py la signale."""
+    def rep(m: re.Match) -> str:
+        if not (ICI / "static" / "assets" / m.group(2)).is_file():
+            return m.group(0)
+        return f'{m.group(1)}{ressource(RACINE, m.group(2))}"'
+    return re.sub(rf'(\s(?:href|src)="){re.escape(RACINE)}assets/((?:css|js)/[\w./-]+\.(?:css|js))"', rep, page_html)
+
+
 def script_page(meta: dict, r: str) -> str:
     """Scripts propres à une page, chargés en 'self' dans l'ordre écrit : « js: compte » → assets/js/compte.js ;
     plusieurs noms séparés par des virgules (« js: motion, pages-guides »), comme pour « css: »."""
@@ -422,7 +447,7 @@ def script_page(meta: dict, r: str) -> str:
         if nom in vus:
             continue
         vus.add(nom)
-        sortie += f'<script src="{r}assets/js/{nom}.js" defer></script>\n'
+        sortie += f'<script src="{ressource(r, f"js/{nom}.js")}" defer></script>\n'
     return sortie
 
 
@@ -434,7 +459,7 @@ def feuilles_page(meta: dict, r: str) -> str:
     for nom in filter(None, (x.strip() for x in meta.get("css", "").split(","))):
         if not re.fullmatch(r"[a-z0-9-]+", nom) or not (ICI / "static" / "assets" / "css" / f"{nom}.css").exists():
             sys.exit(f"Feuille de style de page introuvable : {nom}")
-        sortie += f'<link rel="stylesheet" href="{r}assets/css/{nom}.css">\n'
+        sortie += f'<link rel="stylesheet" href="{ressource(r, f"css/{nom}.css")}">\n'
     return sortie
 
 
@@ -532,8 +557,16 @@ def reecrire_liens(page_html: str, dossier: str, base: str) -> str:
     return SRCSET_ATTR.sub(jeu, LIEN_ATTR.sub(attr, page_html))
 
 
+# Balises de mise en forme : retirées sans espace (« <em>changé</em>, et » donne « changé, et »). Deux balises
+# collées (« <b>Titre</b><small>texte</small> ») gardent une espace : ce sont deux blocs à l'écran.
+EN_LIGNE = r"(?:a|abbr|b|code|em|i|kbd|mark|small|span|strong|sub|sup)"
+
+
 def texte_brut(fragment: str) -> str:
-    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
+    t = re.sub(rf"(</{EN_LIGNE}>)(?=<{EN_LIGNE}\b)", r"\1 ", fragment)
+    t = re.sub(rf"</?{EN_LIGNE}(?:\s[^>]*)?>", "", t)
+    t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
+    return html.unescape(re.sub(r" ([,.])(?=\s|$)", r"\1", t)).strip()
 
 
 def fil_ariane(lang: str, chemin: str, titre: str) -> list:
@@ -551,6 +584,15 @@ def fil_ariane(lang: str, chemin: str, titre: str) -> list:
     return etapes
 
 
+TITRE_MAX = 60      # au-delà, les moteurs de recherche coupent la fin du titre
+
+
+def titre_onglet(titre: str) -> str:
+    """« Titre · ClutchX », sauf si le nom ferait dépasser TITRE_MAX : il reste dans og:site_name et l'adresse."""
+    complet = f"{titre} · ClutchX"
+    return complet if len(complet) <= TITRE_MAX else titre
+
+
 def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     """Gabarit commun. chemin = adresse de la page (« », « aide/faq/ », « 404.html ») ;
     meta["_alt"] = chemin de la page jumelle dans l'autre langue, ou None."""
@@ -563,6 +605,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     accueil = chemin in ("", "en/")
     if not accueil and cfg.get("visuels_officiels"):
         corps = fond_appel(corps, r)
+    corps = tableaux_en_fiches(corps)
     fil = fil_ariane(lang, chemin, meta.get("crumb_titre", titre)) if meta.get("crumb") else []
     if fil:
         items = "".join(f'<li><a href="{adresse(c)}">{html.escape(l)}</a></li>' for l, c in fil[:-1])
@@ -575,7 +618,7 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     url_alt = base + (alt if alt is not None else ("" if autre == "fr" else "en/"))
     lien_alt = adresse(alt if alt is not None else ("" if autre == "fr" else "en/"))
     fr_url, en_url = (url, url_alt) if lang == "fr" else (url_alt, url)
-    titre_complet = titre if chemin in ("", "en/") else f"{titre} · ClutchX"
+    titre_complet = titre if chemin in ("", "en/") else titre_onglet(titre)
     desc = meta["description"]
     actif = meta.get("nav", "")
     def lien(f: str) -> str:
@@ -597,6 +640,12 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     else:
         bouton_action = f'<a class="btn pri hd-b gx-attente" href="{ici}{act[0]}">{act[1]}</a>'
         bouton_court = f'<a class="btn pri gx-attente" href="{ici}{act[0]}">{act[2]}</a>'
+    # Barre du bas (téléphone) : absente des pages ouvertes depuis un e-mail pour confirmer ou se désinscrire,
+    # où « Préviens-moi » contredirait ce que la personne vient de faire.
+    sans_barre = bool(meta.get("sans_barre"))
+    barre = "" if sans_barre else (
+        f'<div class="gx-bas"><span><b>ClutchX · {html.escape(cfg["price_" + lang])}</b>'
+        f'<small>{act[3] if vente_ouverte() else act[4]}</small></span>{bouton_court}</div>\n')
     pied = "".join(
         f'<div><h2>{tit}</h2><ul>' + "".join(
             f'<li><a href="{lien(f)}"{" hreflang=fr" if vers_fr(f) else ""}{" rel=noopener" if f.startswith("https://") else ""}>{lib}</a></li>' for f, lib in liens) + "</ul></div>"
@@ -607,8 +656,9 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
         donnees = {
             "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ClutchX",
             "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication",
-            "url": url, "image": base + "assets/img/og-" + lang + ".jpg", "description": desc, "inLanguage": ["fr", "en"],
-            "offers": {"@type": "Offer", "price": cfg["price_amount"], "priceCurrency": "EUR", "url": cfg["purchase_url"]},
+            "url": url, "image": base + "assets/img/og-" + lang + ".jpg", "description": desc, "inLanguage": "fr",   # l'app est en français seulement, même sur les pages anglaises
+            "offers": {"@type": "Offer", "price": cfg["price_amount"], "priceCurrency": "EUR", "url": cfg["purchase_url"],
+                       "availability": "https://schema.org/" + ("InStock" if vente_ouverte() else "OutOfStock")},
         }
         if not vente_ouverte():
             donnees["offers"].pop("url")
@@ -655,6 +705,9 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     html_alt = "" if alt is None else (
         f'<link rel="alternate" hreflang="fr" href="{fr_url}"><link rel="alternate" hreflang="en" href="{en_url}">'
         f'<link rel="alternate" hreflang="x-default" href="{fr_url}">')
+    # La taille n'est connue que pour nos deux images de partage ; la couverture d'un article a la sienne.
+    og_taille = "" if meta.get("_image") else ('<meta property="og:image:width" content="1200">\n'
+                                               '<meta property="og:image:height" content="630">\n')
     og_type = "article" if meta.get("schema") in ("article", "blog") else "website"
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="no-js">
@@ -673,35 +726,32 @@ def _page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
 <meta property="og:description" content="{html.escape(desc, quote=True)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="{LOCALE[lang]}">
+{og_taille}<meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="{r}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{r}assets/img/logo-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{r}assets/img/logo-180.png">
-<link rel="stylesheet" href="{r}assets/css/site.css">
-{feuilles_page(meta, r)}<link rel="stylesheet" href="{r}assets/css/commun.css">
-<noscript><link rel="stylesheet" href="{r}assets/css/sans-js.css"></noscript>
-<script src="{r}assets/js/site.js" defer></script>
+<link rel="stylesheet" href="{ressource(r, "css/site.css")}">
+{feuilles_page(meta, r)}<link rel="stylesheet" href="{ressource(r, "css/commun.css")}">
+<noscript><link rel="stylesheet" href="{ressource(r, "css/sans-js.css")}"></noscript>
+<script src="{ressource(r, "js/site.js")}" defer></script>
 {script_page(meta, r)}{ldjson}
 </head>
-<body>
+<body{' class="sans-barre"' if sans_barre else ""}>
 <a class="skip" href="#contenu">{t["skip"]}</a>
 <header class="top hd">
   <div class="hd-in">
     <a class="brand" href="{ici}index.html" aria-label="{t['home']}"><span class="logotype">Clutch<img class="lx" src="{r}assets/img/logotype-x.svg" alt="X"></span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">{icone("menu")}<span>{t["menu"]}</span></button>
     <nav id="nav" class="hd-nav" aria-label="{t['nav_label']}">
       <ul class="hd-liens">{liens_menu}</ul>
       <div class="hd-act"><a class="lang" href="{lien_alt}" hreflang="{autre}" lang="{autre}" aria-label="{t['lang_label']}"><span class="hd-court">{t["lang_code_other"]}</span><span class="hd-long" lang="{autre}">{t["lang_other"]}</span></a><a class="btn sec hd-b" href="{ici}{demo_f}">{demo_lib}</a>{bouton_action}</div>
     </nav>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">{icone("menu")}<span>{t["menu"]}</span></button>
   </div>
   <div class="gx-prog" aria-hidden="true"><i></i></div>
 </header>
-<div class="gx-bas"><span><b>ClutchX · {html.escape(cfg["price_" + lang])}</b><small>{act[3] if vente_ouverte() else act[4]}</small></span>{bouton_court}</div>
-<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"'}>
+{barre}<main id="contenu" tabindex="-1"{"" if accueil else ' class="cm"'}>
 {corps}
 </main>
 <footer class="pd">
@@ -731,16 +781,37 @@ APPELS = ("fx-fin", "sx-fin", "cx-fin", "ex-fin", "gd-act", "b3-act", "band")
 def fond_appel(corps: str, r: str) -> str:
     """Glisse le visuel gris de l'appel final (celui de l'accueil, cs2) en tête de chaque section d'appel.
     Les fiches jeu (v3-act) ont déjà le visuel de leur jeu."""
-    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/cs2-960.jpg" alt="" '
+    fond = (f'<div class="cm-fond" aria-hidden="true"><img src="{r}media/jeux/fonds/cs2-960.jpg" '
+            f'srcset="{r}media/jeux/fonds/cs2-960.jpg 960w, {r}media/jeux/fonds/cs2.jpg 1920w" sizes="100vw" alt="" '
             'loading="lazy" decoding="async"></div>')
     motif = r'(<(?:section|div) class="(?:' + "|".join(APPELS) + r')(?: [^"]*)?"[^>]*>)'
     return re.sub(motif, lambda m: m.group(1) + fond, corps)
 
 
+def tableaux_en_fiches(corps: str) -> str:
+    """<div class="tbl fiches"> : sur téléphone, site.css montre chaque ligne en fiche au lieu de faire défiler le tableau.
+    Pose le nom de la colonne sur chaque case (data-col) et les rôles, sinon un lecteur d'écran n'y lirait plus un tableau."""
+    def tableau(m):
+        tete, lignes = m.group(2), m.group(3)
+        noms = [html.escape(html.unescape(re.sub(r"<[^>]+>", "", n)).strip()) for n in re.findall(r"<th\b[^>]*>(.*?)</th>", tete, re.S)]
+
+        def ligne(l):
+            cases = re.split(r"<td(?=[\s>])", l.group(1))
+            if len(cases) - 1 != len(noms):
+                sys.exit(f"Tableau en fiches : {len(cases) - 1} case(s) pour {len(noms)} colonne(s) ({', '.join(noms)})")
+            return '<tr role="row">' + cases[0] + "".join(f'<td role="cell" data-col="{n}"' + c for n, c in zip(noms, cases[1:])) + "</tr>"
+
+        tete = re.sub(r"<th(?=[\s>])", '<th role="columnheader"', tete.replace("<tr>", '<tr role="row">'))
+        return (m.group(1) + '<table role="table"><thead role="rowgroup">' + tete + '</thead><tbody role="rowgroup">'
+                + re.sub(r"<tr>(.*?)</tr>", ligne, lignes, flags=re.S) + "</tbody></table>")
+    motif = r'(<div class="tbl fiches">)<table>\s*<thead>(.*?)</thead>\s*<tbody>(.*?)</tbody>\s*</table>'
+    return re.sub(motif, tableau, corps, flags=re.S)
+
+
 def page(lang: str, chemin: str, meta: dict, corps: str, cfg: dict) -> str:
     texte = attente_si_ferme(_page(lang, chemin, meta, corps, cfg), cfg, lang)
     texte = passer_par_obtenir(texte, cfg, lang, chemin)
-    texte = reecrire_liens(texte, RACINE if lang == "fr" else RACINE + "en/", cfg["base_url"])
+    texte = marquer_ressources(reecrire_liens(texte, RACINE if lang == "fr" else RACINE + "en/", cfg["base_url"]))
     return texte if vente_ouverte() else fermer_achats(texte, cfg, lang)
 
 
@@ -785,10 +856,20 @@ def enfants(chemin: str) -> list:
 
 
 def corps_rubrique(r: dict, chemin: str) -> str:
+    """Une carte par page du dossier, puis les cartes « suite ». Dans arbre.json, « cartes » donne au besoin un
+    titre ou un texte court pour une page ; sinon : son h1 et sa description."""
+    courts, liste = r.get("cartes", {}), []
+    for c in enfants(chemin):
+        carte = courts.get(c, {})
+        liste.append((c, carte.get("titre") or PAGES[c]["h1"], carte.get("texte") or PAGES[c]["description"]))
+    liste += [(s["vers"], s["titre"], s["texte"]) for s in r.get("suite", [])]
+    for c in [*courts, *(s["vers"].partition("#")[0] for s in r.get("suite", []))]:
+        if c not in PAGES:
+            sys.exit(f"Rubrique /{chemin} : page inconnue « {c} » dans arbre.json")
     cartes = "".join(
         f'<a class="card hov" href="{adresse(c)}"><span class="go">{icone("arrow")}</span>'
-        f'<h2 class="h3">{html.escape(PAGES[c]["h1"])}</h2><p class="muted">{html.escape(PAGES[c]["description"])}</p></a>'
-        for c in enfants(chemin))
+        f'<h2 class="h3">{html.escape(titre)}</h2><p class="muted">{html.escape(texte)}</p></a>'
+        for c, titre, texte in liste)
     return (f'<section class="page-hero"><div class="wrap"><h1 class="page-h">{html.escape(r["h1"])}</h1>'
             f'<p class="lead">{html.escape(r["lead"])}</p></div></section>\n'
             f'<section class="sec tight"><div class="wrap"><div class="grid g3">{cartes}</div></div></section>\n')
@@ -1078,6 +1159,12 @@ def articles_lies(a: dict) -> list:
     return sortie[:3]
 
 
+def rubrique(chemin: str, lang: str) -> str:
+    """Nom du dossier d'une page liée (« /aide/reparation/ » → « Aide »), pour l'étiquette de sa carte."""
+    dossier = "/".join(chemin.split("/")[:1 if lang == "fr" else 2]) + "/"
+    return ARBRE.get("libelles", {}).get(lang, {}).get(dossier, BLOG[lang]["lies_k"])
+
+
 def corps_article(a: dict) -> str:
     m, b, lang = a["meta"], BLOG[a["lang"]], a["lang"]
     quand = date_longue(m["date"], lang)
@@ -1094,9 +1181,9 @@ def corps_article(a: dict) -> str:
     lies = articles_lies(a)
     bloc_lies = ""
     if lies:
-        cartes = "".join(f'<a class="b3-lie" href="{adresse(c)}"><span class="b3-chip">{b["lies_k"]}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>'
+        cartes = "".join(f'<a class="b3-lie" href="{adresse(c)}"><span class="b3-chip">{html.escape(rubrique(c, a["lang"]))}</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></a>'
                          for t, d, c in lies)
-        bloc_lies = (f'<section class="b3-lies" aria-labelledby="lies-t"><div class="wrap"><span class="v3-k">{b["lies_k"]}</span>'
+        bloc_lies = (f'<section class="b3-lies" aria-labelledby="lies-t"><div class="wrap">'
                      f'<h2 id="lies-t">{b["lies"]}</h2><div class="b3-lies-g">{cartes}</div></div></section>')
     return f"""<div class="b3 ba3">
 {bandeau}<header class="ba3-h">
@@ -1171,13 +1258,26 @@ def preparer(meta: dict, lang: str, plat: dict, etiquettes: dict) -> dict:
     return meta
 
 
+# Anciennes démos de static/ : plus aucune page n'y mène et elles décrivent une app qui n'existe plus. Les
+# sources restent dans le dépôt privé (DemoWebTests lit donnees.json), rien ne part en ligne. À garder :
+# essayer/page.css et essayer/visite/. Même liste dans publier.sh, pour le dépôt public.
+HORS_LIGNE = ("demo-v2", "essayer/v2", "essayer/app.html", "essayer/demo.js", "essayer/demo.css",
+              "essayer/donnees.json", "essayer/captures")
+
+
+def ignorer_hors_ligne(dossier: str, noms: list) -> set:
+    """Filtre de copytree sur le chemin depuis static/ (un simple nom comme « v2 » viserait d'autres dossiers)."""
+    rel = Path(dossier).relative_to(ICI / "static")
+    return {n for n in noms if (rel / n).as_posix() in HORS_LIGNE}
+
+
 def construire() -> None:
     global VERSIONS, ARBRE, RACINE
     cfg = lire_config()
     VERSIONS = lire_versions()
     ARBRE = lire_arbre()
     RACINE = urlparse(cfg["base_url"]).path or "/"
-    PLACES.clear(); ANCIENNES.clear(); FUSIONS.clear(); PAGES.clear(); ORDRE.clear(); ARTICLES.clear()
+    PLACES.clear(); ANCIENNES.clear(); FUSIONS.clear(); PAGES.clear(); ORDRE.clear(); ARTICLES.clear(); MARQUES.clear()
     verifier_lien_achat(cfg)
     verifier_production(cfg)
     etiquettes = cfg.get("_etiquettes", {})
@@ -1186,7 +1286,7 @@ def construire() -> None:
     base = cfg["base_url"]
     if DIST.exists():
         shutil.rmtree(DIST)
-    shutil.copytree(ICI / "static", DIST)
+    shutil.copytree(ICI / "static", DIST, ignore=ignorer_hors_ligne)
     if (ICI / "CNAME").exists():
         shutil.copy(ICI / "CNAME", DIST / "CNAME")
     (DIST / ".nojekyll").write_text("")
@@ -1240,7 +1340,9 @@ def construire() -> None:
         autre = "en" if lang == "fr" else "fr"
         return PLACES.get((autre, meta.get("alt", "")))
 
-    sitemap = []   # (chemin, jumelle, date)
+    # Date : celle de la ligne « updated », tenue à la main quand le contenu change vraiment. Sans elle, pas de
+    # lastmod : la date du jour annoncerait à chaque construction des pages modifiées qui ne le sont pas.
+    sitemap = []   # (chemin, jumelle, date ou None)
     # 2. Pages sources
     for lang, chemin_src, c in sources:
         meta, corps = lire_page(chemin_src)
@@ -1254,10 +1356,12 @@ def construire() -> None:
         PAGES[c]["description"] = meta["description"]
         sources_meta = meta
         sortie = DIST / (c if c.endswith(".html") else c + "index.html")
+        if sortie.exists():   # copié de static/ (l'administration, la démo…) : une page ne le remplace jamais
+            sys.exit(f"Adresse /{c} déjà prise par un fichier de static/ : src/{lang}/{chemin_src.name}")
         sortie.parent.mkdir(parents=True, exist_ok=True)
         sortie.write_text(page(lang, c, sources_meta, corps, cfg), encoding="utf-8")
         if not meta.get("noindex"):
-            sitemap.append((c, meta["_alt"], meta.get("updated", date.today().isoformat())))
+            sitemap.append((c, meta["_alt"], meta.get("updated")))
 
     # 3. Articles du blog, liste et flux
     for a in ARTICLES:
@@ -1311,7 +1415,7 @@ def construire() -> None:
         (DIST / c).mkdir(parents=True, exist_ok=True)
         (DIST / c / "index.html").write_text(page(lang, c, meta, corps, cfg), encoding="utf-8")
         if not meta.get("noindex"):
-            sitemap.append((c, meta["_alt"] if not PAGES.get(meta["_alt"] or "", {}).get("noindex") else None, date.today().isoformat()))
+            sitemap.append((c, meta["_alt"] if not PAGES.get(meta["_alt"] or "", {}).get("noindex") else None, None))
 
     # 5. Redirections depuis les anciennes adresses .html, puis depuis les pages fondues dans une autre
     for ancienne, c in ANCIENNES.items():
@@ -1342,7 +1446,7 @@ def construire() -> None:
             fr, en = (base + c, base + alt) if not c.startswith("en/") else (base + alt, base + c)
             liens = (f'<xhtml:link rel="alternate" hreflang="fr" href="{fr}"/>'
                      f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>')
-        lignes.append(f"  <url><loc>{base + c}</loc><lastmod>{maj}</lastmod>{liens}</url>")
+        lignes.append(f"  <url><loc>{base + c}</loc>{f'<lastmod>{maj}</lastmod>' if maj else ''}{liens}</url>")
     lignes.append("</urlset>")
     (DIST / "sitemap.xml").write_text("\n".join(lignes) + "\n", encoding="utf-8")
     if cfg.get("indexable", True):

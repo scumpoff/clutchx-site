@@ -11,6 +11,14 @@
   var questions = Array.prototype.slice.call(liste.querySelectorAll('details[data-c]'));
   var boutons = cats ? Array.prototype.slice.call(cats.querySelectorAll('button[data-c]')) : [];
   var plat = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' '); };
+  /* résultat lu par les lecteurs d'écran : une ligne masquée, remplie à chaque recherche, jamais au chargement
+     (« question » s'écrit pareil en français et en anglais ; liste vide : le message déjà dans la page) */
+  var annonce = document.createElement('p');
+  annonce.className = 'vh';
+  annonce.setAttribute('role', 'status');
+  annonce.setAttribute('aria-live', 'polite');
+  liste.parentNode.insertBefore(annonce, liste);
+  var pret = false;
   var textes = questions.map(function (d) { return plat(d.textContent); });
 
   function filtre() {
@@ -25,6 +33,7 @@
       if (ok) n++;
     });
     if (vide) vide.hidden = n > 0;
+    if (pret) annonce.textContent = n > 0 ? n + (n > 1 ? ' questions' : ' question') : (vide ? vide.textContent : '');
   }
 
   if (cats) cats.hidden = false;
@@ -42,4 +51,5 @@
     });
   }
   filtre();
+  pret = true;
 })();

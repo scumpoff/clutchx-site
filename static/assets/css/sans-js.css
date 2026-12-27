@@ -6,3 +6,27 @@
   .hd-in{flex-wrap:wrap;height:auto;padding-top:14px}
   .hd-nav{display:flex;position:static;height:auto;padding:0 0 18px;border:0;background:none}
 }
+
+/* Liste d'attente : le formulaire et son bouton partent par script. Sans lui, seule reste la phrase du <noscript> (attente.html). */
+form.attente-f .attente,form.attente-f .consent,form.attente-f .piege,form.attente-f>.btn{display:none}
+/* Contenus rangés dans des onglets : tous affichés, l'un sous l'autre. */
+[role=tabpanel][hidden]{display:block!important}
+.ux .geant [role=tabpanel]+[role=tabpanel]{margin-top:40px}
+.gd-det{gap:10px}
+.gd-det::before{content:none}
+.gd-det>*{display:grid!important;grid-area:auto}
+/* Sécurité : les deux listes se suivent, chacune avec le nom de son onglet. */
+#sx-p-oui::before,#sx-p-non::before{grid-column:1/-1;font-weight:700;font-size:18px}
+#sx-p-oui::before{content:"Il fait"}
+#sx-p-non::before{content:"Il ne fait jamais"}
+#sx-p-oui:lang(en)::before{content:"It does"}
+#sx-p-non:lang(en)::before{content:"It never does"}
+#sx-p-non{margin-top:32px}
+/* Captures des scènes : toutes visibles, empilées à côté des textes (au-dessus sur téléphone). */
+.mx-scene-visuel{position:static;aspect-ratio:auto;display:grid;gap:14px;margin-bottom:28px;box-shadow:none}
+.mx-scene-visuel>*{position:relative;inset:auto;opacity:1!important;transform:none!important}
+.mx-scene-visuel::after{content:none!important}
+.mx-scene [data-etape]{min-height:0;padding:0 0 40px;opacity:1;transform:none}
+/* Boutons sans effet ; ceux qui servent de titres aux blocs restent, sans se laisser cliquer. */
+.mx-annuler,[data-copier],.ux .onglets,.cx-bascule,.sx-bascule{display:none!important}
+.gd-bar,.ux .vitrine .liste{pointer-events:none}

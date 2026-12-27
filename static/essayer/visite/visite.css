@@ -5,7 +5,13 @@ html,body{margin:0;height:100%;background:#050505;overflow:hidden}
 #menu button{position:absolute;padding:0;border:0;background:transparent;border-radius:6px;cursor:pointer}
 #menu button:hover{background:rgba(255,255,255,.07)}
 #menu button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#titre{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 noscript{color:#fff;font:16px sans-serif}
 #mot{position:absolute;left:50%;bottom:5%;margin:0;padding:12px 18px;background:#2F2F32;color:#fff;font:600 14px/1.4 'Segoe UI',system-ui,sans-serif;transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 #mot.vu{opacity:1;transform:translate(-50%,0)}
+/* Page ouverte seule sur un téléphone tenu debout (visite.js retire « hidden » hors du cadre du site) : le conseil est posé juste au-dessus de l'image. */
+#conseil{position:absolute;left:20px;right:20px;bottom:calc(50% + 31.2vw + 12px);margin:0;color:#fff;font:16px/1.45 'Segoe UI',system-ui,sans-serif;text-align:center}
+#conseil a{display:table;margin:4px auto 0;padding:11px 14px;color:#fff;font-weight:600}
+#conseil a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media (min-width:821px),(orientation:landscape){#conseil{display:none}}
 @media (prefers-reduced-motion:reduce){#mot{transition:none}}

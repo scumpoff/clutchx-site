@@ -1,3 +1,11 @@
 dist/
 .DS_Store
 __pycache__/
+# Secrets : jamais dans ce dossier, recopié sur un dépôt public
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk

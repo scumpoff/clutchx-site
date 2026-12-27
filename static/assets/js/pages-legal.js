@@ -43,9 +43,20 @@
     if (actif && liens[actif]) liens[actif].removeAttribute('aria-current');
     actif = id;
     liens[id].setAttribute('aria-current', 'true');
+    montrer(liens[id]);
   }
+  /* Sommaire plus haut que l'écran : garde la partie en cours dans son cadre. Seul le sommaire défile, pas la page. */
+  function montrer(a) {
+    var c = som.getBoundingClientRect(), r = a.getBoundingClientRect(), marge = 60;
+    if (r.top < c.top + marge) som.scrollTop -= c.top + marge - r.top;
+    else if (r.bottom > c.bottom - marge) som.scrollTop += r.bottom - c.bottom + marge;
+    suite();
+  }
+  function suite() { som.classList.toggle('suite', som.scrollTop + som.clientHeight < som.scrollHeight - 2); }
   function plus_tard() { if (!prevu) { prevu = true; requestAnimationFrame(marquer); } }
   window.addEventListener('scroll', plus_tard, { passive: true });
   window.addEventListener('resize', plus_tard);
+  window.addEventListener('resize', suite);
+  som.addEventListener('scroll', suite, { passive: true });
   marquer();
 })();

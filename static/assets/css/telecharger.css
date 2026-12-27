@@ -31,6 +31,8 @@
 .tx .tx-etat{margin:0;display:block;font-size:14.5px;color:var(--mx-ink2);padding:14px 16px;background:rgba(0,0,0,.35);clip-path:var(--mx-cut-s)}
 .tx .tx-etat p{margin:0}
 .tx .tx-etat b,.tx .tx-etat strong{color:var(--mx-ink)}
+/* version publiée, page ouverte sur un téléphone : l'installeur ne sert que sur le PC */
+@media (max-width:820px) and (pointer:coarse){.tx [data-release][data-state=ok] [data-msg=tel]{display:block;margin-bottom:10px}}
 .tx-source{color:var(--mx-ink3);font-size:13px;margin:0}
 
 /* ── Sections ── */
@@ -49,7 +51,7 @@
 
 /* fenêtre SmartScreen reconstituée */
 .tx-ss{padding:26px;display:grid;gap:10px;position:relative;background:#1a1a1a;border-top:3px solid var(--mx-ink3);outline:1px solid rgba(255,255,255,.12);outline-offset:-1px}
-.tx-ss-t{font-size:21px;font-weight:700;margin:0;letter-spacing:-.01em;max-width:18ch;line-height:1.2}
+.tx .tx-ss-t{font-size:21px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.2}   /* .tx : passe devant l’interligne de « .tx p » */
 .tx-ss-p{font-size:13.5px;color:var(--mx-ink2);margin:0}
 .tx-ss-lien{font-size:13.5px;color:var(--mx-ink);text-decoration:underline;text-underline-offset:3px}
 .tx-ss-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}

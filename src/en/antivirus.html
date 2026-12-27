@@ -21,7 +21,7 @@ js: motion
     <div class="card">
       <span class="tl">{{icon:alert}}</span>
       <h2 class="h3">Why ClutchX is sometimes flagged</h2>
-      <p class="muted">To tune Windows, ClutchX changes the registry, services and power settings, and reads BIOS settings. Some antivirus products treat these actions as “suspicious” by principle, especially for recent software few people have installed yet. This is called a <strong>false positive</strong>: it isn’t proof of danger.</p>
+      <p class="muted">To tune Windows, ClutchX changes the registry, services and power settings, and reads BIOS settings. Some antivirus products treat these actions as “suspicious” on principle, especially for recent software few people have installed yet. This is called a <strong>false positive</strong>: it isn’t proof of danger.</p>
       <p class="muted">Each time a vendor receives a report, they re-analyze the file. That’s the real fix, for you and for the next users.</p>
     </div>
     <div class="card">
@@ -29,7 +29,7 @@ js: motion
       <h2 class="h3">Three rules before you start</h2>
       <ul class="ticks">
         <li><strong>Never turn off your antivirus</strong>, not even for a moment. This guide doesn’t need it.</li>
-        <li>Only allow ClutchX’s folder, never a whole drive or your Downloads folder.</li>
+        <li>Only allow ClutchX’s folder or, if you have to, the installer file on its own. Never a whole drive or your Downloads folder.</li>
         <li>Only do it for a ClutchX downloaded from our <a href="download.html">official page</a>.</li>
       </ul>
     </div>
@@ -48,6 +48,7 @@ js: motion
 <section class="sec tight" aria-label="Pick your antivirus">
   <div class="wrap">
     <ul class="av-nav">
+      <li><a href="#smartscreen">{{icon:windows}} Blue SmartScreen window</a></li>
       <li><a href="#defender">{{icon:windows}} Windows Defender</a></li>
       <li><a href="#avast">{{icon:shield}} Avast</a></li>
       <li><a href="#avg">{{icon:shield}} AVG</a></li>
@@ -61,6 +62,18 @@ js: motion
 </section>
 
 <div class="wrap">
+  <section class="av" id="smartscreen" aria-labelledby="a0">
+    <div class="narrow prose">
+      <h2 id="a0">“Windows protected your PC”</h2>
+      <p>This blue window doesn’t come from your antivirus but from Windows SmartScreen. It appears for recent software that hasn’t been downloaded much yet, and there is no exception to add.</p>
+      <ol>
+        <li>Check that the installer comes from our <a href="download.html">official page</a>.</li>
+        <li>Click <span class="ui">More info</span>.</li>
+        <li>Click <span class="ui">Run anyway</span>. It doesn’t turn anything off.</li>
+      </ol>
+    </div>
+  </section>
+
   <section class="av" id="defender" aria-labelledby="a1">
     <div class="av-in">
       <div>
@@ -250,9 +263,10 @@ js: motion
       <h2 id="a8">The installer or ClutchX is already quarantined</h2>
       <p>If your antivirus deleted <code>ClutchX-Setup.msi</code> on download or <code>ClutchX.exe</code> after installation:</p>
       <ol>
-        <li>First add the folder exception as explained above.</li>
-        <li>If the installer was blocked, don’t restore it: <a href="download.html">download it again</a> from the official page, then reinstall.</li>
-        <li>If it’s <code>ClutchX.exe</code>, restore it from your antivirus quarantine (Windows Security: <span class="ui">Virus &amp; threat protection › Protection history</span>) or reinstall ClutchX over it.</li>
+        <li><strong>If the installer was blocked</strong>, restore <code>ClutchX-Setup.msi</code> from your antivirus quarantine (Windows Security: <span class="ui">Virus &amp; threat protection › Protection history</span>), without opening it.</li>
+        <li>Compute its fingerprint with the command on the <a href="download.html#t-verif">Download page</a>. If it matches the one shown there, install it. If not, delete it and <a href="support.html">write to us</a>.</li>
+        <li>If your antivirus removes it again, allow this one file by its exact path, install ClutchX, then remove that exception.</li>
+        <li><strong>If it’s <code>ClutchX.exe</code></strong>, first add the folder exception as explained above, then restore the file from quarantine or reinstall ClutchX over it.</li>
         <li>Report the false positive to the vendor with your antivirus’s link above.</li>
       </ol>
       <h2>Removing the exception later</h2>

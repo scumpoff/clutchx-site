@@ -1,14 +1,14 @@
 <!--
 title: Annuler un réglage Windows : comment ClutchX s’y prend
 description: Avant de toucher à Windows, ClutchX sauvegarde l’état exact de chaque réglage. Ce qui est gardé, comment annuler, et ce qui se passe si l’app ne s’ouvre plus.
-h1: Chaque réglage doit pouvoir s’annuler : comment ClutchX s’y prend
+h1: Chaque réglage doit pouvoir s’annuler : comment ClutchX s’y prend
 chapo: Optimiser Windows, c’est modifier des réglages profonds. Avant d’en changer un seul, il faut savoir comment revenir en arrière. Voici ce que ClutchX garde, et ce qu’il te laisse faire.
 date: 2026-12-18
 categorie: dossier
-couverture: /assets/img/app-tweaks.jpg
-couverture_alt: L’écran Optimisations de ClutchX : impact et risque affichés sur chaque réglage
+couverture: /assets/img/app-reglages.jpg
+couverture_alt: La page Réglages de ClutchX : les réglages rangés par familles (valeurs d’exemple)
 une: 1
-lies: /logiciel/securite/, /logiciel/methode/, /aide/reparation/
+lies: /logiciel/securite/, /aide/reparation/, /aide/kit-reparation/
 cta: essayer
 brouillon: 1
 -->
@@ -33,15 +33,15 @@ La différence compte. Beaucoup de scripts d’optimisation « annulent » en re
 Pour les changements importants, comme l’application d’un pack, ClutchX crée en plus un point de restauration Windows. C’est un filet indépendant de l’app : il se gère depuis Windows lui-même.
 
 ::: attention La protection du système doit être active
-Un point de restauration ne peut être créé que si la protection du système est activée sur le disque de Windows. Vérifie-le dans [le guide de réparation](/aide/reparation/), qui explique aussi comment revenir à un point de restauration.
+Windows ne crée un point de restauration que si la protection du système est activée sur son disque. Si elle est coupée, ClutchX l’active avant de créer le point. [Le guide de réparation](/aide/reparation/) explique comment revenir à un point de restauration.
 :::
 
 ## L’Historique : tout ce qui a changé, daté
 
-Chaque action est gardée dans l’Historique, avec sa date. De là, tu annules un réglage précis, ou tout d’un coup avec **Tout retirer**.
+Chaque action est gardée dans l’Historique, avec sa date. De là, tu annules un réglage précis, ou tout d’un coup avec **Tout remettre**.
 
 ::: ecran app-historique
-L’Historique de ClutchX : chaque changement est daté et annulable. Capture d’une machine de test, valeurs de cette machine.
+L’Historique de ClutchX : chaque changement est daté et annulable. Aperçu de la version 1.0, valeurs d’exemple.
 :::
 
 ## Ce qui ne s’applique jamais en paquet

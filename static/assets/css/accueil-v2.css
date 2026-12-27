@@ -705,7 +705,7 @@
 .v2 .pc .eti{color:var(--ink3)}
 .v2 .pc .px{display:block;text-align:center;white-space:nowrap;font-size:120px;font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:10px}
 .v2 .pc .px2{color:var(--ink2);font-size:16px;margin-top:14px}
-.v2 .pc ul{list-style:none;padding:0;margin:34px auto 0;display:grid;gap:12px;text-align:left;width:300px}
+.v2 .pc ul{list-style:none;padding:0;margin:34px auto 0;display:grid;gap:12px;text-align:left;width:min(300px,100%)}
 .v2 .pc li{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--ink2)}
 .v2 .pc li::before{content:"";width:7px;height:7px;background:var(--red);flex:none}
 .v2 .pc .btn.pri{display:flex;justify-content:center;margin-top:36px;padding:19px 24px;font-size:16px}
@@ -740,7 +740,7 @@
 .v2 .pc .dl2{display:grid;grid-template-columns:480px 480px;gap:16px;justify-content:center;align-items:stretch}
 .v2 .pc .dl2 .cd{width:auto;margin:0}
 .v2 .pc .px{font-size:104px!important}
-.v2 .pc .zst{background:linear-gradient(180deg,#121212,#0A0A0A);clip-path:var(--cut10);padding:44px 40px 36px;text-align:left;display:flex;flex-direction:column}
+.v2 .pc .zst{background:linear-gradient(180deg,#121212,#0A0A0A);clip-path:var(--cut10);padding:44px 40px 36px;text-align:left;display:flex;flex-direction:column;gap:28px}
 .v2 .pc .zst ol{list-style:none;padding:0;margin:0;display:grid;gap:30px}
 .v2 .pc .zst li::before{display:none!important}
 .v2 .pc .zst li{display:flex;gap:18px;align-items:flex-start}
@@ -756,7 +756,9 @@
 .v2 .pc .zfi>div{flex:1}
 .v2 .pc .dlb{padding:11px 16px;background:var(--ink);color:#1D1D1D;font-weight:600;font-size:13.5px;clip-path:var(--cut5);text-decoration:none;white-space:nowrap}
 .v2 .pc .dlb:hover{background:#fff}
-@media(max-width:1020px){.v2 .pc .dl2{grid-template-columns:minmax(0,520px)}}
+@media(max-width:1020px){.v2 .pc .dl2{grid-template-columns:minmax(0,520px);padding:0 20px}.v2 .pc .pt{padding:0 20px}}
+/* Téléphone : la marge passe à l’extérieur des deux cartes, comme pour les autres blocs ; le texte garde presque toute sa largeur. */
+@media(max-width:600px){.v2 .pc .dl2 :is(.cd,.zst){padding-left:20px;padding-right:20px}.v2 .pc .zfi{flex-wrap:wrap}}
 .v2 .bB,.v2 .bC{position:relative;overflow:hidden;padding:80px 0}
 .v2 .bB .bgi,.v2 .bC .bgi{position:absolute;inset:0}
 .v2 .bB .bgi img,.v2 .bC .bgi img{width:100%;height:100%;object-fit:cover}
@@ -805,7 +807,7 @@
 .v2 .bC .zch{grid-template-columns:1fr 1fr}
 .v2 .bC .zk{margin-top:0!important}}
 .v2 .fps{padding:70px 0 80px;margin-top:50px;border-top:1px solid #141414;border-bottom:1px solid #141414;background:#050505;position:relative;overflow:hidden}
-.v2 .fps .lab{text-align:center;font-size:13px;color:var(--ink3);margin-bottom:34px}
+.v2 .fps .lab{position:relative;z-index:3;text-align:center;font-size:13px;color:var(--ink3);margin-bottom:34px}
 .v2 .fps .lab b{color:var(--ink);font-weight:600}
 .v2 .fps .rail{display:flex;align-items:center;gap:90px;width:max-content;animation:fpsdef 45s linear infinite}
 .v2 .fps:hover .rail{animation-play-state:paused}
@@ -814,6 +816,8 @@
 .v2 .fps::before,.v2 .fps::after{content:"";position:absolute;top:0;bottom:0;width:220px;z-index:2;pointer-events:none}
 .v2 .fps::before{left:0;background:linear-gradient(90deg,#050505,transparent)}
 .v2 .fps::after{right:0;background:linear-gradient(-90deg,#050505,transparent)}
+/* Petit écran : deux voiles de 220 px se recouvraient et éteignaient tous les logos. */
+@media (max-width:820px){.v2 .fps::before,.v2 .fps::after{width:56px}}
 @keyframes fpsdef{to{transform:translateX(-50%)}}
 /* Animations réduites : la bande ne défile pas. Un seul jeu de logos (le second ne sert qu'à boucler le défilement),
    centré et passé à la ligne au besoin, sans les fondus des bords qui masquaient les logos et la mention des marques. */
@@ -877,16 +881,20 @@
 .v2 .aD .score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:760px;margin:50px auto 0}
 .v2 .aD .score div{background:rgba(12,12,12,.85);backdrop-filter:blur(10px);padding:22px 20px;clip-path:var(--cut10);text-align:left}
 .v2 .aD .score div.win{background:var(--ink);color:#1D1D1D}
-.v2 .aD .score small{font-size:13px;opacity:.7}
+.v2 .aD .score small{font-size:13px}
+.v2 .aD .score .win small{color:#55554F}
+/* .win est aussi la fausse fenêtre de site.css : son voile sombre du bas couvrait la carte blanche */
+.v2 .aD .score .win::before,.v2 .aD .score .win::after{content:none}
 .v2 .aD .score b{display:block;font-size:50px;font-weight:800;letter-spacing:-.06em;line-height:.9;margin-top:14px}
 .v2 .aD .score b span{font-size:16px;letter-spacing:0;margin-left:6px;opacity:.6}
 .v2 .aD .score em{display:block;font-style:normal;font-size:12.5px;margin-top:12px;opacity:.7}
 .v2 .aD .nb{font-size:12px;color:var(--ink3);margin-top:18px}
+@media (max-width:820px){.v2 .modules span,.v2 .pc .zfi small,.v2 .aD .nb{font-size:13px}}
 .v2{background:#050505;color:var(--ink);font-family:var(--f);overflow-x:clip}
 .v2 .lgo-30{height:30px}.v2 .lgo-36{height:36px}.v2 .lgo-40{height:40px}.v2 .lgo-44{height:44px}.v2 .lgo-46{height:46px}.v2 .lgo-48{height:48px}
 .v2 .btn.off{white-space:normal;text-align:center;justify-content:center;line-height:1.3;cursor:default}
 .v2 .aA .f1{width:440px!important}.v2 .aA .f2{width:210px!important;right:20px!important;top:175px!important}
-.v2 .fps .lab.mq{margin:30px 0 0;font-size:11px;color:#5a5a5a}
+.v2 .fps .lab.mq{margin:30px 0 0;padding:0 22px;font-size:12.5px;color:#9a9a9a}
 /* Hero sous 900 px : une seule colonne. Une règle !important plus haut imposait deux colonnes à toutes les
    largeurs, ce qui serrait le texte et faisait déborder le bouton d’achat fermé sur téléphone. */
 @media (max-width:900px){

@@ -1,6 +1,6 @@
 <!--
 title: Get ClutchX: €50, once
-description: ClutchX costs €50 as a one-time purchase: 284 settings, three packs, before-and-after measurements, every setting undoable. One license for your PC, lifetime updates. Windows 10 and 11.
+description: ClutchX costs €50 as a one-time purchase: 284 settings, three packs, every setting undoable. One license for your PC, lifetime updates. Windows 10 and 11.
 nav: pricing
 alt: prix.html
 schema: app
@@ -14,18 +14,19 @@ js: ui-v2
   <div class="in">
     <span class="k">Get ClutchX</span>
     <h1 id="t-get"><span class="p">{{price_en}}.</span><br>Once.</h1>
-    <p class="sub">No subscription, no crippled version. You pay once, you get everything, updates included.</p>
+    <p class="sub">No subscription, no crippled version. You pay once, you get everything, updates included. The app is in French only.</p>
     <div class="act" id="waitlist">
 <!--si vente_ouverte-->
       <div class="btns action-btns"><a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Buy ClutchX · {{price_en}}</a><a class="btn sec lg" href="try.html">Tour the app</a></div>
       <p class="note">14 days to change your mind, refunded with no questions asked. Before buying, read the <a href="terms.html">Terms of Use</a> and the <a href="refund.html">refund policy</a>.</p>
+      <p class="note">Check your email address and copy your key before closing the page.</p>
 <!--sinon-->
       {{inc:attente}}
 <!--fin-->
     </div>
   </div>
   <div class="scene3">
-    <img class="app" data-fx="redresse" src="{{r}}assets/img/app-accueil.jpg" alt="ClutchX home screen: PC status, measurements and packs" width="1440" height="900">
+    <img class="app" data-fx="redresse" src="{{r}}assets/img/app-accueil.jpg" alt="ClutchX home page: your score and what is left to do" width="1440" height="900">
     <div class="ticket" aria-hidden="true"><b>{{price_en}}</b><small>VAT included · one time</small></div>
     <div class="flot" aria-hidden="true"><i>✓</i><span><b>Restore point created</b><small>Before every pack</small></span></div>
   </div>
@@ -35,20 +36,20 @@ js: ui-v2
   <div class="in vitrine">
     <div data-fx="apparait">
       <span class="k">What you get</span>
-      <h2 class="t2" id="t-inc">Everything. From day one.</h2>
+      <h2 class="t2" id="t-inc">Everything. From day&nbsp;one.</h2>
       <div class="liste" role="tablist" aria-label="What is included" data-fx="vitrine">
         <button role="tab" id="o-t1" aria-selected="true" aria-controls="o-v1"><span class="ico">{{icon:sliders}}</span><span><b>284 settings</b><small>Processor, graphics card, network, Windows</small></span><span class="fl">→</span></button>
         <button role="tab" id="o-t2" aria-selected="false" tabindex="-1" aria-controls="o-v2"><span class="ico">{{icon:layers}}</span><span><b>Three packs</b><small>Latency, Performance, Connection</small></span><span class="fl">→</span></button>
-        <button role="tab" id="o-t3" aria-selected="false" tabindex="-1" aria-controls="o-v3"><span class="ico">{{icon:gauge}}</span><span><b>Before and after</b><small>Drivers, ping, temperatures</small></span><span class="fl">→</span></button>
+        <button role="tab" id="o-t3" aria-selected="false" tabindex="-1" aria-controls="o-v3"><span class="ico">{{icon:gauge}}</span><span><b>Measurements whenever you want</b><small>Drivers, network, graphics card</small></span><span class="fl">→</span></button>
         <button role="tab" id="o-t4" aria-selected="false" tabindex="-1" aria-controls="o-v4"><span class="ico">{{icon:undo}}</span><span><b>History and undo</b><small>Every change, reversible</small></span><span class="fl">→</span></button>
         <button role="tab" id="o-t5" aria-selected="false" tabindex="-1" aria-controls="o-v5"><span class="ico">{{icon:chip}}</span><span><b>Read-only BIOS</b><small>ClutchX reads and guides you, nothing is written</small></span><span class="fl">→</span></button>
       </div>
       <p class="note">The whole app, no limits. <a href="features.html">Full details</a></p>
     </div>
     <div class="vue" data-fx="tilt">
-      <img id="o-v1" class="o" src="{{r}}assets/img/app-reglages.jpg" alt="ClutchX Optimizations screen" width="1440" height="900" loading="lazy">
-      <img id="o-v2" src="{{r}}assets/img/app-presets.jpg" alt="ClutchX Presets screen" width="1440" height="900" loading="lazy">
-      <img id="o-v3" src="{{r}}assets/img/app-dpc.jpg" alt="DPC load measurement in ClutchX" width="1440" height="900" loading="lazy">
+      <img id="o-v1" class="o" src="{{r}}assets/img/app-reglages.jpg" alt="ClutchX settings" width="1440" height="900" loading="lazy">
+      <img id="o-v2" src="{{r}}assets/img/app-packs.jpg" alt="The three ClutchX packs" width="1440" height="900" loading="lazy">
+      <img id="o-v3" src="{{r}}assets/img/app-dpc.jpg" alt="The Slow drivers page in ClutchX" width="1440" height="900" loading="lazy">
       <img id="o-v4" src="{{r}}assets/img/app-historique.jpg" alt="ClutchX History screen" width="1440" height="900" loading="lazy">
       <img id="o-v5" src="{{r}}assets/img/app-bios.jpg" alt="ClutchX BIOS screen" width="1440" height="900" loading="lazy">
     </div>
@@ -58,14 +59,14 @@ js: ui-v2
 <section class="bloc sombre" aria-labelledby="t-steps">
   <div class="in">
     <span class="k">After payment</span>
-    <h2 class="t2" id="t-steps">Three steps, then you play.</h2>
+    <h2 class="t2" id="t-steps">Three steps, then you&nbsp;play.</h2>
     <div class="rail" data-fx="rail">
       <span class="fil" aria-hidden="true"></span>
-      <div class="et"><span class="n">1</span><h3>You pay on Polar</h3><p>Your key shows on Polar’s confirmation page right after payment, and stays in your Polar customer portal. Polar’s e-mail does not contain the key, only the link to that portal.</p>
+      <div class="et"><span class="n">1</span><h3>You pay on Polar</h3><p>Your key shows on Polar’s confirmation page right after payment, and stays in your Polar customer portal. Polar’s email does not contain the key, only the link to that portal.</p>
         <div class="mini" aria-hidden="true"><b>Payment confirmed</b><p>ClutchX · license · {{price_en}}</p><span class="bt g">Open the customer portal</span></div></div>
-      <div class="et"><span class="n">2</span><h3>You install</h3><p>The official installer downloads from this site. It is signed with ClutchX’s own certificate, not yet recognised by Windows: Windows shows “Unknown publisher”, click “More info”, then “Run anyway”.</p>
+      <div class="et"><span class="n">2</span><h3>You install</h3><p>The official installer downloads from this site. It is signed with ClutchX’s own certificate, which Windows doesn’t recognize: it shows “Unknown publisher”. Click “More info”, then “Run anyway”.</p>
         <div class="mini" aria-hidden="true"><b>Windows protected your PC</b><p>ClutchX-Setup.msi</p><span class="bt g">Run anyway</span></div></div>
-      <div class="et"><span class="n">3</span><h3>You activate</h3><p>You create your account (e-mail, password, code sent by e-mail), then paste your key, just once. The dashboard opens, then a 4-step tour shows you around.</p>
+      <div class="et"><span class="n">3</span><h3>You activate</h3><p>You create your account (email, password, code sent by email), then paste your key, just once. The dashboard opens, then a 4-step tour shows you around.</p>
         <div class="mini" aria-hidden="true"><b>My license</b><div class="cle">••••-••••-••••-••••</div><span class="bt">Activate</span></div></div>
     </div>
   </div>
@@ -101,8 +102,8 @@ js: ui-v2
     </div>
     <div class="term">
       <button class="cp" type="button" data-copier="o-cmd" data-ok="Copied">Copy</button>
-      <span class="h"># PowerShell, in the file’s folder</span><br>
-      <span class="pr">PS&gt;</span> <code id="o-cmd">Get-FileHash .\ClutchX-Setup.msi -Algorithm SHA256</code><br><br>
+      <span class="h"># PowerShell, file in Downloads</span><br>
+      <span class="pr">PS&gt;</span> <code id="o-cmd">Get-FileHash "$HOME\Downloads\ClutchX-Setup.msi" <span class="insec">-Algorithm SHA256</span></code><br><br>
       <span class="h">Algorithm  Hash</span><br>
       <span class="h">---------  ----</span><br>
       SHA256     <span class="h">same as on the Download page</span>
@@ -114,11 +115,11 @@ js: ui-v2
   <div class="in qr">
     <div><span class="k">Before buying</span><h2 class="t2" id="t-qs">The real questions.</h2><p class="note">Everything else is in <a href="faq.html">help</a>.</p></div>
     <div>
-      <details open><summary><span class="ico">{{icon:key}}</span>Where is my key?</summary><p class="rep">Your key shows on Polar’s confirmation page right after payment, and stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. Polar’s e-mail does not contain the key, only the link to that portal. Check your spam folder too.</p></details>
+      <details open><summary><span class="ico">{{icon:key}}</span>Where is my key?</summary><p class="rep">Your key shows on Polar’s confirmation page right after payment, and stays in your <a href="{{portal_url}}" rel="noopener">Polar customer portal</a>. Polar’s email does not contain the key, only the link to that portal. Check your spam folder too.</p></details>
       <details><summary><span class="ico">{{icon:card}}</span>Who takes the payment?</summary><p class="rep">Polar, our official reseller: payment, VAT and invoice. We never see your bank details.</p></details>
       <details><summary><span class="ico">{{icon:shield}}</span>My antivirus blocks the install</summary><p class="rep">A common false positive for tools that touch system settings. The <a href="antivirus.html">antivirus guide</a> shows how to allow only the ClutchX folder, without turning your protection off.</p></details>
       <details><summary><span class="ico">{{icon:windows}}</span>Windows 10 or 11?</summary><p class="rep">Both, 64-bit (x64), with an administrator account. No macOS, Linux, Windows 7 or 8, and no Windows on ARM.</p></details>
-      <details><summary><span class="ico">{{icon:refresh}}</span>What if I want to remove everything?</summary><p class="rep">History › Remove all: every setting goes back to its original state. The <a href="security.html">Security page</a> shows how.</p></details>
+      <details><summary><span class="ico">{{icon:refresh}}</span>What if I want to remove everything?</summary><p class="rep"><span lang="fr">Historique › Tout remettre</span> (History › Put everything back): every setting goes back to its original state. The <a href="security.html">Security page</a> shows how.</p></details>
     </div>
   </div>
 </section>

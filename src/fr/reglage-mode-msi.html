@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -16,11 +16,11 @@ js: motion
   <div class="gd-w gd-h-g">
     <div>
       <span class="gd-k" data-apparition>Réglage Windows</span>
-      <h1 id="t-guide" data-titre="nu" class="gd-long">Mode MSI pour carte graphique : <em>à quoi ça sert</em>, et faut-il l’activer ?</h1>
+      <h1 id="t-guide" data-titre="nu" class="gd-long">Mode MSI pour carte graphique : <em>à quoi ça sert,</em> et faut-il l’activer ?</h1>
       <p class="gd-lead" data-apparition data-delai="150">Le mode MSI pour carte graphique change la façon dont la carte prévient le processeur qu’elle a besoin de lui. C’est un mécanisme moderne, souvent déjà activé par le pilote. Le forcer à la main n’a d’intérêt que s’il ne l’est pas, et une erreur peut mener à un écran noir au démarrage. À manier avec méthode.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>7 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>7 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
-    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages de la carte graphique dans ClutchX"></figure></div>
+    <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-tweaks.jpg" srcset="{{r}}assets/img/app-tweaks-720.jpg 720w, {{r}}assets/img/app-tweaks.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Réglages de la carte graphique dans ClutchX"><figcaption>Valeurs d’exemple.</figcaption></figure></div>
   </div>
 </section>
 
@@ -93,8 +93,8 @@ js: motion
     <p>Le <a href="reparation.html">guide de réparation</a> détaille ces étapes.</p>
 
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
-    <p>ClutchX ne propose plus <strong>« Mode MSI pour le GPU (interruptions) »</strong> depuis le 20 décembre 2026. Le pilote active déjà MSI sur la plupart des cartes récentes, et aucune mesure sérieuse ne montre de gain quand on le force : le réglage a été retiré du catalogue avec les autres valeurs de pilote non documentées de la carte graphique.</p>
-    <p>Si tu l’avais appliqué avec une version précédente, il reste annulable : l’accueil le signale, et <span class="ui">Historique</span> › <span class="ui">Annuler</span> ou « Tout retirer » remettent la valeur <code>MSISupported</code> d’origine de chaque carte. En cas d’écran noir, la méthode du mode sans échec ci-dessus permet ensuite d’annuler depuis ClutchX. ClutchX ne règle pas le nombre de messages ni la priorité d’interruption.</p>
+    <p>ClutchX ne propose pas de forcer le mode MSI de ta carte graphique. Le pilote l’active déjà sur la plupart des cartes récentes, et aucune mesure sérieuse ne montre de gain quand on le force. ClutchX ne règle pas non plus le nombre de messages ni la priorité d’interruption.</p>
+    <p>Si tu l’as forcé à la main ou avec un autre outil, la méthode <a href="#revenir">juste au-dessus</a> remet la valeur d’origine, même avec un écran noir.</p>
 
     <h2 id="faq">Questions fréquentes</h2>
     <div class="gd-faq">
@@ -106,11 +106,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="latence-dpc.html"><small>À lire</small><b>Latence DPC : trouver le pilote qui fait saccader</b></a>
+      <a href="latence-dpc.html"><small>Guide · Diagnostic</small><b>Latence DPC : trouver le pilote qui fait saccader</b></a>
       <a href="reglage-planification-gpu.html"><small>Réglage Windows</small><b>Planification GPU (HAGS)</b></a>
       <a href="input-lag.html"><small>Guide · Diagnostic</small><b>Réduire l’input lag</b></a>
       <a href="reparation.html"><small>Kit de réparation</small><b>Guide de réparation</b></a>
-      <a href="glossaire.html"><small>Glossaire</small><b>Glossaire</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
+      <a href="glossaire.html"><small>Glossaire</small><b>Les mots du PC gamer</b></a>
     </div>
   </article>
 </div>
@@ -118,8 +119,8 @@ js: motion
 <section class="gd-act" data-fond="grain" aria-labelledby="t-action">
   <div class="gd-w gd-act-g">
     <div>
-      <h2 id="t-action">Ces réglages, sans y passer la soirée</h2>
-      <p>ClutchX regroupe ces réglages, explique chacun en une phrase et garde l’état d’origine de ton PC : un clic pour appliquer, un clic pour annuler. Aucun gain de FPS promis, des mesures sur ta machine.</p>
+      <h2 id="t-action">Les réglages utiles, sans le risque d’écran noir</h2>
+      <p>ClutchX laisse le mode MSI à ton pilote et te propose les réglages qui ont une raison d’être, chacun expliqué et annulable. Aucun gain de FPS promis.</p>
     </div>
     {{inc:action-boutons}}
   </div>

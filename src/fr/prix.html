@@ -1,6 +1,6 @@
 <!--
 title: Obtenir ClutchX : 50 €, une fois
-description: ClutchX coûte 50 € en achat unique : 284 réglages, trois packs, mesures avant et après, chaque réglage annulable. Une licence pour ton PC, mises à jour à vie. Windows 10 et 11.
+description: ClutchX coûte 50 € en achat unique : 284 réglages, trois packs, chaque réglage annulable. Une licence pour ton PC, mises à jour à vie. Windows 10 et 11.
 nav: pricing
 alt: pricing.html
 schema: app
@@ -19,13 +19,14 @@ js: ui-v2
 <!--si vente_ouverte-->
       <div class="btns action-btns"><a class="btn pri lg" href="{{purchase_url}}" rel="noopener">Acheter ClutchX · {{price_fr}}</a><a class="btn sec lg" href="essayer.html">Visiter l’app</a></div>
       <p class="note">14 jours pour changer d’avis, remboursés sans question. Avant d’acheter, lis les <a href="cgu.html">conditions générales d’utilisation</a> et la <a href="remboursement.html">politique de remboursement</a>.</p>
+      <p class="note">Vérifie ton adresse e-mail et copie ta clé avant de fermer la page.</p>
 <!--sinon-->
       {{inc:attente}}
 <!--fin-->
     </div>
   </div>
   <div class="scene3">
-    <img class="app" data-fx="redresse" src="{{r}}assets/img/app-accueil.jpg" alt="L’accueil de ClutchX : ton score et ce qu’il reste à faire" width="1440" height="900">
+    <img class="app" data-fx="redresse" src="{{r}}assets/img/app-accueil.jpg" srcset="{{r}}assets/img/app-accueil-720.jpg 720w, {{r}}assets/img/app-accueil.jpg 1440w" sizes="(max-width:900px) 92vw, 1040px" alt="L’accueil de ClutchX : ton score et ce qu’il reste à faire" width="1440" height="900">
     <div class="ticket" aria-hidden="true"><b>{{price_fr}}</b><small>TVA incluse · une seule fois</small></div>
     <div class="flot" aria-hidden="true"><i>✓</i><span><b>Point de restauration créé</b><small>Avant chaque pack</small></span></div>
   </div>
@@ -37,20 +38,20 @@ js: ui-v2
       <span class="k">Ce que tu as</span>
       <h2 class="t2" id="t-inclus">Tout. Dès le premier jour.</h2>
       <div class="liste" role="tablist" aria-label="Ce qui est inclus" data-fx="vitrine">
-        <button role="tab" id="o-t1" aria-selected="true" aria-controls="o-v1"><span class="ico">{{icon:sliders}}</span><span><b>284 réglages</b><small>Processeur, carte graphique, réseau, Windows</small></span><span class="fl">→</span></button>
+        <button role="tab" id="o-t1" aria-selected="true" aria-controls="o-v1"><span class="ico">{{icon:sliders}}</span><span><b>284 réglages</b><small>Processeur, carte graphique, réseau, Windows. L’app montre ceux qui vont à ton PC</small></span><span class="fl">→</span></button>
         <button role="tab" id="o-t2" aria-selected="false" tabindex="-1" aria-controls="o-v2"><span class="ico">{{icon:layers}}</span><span><b>Trois packs</b><small>Latence, Performance, Connexion</small></span><span class="fl">→</span></button>
-        <button role="tab" id="o-t3" aria-selected="false" tabindex="-1" aria-controls="o-v3"><span class="ico">{{icon:gauge}}</span><span><b>Mesures avant et après</b><small>Pilotes, ping, températures</small></span><span class="fl">→</span></button>
+        <button role="tab" id="o-t3" aria-selected="false" tabindex="-1" aria-controls="o-v3"><span class="ico">{{icon:gauge}}</span><span><b>Des mesures quand tu veux</b><small>Pilotes, réseau, carte graphique</small></span><span class="fl">→</span></button>
         <button role="tab" id="o-t4" aria-selected="false" tabindex="-1" aria-controls="o-v4"><span class="ico">{{icon:undo}}</span><span><b>Historique et annulation</b><small>Chaque changement, réversible</small></span><span class="fl">→</span></button>
         <button role="tab" id="o-t5" aria-selected="false" tabindex="-1" aria-controls="o-v5"><span class="ico">{{icon:chip}}</span><span><b>BIOS en lecture seule</b><small>ClutchX lit et te guide, rien n’est écrit</small></span><span class="fl">→</span></button>
       </div>
       <p class="note">Toute l’app, sans limite. <a href="fonctionnalites.html">Tout le détail</a></p>
     </div>
     <div class="vue" data-fx="tilt">
-      <img id="o-v1" class="o" src="{{r}}assets/img/app-reglages.jpg" alt="Les réglages de ClutchX" width="1440" height="900" loading="lazy">
-      <img id="o-v2" src="{{r}}assets/img/app-packs.jpg" alt="Les trois packs de ClutchX" width="1440" height="900" loading="lazy">
-      <img id="o-v3" src="{{r}}assets/img/app-dpc.jpg" alt="La page Pilotes lents de ClutchX" width="1440" height="900" loading="lazy">
-      <img id="o-v4" src="{{r}}assets/img/app-historique.jpg" alt="Écran Historique de ClutchX" width="1440" height="900" loading="lazy">
-      <img id="o-v5" src="{{r}}assets/img/app-bios.jpg" alt="Écran BIOS de ClutchX" width="1440" height="900" loading="lazy">
+      <img id="o-v1" class="o" src="{{r}}assets/img/app-reglages.jpg" srcset="{{r}}assets/img/app-reglages-720.jpg 720w, {{r}}assets/img/app-reglages.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Les réglages de ClutchX" width="1440" height="900" loading="lazy">
+      <img id="o-v2" src="{{r}}assets/img/app-packs.jpg" srcset="{{r}}assets/img/app-packs-720.jpg 720w, {{r}}assets/img/app-packs.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Les trois packs de ClutchX" width="1440" height="900" loading="lazy">
+      <img id="o-v3" src="{{r}}assets/img/app-dpc.jpg" srcset="{{r}}assets/img/app-dpc-720.jpg 720w, {{r}}assets/img/app-dpc.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="La page Pilotes lents de ClutchX" width="1440" height="900" loading="lazy">
+      <img id="o-v4" src="{{r}}assets/img/app-historique.jpg" srcset="{{r}}assets/img/app-historique-720.jpg 720w, {{r}}assets/img/app-historique.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Écran Historique de ClutchX" width="1440" height="900" loading="lazy">
+      <img id="o-v5" src="{{r}}assets/img/app-bios.jpg" srcset="{{r}}assets/img/app-bios-720.jpg 720w, {{r}}assets/img/app-bios.jpg 1440w" sizes="(max-width:900px) 92vw, 715px" alt="Écran BIOS de ClutchX" width="1440" height="900" loading="lazy">
     </div>
   </div>
 </section>
@@ -63,7 +64,7 @@ js: ui-v2
       <span class="fil" aria-hidden="true"></span>
       <div class="et"><span class="n">1</span><h3>Tu paies sur Polar</h3><p>Ta clé s’affiche sur la page de confirmation de Polar juste après le paiement, et reste dans ton espace client Polar. L’e-mail de Polar ne contient pas la clé : seulement le lien vers cet espace.</p>
         <div class="mini" aria-hidden="true"><b>Paiement confirmé</b><p>ClutchX · licence · {{price_fr}}</p><span class="bt g">Ouvrir l’espace client</span></div></div>
-      <div class="et"><span class="n">2</span><h3>Tu installes</h3><p>L’installeur officiel se télécharge sur ce site. Il est signé avec le certificat de ClutchX, pas encore reconnu par Windows : Windows affiche « Éditeur inconnu », clique sur « Informations complémentaires », puis « Exécuter quand même ».</p>
+      <div class="et"><span class="n">2</span><h3>Tu installes</h3><p>L’installeur officiel se télécharge sur ce site. Il est signé avec notre propre certificat, que Windows ne connaît pas : il affiche « Éditeur inconnu ». Clique sur « Informations complémentaires », puis « Exécuter quand même ».</p>
         <div class="mini" aria-hidden="true"><b>Windows a protégé votre ordinateur</b><p>ClutchX-Setup.msi</p><span class="bt g">Exécuter quand même</span></div></div>
       <div class="et"><span class="n">3</span><h3>Tu actives</h3><p>Tu crées ton compte (e-mail, mot de passe, code reçu par e-mail), puis tu colles ta clé, une seule fois. Le tableau de bord s’ouvre, puis une visite en 4 étapes te montre l’essentiel.</p>
         <div class="mini" aria-hidden="true"><b>Ma licence</b><div class="cle">••••-••••-••••-••••</div><span class="bt">Activer</span></div></div>
@@ -75,7 +76,7 @@ js: ui-v2
   <div class="in lic">
     <div data-fx="apparait">
       <span class="k">La licence</span>
-      <h2 class="t2" id="t-licence">Simple, et écrite noir sur blanc.</h2>
+      <h2 class="t2" id="t-licence">Simple, et écrite noir&nbsp;sur&nbsp;blanc.</h2>
       <div class="onglets" role="tablist" aria-label="Règles de la licence">
         <button role="tab" id="l-t1" aria-selected="true" aria-controls="l-p1">Un PC</button>
         <button role="tab" id="l-t2" aria-selected="false" tabindex="-1" aria-controls="l-p2">Changer de PC</button>
@@ -101,8 +102,8 @@ js: ui-v2
     </div>
     <div class="term">
       <button class="cp" type="button" data-copier="o-cmd" data-ok="Copié">Copier</button>
-      <span class="h"># PowerShell, dans le dossier du fichier</span><br>
-      <span class="pr">PS&gt;</span> <code id="o-cmd">Get-FileHash .\ClutchX-Setup.msi -Algorithm SHA256</code><br><br>
+      <span class="h"># PowerShell, fichier dans Téléchargements</span><br>
+      <span class="pr">PS&gt;</span> <code id="o-cmd">Get-FileHash "$HOME\Downloads\ClutchX-Setup.msi" <span class="insec">-Algorithm SHA256</span></code><br><br>
       <span class="h">Algorithm  Hash</span><br>
       <span class="h">---------  ----</span><br>
       SHA256     <span class="h">identique à celle de la page Télécharger</span>
@@ -118,7 +119,7 @@ js: ui-v2
       <details><summary><span class="ico">{{icon:card}}</span>Qui encaisse le paiement ?</summary><p class="rep">Polar, notre revendeur officiel : paiement, TVA et facture. On ne voit jamais tes données bancaires.</p></details>
       <details><summary><span class="ico">{{icon:shield}}</span>Mon antivirus bloque l’installation</summary><p class="rep">Faux positif fréquent pour les outils qui touchent aux réglages système. Le <a href="antivirus.html">guide antivirus</a> montre comment autoriser seulement le dossier de ClutchX, sans couper ta protection.</p></details>
       <details><summary><span class="ico">{{icon:windows}}</span>Windows 10 ou 11 ?</summary><p class="rep">Les deux, en 64 bits (x64), avec un compte administrateur. Pas de macOS, de Linux, de Windows 7 ou 8, ni de Windows sur processeur ARM.</p></details>
-      <details><summary><span class="ico">{{icon:refresh}}</span>Et si je veux tout retirer ?</summary><p class="rep">Historique › Tout retirer : chaque réglage revient à son état d’origine. La <a href="securite.html">page Sécurité</a> montre comment.</p></details>
+      <details><summary><span class="ico">{{icon:refresh}}</span>Et si je veux tout retirer ?</summary><p class="rep">Historique › Tout remettre : chaque réglage revient à son état d’origine. La <a href="securite.html">page Sécurité</a> montre comment.</p></details>
     </div>
   </div>
 </section>

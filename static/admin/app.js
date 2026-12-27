@@ -24,9 +24,11 @@
     blocked: "Refusée : révoquée par le staff", polar_404: "Indécis : Polar ne connaît plus cette clé",
     link: "Liée à un compte client", link_refused: "Liaison refusée (autre compte ou preuve manquante)",
     moved: "Déplacée par le client (ancien PC désactivé)",
+    licence_libre: "Libérée : à activer depuis l'app", licence_ailleurs: "Compte sans licence sur ce PC",
+    aucune_licence: "Compte sans licence", session: "Session du compte refusée",
   };
   const ACTIONS = {
-    chercher: "Recherche", dossier: "Consultation", revoquer: "Révocation", reactiver: "Réactivation",
+    chercher: "Recherche", dossier: "Consultation", anomalies: "Anomalies consultées", revoquer: "Révocation", reactiver: "Réactivation",
     autoriser_changement: "Changement de carte mère autorisé", annuler_changement: "Changement annulé",
     renvoyer_cle: "Clé renvoyée par e-mail", lancer_tache: "Tâche lancée", refus_acces: "Accès refusé",
     staff_ajoute: "Compte staff ajouté", publier: "Publication lancée", approuver: "Publication approuvée",
@@ -34,7 +36,7 @@
     annonce: "Annonce", contenu_ecrire: "Contenu du site modifié", liste_attente_export: "Liste d'attente exportée",
     cle_essai_creer: "Clé d'essai créée", cle_essai_prolonger: "Clé d'essai prolongée", cle_essai_revoquer: "Clé d'essai révoquée",
   };
-  const SERVICES = { licence: "Serveur de licences", site: "Site ClutchX", achat: "Lien d'achat Polar", release: "Dernière version publiée", bot: "Bot Discord" };
+  const SERVICES = { licence: "Serveur de licences", site: "Site ClutchX", achat: "Lien d'achat Polar", release: "Dernière version publiée", bot: "Bot Discord", comptes: "Création de comptes" };
   const TACHES = { surveillance: "Surveillance du service", sync: "Synchronisation Polar", controle: "Contrôle des ventes", relances: "Relances par e-mail", rapport: "Rapport hebdomadaire" };
   const STATUTS = { "active": "bl", "révoquée": "", "remboursée": "am", "sans clé": "", "refusée par Polar": "am" };
   const CLES_DETAIL = {
@@ -231,8 +233,9 @@
   }
 
   function finSession(message) {
+    garderBrouillon(); // avant oublier(), qui vide la page
     oublier();
-    afficherConnexion(message);
+    afficherConnexion(avecRappel(message));
     throw new ErreurApi(message, "session", 401);
   }
 
@@ -328,6 +331,7 @@
     if (bouton) bouton.disabled = true;
     try {
       garder(await auth("token?grant_type=password", { corps: { email, password: mdp } }));
+      derniereActivite = Date.now();
       $("#c-mdp").value = "";
       await demarrer();
     } catch (e) {
@@ -339,12 +343,53 @@
   $("#f-mfa").addEventListener("submit", (ev) => { ev.preventDefault(); validerCode($("#m-code").value.trim()); });
   $("#f-inscription-mfa").addEventListener("submit", (ev) => { ev.preventDefault(); validerCode($("#i-code").value.trim()); });
 
-  async function deconnexion() {
+  // Portée locale : seule la session de cet onglet se ferme, pas les autres onglets, ni l'app, ni l'espace client.
+  async function deconnexion(message = "Tu es déconnecté.") {
     const jeton = session?.access_token;
     oublier();
-    if (jeton) auth("logout", { jeton }).catch(() => {});
-    afficherConnexion("Tu es déconnecté.");
+    if (jeton) auth("logout?scope=local", { jeton }).catch(() => {});
+    afficherConnexion(message);
   }
+
+  // Inactivité : un onglet laissé ouvert se referme seul après 30 minutes sans clic, frappe ni défilement.
+  // On compare des heures plutôt que de compter : les minuteurs s'arrêtent quand l'ordinateur est en veille.
+  function etatInactivite(depuis, a) {
+    const minutes = (a - depuis) / 6e4;
+    return minutes >= 30 ? "fin" : minutes >= 25 ? "bientot" : "actif";
+  }
+  let derniereActivite = Date.now();
+  let inactivitePrevenue = false;
+  function controlerInactivite() {
+    if (!session) return false;
+    const etat = etatInactivite(derniereActivite, Date.now());
+    if (etat === "fin") {
+      garderBrouillon();
+      deconnexion(avecRappel("Déconnexion automatique après 30 minutes sans activité."));
+      return true;
+    }
+    if (etat === "bientot" && !inactivitePrevenue) {
+      inactivitePrevenue = true;
+      toast("Sans activité de ta part, tu seras déconnecté dans cinq minutes.", true);
+    }
+    return false;
+  }
+  function activite(ev) {
+    // Au réveil de l'ordinateur, le premier geste ne doit pas prolonger une session déjà périmée ni agir dans la page.
+    if (controlerInactivite()) { ev.preventDefault(); ev.stopPropagation(); return; }
+    derniereActivite = Date.now();
+    inactivitePrevenue = false;
+  }
+  for (const type of ["pointerdown", "keydown", "wheel"]) document.addEventListener(type, activite, { capture: true, passive: type === "wheel" });
+  document.addEventListener("visibilitychange", controlerInactivite);
+  setInterval(controlerInactivite, 30_000);
+
+  // Texte du site modifié et pas encore en ligne : gardé en mémoire (jamais écrit), rendu à la même personne quand elle rouvre le fichier.
+  let brouillon = null;
+  function garderBrouillon() {
+    const zone = $("#e-texte");
+    if (modifsEnCours && zone) brouillon = { email: moi?.email, chemin: zone.dataset.chemin, texte: zone.value };
+  }
+  const avecRappel = (message) => brouillon ? `${message} Ton texte en cours est gardé : reconnecte-toi dans cet onglet, sans le recharger.` : message;
 
   async function demarrer() {
     try {
@@ -353,7 +398,7 @@
       if (e.code === "non_staff" || e.code === "inactif") {
         const jeton = session?.access_token;
         oublier();
-        if (jeton) auth("logout", { jeton }).catch(() => {});
+        if (jeton) auth("logout?scope=local", { jeton }).catch(() => {});
         afficherConnexion(e.message);
       } else if (e.code !== "session") {
         afficherConnexion(e.message);
@@ -369,7 +414,7 @@
     route();
     // Pastille des ventes à vérifier : l'Accueil et les Anomalies la tiennent déjà à jour.
     if (!/^#?(tableau|anomalies|)$/.test(location.hash)) {
-      api("anomalies").then((d) => majCompteurAnomalies(d.anomalies.filter((a) => !a.resolved_at).length)).catch(() => { /* la vue ouverte dira ce qui ne va pas */ });
+      api("anomalies", { resume: true }).then((d) => majCompteurAnomalies(d.anomalies.filter((a) => !a.resolved_at).length)).catch(() => { /* la vue ouverte dira ce qui ne va pas */ });
     }
   }
 
@@ -425,7 +470,7 @@
     if (!peutQuitter()) { history.replaceState(null, "", hashAffiche || location.pathname); return; }
     route();
   });
-  window.addEventListener("beforeunload", (ev) => { if (modifsEnCours) ev.preventDefault(); });
+  window.addEventListener("beforeunload", (ev) => { if (modifsEnCours || brouillon) ev.preventDefault(); });
 
   function entete(titre, sousTitre, droite = "") {
     return `<div class="tt"><div><h1>${txt(titre)}</h1>${sousTitre ? `<p>${txt(sousTitre)}</p>` : ""}</div>${droite}</div>`;
@@ -442,12 +487,15 @@
   const erreurVue = (zone, e) => { if (e.code !== "session" && e.code !== "mfa_requise") zone.innerHTML = `<p class="msg" role="alert">${txt(e.message)}</p>`; };
 
   // ── Accueil ───────────────────────────────────────────────────────────────
-  const EN_PANNE = { site: "Le site ne répond plus.", licence: "Les licences ne répondent plus.", achat: "Le paiement ne répond plus.", release: "Le téléchargement est cassé.", bot: "Le bot ne répond plus." };
-  const NOMS_COURTS = { site: "Site", licence: "Licences", achat: "Paiement", release: "Mises à jour", bot: "Bot Discord" };
+  const EN_PANNE = { site: "Le site ne répond plus.", licence: "Les licences ne répondent plus.", achat: "Le paiement ne répond plus.", release: "Le téléchargement est cassé.", bot: "Le bot ne répond plus.", comptes: "Les créations de compte sont bloquées." };
+  const NOMS_COURTS = { site: "Site", licence: "Licences", achat: "Paiement", release: "Mises à jour", bot: "Bot Discord", comptes: "Nouveaux comptes" };
+  // Contrôles de la tâche « surveillance ». Le bot et les comptes n'ont pas de ligne tant qu'ils n'ont pas été contrôlés : cachés.
+  const CONTROLES = ["site", "licence", "achat", "release", "bot", "comptes"];
+  const controleVisible = (id, s) => !!s || (id !== "bot" && id !== "comptes");
   const REFUS = new Set(["invalid", "other_pc", "bad_request", "blocked", "link_refused"]);
 
   async function vueTableau(ct) {
-    const [d, ano] = await Promise.all([api("tableau", { jours: 30 }), api("anomalies").catch((e) => { if (e.code === "session" || e.code === "mfa_requise") throw e; return null; })]);
+    const [d, ano] = await Promise.all([api("tableau", { jours: 30 }), api("anomalies", { resume: true }).catch((e) => { if (e.code === "session" || e.code === "mfa_requise") throw e; return null; })]);
     const jours = d.jours || [];
     const t = d.totaux || {};
     const somme = (k) => jours.reduce((s, j) => s + (Number(j[k]) || 0), 0);
@@ -456,8 +504,8 @@
     majCompteurAnomalies(nbAnomalies);
 
     // Services
-    const checks = ["site", "licence", "achat", "release", "bot"].map((id) => ({ id, s: (d.services || []).find((x) => x.check_id === id) }))
-      .filter((x) => x.s || x.id !== "bot");
+    const checks = CONTROLES.map((id) => ({ id, s: (d.services || []).find((x) => x.check_id === id) }))
+      .filter((x) => controleVisible(x.id, x.s));
     const pannes = checks.filter((x) => x.s?.state === "down");
     const doutes = checks.filter((x) => x.s?.state === "warn");
     const inconnus = checks.filter((x) => !x.s);
@@ -519,7 +567,7 @@
         ...tickets.map((k) => li(`Version ${esc(k.version ?? "")} prête`, "En attente de ton accord", `<a class="bt pt" href="#publier">Relire</a>`)),
         ...ouvertes.map((a) => {
           const cible = a.key_hash || a.order_id;
-          return li(txt(lire(lib, a.kind, a.kind)), `${a.customer_email ? `${esc(a.customer_email)} · ` : ""}depuis le ${esc(fmtJour(a.first_seen))}`,
+          return li(txt(lire(lib, a.kind, a.kind)), `Depuis le ${esc(fmtJour(a.first_seen))}`,
             `<a class="bt pt ${a.severity === "alerte" ? "r" : ""}" href="${cible ? `#licences/${esc(encodeURIComponent(cible))}` : "#anomalies"}">${a.severity === "alerte" ? "Régler" : "Voir"}</a>`);
         }),
       ];
@@ -640,7 +688,7 @@
     const dep = lic?.deplacement;
     const texteDeplacement = !dep ? "—" : dep.disponible
       ? `Disponible${dep.dernier ? `, dernier le ${fmtJour(dep.dernier)}` : ""}`
-      : `Utilisé le ${fmtJour(dep.dernier)}, prochain le ${fmtJour(dep.prochain)}`;
+      : dep.prochain && dep.max ? `Utilisé le ${fmtJour(dep.dernier)}, prochain le ${fmtJour(dep.prochain)}` : "Fermé pour tous (réglage à 0)";
 
     const blocLicence = lic ? [
       kv("PC lié", `Carte mère <span class="mono">${esc(lic.board_court)}</span>`),
@@ -829,8 +877,9 @@
       ${entete(titre, "Les alertes et le rapport partent sur le Discord du staff.")}
       <div class="bds">${cartes}</div>
       <div class="l2">
-        <section class="ca cut"><h2>Surveillance</h2>${["site", "licence", "achat", "release"].map((id) => {
+        <section class="ca cut"><h2>Surveillance</h2>${CONTROLES.map((id) => {
           const s = d.services.find((x) => x.check_id === id);
+          if (!controleVisible(id, s)) return "";
           return `<div class="sv"><u class="${{ ok: "", warn: "am", down: "ko" }[s?.state] ?? "nu"}"></u><span class="tx"><b>${txt(lire(SERVICES, id, id))}</b>
             <small class="detail">${txt(s?.detail ?? "Pas encore contrôlé.")}${s ? ` Depuis le ${esc(fmtDate(s.since))}.` : ""}</small></span>${chipEtat(s?.state)}</div>`;
         }).join("")}</section>
@@ -877,9 +926,9 @@
       <div class="nb cut">
         <div><small>Confirmées</small><b>${esc(c.confirmees ?? 0)}</b><small>Lien ouvert</small></div>
         <div><small>Pas encore confirmées</small><b>${esc(c.en_attente ?? 0)}</b><small>Effacées après 30 jours</small></div>
-        <div><small>Désinscrites</small><b>${esc(c.desinscrites ?? 0)}</b><small>Jamais exportées</small></div>
+        <div><small>Désinscrites</small><b>${esc(c.desinscrites ?? 0)}</b><small>De tous nos e-mails, jamais exportées</small></div>
       </div>
-      <p>Chaque export (fichier CSV) est écrit au journal. Il contient des données personnelles : efface-le dès que l’annonce est partie.</p>`;
+      <p>Chaque export (fichier CSV) est écrit au journal. Il contient des données personnelles : efface-le dès que l’annonce est partie. Chaque ligne porte le lien de désinscription de la personne : il doit figurer dans l’e-mail. L’envoi préparé (guide « Publier une version », annonce de sortie) le met tout seul.</p>`;
     const b = $("#exporter", ct);
     b.addEventListener("click", async () => {
       b.disabled = true;
@@ -1017,7 +1066,7 @@
 
   // ── Journal du staff ──────────────────────────────────────────────────────
   const FAMILLES = {
-    clients: new Set(["chercher", "dossier", "revoquer", "reactiver", "autoriser_changement", "annuler_changement", "renvoyer_cle", "liste_attente_export", "cle_essai_creer", "cle_essai_prolonger", "cle_essai_revoquer"]),
+    clients: new Set(["chercher", "dossier", "anomalies", "revoquer", "reactiver", "autoriser_changement", "annuler_changement", "renvoyer_cle", "liste_attente_export", "cle_essai_creer", "cle_essai_prolonger", "cle_essai_revoquer"]),
     publier: new Set(["publier", "approuver", "abandonner", "retirer", "annonce", "contenu_ecrire"]),
     coulisses: new Set(["fusionner", "lancer_tache", "staff_ajoute", "refus_acces"]),
   };
@@ -1274,7 +1323,7 @@
     for (const b of $$("[data-abandonner]", ct)) {
       b.addEventListener("click", () => ouvrirModale({
         titre: `Abandonner la version ${b.dataset.version}`,
-        texte: "Ferme le ticket d'approbation : rien n'est publié ni envoyé. La préparation reste consultable sur GitHub.",
+        texte: "Ferme le ticket d'approbation. Si une diffusion avait déjà commencé, le ticket dira s'il faut aussi retirer la version. La préparation reste consultable sur GitHub.",
         libelle: "Abandonner la version",
       }, async () => {
         const r = await api("abandonner", { ticket: Number(b.dataset.abandonner) });
@@ -1308,6 +1357,7 @@
     if (!estAdmin()) { ct.innerHTML = entete("Une annonce", "") + reserveAdmin; return; }
     const d = await api("annonce_apercu");
     const n = d.destinataires || {};
+    const nombre = (v) => d.destinataires ? esc(v ?? 0) : "Inconnu"; // lecture en échec : jamais zéro
     ct.innerHTML = `
       ${entete("Dis-leur quelque chose.", "Tu écris à gauche, tu vois à droite ce qu’ils recevront.")}
       <div class="l2">
@@ -1317,7 +1367,7 @@
           <label class="champ"><span>Message en anglais (exigé pour l’e-mail)</span><textarea id="a-en" rows="4" maxlength="3500"></textarea></label>
           <div><span class="lb">Où l’envoyer</span>
             ${bascule("a-discord", "Discord", d.discord_pret ? (d.role_client ? "Salon des annonces, mention du rôle Client vérifié" : "Salon des annonces, sans mention") : "Webhook DISCORD_WEBHOOK_ANNONCES à déposer", d.discord_pret ? " checked" : " disabled")}
-            ${bascule("a-email", "E-mail", d.email_pret ? `${esc(pluriel(Number(n.aEnvoyer) || 0, "client", "clients"))}, dans la limite du quota du jour, la suite les matins suivants` : "Indisponible : jeton GitHub ou tables e-mail manquants", d.email_pret ? "" : " disabled")}</div>
+            ${bascule("a-email", "E-mail", d.email_pret ? `${esc(pluriel(Number(n.aEnvoyer) || 0, "client", "clients"))}, dans la limite du quota du jour, la suite les matins suivants` : d.tables_email && !d.destinataires ? "Indisponible : lecture des clients en échec, recharge l’écran" : "Indisponible : jeton GitHub ou tables e-mail manquants", d.email_pret ? "" : " disabled")}</div>
           <div class="row wrap"><button class="bt r" type="submit">Envoyer</button><button class="bt" type="button" id="a-apercu">Vérifier</button><small>On te demandera d’écrire ENVOYER A TOUS</small></div>
         </form>
         <div>
@@ -1326,9 +1376,9 @@
           <div id="v-email"><span class="lb">Par e-mail</span><div class="ml"><span class="logotype" aria-hidden="true">Clutch<span class="lx"></span></span><b data-v="titre"></b>
             <div class="pre" data-v="fr"></div><div class="pre" data-v="en"></div><p class="pied">Lien vers clutchx.fr, puis un lien de désinscription personnel, en français et en anglais.</p></div></div>
           <section class="bloc suite"><h2>Qui le recevra</h2>
-            ${kv("Clients avec une licence active", esc(n.total ?? 0))}
-            ${kv("Désinscrits, exclus", esc(n.desinscrits ?? 0))}
-            ${kv("Recevront l’e-mail", esc(n.aEnvoyer ?? 0))}
+            ${kv("Clients avec une licence active", nombre(n.total))}
+            ${kv("Désinscrits, exclus", nombre(n.desinscrits))}
+            ${kv("Recevront l’e-mail", nombre(n.aEnvoyer))}
             ${kv("Salon Discord des annonces", oui(d.discord_pret), true)}
             <p class="petit">Jamais de mention @everyone sur Discord.</p></section>
         </div>
@@ -1360,7 +1410,7 @@
         zone.hidden = false;
         zone.innerHTML = `<h2>Tel que le serveur l’enverrait</h2><p class="petit">Rien n’est parti.</p>
           ${a.discord && e ? `<div class="suite"><span class="lb">Discord${r.discord.content ? ", avec mention du rôle client" : ""}</span><div class="apercu"><b>${esc(e.title)}</b>\n\n${esc(e.description)}</div></div>` : ""}
-          ${a.email ? `<div class="suite"><span class="lb">E-mail « ${esc(r.email.sujet)} », ${esc(pluriel(r.destinataires?.aEnvoyer ?? 0, "destinataire", "destinataires"))}</span><div class="apercu">${esc(r.email.texte)}</div></div>` : ""}`;
+          ${a.email ? `<div class="suite"><span class="lb">E-mail « ${esc(r.email.sujet)} », ${r.destinataires ? esc(pluriel(r.destinataires.aEnvoyer, "destinataire", "destinataires")) : "nombre de destinataires inconnu"}</span><div class="apercu">${esc(r.email.texte)}</div></div>` : ""}`;
         zone.scrollIntoView({ behavior: doux(), block: "nearest" });
       } catch (e) {
         if (e.code !== "session") toast(e.message, true);
@@ -1421,6 +1471,7 @@
     const nom = (c) => { const [a, b] = decoupe(c); return Object.hasOwn(LANGUES, b) ? `${a}, ${LANGUES[b]}` : a; };
     ct.innerHTML = `
       ${entete("Changer un mot du site.", "Choisis une page, corrige, relis. En ligne en une à deux minutes.")}
+      <p class="msg info" id="e-ligne" role="status" hidden></p>
       <div class="col2 site">
         <section aria-label="Pages"><div class="ch bas"><input id="filtre" placeholder="Chercher une page" autocomplete="off" spellcheck="false" aria-label="Chercher une page"></div>
           <div class="fichiers" id="liste-fichiers">${d.fichiers.map((c) => { const [a, b] = decoupe(c); return `<button type="button" class="lg" data-chemin="${esc(c)}" title="${esc(c)}"><span class="tx"><b>${esc(a)}</b></span><small>${esc(b)}</small></button>`; }).join("")}</div></section>
@@ -1437,6 +1488,37 @@
         for (const x of $$(".lg", ct)) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }
         ouvrir(b.dataset.chemin);
       });
+    }
+
+    // Résultat réel de la mise en ligne, retrouvée par son commit : enregistrer ne veut pas dire « en ligne ».
+    let suiviLigne = 0;
+    async function suivreMiseEnLigne(titre, commit) {
+      const ici = ++suiviLigne;
+      const gen = generation;
+      const zone = $("#e-ligne", ct);
+      const dire = (texte, alerte = false, x = null) => {
+        zone.className = "msg" + (alerte ? "" : " info");
+        zone.innerHTML = `${txt(texte)} ${x ? lienGithub(x.url, "Voir sur GitHub", titre) : ""}`;
+        zone.hidden = false;
+      };
+      dire(`${titre} : mise en ligne en cours…`);
+      for (let tour = 0; tour < 120; tour++) { // dix minutes au plus
+        await new Promise((suite) => setTimeout(suite, 5000));
+        if (!toujours(gen) || ici !== suiviLigne || !zone.isConnected) return;
+        let d;
+        try {
+          d = await api("execution", { commit, depot: "site" });
+        } catch (e) {
+          if (e.code === "reseau") continue;
+          if (e.code !== "session" && zone.isConnected) dire(`${titre} : enregistré, mais la mise en ligne n’a pas pu être suivie (${e.message}). Regarde Coulisses.`, true);
+          return;
+        }
+        if (!toujours(gen) || ici !== suiviLigne) return;
+        if (d.etat === "en_ligne") return dire(`${titre} : en ligne.`, false, d.execution);
+        if (d.etat === "echec") return dire(`${titre} : la mise en ligne a échoué. Le site garde son ancienne version tant que ce fichier n’est pas corrigé.`, true, d.execution);
+        if (d.etat === "annulee") return dire(`${titre} : mise en ligne annulée, en général parce qu’une plus récente l’a remplacée. Vérifie le résultat dans Coulisses.`, false, d.execution);
+      }
+      dire(`${titre} : toujours pas de résultat après dix minutes. Regarde Coulisses.`, true);
     }
 
     let lecture = 0;
@@ -1460,13 +1542,19 @@
         <textarea id="e-texte" class="edt" spellcheck="false" aria-label="Contenu du fichier"></textarea>
         <div id="e-ecart" class="diff" hidden></div>
         <p class="petit">${chemin.endsWith(".html") ? "Garde le bloc de métadonnées en tête (title, description…). Les {{variables}} sont remplacées à la construction du site." : "Le fichier doit rester un JSON valide."}</p>
-        <label class="champ"><span>Résumé de la modification (message du commit)</span><input id="e-msg" maxlength="120" autocomplete="off" placeholder="FAQ : précision sur le remboursement"></label>
+        <label class="champ"><span>Résumé de la modification (public : visible sur GitHub)</span><input id="e-msg" maxlength="120" autocomplete="off" placeholder="FAQ : précision sur le remboursement"></label>
         <div class="row wrap"><button class="bt r" type="button" id="e-enreg" disabled>Mettre en ligne</button>
           <button class="bt" type="button" id="e-annuler" disabled>Annuler</button><small id="e-etat" role="status">Rien n’a changé</small></div>`;
       const zoneTexte = $("#e-texte", zone);
       // Un <textarea> rend toujours « \n » : on compare avec la même fin de ligne.
       const origine = String(f.contenu).replace(/\r\n?/g, "\n");
       zoneTexte.value = origine;
+      zoneTexte.dataset.chemin = chemin;
+      if (brouillon && brouillon.chemin === chemin && brouillon.email === moi?.email) {
+        zoneTexte.value = brouillon.texte;
+        brouillon = null;
+        toast("Ton texte d’avant la déconnexion est revenu : relis « Ce qui change » avant de le mettre en ligne.");
+      }
       const majEtat = () => {
         const change = zoneTexte.value !== origine;
         modifsEnCours = change;
@@ -1500,6 +1588,7 @@
           const r = await api("contenu_ecrire", { chemin, sha: f.sha, contenu, message: $("#e-msg", zone).value.trim() });
           toast(r.message);
           modifsEnCours = false;
+          if (r.commit_site && ct.isConnected) suivreMiseEnLigne(nom(chemin), r.commit_site);
           if (ct.isConnected) ouvrir(chemin);
         });
       });
@@ -1568,6 +1657,7 @@
       { id: "emails", nom: "E-mails", etat: "ok", neutre: true, sous: d.emails_en_cours === null ? "Tables e-mail pas encore créées" : d.emails_en_cours ? `${pluriel(d.emails_en_cours, "campagne pas terminée", "campagnes pas terminées")}, reprise chaque matin` : "Aucune campagne en cours" },
       { id: "base", nom: "Base de données", etat: d.supabase.etat, sous: d.supabase.detail },
       { id: "bot", nom: "Bot Discord", etat: bot, sous: d.bot.detail },
+      ...(check("comptes") ? [{ id: "comptes", nom: NOMS_COURTS.comptes, etat: check("comptes").state, sous: sousCheck("comptes") }] : []),
     ];
     const pannes = tuiles.filter((t) => t.etat === "down");
     const doutes = tuiles.filter((t) => t.etat === "warn");

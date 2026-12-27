@@ -37,9 +37,12 @@
 .lg3-toc{font-size:14px;line-height:1.45;scrollbar-width:thin;scrollbar-color:var(--s4) transparent}
 .lg3-toc>p{margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink3)}
 .lg3-toc nav{display:flex;flex-direction:column}
-.lg3-toc nav a{padding:7px 0 7px 14px;border-left:1px solid var(--ln2);color:var(--ink3);text-decoration:none;transition:color .15s,border-color .15s}
+.lg3-toc nav a{padding:5px 0 5px 14px;border-left:1px solid var(--ln2);color:var(--ink3);text-decoration:none;transition:color .15s,border-color .15s}
 .lg3-toc nav a:hover{color:var(--ink)}
+.lg3-toc nav a:focus-visible{outline-offset:-2px}
 .lg3-toc nav a[aria-current]{color:var(--ink);border-left-color:var(--red)}
+/* il reste des lignes plus bas (classe posée par pages-legal.js) : la dernière s’efface au lieu d’être tranchée */
+.lg3-toc.suite{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent)}
 @media (min-width:981px){
   .lg3-g.avec-som{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(40px,5vw,84px);align-items:start}
   .lg3-g.avec-som .lg3-toc{grid-column:1;grid-row:1;position:sticky;top:calc(var(--lg-haut,64px) + 28px);max-height:calc(100vh - var(--lg-haut,64px) - 56px);overflow-y:auto}

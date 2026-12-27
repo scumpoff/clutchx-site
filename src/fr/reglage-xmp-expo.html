@@ -6,7 +6,7 @@ noalt: 1
 schema: article
 crumb: guides
 published: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-26
 css: motion, pages-guides
 js: motion
 -->
@@ -18,7 +18,7 @@ js: motion
       <span class="gd-k" data-apparition>Réglage BIOS</span>
       <h1 id="t-guide" data-titre="nu" class="gd-long">Activer XMP ou EXPO dans le BIOS : <em>pourquoi ta RAM est plus lente que prévu</em></h1>
       <p class="gd-lead" data-apparition data-delai="150">Activer XMP ou EXPO dans le BIOS est souvent le réglage le plus simple qui reste à faire sur un PC monté soi-même. Par défaut, la mémoire démarre à une vitesse standard prudente, pas à celle écrite sur la boîte. Le profil XMP (Intel) ou EXPO (AMD) applique la vitesse et les timings testés par le fabricant de la barrette.</p>
-      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 16 décembre 2026</span></p>
+      <p class="gd-meta" data-apparition data-delai="250"><span>8 min de lecture</span><span>Mis à jour le 26 décembre 2026</span></p>
     </div>
     <div class="gd-vis" data-apparition="droite" data-delai="200"><figure class="mx-carte cap"><img src="{{r}}assets/img/app-bios.jpg" srcset="{{r}}assets/img/app-bios-720.jpg 720w, {{r}}assets/img/app-bios.jpg 1440w" sizes="(max-width:900px) 92vw, 620px" width="1440" height="900" decoding="async" alt="Guide du BIOS dans ClutchX"></figure></div>
   </div>
@@ -72,7 +72,7 @@ js: motion
 
     <h2 id="activer">Comment activer XMP ou EXPO</h2>
     <ol>
-      <li>Vérifie d’abord la vitesse actuelle : <span class="ui">Gestionnaire des tâches</span> › <span class="ui">Performance</span> › <span class="ui">Mémoire</span>, ligne <span class="ui">Vitesse</span>. Compare avec la vitesse indiquée sur la barrette ou sa fiche produit.</li>
+      <li>Vérifie d’abord la vitesse actuelle : <span class="ui">Gestionnaire des tâches</span> › <span class="ui">Performances</span> › <span class="ui">Mémoire</span>, ligne <span class="ui">Vitesse</span>. Compare avec la vitesse indiquée sur la barrette ou sa fiche produit.</li>
       <li>Redémarre et entre dans le BIOS (touche <kbd>Suppr</kbd>, <kbd>F2</kbd> ou <kbd>F10</kbd> selon la marque). Depuis Windows, tu peux aussi passer par <span class="ui">Paramètres</span> › <span class="ui">Système</span> › <span class="ui">Récupération</span> › <span class="ui">Démarrage avancé</span> › <span class="ui">Dépannage</span> › <span class="ui">Options avancées</span> › <span class="ui">Paramètres du microprogramme UEFI</span>.</li>
       <li>Cherche le réglage mémoire : selon la marque, il s’appelle <span class="ui">XMP</span>, <span class="ui">EXPO</span>, <span class="ui">DOCP</span>, <span class="ui">A-XMP</span> ou <span class="ui">Memory Profile</span>, souvent dans un menu <span class="ui">Ai Tweaker</span>, <span class="ui">OC</span> ou <span class="ui">Extreme Tweaker</span>, parfois directement sur la page d’accueil du BIOS.</li>
       <li>Choisis le <span class="ui">Profil 1</span> (le profil principal du kit).</li>
@@ -87,10 +87,10 @@ js: motion
     <h2 id="clutchx">Ce que ClutchX fait (et ne fait pas)</h2>
     <p>ClutchX aide de deux façons, sans rien changer à ton insu :</p>
     <ul>
-      <li><strong>Détection</strong> : la page <span class="ui">Composants</span> compare la vitesse configurée de ta mémoire à sa vitesse nominale. Si l’écart atteint 200 MT/s, elle affiche la piste « Mémoire sous sa vitesse nominale » et te propose d’activer le profil dans le BIOS.</li>
+      <li><strong>Détection</strong> : la page <span class="ui">Composants</span> compare la vitesse de ta mémoire à celle de ton kit, quand elle peut la lire. Si elle tourne nettement en dessous, elle dit « Ta mémoire dort à moitié » et t’amène à la page Mémoire. Sinon, compare toi-même avec la vitesse écrite sur la boîte.</li>
       <li><strong>Guide</strong> : la page <span class="ui">Overclock et BIOS</span> liste le réglage « Memory Profile (XMP / DOCP / EXPO) », avec la valeur recommandée <span class="ui">Profile 1</span> et l’emplacement habituel dans le menu. Sur les cartes mères compatibles (BIOS AMI), ClutchX lit la valeur actuelle (« Profile1 » vaut « Profile 1 ») ; il n’écrit rien dans le BIOS : tu actives le profil toi-même dans l’UEFI, puis tu testes la stabilité, car c’est un overclocking mémoire. Sur les autres cartes, la page affiche le même guide.</li>
     </ul>
-    <p>Ce réglage n’est pas dans les packs de tweaks Windows, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage. Si le PC ne démarre plus, remets le profil sur <span class="ui">Auto</span> ou fais un reset CMOS.</p>
+    <p>Ce réglage n’est dans aucun pack, et ClutchX ne fait pas de réglage fin des timings ou des tensions. Le changement prend effet au redémarrage. Si le PC ne démarre plus, remets le profil sur <span class="ui">Auto</span> ou fais un reset CMOS.</p>
 
     <div class="gd-dans">
       <div>
@@ -116,11 +116,12 @@ js: motion
 
     <h2 id="a-lire">À lire aussi</h2>
     <div class="gd-lies">
-      <a href="augmenter-fps.html"><small>À lire</small><b>Augmenter ses FPS : ce qui marche vraiment</b></a>
-      <a href="frametime-1-low.html"><small>À lire</small><b>Frametime et 1 % low</b></a>
-      <a href="fps-qui-chutent.html"><small>À lire</small><b>FPS qui chutent</b></a>
-      <a href="reglage-plan-alimentation.html"><small>À lire</small><b>Plan d’alimentation Windows</b></a>
-      <a href="optimiser-pc-gamer.html"><small>À lire</small><b>Optimiser un PC gamer</b></a>
+      <a href="augmenter-fps.html"><small>Guide · Les bases</small><b>Augmenter ses FPS : ce qui marche vraiment</b></a>
+      <a href="frametime-1-low.html"><small>Guide · Diagnostic</small><b>Frametime et 1 % low</b></a>
+      <a href="fps-qui-chutent.html"><small>Guide · Les bases</small><b>FPS qui chutent</b></a>
+      <a href="reglage-plan-alimentation.html"><small>Réglage Windows</small><b>Plan d’alimentation Windows</b></a>
+      <a href="optimiser-pc-gamer.html"><small>Guide · Les bases</small><b>Optimiser un PC gamer</b></a>
+      <a href="methode.html"><small>Notre méthode</small><b>Ce qu’on teste, ce qu’on ne promet pas</b></a>
     </div>
   </article>
 </div>

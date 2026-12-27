@@ -67,7 +67,7 @@
 .sx-pas b{display:block;color:var(--mx-ink);font-size:15px;margin-bottom:2px}
 
 /* BIOS : mode essai */
-.sx-essai{padding:24px;display:grid;gap:12px}
+.sx-essai{padding:24px 24px 36px;display:grid;gap:12px}
 .sx-essai-l{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--mx-c2);padding:16px 18px;clip-path:var(--mx-cut-s);border-left:3px solid var(--mx-amb)}
 .sx-essai-l b{display:block;font-size:16px}
 .sx-essai-l small{color:var(--mx-amb);font-size:13px}
@@ -96,7 +96,7 @@
 .sx-etiq .mx-imp,.sx-etiq .mx-chip{justify-self:start}
 .sx-etiq p{color:var(--mx-ink2);font-size:14px;margin:0}
 .sx-promesse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;margin:96px 0;padding:48px 0;border-top:1px solid var(--mx-ln);border-bottom:1px solid var(--mx-ln)}
-.sx-grand{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.08}
+.sx p.sx-grand{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.08}
 .sx-promesse p:not(.sx-grand){color:var(--mx-ink2);font-size:15.5px;margin-bottom:14px}
 .sx-methode #mises-a-jour{margin-bottom:0}
 
@@ -118,6 +118,9 @@
   .sx-trio,.sx-chiffres{grid-template-columns:1fr}
   .sx-haut{margin-bottom:56px}
   .sx-promesse{margin:64px 0;padding:36px 0}
+  /* une colonne : les marges des textes suffisent, l’écart de la grille s’y ajoutait */
+  .sx-promesse,.sx-methode #mises-a-jour,.sx-methode #updates{gap:0}
+  .sx-essai-v small{font-size:13px}
   
 }
 @media (max-width:560px){

@@ -4,6 +4,7 @@ description: Confirm your address to be notified when ClutchX launches.
 alt: liste-attente-confirmer.html
 chemin: /en/waitlist/confirm/
 noindex: 1
+sans_barre: 1
 css: ui-v2
 js: ui-v2
 -->
@@ -14,12 +15,13 @@ js: ui-v2
     <span class="k">Waitlist</span>
     <h1 id="t-conf">Notify me.</h1>
     <div class="conf-etat" aria-live="polite">
+      <div data-etat="pret" hidden><p class="sub">One last click to be notified when ClutchX launches.</p><div class="btns action-btns"><button class="btn pri lg" type="button" data-confirmer-clic>Confirm my sign-up</button></div></div>
       <p class="sub" data-etat="attente">Confirming…</p>
-      <div data-etat="confirme" hidden><p class="sub"><b>Confirmed.</b> You will get an e-mail when ClutchX launches, and nothing but its important news.</p><div class="btns action-btns"><a class="btn pri lg" href="try.html">Tour the app meanwhile</a><a class="btn sec lg" href="{{discord_url}}" rel="noopener">Join the Discord</a></div></div>
-      <div data-etat="expire" hidden><p class="sub">This link is more than 7 days old and no longer valid. Sign up again: a new confirmation e-mail will be sent.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html#waitlist">Sign up again</a></div></div>
-      <div data-etat="desinscrit" hidden><p class="sub">This address has unsubscribed. To be notified again, sign up again.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html#waitlist">Sign up again</a></div></div>
-      <div data-etat="inconnu" hidden><p class="sub">This confirmation link is not recognized. Copy the full link from the e-mail, or sign up again.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html#waitlist">Sign up again</a></div></div>
-      <div data-etat="erreur" hidden><p class="sub">Confirmation did not go through. Open the link from the e-mail again in a moment.</p></div>
+      <div data-etat="confirme" data-titre-etat="Confirmed." hidden><!--si vente_ouverte--><p class="sub">Your sign-up is confirmed. ClutchX is out: you can get it now.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html">Get ClutchX</a></div><!--sinon--><p class="sub">Your sign-up is confirmed. You will get an email when ClutchX launches, and nothing but its important news.</p><div class="btns action-btns"><a class="btn pri lg" href="try.html">Tour the app meanwhile</a><a class="btn sec lg" href="{{discord_url}}" rel="noopener">Join the Discord</a></div><!--fin--></div>
+      <div data-etat="expire" data-titre-etat="Link expired." hidden><!--si vente_ouverte--><p class="sub">This link is more than 7 days old and no longer valid. ClutchX is out: you can get it now.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html">Get ClutchX</a></div><!--sinon--><p class="sub">This link is more than 7 days old and no longer valid. Sign up again: a new confirmation email will be sent.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html#waitlist">Sign up again</a></div><!--fin--></div>
+      <div data-etat="desinscrit" data-titre-etat="Address unsubscribed." hidden><!--si vente_ouverte--><p class="sub">This address has unsubscribed from ClutchX emails. ClutchX is out: you can get it now.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html">Get ClutchX</a></div><!--sinon--><p class="sub">This address has unsubscribed from ClutchX emails. To be notified again, write to support from this address.</p><div class="btns action-btns"><a class="btn pri lg" href="support.html">Contact support</a></div><!--fin--></div>
+      <div data-etat="inconnu" data-titre-etat="Link not recognized." hidden><!--si vente_ouverte--><p class="sub">This confirmation link is not recognized. ClutchX is out: you can get it now.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html">Get ClutchX</a></div><!--sinon--><p class="sub">This link is not recognized. Open the full link from the latest email you received, or sign up again. If you had unsubscribed from our emails, write to <a href="support.html">support</a>.</p><div class="btns action-btns"><a class="btn pri lg" href="pricing.html#waitlist">Sign up again</a></div><!--fin--></div>
+      <div data-etat="erreur" data-titre-etat="That didn’t work." hidden><p class="sub">Confirmation did not go through. Open the link from the email again in a moment.</p></div>
     </div>
     <noscript><p class="sub">Turn on JavaScript to confirm your address: confirmation goes through a secure request.</p></noscript>
   </div>
